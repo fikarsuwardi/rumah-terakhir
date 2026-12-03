@@ -3,6 +3,7 @@
  * ditulis di komponen UI, semuanya lewat katalog ini.
  */
 import type {
+  BoardDef,
   CharacterDef,
   ChapterDef,
   DialogueDef,
@@ -17,9 +18,11 @@ import charactersJson from '../../story/characters.json';
 import chaptersJson from '../../story/chapters.json';
 import endingsJson from '../../story/endings.json';
 import triggersJson from '../../story/triggers.json';
+import boardJson from '../../story/board.json';
 import dialogBab1Json from '../../story/dialog/bab1.json';
 import dialogBab1RumahJson from '../../story/dialog/bab1_rumah.json';
 import dialogBab2Json from '../../story/dialog/bab2.json';
+import dialogBab3Json from '../../story/dialog/bab3.json';
 import roomsJson from '../../data/rooms.json';
 import evidenceJson from '../../data/evidence.json';
 
@@ -32,6 +35,7 @@ export interface RawContent {
   dialogues: DialogueDef[];
   endings: EndingDef[];
   triggers: TriggerDef[];
+  board: BoardDef;
 }
 
 export interface Content {
@@ -42,6 +46,7 @@ export interface Content {
   dialogues: Record<string, DialogueDef>;
   endings: Record<EndingId, EndingDef>;
   triggers: TriggerDef[];
+  board: BoardDef;
 }
 
 function index<T extends { id: string }>(label: string, items: readonly T[]): Record<string, T> {
@@ -65,6 +70,7 @@ export function buildContent(raw: RawContent): Content {
     dialogues: index('dialog', raw.dialogues),
     endings: index('ending', raw.endings) as Record<EndingId, EndingDef>,
     triggers: raw.triggers,
+    board: raw.board,
   };
 }
 
@@ -77,9 +83,11 @@ export const RAW_CONTENT: RawContent = {
     ...(dialogBab1Json.dialogues as unknown as DialogueDef[]),
     ...(dialogBab1RumahJson.dialogues as unknown as DialogueDef[]),
     ...(dialogBab2Json.dialogues as unknown as DialogueDef[]),
+    ...(dialogBab3Json.dialogues as unknown as DialogueDef[]),
   ],
   endings: endingsJson.endings as unknown as EndingDef[],
   triggers: triggersJson.triggers as unknown as TriggerDef[],
+  board: boardJson as unknown as BoardDef,
 };
 
 export const CONTENT: Content = buildContent(RAW_CONTENT);

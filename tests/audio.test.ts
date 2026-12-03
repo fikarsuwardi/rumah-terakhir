@@ -377,6 +377,7 @@ describe('validasi data audio', () => {
     hotspots: ['pintu'],
     evidence: ['foto'],
     dialogues: ['d'],
+    boardPhases: ['fase1'],
   };
   const profiles: AudioProfiles = { profiles: { a: { layers: { hujan: 0.5 }, pool: 'p' } }, pools: { p: [{ sound: 'ketukan', weight: 1, volume: [0.1, 0.2] }] } };
 
@@ -391,6 +392,13 @@ describe('validasi data audio', () => {
     expect(checkEventId('ending:rahasia', ids)).toBeNull();
     expect(checkEventId('ending:salah', ids)).not.toBeNull();
     expect(checkEventId('accuse:raka', ids)).toBeNull();
+    expect(checkEventId('board:open', ids)).toBeNull();
+    expect(checkEventId('board:place', ids)).toBeNull();
+    expect(checkEventId('board:wrong:fase1', ids)).toBeNull();
+    expect(checkEventId('board:lie:fase1', ids)).toBeNull();
+    expect(checkEventId('board:solved:fase1', ids)).toBeNull();
+    expect(checkEventId('board:solved:fase9', ids)).not.toBeNull();
+    expect(checkEventId('board:menyerah:fase1', ids)).not.toBeNull();
     expect(checkEventId('Sembarang', ids)).not.toBeNull();
   });
 

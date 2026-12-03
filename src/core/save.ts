@@ -4,14 +4,15 @@
  * dimigrasi selangkah demi selangkah, simpanan dari versi yang lebih baru ditolak dengan sopan.
  */
 import { BALANCE } from './balance';
+import { isPhaseSolved, solutionOf } from './board';
 import type { Content } from './content';
 import { firstPlayableChapter } from './content';
 import { emptySuspicion, newGameState, parseClock } from './state';
-import type { DecisionId, GameState, SuspectId } from './types';
+import type { BoardPhaseState, DecisionId, GameState, SuspectId } from './types';
 import { DECISIONS, SUSPECTS } from './types';
 
 /** Naikkan saat bentuk GameState berubah, lalu tambahkan fungsi migrasinya di MIGRATIONS. */
-export const SAVE_VERSION = 2;
+export const SAVE_VERSION = 3;
 export const SAVE_KEY = 'rt:save';
 export const SETTINGS_KEY = 'rt:settings';
 
@@ -53,7 +54,18 @@ function migrateV1(envelope: SaveEnvelope): SaveEnvelope {
   };
 }
 
-export const MIGRATIONS: Migrations = { 1: migrateV1 };
+/**
+ * Versi 2 (game 0.3.0) belum punya papan kronologi. Versi 3 menambah state.board (kosong untuk
+ * simpanan lama). Simpanan di kartu Bab 3 tidak perlu diubah lagi: Bab 3 yang kini bisa dimainkan
+ * langsung dimulai saat dimuat (GameSession.resume menyalakan flag kartu bab yang sudah ditutup).
+ */
+function migrateV2(envelope: SaveEnvelope): SaveEnvelope {
+  const raw = envelope.state;
+  if (!isRecord(raw)) return envelope;
+  return { ...envelope, state: { ...raw, board: isRecord(raw.board) ? raw.board : {} } };
+}
+
+export const MIGRATIONS: Migrations = { 1: migrateV1, 2: migrateV2 };
 
 export type ParseResult = { ok: true; state: GameState; savedAt: number } | { ok: false; error: string };
 
@@ -109,6 +121,8 @@ export function sanitizeState(raw: unknown, content: Content): GameState | null 
   const accusation = SUSPECTS.includes(raw.accusation as SuspectId) ? (raw.accusation as SuspectId) : null;
   const decision = DECISIONS.includes(raw.decision as DecisionId) ? (raw.decision as DecisionId) : null;
 
+  const board = sanitizeBoard(raw.board, flags, content);
+
   return {
     chapter: chapter.id,
     roomId,
@@ -121,7 +135,36 @@ export function sanitizeState(raw: unknown, content: Content): GameState | null 
     accusation,
     accusations,
     decision,
+    board,
   };
+}
+
+/**
+ * Merapikan papan: bagian atau kepingan yang tidak dikenal dibuang, duplikat dibuang, panjang slot
+ * disesuaikan. Bagian yang sudah selesai (flag-nya aktif) diisi ulang dengan solusinya.
+ */
+function sanitizeBoard(raw: unknown, flags: Record<string, boolean>, content: Content): Record<string, BoardPhaseState> {
+  const out: Record<string, BoardPhaseState> = {};
+  const saved = isRecord(raw) ? raw : {};
+  const probe = { flags } as GameState;
+  for (const phase of content.board.phases) {
+    const entry = saved[phase.id];
+    const tries = isRecord(entry) ? Math.floor(clampNumber(entry.tries, 0, 999, 0)) : 0;
+    if (isPhaseSolved(probe, phase)) {
+      out[phase.id] = { slots: solutionOf(phase), tries };
+      continue;
+    }
+    if (!isRecord(entry)) continue;
+    const used = new Set<string>();
+    const slots = phase.slots.map((_, i) => {
+      const id = Array.isArray(entry.slots) ? entry.slots[i] : null;
+      if (typeof id !== 'string' || used.has(id) || !phase.cards.some((c) => c.id === id)) return null;
+      used.add(id);
+      return id;
+    });
+    out[phase.id] = { slots, tries };
+  }
+  return out;
 }
 
 export function serialize(state: GameState, now: number): string {

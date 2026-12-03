@@ -42,6 +42,7 @@ export function newGameState(chapter: ChapterDef): GameState {
     accusation: null,
     accusations: [],
     decision: null,
+    board: {},
   };
 }
 

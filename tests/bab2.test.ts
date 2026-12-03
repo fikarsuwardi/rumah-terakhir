@@ -267,7 +267,7 @@ describe('Bab 2: alur penuh', () => {
     playSteps(game, BAB2_STEPS);
 
     expect(session.state.chapter).toBe(3);
-    expect(session.chapter.status).toBe('direncanakan');
+    expect(session.chapter.status).toBe('tersedia');
     expect(session.state.flags.bab2_selesai).toBe(true);
     expect(session.locked).toBe(false);
     expect(session.room.id).toBe('ruang_rahasia');

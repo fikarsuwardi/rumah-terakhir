@@ -25,6 +25,8 @@ export interface StoryIds {
   hotspots: readonly string[];
   evidence: readonly string[];
   dialogues: readonly string[];
+  /** Id bagian papan kronologi (story/board.json). */
+  boardPhases: readonly string[];
 }
 
 const NAME = '[a-z0-9_]+';
@@ -58,6 +60,10 @@ export function checkEventId(id: string, ids: StoryIds): string | null {
   }
   if ((m = new RegExp(`^ending:(${NAME})$`).exec(id))) {
     return (ENDING_IDS as readonly string[]).includes(m[1]) ? null : `ending tidak dikenal: ${m[1]}`;
+  }
+  if (id === 'board:open' || id === 'board:place') return null;
+  if ((m = new RegExp(`^board:(wrong|lie|solved):(${NAME})$`).exec(id))) {
+    return ids.boardPhases.includes(m[2]) ? null : `bagian papan tidak ada: ${m[2]}`;
   }
   if (new RegExp(`^story:${NAME}$`).test(id)) return null;
   return 'format id peristiwa tidak dikenal';

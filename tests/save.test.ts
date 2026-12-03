@@ -20,7 +20,7 @@ import { CONTENT } from '../src/core/content';
 import { addEvidence } from '../src/core/evidence';
 import { formatClock, newGameState } from '../src/core/state';
 import { fakeStore, miniContent } from './helpers';
-import { SAVE_V2_BAB2_CARD } from './playthrough';
+import { SAVE_V2_BAB2_CARD, SAVE_V2_BAB3_CARD } from './playthrough';
 
 function played() {
   const content = miniContent();
@@ -146,8 +146,8 @@ describe('simpanan yang bermasalah', () => {
   });
 
   it('tabel migrasi bawaan punya satu langkah per versi lama', () => {
-    expect(SAVE_VERSION).toBe(2);
-    expect(Object.keys(MIGRATIONS)).toEqual(['1']);
+    expect(SAVE_VERSION).toBe(3);
+    expect(Object.keys(MIGRATIONS)).toEqual(['1', '2']);
   });
 });
 
@@ -288,8 +288,8 @@ describe('migrasi simpanan 0.1.0 ke 0.2.0', () => {
     expect(formatClock(session.state.minute)).toBe('03.13');
   });
 
-  it('simpanan asli 0.2.0 di kartu Bab 2 dimuat apa adanya: skema tetap versi 2, Bab 2 hanya menambah flag', () => {
-    expect(SAVE_VERSION).toBe(2);
+  it('simpanan asli 0.2.0 di kartu Bab 2 (skema versi 2) dimuat lewat migrasi: papan kosong, isi lain tidak berubah', () => {
+    expect(SAVE_VERSION).toBe(3);
     const store = fakeStore();
     store.setItem(SAVE_KEY, SAVE_V2_BAB2_CARD);
     expect(hasSave(store, CONTENT)).toBe(true);
@@ -307,6 +307,7 @@ describe('migrasi simpanan 0.1.0 ke 0.2.0', () => {
     expect(state.flags['trigger:bab1_0313']).toBe(true);
     expect(state.flags.bab1_selesai).toBe(true);
     // Isi Bab 2 belum disentuh: tidak ada flag, bukti, atau ruangan Bab 2 di simpanan itu.
+    expect(state.board).toEqual({});
     expect(state.visited).toEqual(['teras', 'ruang_tamu', 'tangga', 'lorong', 'dapur']);
     expect(Object.keys(state.flags).filter((f) => f.startsWith('bab2_') || f.includes('kunci'))).toEqual([]);
   });
@@ -327,5 +328,85 @@ describe('migrasi simpanan 0.1.0 ke 0.2.0', () => {
       expect(loaded.state.flags.bab1_selesai).toBe(true);
     }
     expect(hasSave(store, CONTENT)).toBe(true);
+  });
+});
+
+describe('migrasi simpanan 0.3.0 (skema 2) ke 0.4.0 (skema 3)', () => {
+  it('migrasi v2 menambah papan kosong dan tidak mengubah apa pun yang lain', () => {
+    const envelope = JSON.parse(SAVE_V2_BAB3_CARD) as { version: number; state: Record<string, unknown> };
+    const migrated = MIGRATIONS[2]({ version: 2, savedAt: 1, state: envelope.state });
+    const state = migrated.state as Record<string, unknown>;
+    expect(state.board).toEqual({});
+    const { board: _board, ...rest } = state;
+    expect(rest).toEqual(envelope.state);
+  });
+
+  it('migrasi v2 mempertahankan papan yang sudah ada dan tidak melempar untuk bentuk aneh', () => {
+    expect((MIGRATIONS[2]({ version: 2, savedAt: 1, state: { board: { a: 1 } } }).state as { board: unknown }).board).toEqual({ a: 1 });
+    expect(MIGRATIONS[2]({ version: 2, savedAt: 1, state: 'rusak' }).state).toBe('rusak');
+    expect((MIGRATIONS[2]({ version: 2, savedAt: 1, state: { board: 'x' } }).state as { board: unknown }).board).toEqual({});
+  });
+
+  it('simpanan asli 0.3.0 di kartu Bab 3 dimuat lewat migrasi dari skema 2 tanpa kehilangan bukti', () => {
+    const store = fakeStore();
+    store.setItem(SAVE_KEY, SAVE_V2_BAB3_CARD);
+    expect(hasSave(store, CONTENT)).toBe(true);
+    const loaded = loadGame(store, CONTENT);
+    expect(loaded?.ok).toBe(true);
+    if (!loaded?.ok) return;
+    expect(loaded.state.chapter).toBe(3);
+    expect(loaded.state.roomId).toBe('ruang_rahasia');
+    expect(loaded.state.evidence).toHaveLength(16);
+    expect(loaded.state.truth).toBe(51);
+    expect(loaded.state.board).toEqual({});
+    // Disimpan ulang, simpanan itu kini berskema 3.
+    const again = JSON.parse(serialize(loaded.state, 9)) as { version: number };
+    expect(again.version).toBe(3);
+  });
+
+  it('simpanan 0.2.0 di kartu Bab 2 bermigrasi berantai dari skema 2 ke 3', () => {
+    const loaded = parseSave(SAVE_V2_BAB2_CARD, CONTENT);
+    expect(loaded.ok).toBe(true);
+    if (loaded.ok) expect(loaded.state.board).toEqual({});
+  });
+
+  it('simpanan 0.1.0 (skema 1) bermigrasi berantai sampai skema 3', () => {
+    const state = newGameState(CONTENT.chapters[0]);
+    const loaded = parseSave(JSON.stringify({ version: 1, savedAt: 3, state }), CONTENT);
+    expect(loaded.ok).toBe(true);
+    if (loaded.ok) expect(loaded.state.board).toEqual({});
+  });
+});
+
+describe('merapikan papan yang dimuat', () => {
+  const phase = CONTENT.board.phases[0];
+  const stateWith = (board: unknown, flags: Record<string, boolean> = {}) => {
+    const state = newGameState(CONTENT.chapters[2]);
+    state.flags = flags;
+    return sanitizeState({ ...state, board }, CONTENT);
+  };
+
+  it('membuang kepingan tak dikenal, duplikat, dan jumlah slot yang salah', () => {
+    const state = stateWith({
+      fase1: { slots: ['p1_kaset', 'p1_kaset', 'hantu', 'p1_makan'], tries: 4 },
+      fase_hantu: { slots: ['x'], tries: 1 },
+    });
+    expect(Object.keys(state?.board ?? {})).toEqual(['fase1']);
+    expect(state?.board.fase1).toEqual({ slots: ['p1_kaset', null, null], tries: 4 });
+  });
+
+  it('menjepit jumlah percobaan dan menolak bentuk yang rusak tanpa melempar', () => {
+    expect(stateWith({ fase1: { slots: 'rusak', tries: -5 } })?.board.fase1).toEqual({ slots: [null, null, null], tries: 0 });
+    expect(stateWith({ fase1: { slots: [], tries: 99999 } })?.board.fase1.tries).toBe(999);
+    expect(stateWith('rusak')?.board).toEqual({});
+    expect(stateWith(null)?.board).toEqual({});
+  });
+
+  it('bagian yang flag selesainya aktif selalu berisi jawaban yang benar, walau datanya hilang atau diubah', () => {
+    const state = stateWith({}, { papan_fase1_selesai: true });
+    expect(state?.board.fase1.slots).toEqual(phase.slots.map((s) => phase.cards.find((c) => c.slot === s.id)?.id));
+    const tampered = stateWith({ fase1: { slots: ['p1_selot', 'p1_kaset', 'p1_makan'], tries: 2 } }, { papan_fase1_selesai: true });
+    expect(tampered?.board.fase1.slots).toEqual(['p1_makan', 'p1_kaset', 'p1_selot']);
+    expect(tampered?.board.fase1.tries).toBe(2);
   });
 });

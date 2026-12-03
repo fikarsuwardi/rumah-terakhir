@@ -748,6 +748,454 @@
           "truncate": 0.4
         }
       ]
+    },
+    "board:open": {
+      "steps": [
+        {
+          "type": "play",
+          "sound": "kertas",
+          "direction": "dekat",
+          "volume": 0.12,
+          "delay": 0
+        }
+      ]
+    },
+    "board:place": {
+      "cooldown": 0.2,
+      "steps": [
+        {
+          "type": "play",
+          "sound": "kertas",
+          "direction": "dekat",
+          "volume": 0.06,
+          "delay": 0
+        }
+      ]
+    },
+    "board:wrong:fase1": {
+      "steps": [
+        {
+          "type": "play",
+          "sound": "kursi_geser",
+          "direction": "ruang_sebelah",
+          "volume": 0.2,
+          "delay": 1.6
+        }
+      ]
+    },
+    "board:wrong:fase2": {
+      "steps": [
+        {
+          "type": "play",
+          "sound": "langkah_jauh",
+          "direction": "atas",
+          "volume": 0.12,
+          "delay": 1.8,
+          "truncate": 0.5
+        }
+      ]
+    },
+    "board:wrong:fase3": {
+      "steps": [
+        {
+          "type": "play",
+          "sound": "jam_tik",
+          "direction": "jauh",
+          "volume": 0.14,
+          "delay": 1.6
+        }
+      ]
+    },
+    "board:lie:fase2": {
+      "steps": [
+        {
+          "type": "play",
+          "sound": "kertas",
+          "direction": "belakang",
+          "volume": 0.14,
+          "delay": 0.8
+        },
+        {
+          "type": "play",
+          "sound": "pintu_tutup",
+          "direction": "belakang",
+          "volume": 0.2,
+          "delay": 2.8
+        }
+      ]
+    },
+    "board:lie:fase3": {
+      "steps": [
+        {
+          "type": "play",
+          "sound": "kertas",
+          "direction": "belakang",
+          "volume": 0.14,
+          "delay": 0.8
+        },
+        {
+          "type": "play",
+          "sound": "pintu_tutup",
+          "direction": "belakang",
+          "volume": 0.2,
+          "delay": 2.8,
+          "rate": 0.9
+        }
+      ]
+    },
+    "board:solved:fase1": {
+      "steps": [
+        {
+          "type": "silence",
+          "duration": 2.5,
+          "delay": 0
+        },
+        {
+          "type": "play",
+          "sound": "kertas",
+          "direction": "dekat",
+          "volume": 0.08,
+          "delay": 2.9
+        }
+      ]
+    },
+    "board:solved:fase2": {
+      "steps": [
+        {
+          "type": "silence",
+          "duration": 3,
+          "delay": 0
+        },
+        {
+          "type": "play",
+          "sound": "langkah_jauh",
+          "direction": "atas",
+          "volume": 0.08,
+          "delay": 3.4,
+          "truncate": 0.4
+        }
+      ]
+    },
+    "board:solved:fase3": {
+      "steps": [
+        {
+          "type": "silence",
+          "duration": 3,
+          "delay": 0
+        },
+        {
+          "type": "play",
+          "sound": "jam_tik",
+          "direction": "jauh",
+          "volume": 0.12,
+          "delay": 3.4
+        }
+      ]
+    },
+    "story:ingatan_ayah": {
+      "steps": [
+        {
+          "type": "play",
+          "sound": "suara_ingatan_pria",
+          "direction": "depan",
+          "volume": 0.2,
+          "delay": 0.3
+        }
+      ]
+    },
+    "story:ingatan_ibu": {
+      "steps": [
+        {
+          "type": "play",
+          "sound": "suara_ingatan_wanita",
+          "direction": "depan",
+          "volume": 0.2,
+          "delay": 0.3
+        }
+      ]
+    },
+    "story:ketuk_luar": {
+      "steps": [
+        {
+          "type": "play",
+          "sound": "ketuk",
+          "direction": "depan",
+          "volume": 0.16,
+          "delay": 0.5
+        }
+      ]
+    },
+    "story:ketuk_dalam_dua": {
+      "steps": [
+        {
+          "type": "play",
+          "sound": "ketuk",
+          "direction": "dekat",
+          "volume": 0.12,
+          "delay": 0.4
+        },
+        {
+          "type": "play",
+          "sound": "ketuk",
+          "direction": "dekat",
+          "volume": 0.12,
+          "delay": 1.0
+        }
+      ]
+    },
+    "story:nadia_ingatan": {
+      "steps": [
+        {
+          "type": "play",
+          "sound": "suara_ingatan_wanita",
+          "direction": "depan",
+          "volume": 0.2,
+          "delay": 0.3
+        }
+      ]
+    },
+    "story:langkah_ragu": {
+      "steps": [
+        {
+          "type": "play",
+          "sound": "langkah_jauh",
+          "direction": "ruang_sebelah",
+          "volume": 0.1,
+          "delay": 0.6,
+          "truncate": 0.5
+        }
+      ]
+    },
+    "story:langkah_turun": {
+      "steps": [
+        {
+          "type": "play",
+          "sound": "langkah_jauh",
+          "direction": "bawah",
+          "volume": 0.14,
+          "delay": 0.8,
+          "truncate": 0.8
+        }
+      ]
+    },
+    "story:selot_geser": {
+      "steps": [
+        {
+          "type": "play",
+          "sound": "kunci_putar",
+          "direction": "dekat",
+          "volume": 0.2,
+          "delay": 0.6,
+          "rate": 0.75
+        },
+        {
+          "type": "play",
+          "sound": "derit_kayu",
+          "direction": "dekat",
+          "volume": 0.1,
+          "delay": 1.3
+        }
+      ]
+    },
+    "story:suara_dari_kerja": {
+      "steps": [
+        {
+          "type": "play",
+          "sound": "suara_ingatan_pria",
+          "direction": "ruang_sebelah",
+          "volume": 0.2,
+          "delay": 0.4,
+          "truncate": 0.55
+        }
+      ]
+    },
+    "story:telepon_ingatan_angkat": {
+      "steps": [
+        {
+          "type": "play",
+          "sound": "telepon_diangkat",
+          "direction": "atas",
+          "volume": 0.16,
+          "delay": 0.6
+        }
+      ]
+    },
+    "story:langkah_naik": {
+      "steps": [
+        {
+          "type": "play",
+          "sound": "langkah_jauh",
+          "direction": "bawah",
+          "volume": 0.12,
+          "delay": 0.4,
+          "truncate": 0.5
+        },
+        {
+          "type": "play",
+          "sound": "langkah_jauh",
+          "direction": "bawah",
+          "volume": 0.14,
+          "delay": 2.6,
+          "truncate": 0.5
+        }
+      ]
+    },
+    "story:gagang_jatuh": {
+      "steps": [
+        {
+          "type": "play",
+          "sound": "benda_jatuh",
+          "direction": "atas",
+          "volume": 0.22,
+          "delay": 0.5
+        }
+      ]
+    },
+    "story:panggil_raka": {
+      "steps": [
+        {
+          "type": "silence",
+          "duration": 2,
+          "delay": 0
+        },
+        {
+          "type": "play",
+          "sound": "bisikan",
+          "direction": "dekat",
+          "volume": 0.1,
+          "delay": 2.5,
+          "truncate": 0.5
+        }
+      ]
+    },
+    "story:pintu_jauh": {
+      "steps": [
+        {
+          "type": "play",
+          "sound": "pintu_tutup",
+          "direction": "jauh",
+          "volume": 0.14,
+          "delay": 1.5
+        }
+      ]
+    },
+    "recording:start:rekaman_sisi_b": {
+      "steps": [
+        {
+          "type": "play",
+          "sound": "kaset_putar",
+          "direction": "dekat",
+          "volume": 0.26,
+          "delay": 0.2
+        }
+      ]
+    },
+    "story:suara_asing": {
+      "steps": [
+        {
+          "type": "play",
+          "sound": "kaset_pria",
+          "direction": "jauh",
+          "volume": 0.12,
+          "delay": 0.3,
+          "truncate": 0.35,
+          "rate": 0.7
+        }
+      ]
+    },
+    "story:selot_dari_dapur": {
+      "steps": [
+        {
+          "type": "silence",
+          "duration": 3,
+          "delay": 0
+        },
+        {
+          "type": "play",
+          "sound": "kunci_putar",
+          "direction": "ruang_sebelah",
+          "volume": 0.16,
+          "delay": 3.4,
+          "rate": 0.75
+        },
+        {
+          "type": "play",
+          "sound": "kunci_putar",
+          "direction": "ruang_sebelah",
+          "volume": 0.16,
+          "delay": 4.8,
+          "rate": 0.75
+        }
+      ]
+    },
+    "evidence:ingatan_makan_malam": {
+      "steps": [
+        {
+          "type": "play",
+          "sound": "kursi_geser",
+          "direction": "ruang_sebelah",
+          "volume": 0.12,
+          "delay": 3,
+          "truncate": 0.6
+        }
+      ]
+    },
+    "evidence:ingatan_janji_nadia": {
+      "steps": [
+        {
+          "type": "silence",
+          "duration": 2,
+          "delay": 0.2
+        },
+        {
+          "type": "play",
+          "sound": "langkah_jauh",
+          "direction": "ruang_sebelah",
+          "volume": 0.1,
+          "delay": 2.6,
+          "truncate": 0.5
+        }
+      ]
+    },
+    "evidence:catatan_ronda_hadi": {
+      "steps": [
+        {
+          "type": "play",
+          "sound": "pintu_tutup",
+          "direction": "jauh",
+          "volume": 0.12,
+          "delay": 2.2
+        }
+      ]
+    },
+    "evidence:ingatan_nadia_berani": {
+      "steps": [
+        {
+          "type": "silence",
+          "duration": 2.5,
+          "delay": 0
+        },
+        {
+          "type": "play",
+          "sound": "tangis_anak",
+          "direction": "bawah",
+          "volume": 0.06,
+          "delay": 3.4,
+          "truncate": 0.4
+        }
+      ]
+    },
+    "evidence:noda_karpet_atas": {
+      "steps": [
+        {
+          "type": "play",
+          "sound": "napas_anak",
+          "direction": "belakang",
+          "volume": 0.08,
+          "delay": 2.6,
+          "truncate": 0.5
+        }
+      ]
     }
   }
 }

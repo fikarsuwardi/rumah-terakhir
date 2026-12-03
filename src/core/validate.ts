@@ -2,6 +2,8 @@
  * Validasi isi cerita. Mengembalikan daftar masalah (kosong berarti sehat). Dipakai tes agar data
  * yang salah ketik (id ganda, rujukan yang hilang) ketahuan sebelum pemain menemukannya.
  */
+import { phaseSolvedFlag } from './board';
+import { parseClock } from './state';
 import type { RawContent } from './content';
 import {
   DECISIONS,
@@ -56,9 +58,15 @@ export function validateContent(raw: RawContent, options: ValidateOptions): stri
     for (const id of duplicates(ids)) say(`Id ganda di ${label}: ${id}`);
   }
 
+  const phaseFlags = new Set(raw.board.phases.map((p) => phaseSolvedFlag(p.id)));
+  const isPhaseFlag = (flag: string): boolean => /^papan_.+_selesai$/.test(flag);
+
   // 2. Rujukan dalam syarat dan efek
   const checkCondition = (cond: Condition | undefined, where: string): void => {
     if (!cond) return;
+    for (const flag of [...(cond.flags ?? []), ...(cond.notFlags ?? [])]) {
+      if (isPhaseFlag(flag) && !phaseFlags.has(flag)) say(`${where}: flag papan tidak dikenal: ${flag}`);
+    }
     for (const id of [...(cond.evidence ?? []), ...(cond.notEvidence ?? [])]) {
       if (!evidenceIds.has(id)) say(`${where}: bukti tidak ada: ${id}`);
     }
@@ -97,6 +105,44 @@ export function validateContent(raw: RawContent, options: ValidateOptions): stri
       }
     }
   };
+
+  /** Papan kronologi: tiap jam punya tepat satu kepingan benar, rujukan bukti dan dialog ada. */
+  function validateBoard(): void {
+    const phases = raw.board.phases;
+    for (const id of duplicates(phases.map((p) => p.id))) say(`Id ganda di bagian papan: ${id}`);
+    for (const id of duplicates(phases.flatMap((p) => p.cards.map((c) => c.id)))) say(`Id ganda di kepingan papan: ${id}`);
+    for (const phase of phases) {
+      const where = `Papan ${phase.id}`;
+      if (!/^[a-z0-9_]+$/.test(phase.id)) say(`${where}: id harus huruf kecil, angka, garis bawah`);
+      if (!phase.title.trim() || !phase.intro.trim()) say(`${where}: judul atau pengantar kosong`);
+      if (phase.slots.length < 2) say(`${where}: butuh minimal dua jam`);
+      for (const id of duplicates(phase.slots.map((sl) => sl.id))) say(`${where}: id jam ganda: ${id}`);
+      let last = -1;
+      for (const slot of phase.slots) {
+        const parts = /^(\d{1,2}):(\d{2})$/.exec(slot.time);
+        if (!parts || Number(parts[1]) > 23 || Number(parts[2]) > 59) say(`${where}: format jam salah: ${slot.time}`);
+        const minute = parseClock(slot.time);
+        if (minute < last) say(`${where}: jam harus berurutan naik (${slot.time})`);
+        last = minute;
+      }
+      const slotIds = new Set(phase.slots.map((sl) => sl.id));
+      const real = phase.cards.filter((c) => c.slot !== undefined);
+      if (real.length !== phase.slots.length) say(`${where}: jumlah kepingan asli (${real.length}) harus sama dengan jumlah jam (${phase.slots.length})`);
+      for (const id of duplicates(real.map((c) => c.slot as string))) say(`${where}: dua kepingan untuk jam yang sama: ${id}`);
+      for (const card of phase.cards) {
+        const cw = `${where} kepingan ${card.id}`;
+        if (!/^[a-z0-9_]+$/.test(card.id)) say(`${cw}: id harus huruf kecil, angka, garis bawah`);
+        if (!card.title.trim() || !card.text.trim() || !card.source.trim()) say(`${cw}: judul, teks, atau sumber kosong`);
+        if (card.slot !== undefined && !slotIds.has(card.slot)) say(`${cw}: jam tidak ada: ${card.slot}`);
+        if (card.requires && !card.lockedHint) say(`${cw}: syarat tanpa petunjuk (lockedHint)`);
+        checkCondition(card.requires, cw);
+      }
+      if (phase.wrong.length === 0 || phase.wrong.some((m) => !m.trim())) say(`${where}: reaksi salah kosong`);
+      if (!phase.lie.trim()) say(`${where}: reaksi kepingan menyesatkan kosong`);
+      if (phase.hints.length === 0 || phase.hints.some((m) => !m.trim())) say(`${where}: petunjuk kosong`);
+      if (!dialogueIds.has(phase.solvedDialogue)) say(`${where}: dialog selesai tidak ada: ${phase.solvedDialogue}`);
+    }
+  }
 
   for (const d of raw.dialogues) {
     if (d.lines.length === 0) say(`Dialog ${d.id}: tidak punya baris`);
@@ -158,6 +204,8 @@ export function validateContent(raw: RawContent, options: ValidateOptions): stri
       checkCondition(e.recording.requires, where);
     }
   }
+
+  validateBoard();
 
   for (const t of raw.triggers) {
     checkCondition(t.when, `Pemicu ${t.id}`);

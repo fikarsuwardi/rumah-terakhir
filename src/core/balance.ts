@@ -2,6 +2,11 @@
  * Angka penyeimbang untuk skor kebenaran, tuduhan, dan penilai ending.
  * Semua ambang ada di satu tempat supaya mudah disetel saat bab-bab lain selesai
  * (nilai sekarang masih sementara, lihat docs/roadmap.md).
+ *
+ * Catatan setelah Bab 3 (0.4.0): total kebenaran dari bukti sudah 70, kecurigaan Raka 11, Bima 4,
+ * Pak Hadi 2. Ambang di bawah sengaja belum diubah. Karena 70 sudah melewati truthOpenMin, setel
+ * ulang di Tahap 4 setelah Bab 6 ada: naikkan ke 75 (Terbuka dan Pahit) dan 92 (Rahasia), atau
+ * batasi tambahan Bab 4 sampai 6 sekitar 30 poin.
  */
 import type { SuspectId } from './types';
 

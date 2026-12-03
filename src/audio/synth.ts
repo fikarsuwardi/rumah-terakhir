@@ -265,6 +265,12 @@ interface TapeVoiceOptions {
   /** Rentang jumlah suku kata (kalimat pendek sampai panjang). */
   syllables: readonly [min: number, max: number];
   peak: number;
+  /** Batas bawah penyaring (Hz). Default 200. */
+  hp?: number;
+  /** Batas atas penyaring (Hz). Default 3600. Lebih rendah berarti lebih teredam, seperti terdengar lewat dinding. */
+  lp?: number;
+  /** Desis pita. Default ada. Suara ingatan rumah tidak berpita, jadi tanpa desis. */
+  hiss?: boolean;
 }
 
 /**
@@ -277,10 +283,10 @@ function tapeVoice(env: SynthEnv, out: AudioNode, t: number, rate: number, o: Ta
   const tape = ctx.createGain();
   const hp = ctx.createBiquadFilter();
   hp.type = 'highpass';
-  hp.frequency.value = 200;
+  hp.frequency.value = o.hp ?? 200;
   const lp = ctx.createBiquadFilter();
   lp.type = 'lowpass';
-  lp.frequency.value = 3600;
+  lp.frequency.value = o.lp ?? 3600;
   tape.connect(hp).connect(lp).connect(out);
 
   const count = o.syllables[0] + Math.floor(Math.random() * (o.syllables[1] - o.syllables[0] + 1));
@@ -303,7 +309,7 @@ function tapeVoice(env: SynthEnv, out: AudioNode, t: number, rate: number, o: Ta
     });
     at += dur + (i % 3 === 2 ? 0.16 + Math.random() * 0.14 : 0.025 + Math.random() * 0.05) / rate;
   }
-  burst(env, tape, t, { dur: at + 0.15, type: 'highpass', freq: 3200, q: 0.5, peak: 0.05, attack: 0.05 });
+  if (o.hiss !== false) burst(env, tape, t, { dur: at + 0.15, type: 'highpass', freq: 3200, q: 0.5, peak: 0.05, attack: 0.05 });
   return at + 0.15;
 }
 
@@ -488,6 +494,36 @@ const SOUNDS: Record<SoundId, Builder> = {
     }
     burst(env, out, t + 0.1 / rate, { dur: 0.12 / rate, type: 'bandpass', freq: 900 * rate, q: 2, peak: 0.1, attack: 0.03 });
     return 0.4 / rate;
+  },
+
+  kertas(env, out, t, rate) {
+    // Gesekan kertas lembut: dua embusan derau halus, yang kedua lebih pendek.
+    burst(env, out, t, { dur: 0.32 / rate, type: 'bandpass', freq: 3000 * rate, freqEnd: 1700 * rate, q: 0.9, peak: 0.32, attack: 0.07 });
+    burst(env, out, t + 0.12 / rate, { dur: 0.2 / rate, type: 'highpass', freq: 4200 * rate, q: 0.5, peak: 0.12, attack: 0.05 });
+    return 0.5 / rate;
+  },
+
+  ketuk(env, out, t, rate) {
+    // Satu ketukan saja (ketukan biasa tiga kali berturut-turut). Dipakai untuk kode ketukan Raka dan Nadia.
+    thump(env, out, t, 150 * rate, 80 * rate, 0.1 / rate, 0.85);
+    return 0.3 / rate;
+  },
+
+  benda_jatuh(env, out, t, rate) {
+    // Gagang telepon yang jatuh dan memantul pelan di ujung kabelnya.
+    thump(env, out, t, 190 * rate, 70 * rate, 0.16 / rate, 0.8);
+    burst(env, out, t, { dur: 0.08, type: 'bandpass', freq: 1700 * rate, q: 3, peak: 0.3, attack: 0.002 });
+    thump(env, out, t + 0.22 / rate, 160 * rate, 70 * rate, 0.1 / rate, 0.35);
+    thump(env, out, t + 0.38 / rate, 150 * rate, 70 * rate, 0.08 / rate, 0.16);
+    return 0.55 / rate;
+  },
+
+  suara_ingatan_pria(env, out, t, rate) {
+    return tapeVoice(env, out, t, rate, { f0: 108, formant: 0.9, syllables: [8, 13], peak: 0.5, hp: 160, lp: 2600, hiss: false });
+  },
+
+  suara_ingatan_wanita(env, out, t, rate) {
+    return tapeVoice(env, out, t, rate, { f0: 200, formant: 1.1, syllables: [7, 12], peak: 0.45, hp: 160, lp: 2800, hiss: false });
   },
 
   jam_tik(env, out, t, rate) {

@@ -21,7 +21,9 @@
       "id": 3,
       "title": "Malam Pembunuhan",
       "summary": "Arka menyusun ulang malam tragedi menit demi menit dari rekaman dan petunjuk yang tersebar di rumah.",
-      "status": "direncanakan"
+      "status": "tersedia",
+      "startRoom": "ruang_rahasia",
+      "startTime": "04:03"
     },
     {
       "id": 4,

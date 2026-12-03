@@ -1,0 +1,234 @@
+{
+  "phases": [
+    {
+      "id": "fase1",
+      "title": "Awal malam",
+      "intro": "Dari meja makan sampai pintu yang dikunci. Tiga jam, tiga kepingan. Rumah hanya menyimpan yang benar-benar terjadi.",
+      "slots": [
+        {
+          "id": "j1930",
+          "time": "19:30"
+        },
+        {
+          "id": "j2110",
+          "time": "21:10"
+        },
+        {
+          "id": "j2245",
+          "time": "22:45"
+        }
+      ],
+      "cards": [
+        {
+          "id": "p1_selot",
+          "title": "Selot dipasang dari luar",
+          "text": "Raka dikurung di kamarnya. Dari luar terdengar selot digeser, lalu sepasang langkah yang berhenti sebentar sebelum menjauh.",
+          "source": "Ingatan: pintu yang digeser dari luar",
+          "slot": "j2245",
+          "requires": {
+            "evidence": [
+              "ingatan_selot_kamar"
+            ]
+          },
+          "lockedHint": "Ada ingatan di sisi dalam pintu kamar Raka."
+        },
+        {
+          "id": "p1_makan",
+          "title": "Makan malam keluarga",
+          "text": "Empat piring, satu meja. Pak Santosa menyinggung selisih dana yayasan di depan semua orang. Bu Santosa membelokkan pembicaraan ke sup yang hampir dingin. Seorang anak menghitung di bawah meja.",
+          "source": "Ingatan: makan malam yang terlalu rapi",
+          "slot": "j1930",
+          "requires": {
+            "evidence": [
+              "ingatan_makan_malam"
+            ]
+          },
+          "lockedHint": "Meja makan di dapur belum menceritakan apa pun."
+        },
+        {
+          "id": "p1_kaset",
+          "title": "Kaset direkam diam-diam",
+          "text": "Di ruang kerja, Pak Santosa menelepon soal laporan dana, lalu memanggil Raka dan memperingatkannya agar diam. Di ujung pita, satu ketukan dari luar pintu.",
+          "source": "Kaset 21.10: suara di ruang kerja",
+          "slot": "j2110",
+          "requires": {
+            "evidence": [
+              "rekaman_ayah"
+            ]
+          },
+          "lockedHint": "Kaset itu ada di meja kerja, ruang kerja Pak Santosa."
+        }
+      ],
+      "wrong": [
+        "Di ruang sebelah, sebuah kursi bergeser pelan. Rumah mendengar, dan belum setuju.",
+        "Kursi itu bergeser lagi, lebih dekat. Seseorang menunggu susunan yang benar."
+      ],
+      "lie": "Ada kepingan yang bukan dari malam ini. Rumah menolaknya.",
+      "hints": [
+        "Label di kaset tidak berbohong: 21.10. Makan malam pasti sebelum itu.",
+        "Ayah memperingatkan Raka di kaset sebelum menghukumnya. Peringatan dulu, selot kemudian."
+      ],
+      "solvedDialogue": "papan_fase1_benar"
+    },
+    {
+      "id": "fase2",
+      "title": "Dini hari",
+      "intro": "Sesudah rumah tertidur. Tiga jam, empat kepingan. Rumah hanya menyimpan yang benar-benar terjadi.",
+      "slots": [
+        {
+          "id": "j0130",
+          "time": "01:30"
+        },
+        {
+          "id": "j0250",
+          "time": "02:50"
+        },
+        {
+          "id": "j0305",
+          "time": "03:05"
+        }
+      ],
+      "cards": [
+        {
+          "id": "p2_nadia",
+          "title": "Nadia di kaki tangga",
+          "text": "Nadia ditemukan telentang di kaki tangga, satu tangan terulur ke dinding papan. Raka menemukannya lebih dulu, lalu berlari ke telepon di lantai atas.",
+          "source": "Noda di kaki tangga dan ingatan telepon lorong",
+          "slot": "j0305",
+          "requires": {
+            "evidence": [
+              "noda_kaki_tangga",
+              "ingatan_telepon"
+            ]
+          },
+          "lockedHint": "Ada dua benda di lantai bawah yang pernah bercerita tentang Nadia."
+        },
+        {
+          "id": "p2_berkas",
+          "title": "Versi berkas 2014: Raka menyerang ayahnya",
+          "text": "Berkas penutupan kasus menulis bahwa Raka masuk ke ruang kerja menjelang pukul tiga, menyerang ayah angkatnya, lalu menyingkirkan kakaknya dari tangga.",
+          "source": "Berkas penutupan kasus 2014 (ditandatangani Arka)"
+        },
+        {
+          "id": "p2_pintu",
+          "title": "Pintu belakang terbuka",
+          "text": "Seseorang berdiri di ambang pintu dapur dalam gelap. Dari pagar, Pak Hadi mengira itu Raka, lalu memilih diam.",
+          "source": "Buku jaga Pak Hadi: keliling pukul 01.30",
+          "slot": "j0130",
+          "requires": {
+            "evidence": [
+              "catatan_ronda_hadi"
+            ]
+          },
+          "lockedHint": "Pintu belakang di dapur belum menceritakan apa yang lewat sana."
+        },
+        {
+          "id": "p2_kerja",
+          "title": "Suara di ruang kerja",
+          "text": "Pak Santosa menyebut jam di depan orang yang tidak ia undang, lalu bertanya siapa yang membukakan pintu. Kalimatnya terputus sebelum selesai.",
+          "source": "Kaset 21.10, sisi B: jam tiga kurang sepuluh",
+          "slot": "j0250",
+          "requires": {
+            "evidence": [
+              "rekaman_sisi_b"
+            ],
+            "flags": [
+              "rekaman_sisi_b_didengar"
+            ]
+          },
+          "lockedHint": "Kaset sisi B baru bisa dipakai setelah didengar sampai habis. Buka Bukti, pilih kaset itu, tekan Putar."
+        }
+      ],
+      "wrong": [
+        "Di atas, langkah-langkah yang tadi bergerak berhenti. Rumah menunggu susunan yang lain.",
+        "Langkah di atas berhenti lagi, kali ini lebih lama."
+      ],
+      "lie": "Kertas itu basah di tangan Arka, tintanya meleleh. Di belakangnya, sebuah pintu menutup pelan. Rumah menolak kebohongan ini.",
+      "hints": [
+        "Pak Santosa menyebut \"jam tiga kurang sepuluh\" di pita sisi B. Itu jamnya.",
+        "Pintu belakang dibuka paling awal. Nadia ditemukan sesudah semua yang terjadi di ruang kerja.",
+        "Satu kepingan di baki berasal dari berkas, bukan dari rumah. Rumah tidak mau menyimpannya."
+      ],
+      "solvedDialogue": "papan_fase2_benar"
+    },
+    {
+      "id": "fase3",
+      "title": "Menjelang pagi",
+      "intro": "Dari telepon yang terputus sampai fajar. Tiga jam, empat kepingan. Rumah hanya menyimpan yang benar-benar terjadi.",
+      "slots": [
+        {
+          "id": "j0313",
+          "time": "03:13"
+        },
+        {
+          "id": "j0330",
+          "time": "03:30"
+        },
+        {
+          "id": "j0410",
+          "time": "04:10"
+        }
+      ],
+      "cards": [
+        {
+          "id": "p3_fajar",
+          "title": "Napas di bawah tangga",
+          "text": "Di balik papan, seorang anak menahan napas sampai langkah-langkah di atasnya pergi, lalu menunggu sampai fajar.",
+          "source": "Ingatan: menunggu fajar",
+          "slot": "j0410",
+          "requires": {
+            "evidence": [
+              "ingatan_ruang_rahasia"
+            ]
+          },
+          "lockedHint": "Ada ingatan di balik papan di bawah tangga."
+        },
+        {
+          "id": "p3_berkas",
+          "title": "Versi berkas 2014: tersangka melarikan diri",
+          "text": "Berkas menulis bahwa pukul 03.30 tersangka meninggalkan rumah lewat pintu belakang dan menghilang. Tidak ada saksi.",
+          "source": "Berkas penutupan kasus 2014 (ditandatangani Arka)"
+        },
+        {
+          "id": "p3_telepon",
+          "title": "Telepon yang terputus",
+          "text": "Seorang anak melapor lewat telepon lantai atas, lalu kalimatnya putus. Jam besar berhenti di saat yang sama.",
+          "source": "Laporan warga dan ingatan di jam besar",
+          "slot": "j0313",
+          "requires": {
+            "evidence": [
+              "ingatan_jam",
+              "catatan_laporan"
+            ]
+          },
+          "lockedHint": "Ada ingatan di jam besar dan laporan warga di berkas."
+        },
+        {
+          "id": "p3_pisau",
+          "title": "Pisau diletakkan di laci",
+          "text": "Seseorang membawa pisau daging dari bawah, melintasi lorong dengan langkah yang sama panjang, dan menaruhnya lurus di laci kamar yang sudah kosong.",
+          "source": "Laci kamar Raka dan tetes di karpet lorong",
+          "slot": "j0330",
+          "requires": {
+            "evidence": [
+              "laci_kamar_raka",
+              "noda_karpet_atas"
+            ]
+          },
+          "lockedHint": "Lorong lantai atas menyimpan satu jejak yang belum Arka lihat."
+        }
+      ],
+      "wrong": [
+        "Di lorong atas terdengar satu detak jam yang tidak ada. Rumah belum puas.",
+        "Detak itu terdengar lagi, dari arah yang sama."
+      ],
+      "lie": "Kertas itu basah di tangan Arka, tintanya meleleh. Di belakangnya, sebuah pintu menutup pelan. Rumah menolak kebohongan ini.",
+      "hints": [
+        "Di laporan warga hanya ada satu jam yang tertulis: 03.13. Pasang itu dulu.",
+        "Pisau diletakkan di kamar yang sudah kosong. Raka ada di bawah tangga, bukan di atas.",
+        "Satu kepingan di baki berasal dari berkas, bukan dari rumah. Rumah tidak mau menyimpannya."
+      ],
+      "solvedDialogue": "papan_fase3_benar"
+    }
+  ]
+}

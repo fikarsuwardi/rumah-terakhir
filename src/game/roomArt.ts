@@ -1060,7 +1060,8 @@ function paintKamarRaka(ctx: CanvasRenderingContext2D): void {
 
 // ------------------------------------------------------------ ruang kerja
 
-function paintRuangKerja(ctx: CanvasRenderingContext2D): void {
+/** `night`: ruang kerja seperti diingat rumah dari malam itu (lampu meja menyala, laci ditarik, kursi bergeser). */
+function paintRuangKerja(ctx: CanvasRenderingContext2D, night = false): void {
   const rng = seededRng(8803);
   const floorY = 710;
   upstairsShell(ctx, rng, floorY);
@@ -1137,13 +1138,33 @@ function paintRuangKerja(ctx: CanvasRenderingContext2D): void {
   ctx.fillRect(1018, 506, 66, 16);
   ellipse(ctx, 1036, 514, 5, 5, '#0c0c0c');
   ellipse(ctx, 1066, 514, 5, 5, '#0c0c0c');
-  // Kursi pemilik ruangan, menghadap ke jendela.
+  // Kursi pemilik ruangan, menghadap ke jendela. Pada ingatan malam itu kursinya terdorong ke samping.
+  const cdx = night ? -110 : 0;
   ctx.fillStyle = '#120c08';
-  ctx.fillRect(710, 410, 120, 150);
+  ctx.fillRect(710 + cdx, 410, 120, 150);
   ctx.fillStyle = '#1b130d';
-  ctx.fillRect(696, 400, 148, 26);
-  line(ctx, 770, 560, 770, 700, '#0b0705', 8);
+  ctx.fillRect(696 + cdx, 400, 148, 26);
+  line(ctx, 770 + cdx, 560, 770 + cdx, 700, '#0b0705', 8);
   poly(ctx, [[460, H], [1140, H], [1060, 790], [540, 790]], '#1a0f10');
+
+  if (night) {
+    // Laci kanan ditarik keluar, selembar kertas menyembul dari dalamnya.
+    poly(ctx, [[812, 552], [1080, 552], [1100, 598], [792, 598]], '#3a2718');
+    ctx.fillStyle = '#0b0705';
+    ctx.fillRect(812, 552, 268, 12);
+    poly(ctx, [[858, 548], [930, 538], [942, 562], [868, 568]], 'rgba(222,206,170,0.75)');
+    // Lampu meja berkap hijau dan kolam cahaya hangat di atas meja dan dinding.
+    const pool = ctx.createRadialGradient(610, 520, 10, 610, 520, 420);
+    pool.addColorStop(0, 'rgba(255,196,120,0.34)');
+    pool.addColorStop(1, 'rgba(255,196,120,0)');
+    ctx.fillStyle = pool;
+    ctx.fillRect(160, 200, 900, 640);
+    ellipse(ctx, 650, 546, 230, 20, 'rgba(255,205,140,0.16)');
+    ellipse(ctx, 572, 528, 28, 6, '#120d07');
+    line(ctx, 572, 526, 590, 474, '#1a140c', 6);
+    poly(ctx, [[560, 442], [644, 464], [628, 500], [558, 480]], '#2b5a44');
+    poly(ctx, [[566, 452], [640, 470], [630, 486], [564, 470]], 'rgba(255,214,150,0.5)');
+  }
 }
 
 // ------------------------------------------------------------ kamar Nadia
@@ -1344,7 +1365,8 @@ export const ROOM_ART: Record<string, Painter> = {
   dapur_padam: (ctx) => paintDapur(ctx, true),
   lantai_atas: paintLantaiAtas,
   kamar_raka: paintKamarRaka,
-  ruang_kerja: paintRuangKerja,
+  ruang_kerja: (ctx) => paintRuangKerja(ctx, false),
+  ruang_kerja_malam: (ctx) => paintRuangKerja(ctx, true),
   kamar_nadia: paintKamarNadia,
   ruang_rahasia: paintRuangRahasia,
 };

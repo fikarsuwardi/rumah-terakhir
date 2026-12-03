@@ -85,6 +85,7 @@ export function miniContent(): Content {
     ],
     endings: ENDINGS,
     triggers: [],
+    board: { phases: [] },
   });
 }
 

@@ -52,6 +52,11 @@
         ]
       },
       "effects": [{ "type": "dialogue", "id": "bab2_putar_rekaman" }]
+    },
+    {
+      "id": "bab3_mulai",
+      "when": { "chapterMin": 3, "chapterMax": 3, "flags": ["kartu_bab3_ditutup"] },
+      "effects": [{ "type": "dialogue", "id": "bab3_mulai" }]
     }
   ]
 }

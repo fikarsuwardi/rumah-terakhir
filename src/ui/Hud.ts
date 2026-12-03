@@ -2,6 +2,7 @@
 import { button, h } from './dom';
 
 export interface HudOptions {
+  onBoard: () => void;
   onEvidence: () => void;
   onMenu: () => void;
   onPan: (direction: -1 | 1) => void;
@@ -12,6 +13,8 @@ export class Hud {
   private readonly room = h('span', 'hud__room');
   private readonly clock = h('span', 'hud__clock');
   private readonly badge = h('span', 'hud__badge', '0');
+  readonly boardBtn: HTMLButtonElement;
+  private readonly boardDot = h('span', 'hud__dot');
   readonly evidenceBtn: HTMLButtonElement;
   readonly menuBtn: HTMLButtonElement;
   private readonly caption = h('div', 'caption');
@@ -25,10 +28,13 @@ export class Hud {
     const left = h('div', 'hud__left');
     left.append(this.room, this.clock);
     const right = h('div', 'hud__right');
+    this.boardBtn = button('Papan', 'hud__btn', () => opts.onBoard());
+    this.boardBtn.append(this.boardDot);
+    this.boardBtn.hidden = true;
     this.evidenceBtn = button('Bukti', 'hud__btn', () => opts.onEvidence());
     this.evidenceBtn.append(' ', this.badge);
     this.menuBtn = button('Menu', 'hud__btn', () => opts.onMenu());
-    right.append(this.evidenceBtn, this.menuBtn);
+    right.append(this.boardBtn, this.evidenceBtn, this.menuBtn);
     bar.append(left, right);
 
     this.caption.setAttribute('aria-live', 'polite');
@@ -49,6 +55,13 @@ export class Hud {
   setEvidenceCount(count: number): void {
     this.badge.textContent = String(count);
     this.evidenceBtn.setAttribute('aria-label', `Bukti, ${count} terkumpul`);
+  }
+
+  /** Tombol Papan hanya ada setelah papan kronologi dibuka di cerita. `attention` menyalakan titik bahwa ada bagian yang siap disusun. */
+  setBoard(available: boolean, attention: boolean): void {
+    this.boardBtn.hidden = !available;
+    this.boardDot.hidden = !attention;
+    this.boardBtn.setAttribute('aria-label', attention ? 'Papan kronologi, ada bagian yang siap disusun' : 'Papan kronologi');
   }
 
   setCaption(text: string | null): void {

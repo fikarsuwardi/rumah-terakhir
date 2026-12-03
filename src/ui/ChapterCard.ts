@@ -25,7 +25,9 @@ export class ChapterCard {
   private readonly note = h('p', 'end__note');
   private readonly exploreBtn: HTMLButtonElement;
 
-  constructor(opts: { onExplore: () => void; onTitle: () => void }) {
+  private chapter = 0;
+
+  constructor(opts: { onExplore: (chapter: number) => void; onTitle: () => void }) {
     this.el = h('div', 'overlay overlay--dark');
     this.el.hidden = true;
     this.el.setAttribute('role', 'dialog');
@@ -35,7 +37,7 @@ export class ChapterCard {
     const actions = h('div', 'panel__actions');
     this.exploreBtn = button('Lanjut', 'btn', () => {
       this.hide();
-      opts.onExplore();
+      opts.onExplore(this.chapter);
     });
     actions.append(
       this.exploreBtn,
@@ -49,6 +51,7 @@ export class ChapterCard {
   }
 
   show(info: ChapterCardInfo): void {
+    this.chapter = info.chapter;
     this.kicker.textContent = `Bab ${info.chapter}`;
     this.time.textContent = info.clock;
     this.title.textContent = info.title;

@@ -221,6 +221,54 @@ export interface TriggerDef {
   effects: Effect[];
 }
 
+/** Satu kepingan di papan kronologi: kejadian malam itu yang harus ditaruh pada jamnya. */
+export interface BoardCardDef {
+  id: string;
+  title: string;
+  text: string;
+  /** Asal kepingan (nama bukti atau berkas), tampil di kartu. */
+  source: string;
+  /** Id slot jam yang benar. Kosong berarti kepingan menyesatkan (versi berkas yang salah). */
+  slot?: string;
+  /** Kepingan baru bisa dipakai bila syarat ini terpenuhi (bukti sudah ditemukan atau didengar). */
+  requires?: Condition;
+  /** Petunjuk yang tampil di papan selama kepingan belum bisa dipakai. */
+  lockedHint?: string;
+}
+
+/** Satu jam di papan, "HH:MM" menurut malam kejadian (bukan jam game). */
+export interface BoardSlotDef {
+  id: string;
+  time: string;
+}
+
+/** Satu bagian papan: beberapa jam yang harus diisi dengan kepingan yang tepat. */
+export interface BoardPhaseDef {
+  id: string;
+  title: string;
+  intro: string;
+  slots: BoardSlotDef[];
+  cards: BoardCardDef[];
+  /** Reaksi rumah untuk susunan salah, bergilir menurut jumlah percobaan. */
+  wrong: string[];
+  /** Reaksi rumah bila kepingan menyesatkan ikut ditaruh. */
+  lie: string;
+  /** Petunjuk Arka, muncul bertahap sesudah percobaan ketiga. */
+  hints: string[];
+  /** Dialog ingatan yang diputar rumah saat susunan benar. */
+  solvedDialogue: string;
+}
+
+export interface BoardDef {
+  phases: BoardPhaseDef[];
+}
+
+/** Susunan pemain di satu bagian papan: id kepingan per slot (null bila kosong) dan jumlah percobaan salah. */
+export interface BoardPhaseState {
+  slots: (string | null)[];
+  tries: number;
+}
+
 export interface GameState {
   chapter: number;
   roomId: string;
@@ -238,6 +286,8 @@ export interface GameState {
   accusation: SuspectId | null;
   accusations: SuspectId[];
   decision: DecisionId | null;
+  /** Susunan papan kronologi per bagian (mulai Bab 3). */
+  board: Record<string, BoardPhaseState>;
 }
 
 /** Id peristiwa cerita, mis. "evidence:foto_keluarga". Pola lengkap ada di docs/audio-design.md. */

@@ -23,7 +23,8 @@ Dokumen desain mekanik dan arsitektur. Cerita ada di `docs/story-bible.md`, audi
    perubahan waktu, atau perubahan ruangan.
 3. Bukti masuk ke inventory. Skor kebenaran dan kecurigaan bergeser.
 4. Peristiwa cerita memicu audio (peta event ke suara), pencahayaan, atau hotspot baru.
-5. Pemain berpindah ruangan dan mengulang. Pada Bab 6 pemain menuduh dan memutuskan.
+5. Pemain berpindah ruangan dan mengulang. Mulai Bab 3, bukti yang cukup disusun di papan
+   kronologi dan rumah menjawabnya dengan ingatan. Pada Bab 6 pemain menuduh dan memutuskan.
 
 Tidak ada kegagalan keras. Pemain tidak "mati" oleh rumah; akibat paling buruk adalah ending
 Rumah Menang.
@@ -152,6 +153,62 @@ Bukti jenis `rekaman` boleh punya field `recording` (`RecordingDef` di `src/core
 - Baris yang hanya berlaku pada pemutaran pertama memakai `when: { notFlags: [heardFlag] }` (waktu
   berlalu, jawaban dunia nyata), sehingga mendengar ulang aman.
 
+### Panel Bukti: bukti baru dan penyaring (0.4.0)
+
+Panel Bukti kini punya 23 bukti, jadi daftarnya dirapikan:
+- Bukti yang baru sejak panel terakhir dibuka bertanda **Baru**, dan panel menggulir otomatis ke
+  bukti baru pertama (ditengahkan di layar). Tanda bertahan selama panel itu terbuka.
+- Penyaring jenis berupa chip dengan jumlahnya ("Foto 3", "Rekaman 3"), minimal 44 px, membungkus
+  ke baris berikutnya (tidak menggeser ke samping, jadi semua terlihat di 375 px), dan menempel di
+  atas daftar saat digulir (`position: sticky` dengan `top: -14px` untuk mengimbangi padding
+  `.panel__body`).
+
+## Papan kronologi (0.4.0)
+
+Mekanik inti Bab 3. Isinya di `story/board.json` (`BoardDef` di `src/core/types.ts`), logikanya
+murni di `src/core/board.ts`, dan tampilannya di `src/ui/BoardPanel.ts`. `GameSession` yang mengubah
+state (`openBoard`, `placeCard`, `liftCard`, `clearBoardPhase`, `checkBoard`).
+
+```json
+{ "phases": [ {
+  "id": "fase1", "title": "Awal malam", "intro": "...",
+  "slots": [ { "id": "j1930", "time": "19:30" } ],
+  "cards": [ { "id": "p1_makan", "title": "...", "text": "...", "source": "...",
+               "slot": "j1930", "requires": { "evidence": ["ingatan_makan_malam"] },
+               "lockedHint": "Meja makan di dapur belum menceritakan apa pun." } ],
+  "wrong": ["...", "...", "..."], "lie": "...", "hints": ["...", "..."],
+  "solvedDialogue": "papan_fase1_benar"
+} ] }
+```
+
+Aturan:
+- **Fase berurutan.** Fase n aktif bila fase n-1 selesai (flag `papan_<id>_selesai`). Tombol Papan di
+  HUD muncul setelah kartu Bab 3 ditutup (`boardAvailable`) dan berpenanda titik saat ada yang
+  bisa dikerjakan.
+- **Satu kepingan per jam.** Kepingan tanpa `slot` adalah umpan: ia tidak punya jam yang benar.
+  Jumlah kepingan asli harus sama dengan jumlah jam (dicek `validateBoard`).
+- **Kepingan terkunci oleh bukti.** `requires` memakai `Condition` biasa. Selama belum terpenuhi,
+  kepingan tampil terkunci dengan `lockedHint` yang menunjuk tempat mencarinya.
+- **Ketuk, bukan seret.** Ketuk kepingan, lalu ketuk jam. Mengetuk jam yang terisi mengangkat
+  kepingannya kembali. Kepingan dari jam lain bertukar tempat, dan yang tertimpa kembali ke baki.
+  Tombol Kosongkan mengosongkan satu fase. Tombol Periksa baru aktif setelah semua jam terisi.
+- **Tanpa hukuman.** `resolvePhase` mengembalikan `tidak_bisa`, `belum_penuh`, `salah`, `bohong`,
+  atau `benar`. Salah dan bohong tidak mengubah `truth` maupun `suspicion`, dan tidak mengunci apa pun.
+  Percobaan belum penuh tidak dihitung. Hanya `tries` yang naik.
+- **Umpan balik bertingkat.** Salah pertama: reaksi rumah dari `wrong` (bergilir). Salah kedua:
+  ditambah "N kepingan terasa kokoh". Salah ketiga dan seterusnya: ditambah petunjuk Arka dari
+  `hints`. Menaruh kepingan umpan memicu `lie` (kertas basah, pintu menutup di belakang).
+- **Benar.** Flag selesai menyala, panel menutup, dan `solvedDialogue` diputar sebagai ingatan malam
+  itu (pindah ke ruangan kejadian, suara keluarga, bukti ingatan baru). Fase terakhir berakhir di
+  `bab3_akhir`.
+- **Simpanan.** `GameState.board` menyimpan susunan dan `tries` per fase. `sanitizeBoard` membuang
+  kepingan yang tidak ada dan duplikat, menyesuaikan panjang slot, dan mengisi fase yang flag selesainya
+  aktif dengan susunan benar.
+
+Menambah fase atau papan bab lain: tambah objek ke `phases` di `story/board.json`, tulis dialog
+ingatannya, tambah event audio `board:wrong|lie|solved:<fase>` di `audio/event-map.json`, lalu
+jalankan `npm test` (`tests/board.test.ts` dan `tests/bab3.test.ts` ikut memeriksa).
+
 ## 8. Sistem kebenaran dan tuduhan
 
 State di `GameState`: `truth` (0 sampai 100), `suspicion` per tersangka (`raka`, `bima`,
@@ -178,8 +235,10 @@ ending: "Kamu sudah dengar?".
 ## 10. Waktu dalam game
 
 Jam game dihitung dalam menit sejak tengah malam (`state.minute`) dan ditampilkan di HUD. Bab 1
-mulai 02.41 dan berakhir 03.13. Efek `time` menggeser jam, efek `clock` memajukannya ke jam tertentu. Jam melambangkan tekanan, bukan batas
-waktu: tidak ada game over karena waktu.
+mulai 02.41 dan berakhir 03.13, Bab 2 berakhir sekitar 04.03, dan Bab 3 berakhir sekitar 05.00. Efek `time`
+menggeser jam, efek `clock` memajukannya ke jam tertentu. Jam melambangkan tekanan, bukan batas
+waktu: tidak ada game over karena waktu. Jam di papan kronologi (19.30 sampai 04.10) adalah jam malam
+kejadian 2014, bukan jam game.
 
 ## 11. Penyimpanan
 
@@ -201,7 +260,13 @@ Riwayat versi simpanan:
 - v2 tetap berlaku di 0.3.0. Bab 2 hanya menambah flag, bukti, dan ruangan, jadi tidak ada migrasi.
   Simpanan asli 0.2.0 di kartu Bab 2 (chapter 2, Kaki Tangga, 03.13, delapan bukti) langsung
   Lanjutkan ke isi Bab 2 dan dibekukan sebagai fixture `SAVE_V2_BAB2_CARD` di `tests/playthrough.ts`.
-  Simpanan di Bab 3 (bab yang belum selesai dibuat) dimuat dan menampilkan kartu "sedang dibuat".
+- v3 (0.4.0): menambah `GameState.board` (susunan papan kronologi). `migrateV2` mengisi `board: {}`
+  bila belum ada, dan rantai berurutan juga menangani simpanan v1. Simpanan asli 0.3.0 di kartu Bab 3
+  (chapter 3, Ruang di Bawah Tangga, 04.03, 16 bukti) dibekukan sebagai fixture `SAVE_V2_BAB3_CARD`
+  di `tests/playthrough.ts`. `GameSession.resume()` menyalakan flag kartu bab yang sudah ditutup untuk
+  bab yang `tersedia`, jadi Lanjutkan di kartu Bab 3 langsung masuk ke isi Bab 3 (dialog pembuka
+  jalan, tombol Papan muncul) tanpa kartu "sedang dibuat". Simpanan di bab yang belum tersedia
+  (Bab 4 dan seterusnya) tetap menampilkan kartu "sedang dibuat".
 - `sanitizeState` menerima bab yang berstatus `direncanakan` (simpanan di Bab 2 tetap dimuat), dan
   menolak bab yang tidak ada di katalog.
 
@@ -210,12 +275,12 @@ Riwayat versi simpanan:
 ```
 story/*.json  data/*.json  audio/*.json   isi game (tanpa kode)
         |
-src/core      logika murni: state, sesi, kondisi, dialog, bukti, kebenaran, ending, simpanan
+src/core      logika murni: state, sesi, kondisi, dialog, bukti, papan, kebenaran, ending, simpanan
         |  peristiwa cerita (string id)
 src/audio     peta event ke suara, penjadwal acak (murni) + engine Web Audio dan synth
         |
 src/game      GameController (penyambung), adegan Phaser (hanya render ruangan), jembatan
-src/ui        HTML/CSS: judul, HUD, dialog, panel Bukti, menu, kartu bab
+src/ui        HTML/CSS: judul, HUD, dialog, panel Bukti, papan kronologi, menu, kartu bab
 ```
 
 Aturan arsitektur:
@@ -260,6 +325,9 @@ yang bisa diputar, isi `recording` (lihat Bagian 7).
 dan `artVariants` pada ruangan.
 
 **Peristiwa audio baru:** tambah id ke `audio/event-map.json` (lihat `docs/audio-design.md`).
+
+**Fase papan baru:** lihat bagian "Papan kronologi". Isi `story/board.json`, tulis dialog ingatannya,
+dan tambah event `board:*:<fase>`.
 
 Setelah menambah konten: jalankan `npm test`. `tests/content.test.ts` memeriksa id ganda, rujukan
 yang putus (dialog, ruangan, bukti, pembicara, bab, ending), syarat yang merujuk bukti yang tidak ada,

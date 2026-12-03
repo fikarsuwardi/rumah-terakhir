@@ -107,6 +107,18 @@
         14,
         30
       ]
+    },
+    "ingatan": {
+      "layers": {
+        "hujan": 0.14,
+        "angin": 0.12,
+        "dengung": 0.08
+      },
+      "pool": "ingatan_malam",
+      "interval": [
+        8,
+        20
+      ]
     }
   },
   "pools": {
@@ -511,6 +523,57 @@
           0.05,
           0.1
         ]
+      }
+    ],
+    "ingatan_malam": [
+      {
+        "sound": "ketuk",
+        "weight": 2,
+        "direction": "ruang_sebelah",
+        "volume": [
+          0.05,
+          0.1
+        ]
+      },
+      {
+        "sound": "langkah_jauh",
+        "weight": 2,
+        "direction": "atas",
+        "volume": [
+          0.06,
+          0.12
+        ],
+        "truncate": 0.7
+      },
+      {
+        "sound": "bisikan",
+        "weight": 1,
+        "direction": "acak",
+        "volume": [
+          0.04,
+          0.08
+        ],
+        "truncate": 0.5
+      },
+      {
+        "sound": "suara_ingatan_wanita",
+        "weight": 1,
+        "direction": "jauh",
+        "volume": [
+          0.05,
+          0.09
+        ],
+        "truncate": 0.45
+      },
+      {
+        "sound": "napas_anak",
+        "weight": 1,
+        "direction": "belakang",
+        "volume": [
+          0.05,
+          0.09
+        ],
+        "truncate": 0.6
       }
     ]
   }

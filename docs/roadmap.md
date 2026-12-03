@@ -3,9 +3,10 @@
 Dokumen kerja untuk sesi berikutnya. Perbarui bagian "Selesai" dan centang langkah setiap kali
 satu tahap rampung. Urutan tahap adalah urutan yang disarankan, bukan keharusan.
 
-Status saat ini: **Tahap 0 (fondasi), Tahap 1 (Bab 1 penuh), dan Bab 2 (bagian pertama Tahap 2)
-selesai.** Versi 0.3.0. Bab 1 dan Bab 2 bisa dimainkan dari Mulai sampai kartu Bab 3 (sedang dibuat).
-Langkah berikutnya: Bab 3, Malam Pembunuhan.
+Status saat ini: **Tahap 0 (fondasi), Tahap 1 (Bab 1 penuh), Bab 2, dan Bab 3 (bagian dari Tahap 2)
+selesai.** Versi 0.4.0. Bab 1 sampai Bab 3 bisa dimainkan dari Mulai sampai kartu Bab 4 (sedang
+dibuat). Setelah Bab 3: 23 bukti, kebenaran 70, kecurigaan Raka 11, Bima 4, Pak Hadi 2.
+Langkah berikutnya: Bab 4, Raka Bukan Satu-satunya.
 
 ## Selesai (Tahap 0: fondasi dan irisan Bab 1)
 
@@ -182,9 +183,90 @@ Tertunda dari Bab 2 (sengaja tidak dikerjakan):
       Cukup untuk 0.3.0, perlu variasi di Tahap 6.
 - [ ] **Subtitle rekaman tidak bisa dipercepat** dan tidak ada tombol "lewati rekaman" (setiap baris
       diketuk). Aman karena rekaman hanya panjang 8 sampai 20 baris, tetapi layak dipertimbangkan.
-- [ ] **Panel Bukti tidak menggulir otomatis ke bukti baru.** Daftar makin panjang (16 bukti); pemain
-      HP perlu menggulir atau memakai penyaring jenis "Rekaman".
+- [x] **Panel Bukti tidak menggulir otomatis ke bukti baru:** selesai di 0.4.0 (tanda Baru, gulir
+      otomatis, penyaring dengan jumlah dan menempel di atas).
 - [ ] **Ruang rahasia belum menunjukkan Raka hidup atau tidak.** Sengaja samar (butir 9 dan 16).
+- [ ] **Uji HP sungguhan** tetap di Tahap 7.
+
+## Selesai (Tahap 2b: Bab 3 Malam Pembunuhan, versi 0.4.0)
+
+Target: Bab 3 dapat dimainkan dari kartu Bab 3 sampai kartu Bab 4, dengan mekanik papan kronologi.
+
+- [x] **Papan kronologi:** `story/board.json` (tiga fase, sembilan jam, dua kepingan umpan),
+      `src/core/board.ts` (logika murni dan dites), `src/ui/BoardPanel.ts` (ketuk kepingan lalu ketuk
+      jam, tanpa seret, 375x812 muat), tombol Papan di HUD dengan penanda titik, `GameState.board`
+      (simpanan v3). Susunan salah tanpa hukuman dengan umpan balik bertingkat (reaksi rumah,
+      jumlah kepingan kokoh, petunjuk Arka). Aturan lengkap di `docs/game-design.md`.
+- [x] **Konten:** 14 dialog (`story/dialog/bab3.json`), tujuh bukti baru (kebenaran 19, total 70;
+      kecurigaan Raka +2, Pak Hadi +1), dua hotspot baru (`meja_makan`, `karpet_atas`)
+      dan interaksi baru pada tiga hotspot lama (`pintu_belakang`, `meja_kerja`, `telepon_atas`), kronologi
+      mengikuti story-bible bagian 4 (21.10 dan 04.10 tidak digeser), bukti yang tampak menunjuk
+      Raka tetap ada (`catatan_ronda_hadi` dan `laci_kamar_raka`). Motif Bima dan keterlibatan Raka
+      belum diungkap, dan "Kamu sudah dengar?" tidak utuh (dijaga tes).
+- [x] **Rumah berubah:** latar `ruang_kerja_malam` (`artVariants`), profil audio `ingatan` untuk
+      lantai atas, kamar Raka, dan ruang kerja setelah fase 2 (`audioVariants`), hotspot yang muncul
+      menurut progres. Ruangan lama dipakai ulang, tanpa ruangan baru.
+- [x] **Audio:** lima suara sintetis baru (`kertas`, `ketuk`, `benda_jatuh`, `suara_ingatan_pria`,
+      `suara_ingatan_wanita`, total 28), 32 event baru (total 85), kolam `ingatan_malam`. Keheningan
+      2 sampai 3 detik sebelum setiap susunan benar, pola `board:*` divalidasi.
+- [x] **UX panel Bukti** (tertunda dari Bab 2): tanda Baru, gulir otomatis ke bukti baru, penyaring
+      jenis yang membungkus (tanpa geser samping), menempel di atas saat digulir, dan chip 44 px.
+- [x] **Simpanan:** `SAVE_VERSION` 3 dengan `migrateV2` (mengisi `board`). Simpanan 0.3.0 di kartu
+      Bab 3 langsung Lanjutkan ke isi Bab 3 (`resume()` menyalakan flag kartu bab, pemicu `bab3_mulai`).
+      Fixture asli `SAVE_V2_BAB3_CARD` dibekukan di `tests/playthrough.ts`. Simpanan tercatat di
+      awal Bab 4 saat bab berakhir.
+- [x] **Tes:** `tests/board.test.ts` (23 tes logika papan), `tests/bab3.test.ts` (alur penuh dari
+      Mulai sampai kartu Bab 4, dari simpanan kartu Bab 3, 30 urutan acak dengan percobaan salah
+      acak, simpanan di tengah bab, "Kamu sudah dengar?" tidak utuh), perluasan
+      `tests/content.test.ts`, `tests/save.test.ts`, `tests/audio.test.ts`.
+
+Verifikasi: `npm run typecheck` bersih, `npm test` 258 dari 258 lolos (12 berkas), `npm run build`
+sukses (index 193,57 kB, 53,28 kB gzip; phaserGame 42,19 kB, 14,40 kB gzip; css 15,29 kB, 4,10 kB
+gzip; phaser 1.481,77 kB, 339,84 kB gzip). Main penuh dari Mulai sampai kartu Bab 4, dan dari
+simpanan 0.2.0 dan 0.3.0, di Chrome headless desktop (1280x720) dan HP (375x812, dpr 2, sentuhan)
+tanpa galat konsol. Setiap run Bab 3 selalu berakhir dengan kebenaran 70 dan kecurigaan
+Raka 11, Bima 4, Pak Hadi 2, baik dari 30 urutan acak di tes maupun di browser.
+
+Temuan saat verifikasi (sudah dikerjakan):
+- Penyaring jenis di panel Bukti tidak menempel di atas saat daftar digulir: `position: sticky`
+  dengan `top: 0` berhenti 14 px dari tepi karena padding `.panel__body`. Diperbaiki dengan
+  `top: -14px`.
+- Bilah tombol Periksa dan Kosongkan di papan (dan penyaring jenis di panel Bukti) memakai latar
+  `--panel` yang sedikit tembus, sehingga di HP teks kepingan yang digulir samar terlihat di balik
+  tombol. Keduanya kini memakai `--panel-solid` yang buram.
+- Validator papan tidak menandai jam yang tidak valid seperti "25:99" (regex terlalu longgar):
+  kini memeriksa jam sampai 23 dan menit sampai 59.
+- Sound `ketukan` ternyata tiga dentuman, jadi dua event Bab 2 ("satu ketukan", "dua ketukan")
+  kurang akurat. Bab 3 memakai `ketuk` baru. Event Bab 2 belum diperbaiki (lihat tertunda).
+- Tes yang menuliskan en dash atau em dash sebagai literal tertangkap tes `no-dash`: pakai
+  `String.fromCharCode` bila perlu menyebutnya.
+
+Skor setelah Bab 3 dan ambang ending:
+- Kebenaran 70 (51 + 19). Kecurigaan Raka 11, Bima 4, Pak Hadi 2. Kebenaran dan kecurigaan sengaja
+  tidak seimbang: kebenaran naik tajam karena Bab 3 paling banyak menyusun kejadian, kecurigaan
+  nyaris diam supaya Raka tetap yang paling tinggi di permukaan sampai Bab 4.
+- Ambang ending **tidak diubah** (Terbuka dan Pahit 60, Rahasia 85, tiga ingatan). Kebenaran 70 sudah
+  melewati 60, tetapi ending itu juga butuh keputusan, tuduhan, dan bukti Bima (kecurigaan Bima 8)
+  yang baru datang di Bab 4 sampai Bab 6, jadi 60 bukan satu-satunya gerbang. Usulan di Tahap 4.
+
+Tertunda dari Bab 3 (sengaja tidak dikerjakan):
+- [ ] **Level audio Bab 3 belum disetel telinga.** Terutama: jeda antara teks dan suara ingatan,
+      seberapa terbaca suara keluarga yang diputar rumah, dan apakah "Raka." yang dibisikkan terasa
+      lembut dan bukan ancaman, serta panjang keheningan 2 sampai 3 detik di akhir tiap susunan benar.
+- [ ] **Event Bab 2 dengan `ketukan`** ("satu ketukan", "dua ketukan") masih tiga dentuman. Ganti ke
+      `ketuk` bersama perbaikan `tests/bab2.test.ts`.
+- [ ] **Papan belum bisa dipakai ulang setelah selesai** selain melihat susunan benar. Tidak ada
+      mode "putar ulang ingatan". Pertimbangkan tombol di fase yang selesai.
+- [ ] **Petunjuk bila pemain buntu di luar papan** (belum menemukan buku jaga atau karpet) hanya
+      lewat gumaman akhir fase. Belum ada gumaman setelah lama tidak menemukan apa pun (Tahap 3).
+- [ ] **Hanya ruang_kerja yang punya latar malam.** Kamar Raka dan lorong atas berubah di audio dan
+      dialog, tetapi latarnya tetap sama. Tahap 6.
+- [ ] **Fokus kembali ke tombol HUD setelah panel ditutup,** sehingga tombol panah kiri dan kanan
+      tidak menggeser kamera sampai fokus berpindah (adegan sengaja mengabaikan tombol panah selama
+      sebuah tombol berfokus). Perilaku ini sudah ada sejak panel Bukti dan benar untuk pembaca
+      layar, tetapi pemain papan ketik perlu menekan Escape atau Tab dulu. Pertimbangkan menaruh
+      fokus pada kanvas bila panel ditutup lewat papan ketik. Skrip uji harus melepas fokus
+      (`blur`) sebelum menekan panah.
 - [ ] **Uji HP sungguhan** tetap di Tahap 7.
 
 ## Tahap 2: Bab 2 sampai Bab 6 (cerita dan ruangan)
@@ -196,8 +278,8 @@ alur.
 - [x] **Bab 2, Rumah yang Berbohong:** kamar Raka, ruang kerja Pak Santosa, buku harian Nadia,
       foto keluarga yang diubah, rekaman lama (kaset), ruang tersembunyi di bawah tangga.
       Mekanik baru: memutar rekaman (suara keluarga sebagai hantu audio). Selesai di 0.3.0.
-- [ ] **Bab 3, Malam Pembunuhan:** menyusun ulang kronologi malam itu dari rekaman dan petunjuk.
-      Mekanik baru: papan kronologi (susun bukti menurut jam).
+- [x] **Bab 3, Malam Pembunuhan:** menyusun ulang kronologi malam itu dari rekaman dan petunjuk.
+      Mekanik baru: papan kronologi (susun bukti menurut jam). Selesai di 0.4.0.
 - [ ] **Bab 4, Raka Bukan Satu-satunya:** keberadaan Bima, dokumen adopsi, surat B yang lain.
       Pemain mulai bisa menuduh. Kecurigaan antar tersangka ditampilkan secara kualitatif.
 - [ ] **Bab 5, Rumah Memilih Sisi:** rumah "menyerang" secara psikologis lewat suara, ruangan yang
@@ -205,6 +287,25 @@ alur.
       yang terasa lebih panjang, pintu yang tertutup di belakang.
 - [ ] **Bab 6, Kebenaran Terakhir:** rekaman terakhir Raka, UI tuduhan dan keputusan akhir
       (buka kasus, tutup kasus, lindungi Raka), jalur untuk keempat ending.
+
+## Saran untuk Bab 4 (dari sesi Bab 3)
+
+- Mulai dari kartu Bab 4 (simpanan sudah di awal Bab 4: `startRoom` dan `startTime` di
+  `story/chapters.json`, status `direncanakan` perlu diganti `tersedia`). Dialog pembuka bertumpu
+  pada kalimat "Pintunya tidak akan kukunci" dan pintu yang menutup jauh di bawah.
+- Pertemukan Arka dengan Pak Hadi (keputusan 26): ia menyimpan buku jaga dua belas tahun. Satu
+  ruangan baru di luar rumah (rumah Pak Hadi atau pagar belakang) cocok, dan memberi alasan
+  menaikkan kecurigaan Bima lewat saksi.
+- Naikkan kecurigaan Bima sampai minimal 8 lewat bukti nyata (surat B yang lain, dokumen adopsi,
+  foto dua anak), supaya tuduhan ke Bima punya dasar bukti sebelum Bab 6. Sekarang 4 dan Raka 11.
+- Papan kronologi bisa dipakai ulang sebagai papan hubungan (siapa mengenal siapa) dengan
+  `BoardDef` yang sama, tetapi slot bukan jam. Bila ingin tetap kronologis, fase baru "siang
+  hari sebelum malam itu" dan "dua belas tahun sesudahnya" muat di struktur yang ada.
+- Jaga garis horor: Bab 5 baru boleh membuat rumah "menyerang" secara psikologis. Bab 4 cukup
+  dengan penemuan dan satu event audio telepon berdering sekali (`story:bukti_bima`).
+- Jangan mengucapkan "Kamu sudah dengar?" utuh sebelum ending, dan jangan membuka motif Bima
+  sebelum Bab 4 menjelaskannya lewat dokumen, bukan lewat pengakuan.
+- Anggarkan kebenaran: total sisa 30 poin untuk Bab 4 sampai 6 bila ambang tidak diubah.
 
 ## Tahap 3: Puzzle investigasi
 
@@ -219,7 +320,12 @@ alur.
 
 - [ ] UI tuduhan (pilih tersangka, pilih bukti pendukung) dan keputusan akhir.
 - [ ] Penyetelan angka di `src/core/balance.ts` setelah semua bukti ada. Simulasikan jalur: semua
-      bukti dan benar, salah tuduh, tutup kasus, lindungi Raka.
+      bukti dan benar, salah tuduh, tutup kasus, lindungi Raka. Titik awal setelah Bab 3: kebenaran
+      sudah 70, jadi ambang 60 untuk Kebenaran Terbuka sudah terlewati dan tidak lagi membedakan
+      pemain. Usulan: naikkan Terbuka dan Pahit ke 75 dan Rahasia ke 92, atau (lebih aman) batasi
+      total tambahan Bab 4 sampai Bab 6 sekitar 30 poin kebenaran (Bab 4 sekitar 14, Bab 5 sekitar 8,
+      Bab 6 sekitar 8) supaya total pas di 100 dan ambang tetap bermakna. Putuskan setelah Bab 6 ada,
+      karena jumlah bukti Bab 4 sampai 6 belum pasti.
 - [ ] Layar ending dengan epilog (`story/endings.json`) dan kalimat "Kamu sudah dengar?".
 - [ ] Rekaman terakhir Raka dengan variasi yang menentukan `raka_terlibat` dan `raka_hidup`.
 - [ ] Ending Rahasia: syarat, petunjuk halus, dan ruang di bawah tangga.
@@ -233,7 +339,7 @@ alur.
       atau ganti dengan rekaman sendiri. Bukan aset pihak ketiga tanpa lisensi.
 - [ ] Event audio yang belum dipakai cerita: bukti Bima (telepon berdering sekali, Bab 4) dan
       ending. Kamar Raka, rekaman lama, ruang rahasia, dan hampir menemukan kebenaran sudah dipakai
-      di Bab 2.
+      di Bab 2. Papan kronologi dan ingatan malam itu sudah dipakai di Bab 3.
 - [ ] Variasi suara: lebih banyak varian per suara, ambience bergantung bab.
 - [ ] Opsi aksesibilitas: teks pengganti suara (misalnya "[kursi bergeser jauh]" opsional) untuk
       pemain tunarungu.
@@ -296,10 +402,11 @@ persetujuan pemilik sebelum mengunduh apa pun.
 ## Risiko dan catatan terbuka
 
 - **Level audio belum diuji telinga.** Semua volume adalah perkiraan awal.
-- **Keputusan kreatif:** nomor 1, 2, 4, 5, 8, 9 disetujui Fikar (4 Des 2026). Nomor 3, 6, 7, 10
-  dan usulan baru 11 sampai 19 dari Bab 2 diambil tanpa konfirmasi (Fikar tidur, koordinator
-  meminta diteruskan) dan bertanda "bisa diubah" (lihat bagian terakhir `docs/story-bible.md`).
-  Minta Fikar membacanya sebelum Bab 3, terutama nomor 3, 6, 7 (motif Bima dan keterlibatan Raka).
+- **Keputusan kreatif:** nomor 1, 2, 4, 5, 8, 9 disetujui Fikar (4 Des 2026). Nomor 3, 6, 7, 10,
+  usulan 11 sampai 19 dari Bab 2, dan usulan 20 sampai 28 dari Bab 3 diambil tanpa konfirmasi (Fikar
+  tidur, koordinator meminta diteruskan) dan bertanda "bisa diubah" (lihat bagian terakhir
+  `docs/story-bible.md`). Minta Fikar membacanya sebelum Bab 4, terutama nomor 3, 6, 7, 25 (motif
+  Bima dan keterlibatan Raka) karena Bab 4 mulai mengungkap Bima.
 - **Chunk Phaser besar** (1,48 MB, 340 kB gzip). Bisa dipertimbangkan build Phaser kustom atau
   pengurangan modul. Dimuat malas, jadi layar judul tetap cepat.
 - **Latar visual dilukis dengan kode.** Cukup untuk irisan, tetapi ruangan kompleks mungkin lebih

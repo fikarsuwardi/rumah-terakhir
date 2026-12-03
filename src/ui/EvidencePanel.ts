@@ -21,6 +21,16 @@ export class EvidencePanel {
   private filter: EvidenceKind | 'semua' = 'semua';
   private detail: EvidenceDef | null = null;
   private returnFocus: HTMLElement | null = null;
+  /** Id bukti yang sudah pernah dilihat pemain di panel ini (sisanya diberi tanda Baru). */
+  private readonly seen = new Set<string>();
+  /** Bukti yang baru sejak panel terakhir dibuka. Tanda Baru bertahan selama panel ini terbuka. */
+  private fresh = new Set<string>();
+  /** Posisi gulir yang dipulihkan setelah render: 'baru' gulir ke bukti baru, angka dipulihkan apa adanya. */
+  private pendingScroll: 'baru' | number | null = null;
+  /** Posisi gulir daftar sebelum membuka detail, dipulihkan saat kembali ke daftar. */
+  private listScroll = 0;
+  /** Kunci tombol yang diberi fokus setelah render berikutnya (mis. bukti yang baru ditutup detailnya). */
+  private pendingFocus: string | null = null;
 
   constructor(private readonly opts: EvidencePanelOptions) {
     this.el = h('div', 'overlay');
@@ -46,12 +56,20 @@ export class EvidencePanel {
     return !this.el.hidden;
   }
 
+  /** Menandai bukti yang sudah ada (mis. dari simpanan) sebagai sudah dilihat, supaya tidak dianggap baru. */
+  markSeen(ids: readonly string[]): void {
+    for (const id of ids) this.seen.add(id);
+  }
+
   open(items: EvidenceDef[], truth: number, returnFocus?: HTMLElement): void {
     this.items = items;
     this.truth = truth;
     this.filter = 'semua';
     this.detail = null;
     this.returnFocus = returnFocus ?? null;
+    this.fresh = new Set(items.filter((i) => !this.seen.has(i.id)).map((i) => i.id));
+    for (const item of items) this.seen.add(item.id);
+    this.pendingScroll = 'baru';
     this.el.hidden = false;
     this.render();
     this.closeBtn.focus({ preventScroll: true });
@@ -72,14 +90,38 @@ export class EvidencePanel {
   }
 
   private render(): void {
+    // Render ulang karena bukti bertambah atau penyaring berganti tidak boleh melempar pemain ke atas.
+    const keep = this.pendingScroll ?? this.body.scrollTop;
+    this.pendingScroll = null;
+    const active = document.activeElement as HTMLElement | null;
+    const focusKey = this.pendingFocus ?? (active && this.body.contains(active) ? active.dataset.key : undefined);
+    this.pendingFocus = null;
     this.body.replaceChildren();
-    if (this.detail) this.renderDetail(this.detail);
-    else this.renderList();
+    if (this.detail) {
+      this.renderDetail(this.detail);
+      this.body.scrollTop = 0;
+      return;
+    }
+    this.renderList();
+    if (keep === 'baru') {
+      const first = this.body.querySelector<HTMLElement>('.evidence-item--new');
+      if (first) first.scrollIntoView({ block: 'center' });
+      else this.body.scrollTop = 0;
+    } else {
+      this.body.scrollTop = keep;
+    }
+    if (focusKey) {
+      const target = Array.from(this.body.querySelectorAll<HTMLElement>('[data-key]')).find((n) => n.dataset.key === focusKey);
+      target?.focus({ preventScroll: true });
+    }
   }
 
   private renderList(): void {
     this.title.textContent = `Bukti (${this.items.length})`;
     this.body.append(h('p', 'panel__belief', `Keyakinan Arka: ${truthLabel(this.truth)}`));
+    if (this.fresh.size > 0) {
+      this.body.append(h('p', 'panel__new', `${this.fresh.size} bukti baru sejak terakhir kamu membuka panel ini. Ditandai Baru.`));
+    }
 
     if (this.items.length === 0) {
       this.body.append(h('p', 'panel__empty', 'Belum ada bukti. Periksa benda-benda di sekitarmu.'));
@@ -90,8 +132,10 @@ export class EvidencePanel {
     const addChip = (value: EvidenceKind | 'semua', label: string): void => {
       const chip = button(label, `chip${this.filter === value ? ' chip--on' : ''}`, () => {
         this.filter = value;
+        this.pendingScroll = 0;
         this.render();
       });
+      chip.dataset.key = `chip:${value}`;
       chip.setAttribute('aria-pressed', String(this.filter === value));
       chips.append(chip);
     };
@@ -105,12 +149,18 @@ export class EvidencePanel {
     const list = h('ul', 'evidence-list');
     for (const item of this.items.filter((i) => this.filter === 'semua' || i.kind === this.filter)) {
       const li = h('li');
-      const open = button('', 'evidence-item', () => {
+      const isNew = this.fresh.has(item.id);
+      const open = button('', `evidence-item${isNew ? ' evidence-item--new' : ''}`, () => {
+        this.listScroll = this.body.scrollTop;
         this.detail = item;
         this.render();
       });
+      open.dataset.key = `item:${item.id}`;
+      const head = h('span', 'evidence-item__head');
+      head.append(h('span', `kind kind--${item.kind}`, EVIDENCE_KIND_LABEL[item.kind]));
+      if (isNew) head.append(h('span', 'tag-new', 'Baru'));
       open.append(
-        h('span', `kind kind--${item.kind}`, EVIDENCE_KIND_LABEL[item.kind]),
+        head,
         h('span', 'evidence-item__title', item.title),
         h('span', 'evidence-item__summary', item.summary),
       );
@@ -134,6 +184,8 @@ export class EvidencePanel {
     this.title.textContent = item.title;
     const back = button('Kembali ke daftar', 'btn btn--small', () => {
       this.detail = null;
+      this.pendingScroll = this.listScroll;
+      this.pendingFocus = `item:${item.id}`;
       this.render();
     });
     const meta = h('p', 'detail__meta');

@@ -8,7 +8,9 @@
  *   chapter:<n>:start   room:enter:<id>   room:first:<id>   hotspot:<id>
  *   evidence:<id>       dialogue:end:<id> accuse:<suspect>  decision:<id>   story:<nama>
  *   recording:start:<id bukti>
+ *   board:open  board:place  board:wrong:<fase>  board:lie:<fase>  board:solved:<fase>
  */
+import { boardView, clearPhase, liftCard, placeCard, resolvePhase, type BoardOutcome, type BoardView } from './board';
 import { checkCondition } from './condition';
 import type { Content } from './content';
 import { firstPlayableChapter } from './content';
@@ -40,6 +42,11 @@ export interface RecordingStatus {
   heard: boolean;
   /** Alasan bila belum bisa diputar. */
   hint?: string;
+}
+
+/** Flag yang menandai kartu sebuah bab sudah ditutup pemain (atau dilewati saat melanjutkan simpanan). */
+export function chapterCardFlag(chapter: number): string {
+  return `kartu_bab${chapter}_ditutup`;
 }
 
 /** Batas pengaman agar pemicu yang saling memicu tidak berputar selamanya. */
@@ -167,10 +174,25 @@ export class GameSession {
     this.notify();
   }
 
-  /** Melanjutkan simpanan: hanya memulihkan suasana ruangan (tanpa peristiwa "pertama kali"). */
+  /**
+   * Melanjutkan simpanan: hanya memulihkan suasana ruangan (tanpa peristiwa "pertama kali"). Bila
+   * bab sekarang sudah bisa dimainkan, kartu babnya dianggap sudah ditutup supaya pembuka bab
+   * langsung berjalan (mis. simpanan 0.3.0 yang berhenti di kartu Bab 3).
+   */
   resume(): void {
+    if (this.chapter.status === 'tersedia') this.state.flags[chapterCardFlag(this.state.chapter)] = true;
     this.emit(`room:enter:${this.state.roomId}`);
     this.runTriggers();
+    this.notify();
+  }
+
+  /**
+   * Pemain menutup kartu bab dengan "Lanjut". Pembuka bab yang bergantung pada flag kartu (lewat
+   * pemicu) baru berjalan setelah ini.
+   */
+  dismissChapterCard(chapter: number): void {
+    this.state.flags[chapterCardFlag(chapter)] = true;
+    if (!this.dialogue) this.runTriggers();
     this.notify();
   }
 
@@ -240,6 +262,66 @@ export class GameSession {
       this.state.visited.push(id);
       this.emit(`room:first:${id}`);
     }
+  }
+
+  // ------------------------------------------------------------ papan kronologi
+
+  /** Papan baru tersedia setelah kartu Bab 3 ditutup. */
+  get boardAvailable(): boolean {
+    return this.state.chapter >= 3 && this.state.flags[chapterCardFlag(3)] === true;
+  }
+
+  boardView(): BoardView {
+    return boardView(this.state, this.content.board);
+  }
+
+  openBoard(): void {
+    if (this.locked || !this.boardAvailable) return;
+    this.emit('board:open');
+  }
+
+  /** Menaruh kepingan di jam tertentu. Tidak bisa saat dialog berjalan. */
+  placeCard(phaseId: string, cardId: string, slotIndex: number): boolean {
+    if (this.locked || !this.boardAvailable) return false;
+    if (!placeCard(this.state, this.content.board, phaseId, cardId, slotIndex)) return false;
+    this.emit('board:place');
+    this.notify();
+    return true;
+  }
+
+  liftCard(phaseId: string, slotIndex: number): boolean {
+    if (this.locked || !this.boardAvailable) return false;
+    if (!liftCard(this.state, this.content.board, phaseId, slotIndex)) return false;
+    this.notify();
+    return true;
+  }
+
+  clearBoardPhase(phaseId: string): boolean {
+    if (this.locked || !this.boardAvailable) return false;
+    if (!clearPhase(this.state, this.content.board, phaseId)) return false;
+    this.notify();
+    return true;
+  }
+
+  /**
+   * Memeriksa susunan sebuah bagian. Salah tidak menghukum skor: rumah hanya bereaksi (peristiwa
+   * board:wrong atau board:lie). Benar menyalakan flag selesai, memutar ingatan malam itu lewat
+   * dialog, dan memancarkan board:solved.
+   */
+  checkBoard(phaseId: string): BoardOutcome {
+    const none: BoardOutcome = { kind: 'tidak_bisa', messages: [], tries: 0 };
+    if (this.locked || !this.boardAvailable) return none;
+    const outcome = resolvePhase(this.state, this.content.board, phaseId);
+    if (outcome.kind === 'salah') this.emit(`board:wrong:${phaseId}`);
+    else if (outcome.kind === 'bohong') this.emit(`board:lie:${phaseId}`);
+    else if (outcome.kind === 'benar') {
+      this.emit(`board:solved:${phaseId}`);
+      const phase = this.content.board.phases.find((p) => p.id === phaseId);
+      if (phase) this.startDialogue(phase.solvedDialogue);
+      if (!this.dialogue) this.runTriggers();
+    }
+    this.notify();
+    return outcome;
   }
 
   // ------------------------------------------------------------ tuduhan dan ending

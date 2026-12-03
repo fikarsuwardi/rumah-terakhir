@@ -62,7 +62,24 @@ docs/            game-design, story-bible, audio-design, roadmap
 - Suara keluarga dari pita (`kaset_*`) sengaja tipis dan tidak terbaca sebagai kata. Jangan diganti
   dengan sampel suara orang sungguhan tanpa persetujuan pemilik.
 - Bab yang sudah `tersedia` tampil di kartu bab sebagai pembuka (tombol Lanjut). Bab yang
-  `direncanakan` menampilkan "sedang dibuat" dan kemajuan tetap tersimpan.
+  `direncanakan` menampilkan "sedang dibuat" dan kemajuan tetap tersimpan. Simpanan di kartu bab
+  yang kemudian dibuat langsung Lanjutkan ke isinya: `GameSession.resume()` menyalakan flag
+  `kartu_bab<n>_ditutup` untuk bab `tersedia`, dan pemicu pembuka bab menunggu flag itu
+  (`bab3_mulai`). Bila membuat bab baru, ikuti pola ini dan bekukan simpanan asli di kartu bab
+  sebelumnya sebagai fixture di `tests/playthrough.ts`.
+- Papan kronologi (Bab 3) memakai `story/board.json`, `src/core/board.ts` (murni), dan
+  `GameSession.placeCard/liftCard/clearBoardPhase/checkBoard`. Aturan yang jangan dilanggar: salah
+  susun tidak pernah mengubah `truth` atau `suspicion` dan tidak mengunci apa pun, kepingan umpan
+  tidak punya `slot`, jumlah kepingan asli sama dengan jumlah jam, dan tombol Papan (HUD) hanya
+  muncul bila `boardAvailable`. UI hanya ketuk, tanpa seret.
+- Penyaring jenis di panel Bukti (`.chips`) memakai `position: sticky; top: -14px` untuk
+  mengimbangi padding atas `.panel__body`. `top: 0` membuatnya berhenti 14 px dari tepi. Elemen
+  yang menempel di atas isi yang bergulir (`.chips`, `.board__actions`) memakai `--panel-solid`
+  (buram), bukan `--panel` (tembus 4 persen), supaya isi tidak tampak di baliknya.
+- Setelah panel ditutup, fokus kembali ke tombol HUD dan adegan mengabaikan tombol panah. Skrip uji
+  HP yang menggeser kamera dengan panah harus melepas fokus dulu (`document.activeElement.blur()`).
+- Suara `ketukan` adalah tiga dentuman. Satu ketukan memakai `ketuk`. Jangan mengganti `ketukan`
+  pada event Bab 2 tanpa memperbarui `tests/bab2.test.ts`.
 
 ## Verifikasi sebelum menyatakan selesai
 
@@ -73,12 +90,14 @@ docs/            game-design, story-bible, audio-design, roadmap
    --strictPort`, lalu Chrome headless (`--headless=new`) dikendalikan lewat CDP (WebSocket bawaan
    Node 22). Pakai port debug dan profil sementara sendiri, jangan menyentuh Chrome milik pengguna.
    Matikan server dan Chrome headless setelahnya.
-   Skrip main penuh (Bab 1 sampai kartu Bab 3, juga dari simpanan 0.2.0) bukan bagian repo:
+   Skrip main penuh (Bab 1 sampai kartu Bab 4, juga dari simpanan 0.2.0 di kartu Bab 2 dan
+   simpanan 0.3.0 di kartu Bab 3) bukan bagian repo:
    `node main-penuh.mjs <desktop|hp> [url] [semua|baru|lanjut]` di scratchpad sesi, dengan
    klik/ketuk nyata lewat CDP. Bila tidak ada, tulis ulang dengan pola yang sama: hitung koordinat
    klik dari `data/rooms.json`, geser kamera dengan panah di HP, tunggu sekitar 1,4 detik setelah
    pindah ruangan (klik saat transisi diabaikan), dan gulirkan item panel Bukti ke tengah sebelum
-   mengetuknya.
+   mengetuknya. Untuk papan, ketuk kepingan lalu ketuk jam; tombol di dalam panel digulirkan ke
+   tengah dulu seperti item Bukti.
 3. Pindai em dash dan en dash di seluruh proyek hingga nol (tes `no-dash` sudah melakukannya).
 4. Perbarui `docs/roadmap.md` (yang selesai, langkah berikutnya). Simpan progres di dokumen supaya
    sesi berikutnya bisa lanjut.
@@ -93,8 +112,10 @@ docs/            game-design, story-bible, audio-design, roadmap
 
 ## Tahap berikutnya
 
-Lihat `docs/roadmap.md`. Tahap 0 (fondasi), Tahap 1 (Bab 1 penuh, 0.2.0), dan Bab 2 (0.3.0)
-selesai. Urutan yang disarankan berikutnya: Bab 3 sampai 6, puzzle, UI tuduhan dan keputusan akhir,
-ending, polish audio (kalibrasi dengan telinga), uji HP sungguhan. Keputusan kreatif yang diambil
-tanpa konfirmasi (nomor 3, 6, 7, 10, 11 sampai 19) bertanda "bisa diubah" di
-`docs/story-bible.md` bagian 10; minta pemilik membacanya.
+Lihat `docs/roadmap.md`. Tahap 0 (fondasi), Tahap 1 (Bab 1 penuh, 0.2.0), Bab 2 (0.3.0), dan Bab 3
+(papan kronologi, 0.4.0) selesai. Urutan yang disarankan berikutnya: Bab 4 sampai 6, puzzle, UI
+tuduhan dan keputusan akhir, ending, polish audio (kalibrasi dengan telinga), uji HP sungguhan.
+Keputusan kreatif yang diambil tanpa konfirmasi (nomor 3, 6, 7, 10, 11 sampai 19, dan 20 sampai 28)
+bertanda "bisa diubah" di `docs/story-bible.md` bagian 10; minta pemilik membacanya, terutama motif
+Bima dan keterlibatan Raka (3, 6, 7, 25). Skor setelah Bab 3: kebenaran 70, kecurigaan Raka 11,
+Bima 4, Pak Hadi 2. Ambang ending belum disetel ulang (lihat roadmap Tahap 4).

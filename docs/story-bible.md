@@ -52,7 +52,9 @@ rumah hantu biasa.
 
 ## 4. Kronologi malam pembunuhan (Usulan)
 
-Draf untuk Bab 3. Semua jam adalah rancangan, bisa digeser.
+Dipakai di Bab 3 (0.4.0) sebagai sembilan kepingan papan kronologi. Jam 21.10 dan 04.10 sudah
+terkunci oleh Bab 2 dan jangan digeser. Jam lain sudah terpakai papan, jadi menggesernya berarti
+mengubah `story/board.json` dan dialognya.
 
 | Jam | Kejadian |
 |---|---|
@@ -72,6 +74,14 @@ terulur ke dinding di bawah tangga sudah dipakai di Bab 1 dan harus cocok dengan
 Bab 2 (0.3.0) sudah memakai dua baris: 21.10 (kaset di ruang kerja, direkam diam-diam dan berakhir
 dengan satu ketukan Nadia di pintu) dan 04.10 (ingatan di ruang di bawah tangga: Raka menahan napas
 sampai fajar, langkah tidak tergesa berhenti tepat di atas papan). Jangan memindahkan jam keduanya.
+
+Bab 3 (0.4.0) memakai kesembilan baris sebagai kepingan papan. Pelaku di Bab 3 tetap "seseorang":
+tidak bernama, bukan keluarga, dan motifnya tidak diungkap. Dua penyesuaian dari draf awal:
+- 01.30 dan 02.50 tidak menyebut Bima. Yang terlihat hanya pintu belakang terbuka (buku jaga Pak
+  Hadi) dan dua suara di ruang kerja (kaset sisi B). Siapa yang membukakan pintu itu dibiarkan
+  samar, supaya jalur Keadilan Pahit tetap terbuka.
+- 22.45 menjadi dua tahap bagi Nadia. Pukul 22.45 ia berjanji dan tidak berani. Sekitar 02.50, sebelum
+  turun, ia menggeser selot dari luar dan menyuruh Raka bersembunyi sambil menghitung (keputusan 24).
 
 ## 5. Karakter
 
@@ -140,7 +150,7 @@ anak kecil. Tidak pernah ditampilkan sebagai sosok.
 |---|---|---|---|
 | 1 | Panggilan Terakhir | Arka tiba, laporan suara anak pukul 03.13, teras, kotak surat, ruang tamu, kaki tangga, lorong, dapur, telepon 03.13 | Dapat dimainkan penuh (0.2.0) |
 | 2 | Rumah yang Berbohong | Buku harian, foto keluarga, rekaman lama, ruang tersembunyi di bawah tangga | Dapat dimainkan penuh (0.3.0) |
-| 3 | Malam Pembunuhan | Arka menyusun ulang malam tragedi dari rekaman dan petunjuk | Direncanakan |
+| 3 | Malam Pembunuhan | Arka menyusun ulang malam tragedi dari rekaman dan petunjuk, lewat papan kronologi | Dapat dimainkan penuh (0.4.0) |
 | 4 | Raka Bukan Satu-satunya | Arka menemukan Bima, memahami Raka dijadikan kambing hitam | Direncanakan |
 | 5 | Rumah Memilih Sisi | Rumah "menyerang" secara psikologis: suara, ruangan berubah, ingatan keluarga | Direncanakan |
 | 6 | Kebenaran Terakhir | Rekaman terakhir Raka, keputusan membuka kasus kembali | Direncanakan |
@@ -275,6 +285,63 @@ muncul, kemajuan tercatat di awal Bab 3.
 
 Timeline (jam game): Bab 2 menambah sekitar 50 menit, dari 03.13 sampai sekitar 04.03.
 
+### Isi Bab 3: Malam Pembunuhan (dapat dimainkan, 0.4.0)
+
+Bab 3 dimulai di Ruang di Bawah Tangga pukul 04.03, tepat setelah bisikan "satu" berhenti. Tidak ada
+ruangan baru. Sepuluh ruangan yang sama dipakai ulang, dan rumah yang sama kini menyimpan ingatan
+malam itu. Mekanik baru: **papan kronologi** (tombol Papan di HUD, muncul setelah kartu Bab 3
+ditutup). Arka menyusun sembilan kepingan pada sembilan jam, dalam tiga fase berurutan.
+
+Cara kerja papan: pemain mengetuk satu kepingan, lalu mengetuk jam tempatnya (tanpa seret). Kepingan
+hanya muncul bila buktinya sudah ditemukan, dan papan menunjuk bukti yang kurang ("Meja makan di
+dapur belum menceritakan apa pun"). Tombol Periksa baru aktif setelah semua jam terisi. Susunan salah
+tidak dihukum: tidak ada pengurangan kebenaran, tidak ada kecurigaan tambahan, tidak ada penguncian.
+Rumah hanya bereaksi, dan umpan baliknya naik bertahap: salah pertama, satu reaksi rumah (kursi
+bergeser di ruang sebelah, langkah di atas, jam tik). Salah kedua, ditambah jumlah kepingan yang
+terasa kokoh. Salah ketiga dan seterusnya, ditambah petunjuk dari Arka. Percobaan dengan jam yang
+belum penuh tidak dihitung. Susunan benar menutup panel, memutar ingatan malam itu di rumah, dan
+membuka fase berikutnya.
+
+| Fase | Jam dan kepingan | Bukti yang membuka kepingan | Setelah susunan benar |
+|---|---|---|---|
+| 1. Awal malam | 19.30 Makan malam keluarga, 21.10 Kaset direkam diam-diam, 22.45 Selot dipasang dari luar | `ingatan_makan_malam` (meja makan dapur), `rekaman_ayah`, `ingatan_selot_kamar` | Arka berdiri di kamar Raka: satu ketukan dari luar, dua dari dalam, suara Nadia "Nanti kubukakan. Tunggu sampai Ayah tidur", langkah yang berhenti lama lalu menjauh (`ingatan_janji_nadia`). Pintu belakang dapur kini menyimpan buku jaga Pak Hadi, dan kaset ruang kerja bisa dibalik ke sisi B. |
+| 2. Dini hari | 01.30 Pintu belakang terbuka, 02.50 Suara di ruang kerja, 03.05 Nadia di kaki tangga, ditambah satu umpan | `catatan_ronda_hadi`, `rekaman_sisi_b`, `noda_kaki_tangga` dan `ingatan_telepon` | Di lorong atas, suara pria dari ruang kerja terputus, Nadia menggeser selot dan berkata "Hitung sampai enam puluh... Kali ini aku yang menyuruhmu menghitung", dua ketukan dari dalam, lalu langkahnya turun (`ingatan_nadia_berani`). Karpet lorong mendapat noda yang bisa diperiksa. |
+| 3. Menjelang pagi | 03.13 Telepon yang terputus, 03.30 Pisau diletakkan di laci, 04.10 Napas di bawah tangga, ditambah satu umpan | `ingatan_jam` dan `catatan_laporan`, `laci_kamar_raka` dan `noda_karpet_atas`, `ingatan_ruang_rahasia` | Gagang telepon lantai atas naik sendiri: suara Raka kecil melapor, langkah naik tidak tergesa, "Kamu su..." terputus, lalu seseorang menyebut "Raka." dengan lembut (`ingatan_telepon_atas`). Bab berakhir. |
+
+Umpan: fase 2 dan 3 masing-masing punya satu kepingan tanpa jam yang bunyinya masuk akal dan berasal
+dari berkas 2014 yang Arka tandatangani ("Raka menyerang ayahnya", "tersangka melarikan diri").
+Menaruhnya tidak mengubah skor. Kertas basah di tangan Arka, tintanya meleleh, dan sebuah pintu
+menutup pelan di belakangnya (keputusan 22).
+
+Gerbang bukti (tidak ada yang buntu): kepingan fase 1 berasal dari Bab 2 kecuali `ingatan_makan_malam`
+(meja makan dapur, satu hotspot baru). Setelah fase 1, `pintu_belakang` memberi buku jaga Pak Hadi,
+dan `meja_kerja` memberi kaset sisi B (harus diputar dari panel Bukti). Setelah fase 2, hotspot
+`karpet_atas` muncul di lorong atas. Gumaman Arka mengarahkan ke tempat berikutnya di akhir tiap fase.
+
+Apa yang Arka simpulkan di akhir bab (`bab3_akhir`, tanpa menyebut nama): malam itu ada satu orang
+yang bukan keluarga. Ia masuk lewat pintu belakang pukul 01.30, berbicara tenang pukul 02.50, dan
+memanggil nama Raka pukul 03.13. Raka bersembunyi, dan orang itu menaruh pisau di kamar yang
+kosong dengan langkah yang sama panjang. Berkas menyebutnya pelarian. Arka teringat kalimat surat di
+kotak surat teras, "Pintunya tidak akan kukunci", dan bahwa siapa pun yang menulisnya tidak asing
+dengan pintu-pintu rumah ini. Jauh di bawah, sebuah pintu menutup pelan.
+
+Rumah berubah mengikuti progres:
+- Setelah fase 1, ruang kerja memakai latar `ruang_kerja_malam` (lampu meja menyala, laci ditarik,
+  kursi bergeser, seperti diingat rumah dari malam itu). Setelah fase 2, lantai atas, kamar Raka, dan
+  ruang kerja memakai profil audio `ingatan` (hujan, angin, dan dengung yang tipis, dengan suara
+  acak jarang dari kolam `ingatan_malam`: ketukan di ruang sebelah, langkah di atas, bisikan, suara
+  perempuan yang terpotong, napas anak di belakang).
+- Meja makan di dapur muncul sebagai hotspot mulai Bab 3.
+
+Garis yang sengaja tidak dilewati di Bab 3:
+- Tidak ada nama pelaku dan tidak ada motif. Pak Hadi mengira sosok di ambang pintu adalah Raka.
+- Tidak ada bukti bahwa Raka terlibat, dan tidak ada bukti bahwa ia tidak terlibat. Kaset sisi B
+  memuat "Siapa yang membukakan pintu untukmu?" dan "Tidak mungkin. Dia tidak akan..." tanpa
+  jawaban (keputusan 25).
+- "Kamu sudah dengar?" tetap tidak utuh ("Kamu su..."). Dijaga tes.
+
+Timeline (jam game): Bab 3 menambah sekitar 55 menit, dari 04.03 sampai sekitar 05.00 (fajar).
+
 ## 7. Ending
 
 Penilai ada di `src/core/ending.ts` dengan angka di `src/core/balance.ts`. Urutan: Rahasia,
@@ -331,9 +398,31 @@ menyimpan surat B dan menemukan angka. Bima baru samar muncul lewat surat B. Sal
 masuk akal sampai Bab 4. Skor ending ada di Bagian 7: 60 untuk Kebenaran Terbuka, 85 untuk Ending
 Rahasia, jadi setelah Bab 2 (51) masih ada 4 bab untuk mengejar.
 
+Sudah ada (Bab 3), tujuh bukti dengan total kebenaran 19:
+
+| Id | Jenis | Kebenaran | Menunjuk | Di mana |
+|---|---|---|---|---|
+| `ingatan_makan_malam` | ingatan | 2 | - | Meja makan, dapur |
+| `ingatan_janji_nadia` | ingatan | 3 | - | Papan fase 1 benar (kamar Raka) |
+| `catatan_ronda_hadi` | catatan | 2 | Raka 2, Pak Hadi 1 | Pintu belakang, dapur (setelah fase 1) |
+| `rekaman_sisi_b` | rekaman | 4 | - | Meja kerja, ruang kerja (setelah fase 1), harus diputar |
+| `ingatan_nadia_berani` | ingatan | 3 | - | Papan fase 2 benar (lorong atas) |
+| `noda_karpet_atas` | bekas darah | 2 | - | Karpet, lorong atas (setelah fase 2) |
+| `ingatan_telepon_atas` | ingatan | 3 | - | Papan fase 3 benar (lorong atas) |
+
+Total setelah Bab 3: 23 bukti, kebenaran 70 (51 + 19), kecurigaan Raka 11 (9 + 2), Bima 4, Pak Hadi 2
+(1 + 1). Keseimbangannya disengaja: kebenaran naik tajam karena Bab 3 adalah bab yang paling banyak
+menyusun kejadian, sedangkan kecurigaan nyaris tidak bergerak. Raka tetap yang paling tinggi di
+permukaan (11 melawan 4), dan satu-satunya bukti Bab 3 yang menunjuk seseorang adalah buku jaga Pak
+Hadi, yang justru menunjuk Raka karena Pak Hadi mengira sosok itu Raka. Bima tidak naik: ia belum
+disebut. Salah tuduh Raka masih masuk akal sampai Bab 4. Skor kebenaran 70 sudah melewati ambang 60
+Kebenaran Terbuka, tetapi ending itu juga butuh keputusan, tuduhan, dan bukti Bima yang baru ada di
+Bab 4 sampai Bab 6, jadi 60 bukan satu-satunya gerbang. Ambang tidak diubah di 0.4.0 (usulan setel
+ulang ada di `docs/roadmap.md`, Tahap 4).
+
 Direncanakan (judul kerja): buku besar yayasan versi asli (catatan), surat Bima yang lain (surat),
-foto adopsi dua anak (foto), rekaman malam pembunuhan (beberapa), bekas darah di kamar Raka versi
-sebenarnya, ingatan malam pembunuhan (beberapa), rekaman terakhir Raka (rekaman).
+foto adopsi dua anak (foto), bekas darah di kamar Raka versi sebenarnya, rekaman terakhir Raka
+(rekaman), dan ingatan Bab 5.
 
 Setiap bukti punya "truth" (menambah skor kebenaran) dan "leads" (menunjuk kecurigaan ke
 tersangka di permukaan). Bukti yang tampak menunjuk Raka tetap harus ada, supaya salah tuduh adalah
@@ -433,3 +522,45 @@ diubah**, dan jangan dianggap pasti sebelum Fikar membacanya:
     sebagai hasil keberanian Nadia, bukan kebetulan.
 19. Bisikan di akhir Bab 2 adalah angka "satu", seperti anak yang mulai menghitung dari awal.
     Kemungkinan dipakai lagi di Bab 5 (hitungan naik) dan berhenti pada angka tertentu di akhir game.
+
+Usulan baru dari Bab 3 (0.4.0). Semuanya **Diambil tanpa konfirmasi Fikar (4 Des 2026), bisa
+diubah**, dan jangan dianggap pasti sebelum Fikar membacanya:
+
+20. Papan kronologi tanpa hukuman. Susunan salah tidak mengurangi kebenaran, tidak menambah
+    kecurigaan, dan tidak mengunci apa pun. Rumah hanya bereaksi (suara dan satu kalimat), dengan
+    umpan balik bertingkat: reaksi, lalu jumlah kepingan yang kokoh, lalu petunjuk Arka. Alasan: Bab 3
+    adalah menyusun ulang, bukan ujian, dan horornya waspada, bukan frustrasi. Alternatif: penalti
+    kecil pada skor atau batas percobaan. Terpengaruh: `story/board.json` (teks reaksi) dan
+    `src/core/board.ts` (aturan umpan balik).
+21. Susunan benar membuka "ingatan malam itu": tanpa sadar Arka berdiri di tempat kejadian dan
+    rumah memutar suara keluarga (ayah, ibu, Nadia, Raka kecil). Tidak ada sosok yang terlihat,
+    sesuai aturan "rumah mengingat". Dialog `papan_fase1_benar`, `papan_fase2_benar`,
+    `papan_fase3_benar`.
+22. Dua kepingan umpan "versi berkas 2014" ("Raka menyerang ayahnya", "tersangka melarikan diri").
+    Keduanya terdengar masuk akal karena berasal dari berkas yang Arka tandatangani, dan
+    menaruhnya hanya membuat kertas basah dan sebuah pintu menutup di belakang Arka. Mendukung
+    "salah tuduh Raka adalah pilihan yang masuk akal" dan tidak menghukum pemain.
+23. Pelaku di Bab 3 hanya "seseorang": bukan keluarga, masuk lewat pintu belakang pukul 01.30
+    (Pak Hadi melihat sosok berjaket gelap, tinggi seperti anak muda), berbicara tenang pukul 02.50,
+    memanggil "Raka" dengan lembut pukul 03.13, dan menaruh pisau di kamar kosong dengan langkah
+    yang sama panjang. Tanpa nama dan tanpa motif. Bima baru terhubung lewat kalimat surat B yang
+    Arka ingat di akhir bab. Motif (keputusan 3) tetap menunggu Bab 4.
+24. Nadia berani pada kali kedua. Pukul 22.45 ia berjanji dan tidak berani, tetapi sekitar 02.50
+    ia menggeser selot dari luar, menyuruh Raka bersembunyi sambil menghitung ("Kali ini aku yang
+    menyuruhmu menghitung"), lalu turun menyongsong orang itu. Menjelaskan mengapa Raka selamat dan
+    mengapa tangan Nadia terulur ke dinding bawah tangga (keputusan 9). Bukti `ingatan_nadia_berani`.
+25. Ambiguitas "dibukakan": kaset sisi B (Pak Santosa, 02.50) memuat "Siapa yang membukakan pintu
+    untukmu?" dan "Tidak mungkin. Dia tidak akan..." tanpa jawaban terdengar, dan Arka di pintu
+    belakang berkata "atau Raka punya jalan keluar yang belum kutemukan". Menjaga jalur Keadilan
+    Pahit (keputusan 6 dan 7) tetap terbuka tanpa mengungkap apa pun. Bila Fikar ingin Raka jelas
+    tidak terlibat, ubah dua baris itu di `story/dialog/bab3.json`.
+26. Pak Hadi menyimpan buku jaga malam itu selama dua belas tahun, mengira sosok di pintu adalah
+    Raka, dan menulis keesokan harinya "Seharusnya saya bertanya." Kecurigaan Pak Hadi naik 1 (total
+    2) dan Raka naik 2. Menjadikan Pak Hadi lebih dari tetangga yang melapor. Disarankan untuk
+    Bab 4: Arka bertanya kepadanya mengapa tidak pernah menyebut buku ini.
+27. Suara ketukan memakai sound baru `ketuk` (satu dentuman). Suara lama `ketukan` adalah tiga
+    dentuman berurutan, jadi event Bab 2 "satu ketukan" dan "dua ketukan" yang memakainya kurang
+    akurat. Tidak diubah karena tes Bab 2 bergantung padanya. Rujuk di `docs/audio-design.md`.
+28. Skor setelah Bab 3: kebenaran 70 (dari 51, tambah 19), kecurigaan Raka 11, Bima 4, Pak Hadi 2.
+    Ambang ending (60 dan 85) tidak diubah. Alasan dan usulan setel ulang ada di `docs/roadmap.md`
+    (Tahap 4).

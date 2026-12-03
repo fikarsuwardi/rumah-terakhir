@@ -3,14 +3,16 @@ import { AUDIO_MAP } from '../src/audio/data';
 import { AudioDirector } from '../src/audio/director';
 import type { AudioSink, ResolvedPlay } from '../src/audio/types';
 import { audioProfileFor } from '../src/core/audioProfile';
+import { solutionOf } from '../src/core/board';
 import { CONTENT } from '../src/core/content';
 import { seededRng } from '../src/core/rng';
 import { GameSession } from '../src/core/session';
+import type { GameState } from '../src/core/types';
 import { finishDialogues } from './helpers';
 
-/** Permainan lengkap dengan perekam peristiwa dan audio, dipakai tes alur Bab 1 dan Bab 2. */
-export function newGame() {
-  const session = new GameSession(CONTENT);
+/** Permainan lengkap dengan perekam peristiwa dan audio, dipakai tes alur Bab 1, 2, dan 3. `state` bila melanjutkan simpanan. */
+export function newGame(state?: GameState) {
+  const session = new GameSession(CONTENT, state);
   const events: string[] = [];
   const plays: ResolvedPlay[] = [];
   const silences: number[] = [];
@@ -161,4 +163,97 @@ export function doBab2Step(game: Game, step: Bab2Step): void {
   travel(game, step.room);
   press(game, step.hotspot);
   if (step.evidence) expect(game.session.state.evidence).toContain(step.evidence);
+}
+
+/**
+ * Simpanan asli dari game 0.3.0 yang berhenti di kartu Bab 3 (Bab 2 selesai, Bab 3 saat itu belum
+ * bisa dimainkan), skema versi 2. Dibekukan di sini supaya 0.4.0 dan seterusnya tetap bisa
+ * melanjutkannya langsung ke isi Bab 3. Ditangkap dari 0.3.0 yang berjalan di browser.
+ */
+export const SAVE_V2_BAB3_CARD =
+  '{"version":2,"savedAt":1796327563300,"state":{"chapter":3,"roomId":"ruang_rahasia","minute":243,"visited":["teras","ruang_tamu","tangga","lorong","dapur","lantai_atas","kamar_raka","ruang_kerja","kamar_nadia","ruang_rahasia"],"flags":{"bab1_tiba_selesai":true,"hotspot:kotak_surat":true,"hotspot:pintu_depan":true,"pintu_depan_dibuka":true,"hotspot:foto_keluarga":true,"hotspot:jam_besar":true,"hotspot:ke_tangga":true,"tangga_dikunjungi":true,"hotspot:noda_tangga":true,"hotspot:jejak_lembap":true,"hotspot:tangga_ke_lorong":true,"lorong_dikunjungi":true,"hotspot:telepon_lorong":true,"hotspot:ke_dapur":true,"dapur_dikunjungi":true,"hotspot:kursi_makan":true,"hotspot:rak_pisau":true,"trigger:bab1_0313":true,"lampu_mati":true,"bab1_selesai":true,"hotspot:pintu_kamar_nadia":true,"hotspot:lorong_ke_tangga":true,"hotspot:tangga_naik":true,"atas_dikunjungi":true,"hotspot:telepon_atas":true,"telepon_atas_dilihat":true,"hotspot:pintu_kamar_raka":true,"kamar_raka_dikunjungi":true,"hotspot:pintu_dalam_raka":true,"hotspot:laci_raka":true,"hotspot:meja_belajar":true,"buku_hitung_raka":true,"hotspot:kamar_raka_ke_lorong":true,"hotspot:pintu_ruang_kerja":true,"kerja_dikunjungi":true,"hotspot:piagam_dinding":true,"hotspot:lemari_arsip":true,"hotspot:meja_kerja":true,"pemutar_kaset":true,"rekaman_ayah_didengar":true,"hotspot:ruang_kerja_ke_lorong":true,"hotspot:atas_ke_tangga":true,"hotspot:tangga_ke_ruang_tamu":true,"kunci_nadia_ditemukan":true,"kamar_nadia_dibuka":true,"hotspot:meja_rias_nadia":true,"hotspot:kotak_kaset_nadia":true,"hotspot:rak_buku_nadia":true,"pintu_atas_terbuka":true,"kaset_keluarga_didengar":true,"hotspot:kamar_nadia_ke_lorong":true,"hotspot:panel_bawah_tangga":true,"ruang_rahasia_dibuka":true,"hotspot:coretan_dinding":true,"hotspot:kotak_dokumen":true,"hotspot:selimut_lantai":true,"trigger:bab2_akhir":true,"bab2_selesai":true},"evidence":["catatan_laporan","surat_untuk_raka","foto_keluarga","ingatan_jam","noda_kaki_tangga","ingatan_telepon","foto_goresan_kursi","catatan_rak_pisau","ingatan_selot_kamar","laci_kamar_raka","rekaman_ayah","foto_asli_keluarga","kaset_keluarga","buku_harian_nadia","salinan_dokumen_yayasan","ingatan_ruang_rahasia"],"truth":51,"suspicion":{"raka":9,"bima":4,"pak_hadi":1},"accusation":null,"accusations":[],"decision":null}}';
+
+/** Memasang susunan yang benar di satu bagian papan dengan menaruh kepingan satu per satu. */
+export function placeSolution(game: Game, phaseId: string): void {
+  const phase = CONTENT.board.phases.find((p) => p.id === phaseId);
+  if (!phase) throw new Error(`Bagian papan tidak ada: ${phaseId}`);
+  solutionOf(phase).forEach((cardId, slot) => {
+    expect(cardId, `${phaseId} slot ${slot}`).not.toBeNull();
+    expect(game.session.placeCard(phaseId, cardId as string, slot), `${cardId} harus bisa ditaruh`).toBe(true);
+  });
+}
+
+/** Menyusun satu bagian papan dengan benar, memeriksanya, dan menyelesaikan ingatan yang diputar rumah. */
+export function solvePhase(game: Game, phaseId: string): void {
+  placeSolution(game, phaseId);
+  const outcome = game.session.checkBoard(phaseId);
+  expect(outcome.kind, `${phaseId} harus benar`).toBe('benar');
+  finishDialogues(game.session);
+}
+
+/** Satu langkah penyelidikan Bab 3. */
+export interface Bab3Step {
+  name: string;
+  /** Nama langkah yang harus sudah dikerjakan lebih dulu. */
+  needs?: string[];
+  run: (game: Game) => void;
+}
+
+export const BAB3_STEPS: Bab3Step[] = [
+  {
+    name: 'makan',
+    run: (g) => {
+      travel(g, 'dapur');
+      press(g, 'meja_makan');
+      expect(g.session.state.evidence).toContain('ingatan_makan_malam');
+    },
+  },
+  { name: 'fase1', needs: ['makan'], run: (g) => solvePhase(g, 'fase1') },
+  {
+    name: 'ronda',
+    needs: ['fase1'],
+    run: (g) => {
+      travel(g, 'dapur');
+      press(g, 'pintu_belakang');
+      expect(g.session.state.evidence).toContain('catatan_ronda_hadi');
+    },
+  },
+  {
+    name: 'sisi_b',
+    needs: ['fase1'],
+    run: (g) => {
+      travel(g, 'ruang_kerja');
+      press(g, 'meja_kerja');
+      expect(g.session.state.evidence).toContain('rekaman_sisi_b');
+    },
+  },
+  {
+    name: 'putar_sisi_b',
+    needs: ['sisi_b'],
+    run: (g) => {
+      expect(g.session.playRecording('rekaman_sisi_b'), 'sisi B harus bisa diputar').toBe(true);
+      finishDialogues(g.session);
+    },
+  },
+  { name: 'fase2', needs: ['ronda', 'putar_sisi_b'], run: (g) => solvePhase(g, 'fase2') },
+  {
+    name: 'karpet',
+    needs: ['fase2'],
+    run: (g) => {
+      travel(g, 'lantai_atas');
+      press(g, 'karpet_atas');
+      expect(g.session.state.evidence).toContain('noda_karpet_atas');
+    },
+  },
+  { name: 'fase3', needs: ['karpet'], run: (g) => solvePhase(g, 'fase3') },
+];
+
+/** Memainkan Bab 1 dan Bab 2 sampai kartu Bab 3, menutup kartu itu, dan menyelesaikan dialog pembuka Bab 3. */
+export function startBab3(game: Game = start()): Game {
+  playBab1(game);
+  for (const step of BAB2_STEPS) doBab2Step(game, step);
+  expect(game.session.state.chapter).toBe(3);
+  game.session.dismissChapterCard(3);
+  finishDialogues(game.session);
+  return game;
 }

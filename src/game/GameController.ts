@@ -87,6 +87,7 @@ export class GameController {
         onClose: () => this.syncLocks(),
       },
       hud: {
+        onBoard: () => this.openBoard(),
         onEvidence: () => this.openEvidence(),
         onMenu: () => this.openMenu(),
         onPan: (direction) => this.bridge.panBy(direction),
@@ -97,8 +98,19 @@ export class GameController {
         onPlay: (id) => this.playRecording(id),
         status: (id) => this.session?.recordingStatus(id) ?? null,
       },
+      board: {
+        view: () => this.session?.boardView() ?? { phases: [], attention: false },
+        onPlace: (phaseId, cardId, slotIndex) => this.session?.placeCard(phaseId, cardId, slotIndex) ?? false,
+        onLift: (phaseId, slotIndex) => this.session?.liftCard(phaseId, slotIndex) ?? false,
+        onClear: (phaseId) => this.session?.clearBoardPhase(phaseId) ?? false,
+        onCheck: (phaseId) => this.session?.checkBoard(phaseId) ?? { kind: 'tidak_bisa', messages: [], tries: 0 },
+        onClose: () => this.syncLocks(),
+      },
       chapterCard: {
-        onExplore: () => this.syncLocks(),
+        onExplore: (chapter) => {
+          this.session?.dismissChapterCard(chapter);
+          this.syncLocks();
+        },
         onTitle: () => this.returnToTitle(),
       },
     });
@@ -158,6 +170,8 @@ export class GameController {
       session.onChange(() => this.afterChange()),
     ];
     this.app.showGame();
+    // Bukti dari simpanan bukan bukti baru di panel Bukti.
+    this.app.evidence.markSeen(session.state.evidence);
     const game = await this.loadGame();
     game.loop.wake();
     if (this.session !== session) return;
@@ -243,6 +257,7 @@ export class GameController {
   private refreshHud(s: GameSession): void {
     this.app.hud.setRoom(s.room.name, formatClock(s.state.minute));
     this.app.hud.setEvidenceCount(s.state.evidence.length);
+    this.app.hud.setBoard(s.boardAvailable, s.boardAvailable && s.boardView().attention);
     this.app.evidence.update(listEvidence(s.state, CONTENT.evidence), s.state.truth);
   }
 
@@ -280,7 +295,8 @@ export class GameController {
 
   /** Dialog dan panel yang terbuka mengunci hotspot dan papan ketik adegan. */
   private syncLocks(): void {
-    const panelOpen = this.app.evidence.visible || this.app.menu.visible || this.app.chapterCard.visible;
+    const panelOpen =
+      this.app.evidence.visible || this.app.board.visible || this.app.menu.visible || this.app.chapterCard.visible;
     this.app.dialog.setEnabled(!panelOpen);
     this.bridge.setLocked(panelOpen || Boolean(this.session?.locked));
   }
@@ -291,6 +307,14 @@ export class GameController {
     const s = this.session;
     if (!s) return;
     this.app.evidence.open(listEvidence(s.state, CONTENT.evidence), s.state.truth, this.app.hud.evidenceBtn);
+    this.syncLocks();
+  }
+
+  private openBoard(): void {
+    const s = this.session;
+    if (!s || !s.boardAvailable || s.locked) return;
+    s.openBoard();
+    this.app.board.open(this.app.hud.boardBtn);
     this.syncLocks();
   }
 

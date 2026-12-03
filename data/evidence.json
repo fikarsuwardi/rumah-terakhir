@@ -177,6 +177,83 @@
       "text": "Ingatan yang bukan milik Arka, diperlihatkan rumah ketika ia menyentuh selimut yang terlipat di ruang tersembunyi di bawah tangga.\n\nGelap yang rapat dan berbau kayu basah. Satu napas ditahan sampai dada sakit, lalu dilepas pelan lewat mulut supaya tidak berbunyi. Seseorang menghitung dengan berbisik. Setiap kali sampai enam puluh, ia mulai dari satu lagi.\n\nDi atas kepalanya, di lantai kayu, langkah-langkah. Tidak berlari. Tidak ragu. Pintu-pintu dibuka dan ditutup satu per satu. Sebuah laci ditarik, sesuatu yang panjang dan dingin diletakkan ke dalamnya, lalu laci itu didorong tertutup dengan sabar. Langkah-langkah itu turun ke arah tangga, berhenti tepat di atas papan, dan tidak bergerak untuk waktu yang sangat lama.\n\nAnak itu menahan napas sampai fajar.\n\nCatatan Arka: bukan Raka yang berjalan di atas. Raka ada di bawah. Dan lantai di sekitar selimut itu bebas debu: seseorang masih menyapu tempat ini.",
       "chapter": 2,
       "truth": 4
+    },
+    {
+      "id": "ingatan_makan_malam",
+      "kind": "ingatan",
+      "title": "Ingatan: makan malam yang terlalu rapi",
+      "summary": "Satu keluarga makan di meja yang sama. Hanya seorang anak yang menghitung, di bawah meja, dengan jarinya.",
+      "text": "Ingatan yang bukan milik Arka, diperlihatkan rumah ketika ia menaruh tangan di tepi meja makan.\n\nLampu gantung menyala. Taplak putih, empat piring, satu teko air, semangkuk sup yang masih mengepul. Sendok menyentuh porselen dengan bunyi yang dijaga agar tidak keras. Pak Santosa memotong ayam dengan gerakan yang bagus, lalu berkata ramah bahwa laporan yayasan bulan ini ada selisihnya, angkanya aneh. Bu Santosa membalas bahwa supnya hampir dingin, dan menyuruh Nadia menambah nasi untuk Raka.\n\nDi bawah meja, jari-jari kecil menekuk satu per satu. Anak itu makan tanpa mengangkat wajah. Ia menghitung.\n\nCatatan Arka: pukul setengah delapan, ketika semua orang masih pura-pura tidak ada apa-apa. Pak Santosa membuka pembicaraan itu sendiri, di depan semua orang, untuk melihat siapa yang berhenti mengunyah.",
+      "chapter": 3,
+      "truth": 2
+    },
+    {
+      "id": "ingatan_janji_nadia",
+      "kind": "ingatan",
+      "title": "Ingatan: janji di depan pintu",
+      "summary": "Seorang kakak berbisik di luar pintu dan berjanji akan kembali membukakan. Langkahnya tidak kembali.",
+      "text": "Ingatan yang bukan milik Arka, diperlihatkan rumah setelah Arka menaruh awal malam itu pada jamnya.\n\nPunggung kecil bersandar ke pintu dari dalam. Dari luar, satu ketukan, tidak keras, hanya cukup untuk dikenali. Anak itu mengetuk dua kali dari dalam: aku baik-baik saja. Dari luar terdengar napas yang ditahan terlalu lama.\n\n\"Nanti kubukakan,\" bisik suara perempuan muda itu. \"Tunggu sampai Ayah tidur.\"\n\nLangkah berhenti di depan pintu. Lama. Lalu menjauh pelan ke arah tangga. Pintu itu tidak dibuka.\n\nCatatan Arka: Nadia berjanji dan tidak berani. Dua belas tahun kemudian, rumah ini masih memutar satu-satunya jawaban yang bohong: dua ketukan, aku baik-baik saja.",
+      "chapter": 3,
+      "truth": 3
+    },
+    {
+      "id": "catatan_ronda_hadi",
+      "kind": "catatan",
+      "title": "Buku jaga Pak Hadi: keliling pukul 01.30",
+      "summary": "Seseorang berdiri di ambang pintu belakang dalam gelap. Pak Hadi mengira itu Raka, dan memilih diam.",
+      "text": "Buku saku bersampul plastik, tergantung pada paku di samping pintu belakang bersama sebuah kunci cadangan. Tulisan tangan Pak Hadi, tegak dan rapat. Halaman terakhir ditulis pada malam hujan yang sama:\n\n\"Hujan. Keliling pukul 01.30. Dari pagar belakang, pintu dapur terbuka. Lampunya tidak dinyalakan. Ada orang berdiri di ambang, tinggi seperti anak muda, jaket gelap. Saya kira Raka kabur lagi. Anak itu sudah dua kali dimarahi karena kabur, jadi saya diam. Pintu ditutup pelan dari dalam. Saya pulang.\"\n\nDi bawahnya, tulisan yang sama, lebih goyah, ditambahkan keesokan harinya: \"Seharusnya saya bertanya.\"\n\nCatatan Arka: berkas 2014 tidak memuat buku ini, dan Pak Hadi tidak pernah menyebutnya. Pukul 01.30 Raka sudah hampir tiga jam dikunci dari luar. Kalau Pak Hadi benar tentang jamnya, orang di ambang itu bukan Raka yang kukenal. Atau Raka punya jalan keluar yang belum kutemukan.",
+      "chapter": 3,
+      "truth": 2,
+      "leads": {
+        "raka": 2,
+        "pak_hadi": 1
+      }
+    },
+    {
+      "id": "rekaman_sisi_b",
+      "kind": "rekaman",
+      "title": "Kaset 21.10, sisi B: jam tiga kurang sepuluh",
+      "summary": "Sisi lain kaset di ruang kerja. Pemutarnya masih merekam setelah Raka pergi, sampai sebuah jari menghentikannya.",
+      "text": "Kaset berlabel 21.10 dibalik ke sisi B. Pemutar kecil di meja kerja punya balik otomatis dan hanya merekam bila ada suara. Pitanya sudah maju jauh dari awal sisi B, seperti menunggu sampai ada yang berbicara di ruangan itu.\n\nTekan Putar untuk mendengarkan sampai habis.",
+      "chapter": 3,
+      "truth": 4,
+      "recording": {
+        "dialogue": "rekaman_sisi_b_putar",
+        "heardFlag": "rekaman_sisi_b_didengar",
+        "requires": {
+          "flags": [
+            "pemutar_kaset"
+          ]
+        },
+        "lockedHint": "Butuh pemutar kaset. Ada di ruang kerja Pak Santosa."
+      }
+    },
+    {
+      "id": "ingatan_nadia_berani",
+      "kind": "ingatan",
+      "title": "Ingatan: selot yang digeser dari luar, sekali ini untuk membebaskan",
+      "summary": "Nadia membuka pintu yang selama ini ia tutup, menyuruh Raka bersembunyi, lalu turun ke arah suara di bawah.",
+      "text": "Ingatan yang bukan milik Arka, diperlihatkan rumah setelah Arka menaruh dini hari itu pada jamnya.\n\nDari ruang kerja, suara Pak Santosa naik, lalu terputus di tengah kalimat. Setelah itu hening, jenis hening yang lain daripada hening biasa. Langkah ringan berlari di lorong dan berhenti di depan sebuah pintu. Selot besi digeser, kali ini oleh tangan yang tidak gemetar.\n\n\"Raka. Dengar aku. Hitung sampai enam puluh, lalu ulangi. Jangan keluar sebelum aku yang memanggil.\" Jeda. \"Kali ini aku yang menyuruhmu menghitung.\"\n\nDari dalam, dua ketukan. Lalu langkah Nadia menuruni tangga, tidak berlari, seperti orang yang sudah memutuskan.\n\nCatatan Arka: Raka tidak melarikan diri. Ia dilepaskan, lalu disuruh bersembunyi. Nadia yang membuka pintu itu, dan Nadia yang turun menghadapi orang itu. Orang itu. Aku masih belum punya nama.",
+      "chapter": 3,
+      "truth": 3
+    },
+    {
+      "id": "noda_karpet_atas",
+      "kind": "bekas_darah",
+      "title": "Tetes di karpet lorong atas",
+      "summary": "Noda gelap berjarak sama dari ujung tangga sampai pintu kamar Raka. Langkah yang membawanya tidak terburu-buru.",
+      "text": "Karpet panjang di lorong lantai atas, di bawah cahaya jendela. Noda-noda gelap sebesar kuku, berjarak hampir sama, dari ujung tangga sampai tepat di depan pintu kamar Raka. Tepinya bulat. Tidak ada yang terseret, tidak ada yang tergelincir.\n\nBerkas 2014 menyebutnya \"jejak pelarian tersangka menuju kamarnya\".\n\nCatatan Arka: orang yang berlari meninggalkan noda yang memanjang dan miring ke depan. Ini jatuh lurus, dari benda yang dibawa tegak oleh seseorang yang melangkah dengan panjang langkah yang sama dari awal sampai akhir. Dan kamar yang dituju itu sudah kosong. Anak itu ada di bawah tangga, menahan napas.",
+      "chapter": 3,
+      "truth": 2
+    },
+    {
+      "id": "ingatan_telepon_atas",
+      "kind": "ingatan",
+      "title": "Ingatan: panggilan yang dilaporkan sampai habis",
+      "summary": "Seorang anak melapor di telepon lantai atas sampai langkah di tangga datang. Seseorang memanggil namanya.",
+      "text": "Ingatan yang bukan milik Arka, diperlihatkan rumah ketika waktu di lorong atas kembali ke pukul 03.13.\n\nGagang naik sendiri dari ujung kabelnya. Seorang anak laki-laki bicara cepat dan pelan, napasnya patah-patah: \"Halo? Halo, tolong. Saya mau lapor. Di rumah saya sekarang ada orang. Kakak saya tidak bangun.\" Di bawah, langkah menaiki tangga, satu anak tangga, jeda, satu lagi. Tidak tergesa. Tidak ada yang menjawab di seberang saluran.\n\n\"Kamu su...\"\n\nGagang jatuh. Di ruang tamu, jam besar berhenti. Lalu dari lorong, satu suara yang lembut, hampir ramah, menyebut satu nama: \"Raka.\"\n\nCatatan Arka: ia mengenal Raka. Ia tidak mengejar, tidak berteriak. Ia memanggil, seperti orang yang yakin akan dijawab. Dan di seberang saluran itu, di ruang piket yang berbau kopi dingin, ada aku.",
+      "chapter": 3,
+      "truth": 3
     }
   ]
 }

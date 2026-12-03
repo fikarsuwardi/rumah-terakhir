@@ -811,6 +811,25 @@
             {
               "when": {
                 "flags": [
+                  "papan_fase1_selesai"
+                ],
+                "notEvidence": [
+                  "catatan_ronda_hadi"
+                ]
+              },
+              "dialogue": "pintu_belakang_ronda"
+            },
+            {
+              "when": {
+                "evidence": [
+                  "catatan_ronda_hadi"
+                ]
+              },
+              "dialogue": "pintu_belakang_3"
+            },
+            {
+              "when": {
+                "flags": [
                   "hotspot:pintu_belakang"
                 ]
               },
@@ -818,6 +837,31 @@
             },
             {
               "dialogue": "pintu_belakang_1"
+            }
+          ]
+        },
+        {
+          "id": "meja_makan",
+          "label": "Meja makan",
+          "kind": "periksa",
+          "x": 500,
+          "y": 690,
+          "w": 640,
+          "h": 120,
+          "when": {
+            "chapterMin": 3
+          },
+          "interactions": [
+            {
+              "when": {
+                "evidence": [
+                  "ingatan_makan_malam"
+                ]
+              },
+              "dialogue": "meja_makan_2"
+            },
+            {
+              "dialogue": "meja_makan_1"
             }
           ]
         }
@@ -958,6 +1002,14 @@
             {
               "when": {
                 "flags": [
+                  "papan_fase3_selesai"
+                ]
+              },
+              "dialogue": "telepon_atas_3"
+            },
+            {
+              "when": {
+                "flags": [
                   "hotspot:telepon_atas"
                 ]
               },
@@ -967,6 +1019,43 @@
               "dialogue": "telepon_atas_1"
             }
           ]
+        },
+        {
+          "id": "karpet_atas",
+          "label": "Karpet lorong",
+          "kind": "periksa",
+          "x": 420,
+          "y": 790,
+          "w": 700,
+          "h": 100,
+          "when": {
+            "flags": [
+              "papan_fase2_selesai"
+            ]
+          },
+          "interactions": [
+            {
+              "when": {
+                "evidence": [
+                  "noda_karpet_atas"
+                ]
+              },
+              "dialogue": "karpet_atas_2"
+            },
+            {
+              "dialogue": "karpet_atas_1"
+            }
+          ]
+        }
+      ],
+      "audioVariants": [
+        {
+          "when": {
+            "flags": [
+              "papan_fase2_selesai"
+            ]
+          },
+          "profile": "ingatan"
         }
       ]
     },
@@ -1080,6 +1169,16 @@
             }
           ]
         }
+      ],
+      "audioVariants": [
+        {
+          "when": {
+            "flags": [
+              "papan_fase2_selesai"
+            ]
+          },
+          "profile": "ingatan"
+        }
       ]
     },
     {
@@ -1106,6 +1205,19 @@
             "color": "#556b80",
             "intensity": 0.1,
             "flicker": 0.1
+          },
+          {
+            "x": 640,
+            "y": 520,
+            "radius": 420,
+            "color": "#ffc27a",
+            "intensity": 0.42,
+            "flicker": 0.3,
+            "when": {
+              "flags": [
+                "papan_fase1_selesai"
+              ]
+            }
           }
         ]
       },
@@ -1181,6 +1293,20 @@
           "interactions": [
             {
               "when": {
+                "flags": [
+                  "papan_fase1_selesai"
+                ],
+                "evidence": [
+                  "rekaman_ayah"
+                ],
+                "notEvidence": [
+                  "rekaman_sisi_b"
+                ]
+              },
+              "dialogue": "meja_kerja_sisi_b"
+            },
+            {
+              "when": {
                 "evidence": [
                   "rekaman_ayah"
                 ]
@@ -1191,6 +1317,26 @@
               "dialogue": "meja_kerja_1"
             }
           ]
+        }
+      ],
+      "artVariants": [
+        {
+          "when": {
+            "flags": [
+              "papan_fase1_selesai"
+            ]
+          },
+          "art": "ruang_kerja_malam"
+        }
+      ],
+      "audioVariants": [
+        {
+          "when": {
+            "flags": [
+              "papan_fase2_selesai"
+            ]
+          },
+          "profile": "ingatan"
         }
       ]
     },

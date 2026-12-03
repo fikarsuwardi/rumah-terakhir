@@ -44,6 +44,7 @@ Pindah ruangan memanggil `setProfile`, dan lapisan beralih dengan pemudaran halu
 | `padam` | Semua ruangan dalam setelah lampu padam (03.13) | Hanya hujan dan angin tipis. Tanpa dengung dan tanpa jam: kesunyian listrik |
 | `atas` | Lorong lantai atas, kamar Raka, ruang kerja, kamar Nadia (Bab 2) | Hujan teredam, angin lebih kuat, dengung tipis. Derit, langkah dari bawah, ketukan, napas dan tangis anak yang jauh |
 | `rahasia` | Ruang di bawah tangga (Bab 2) | Hampir kedap: hujan dan angin sangat tipis. Napas anak dekat, langkah dari atas, tetes air |
+| `ingatan` | Lorong lantai atas, kamar Raka, ruang kerja setelah papan fase 2 selesai (Bab 3) | Hujan, angin, dan dengung tipis. Suara acak jarang: ketukan di ruang sebelah, langkah di atas, bisikan, suara perempuan terpotong, napas anak di belakang. Seperti rumah yang masih menyimpan malam itu |
 
 #### Suasana yang berubah menurut progres (`audioVariants`)
 
@@ -52,7 +53,9 @@ Sebuah ruangan bisa punya `audioVariants` di `data/rooms.json`: daftar `{ when, 
 yang syaratnya terpenuhi, atau `audioProfile` bawaan ruangan. `GameController` memanggilnya setiap
 state berubah dan hanya memanggil `setProfile` bila nama profil berganti. Dipakai di Bab 1: begitu
 flag `lampu_mati` aktif, semua ruangan dalam beralih ke profil `padam`. Teras (di luar rumah) tidak
-berubah. Ini membuat rumah terasa berubah tanpa menambah tipe langkah audio baru.
+berubah. Ini membuat rumah terasa berubah tanpa menambah tipe langkah audio baru. Bab 3 memakai
+mekanisme yang sama: setelah flag `papan_fase2_selesai`, lantai atas, kamar Raka, dan ruang kerja
+beralih ke profil `ingatan`.
 
 ### Suara acak (kolam)
 
@@ -67,7 +70,9 @@ Tiap profil menunjuk satu kolam di `audio/profiles.json` (`pools`) dan rentang j
 Isi kolam: langkah jauh, gesekan kursi, ketukan, bisikan tidak jelas, tangis anak, napas anak,
 derit kayu. Kolam Bab 2: `atas_malam` (derit acak, langkah dari bawah, ketukan ruang sebelah,
 bisikan dari belakang, napas anak, tangis jauh, kursi geser) dan `rahasia_malam` (napas anak dekat
-sangat pelan, langkah dari atas, tetes air).
+sangat pelan, langkah dari atas, tetes air). Kolam Bab 3: `ingatan_malam` (ketuk di ruang sebelah,
+langkah dari atas, bisikan, suara perempuan terpotong, napas anak dari belakang; volume 0,04 sampai
+0,12).
 
 ### Suara event (cerita)
 
@@ -82,6 +87,17 @@ melalui saluran telepon), `suara_telepon_putus` (kalimat kedua yang pendek dan t
 Bab 2 menambah tujuh: `kaset_pria`, `kaset_wanita`, `kaset_anak` (suara keluarga dari pita),
 `kaset_putar` dan `kaset_berhenti` (klik pemutar kaset dan desis pita), `kunci_putar` (kunci
 kuningan kecil dan engsel panel), `jam_tik` (satu detak jam besar).
+
+Bab 3 menambah lima: `kertas` (gesekan kertas lembut, papan kronologi), `ketuk` (satu dentuman
+saja), `benda_jatuh` (gagang telepon jatuh dan memantul di ujung kabelnya), serta `suara_ingatan_pria`
+dan `suara_ingatan_wanita` (suara keluarga yang diputar rumah, bukan dari pita: `tapeVoice` dengan
+opsi `hp`, `lp`, dan `hiss: false`, sehingga tanpa desis pita dan bernada lebih bersih). Total 28
+suara.
+
+Catatan `ketukan` dan `ketuk`: sound lama `ketukan` adalah tiga dentuman berurutan (cocok untuk
+ketukan di pintu). Event Bab 2 yang menyebut "satu ketukan" atau "dua ketukan" memakai suara itu
+sehingga kurang akurat. Tidak diubah karena tes Bab 2 bergantung padanya. Event Bab 3 memakai `ketuk`
+(satu dentuman) untuk kode ketukan Raka dan Nadia (satu "aku di sini", dua "aku baik-baik saja").
 
 Suara kaset memakai pembantu `tapeVoice` di `synth.ts`, turunan `phoneVoice`: suku kata berforman
 acak (vokal a, i, u, e, o) tanpa kata yang bisa dikutip, penyaring pita 200 sampai 3600 Hz, desis
@@ -102,10 +118,13 @@ tajam), dan menerima `rate` untuk menggeser nada dan kecepatan. Suara anak (tawa
 sengaja dibuat samar dan tidak sepenuhnya manusiawi, karena tujuannya menimbulkan keraguan: itu
 benar-benar suara atau hanya angin.
 
-Pemeriksaan offline (OfflineAudioContext, 23 suara pada nada 0,9; 1,0; 1,12): tidak ada nilai NaN,
+Pemeriksaan offline (OfflineAudioContext, 28 suara pada nada 0,9; 1,0; 1,12): tidak ada nilai NaN,
 tidak ada galat. Suara Bab 2 sebelum diberi volume: suara kaset puncak 0,13 sampai 0,21 (RMS 0,01 sampai
 0,015), `kaset_putar` dan `kaset_berhenti` sekitar 0,38, `kunci_putar` 0,26, `jam_tik` 0,33. Karena
-suara pita sengaja tipis, volume event-nya 0,26 sampai 0,34 (bukan 0,2 seperti suara telepon). Suara paling nyaring sebelum diberi volume: telepon sekali (puncak mendekati 1,0
+suara pita sengaja tipis, volume event-nya 0,26 sampai 0,34 (bukan 0,2 seperti suara telepon). Suara Bab 3 sebelum diberi volume: `kertas` puncak 0,18 sampai 0,19 (RMS 0,004), `ketuk` puncak
+0,70 sampai 0,78, `benda_jatuh` puncak 0,74 sampai 0,86, suara ingatan pria dan wanita puncak 0,16 sampai
+0,21 (RMS 0,010 sampai 0,017). Ketuk dan benda jatuh tajam di tingkat internal, jadi volume event-nya
+dijaga rendah (0,12 sampai 0,22). Suara paling nyaring sebelum diberi volume: telepon sekali (puncak mendekati 1,0
 pada tingkat internal). Suara baru Tahap 1: `tetes_air` puncak sekitar 0,5, `suara_telepon_anak`
 dan `suara_telepon_putus` puncak sekitar 0,3. Level akhir selalu melalui volume langkah (maksimal 0,3 pada telepon),
 pembatas 0,5, master volume, dan pembatas keluaran.
@@ -130,6 +149,8 @@ GameSession memancarkan peristiwa cerita (string id)
 | `hotspot:<id>` | Hotspot diperiksa |
 | `evidence:<id>` | Bukti ditemukan |
 | `recording:start:<id bukti>` | Pemain menekan Putar pada rekaman di panel Bukti (Bab 2) |
+| `board:open`, `board:place` | Papan kronologi dibuka, satu kepingan ditaruh (Bab 3) |
+| `board:wrong:<fase>`, `board:lie:<fase>`, `board:solved:<fase>` | Hasil Periksa susunan: salah, kepingan umpan ikut ditaruh, atau benar (Bab 3) |
 | `dialogue:end:<id>` | Dialog selesai |
 | `accuse:<tersangka>` | Arka menuduh |
 | `decision:<keputusan>` | Keputusan akhir |
@@ -217,6 +238,48 @@ berdering" muncul. Pola ini dipakai untuk adegan bersuara berikutnya.
 | `evidence:salinan_dokumen_yayasan` | Hening 2 detik, lalu bisikan dari belakang, nada rendah |
 | `evidence:ingatan_ruang_rahasia` | Hening 2,5 detik, lalu tangis anak dari bawah, terpotong |
 
+#### Peta event Bab 3
+
+Pola yang dipakai ulang: **keheningan 2 sampai 3 detik sebelum momen penting** (susunan benar,
+selot dari dapur, nama Raka dipanggil, bukti ingatan) dan **suara yang tidak selesai** (`truncate`
+pada langkah, suara perempuan, bisikan). Tidak ada ledakan suara dan tidak ada suara yang diikuti
+sosok.
+
+| Peristiwa | Efek suara |
+|---|---|
+| `board:open` | Gesekan kertas dekat, sangat pelan |
+| `board:place` | Gesekan kertas lebih pelan lagi (jeda minimal 0,2 detik antar ketukan) |
+| `board:wrong:fase1` | Kursi bergeser di ruang sebelah, 1,6 detik kemudian |
+| `board:wrong:fase2` | Langkah jauh dari atas terpotong, 1,8 detik kemudian |
+| `board:wrong:fase3` | Satu detak jam dari jauh, 1,6 detik kemudian |
+| `board:lie:fase2`, `board:lie:fase3` | Kertas basah di belakang pemain, lalu pintu menutup dari belakang (fase 3 sedikit lebih rendah) |
+| `board:solved:fase1` | Hening 2,5 detik, lalu kertas dekat (kemudian dialog ingatan) |
+| `board:solved:fase2` | Hening 3 detik, lalu langkah dari atas terpotong |
+| `board:solved:fase3` | Hening 3 detik, lalu satu detak jam dari jauh |
+| `story:ingatan_ayah`, `story:ingatan_ibu`, `story:nadia_ingatan` | Suara keluarga yang diputar rumah (pria atau wanita), dari depan, tidak terbaca |
+| `story:ketuk_luar` | Satu ketukan dari luar pintu kamar Raka |
+| `story:ketuk_dalam_dua` | Dua ketukan dekat (jawaban dari dalam: aku baik-baik saja) |
+| `story:langkah_ragu`, `story:langkah_turun` | Langkah terpotong: ragu di ruang sebelah, atau turun dari bawah |
+| `story:selot_geser` | Selot besi digeser dengan nada rendah, lalu derit kayu |
+| `story:suara_dari_kerja` | Suara pria terpotong di tengah kalimat, dari ruang sebelah |
+| `story:telepon_ingatan_angkat` | Gagang telepon diangkat dari atas |
+| `story:langkah_naik` | Dua langkah dari bawah, tidak tergesa, jeda panjang di antaranya |
+| `story:gagang_jatuh` | Gagang jatuh dan memantul di atas |
+| `story:panggil_raka` | Hening 2 detik, lalu bisikan dekat terpotong (nama dipanggil lembut) |
+| `story:pintu_jauh` | Satu pintu menutup jauh di bawah (akhir bab) |
+| `recording:start:rekaman_sisi_b` | Klik pemutar dan pita mulai berputar |
+| `story:suara_asing` | Suara kedua di pita sisi B: pria, jauh, nada diturunkan, terpotong 35 persen, sengaja tidak terbaca |
+| `story:selot_dari_dapur` | Hening 3 detik, lalu dua selot besi digeser dari dapur (jawaban dunia nyata, pemutaran pertama saja) |
+| `evidence:ingatan_makan_malam` | Kursi bergeser di ruang sebelah, 3 detik kemudian |
+| `evidence:ingatan_janji_nadia` | Hening 2 detik, lalu langkah ragu terpotong dari ruang sebelah |
+| `evidence:catatan_ronda_hadi` | Pintu menutup jauh, 2,2 detik kemudian |
+| `evidence:ingatan_nadia_berani` | Hening 2,5 detik, lalu tangis anak sangat pelan dari bawah, terpotong |
+| `evidence:noda_karpet_atas` | Napas anak dari belakang, terpotong |
+
+Variasi audio di papan: reaksi susunan salah dibuat berbeda per fase supaya tidak terasa repetitif
+(kursi, langkah, jam), dan bergantung pada arah yang berbeda (ruang sebelah, atas, jauh).
+Pemeriksaan pola id `board:*` ada di `src/audio/validate.ts`: fase harus ada di `story/board.json`.
+
 Rekaman hanya satu pola: **dunia nyata menjawab setelah rekaman, bukan selama.** Selama pita
 berputar, semua bunyi pada baris dialognya adalah suara pita (dari depan, tipis). Setelah baris
 "Pita habis", untuk pertama kali diputar saja, rumah menjawab: kaset ayah dijawab hening lalu
@@ -236,8 +299,9 @@ bisikan sintetis. Rencana: rekam suara anak kecil sendiri (tanpa aset pihak keti
 sintesis agar tetap samar.
 
 Di Bab 1 kalimat itu hanya diisyaratkan: suara di telepon 03.13 berkata "Kamu su..." dan terputus
-(disetujui Fikar, 4 Des 2026). Di Bab 2 tidak ada rekaman yang mengucapkannya utuh. Kalimat utuh tidak
-diucapkan sebelum ending.
+(disetujui Fikar, 4 Des 2026). Di Bab 2 tidak ada rekaman yang mengucapkannya utuh. Di Bab 3 ingatan
+telepon lantai atas memutar bagian sebelumnya (Raka kecil melapor) dan lagi-lagi terputus di
+"Kamu su...". Kalimat utuh tidak diucapkan sebelum ending (dijaga `tests/bab3.test.ts`).
 
 ## 5. Audio spasial
 
@@ -303,6 +367,9 @@ suara pembicara karakter `rek_*` sebuah efek `event` sendiri (mis. `story:kaset_
 suara menyusul teks, bukan jam tetap. `recording:start:<id>` otomatis dipancarkan sesi. Beri event
 `story:kaset_berhenti` pada baris "Pita habis". Jawaban dunia nyata cukup satu baris bersyarat
 `notFlags: [heardFlag]` supaya hanya terjadi pada pemutaran pertama.
+
+**Peristiwa papan:** `board:wrong|lie|solved:<fase>` harus punya satu entri per fase di
+`story/board.json` (validator menolak fase yang tidak ada). `board:open` dan `board:place` global.
 
 **Suara baru:** tambah id ke `SOUND_IDS` di `src/audio/types.ts`, tambah pembangun di
 `src/audio/synth.ts` (kembalikan durasi alami, hindari serangan tajam), lalu pakai di peta atau

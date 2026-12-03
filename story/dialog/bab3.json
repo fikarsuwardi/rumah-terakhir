@@ -1,0 +1,184 @@
+{
+  "dialogues": [
+    {
+      "id": "bab3_mulai",
+      "lines": [
+        { "speaker": "narator", "text": "Bisikan dari balik papan sudah berhenti. Di dinding, dua puluh satu goresan hitungan, empat kelompok lima dan satu garis yang belum rampung." },
+        { "speaker": "arka", "text": "Aku sudah tahu apa yang disembunyikan keluarga ini. Aku belum tahu apa yang terjadi malam itu, jam demi jam." },
+        { "speaker": "arka", "text": "Berkas 2014 menaruh seluruh malam itu dalam satu kalimat. Kalimat yang kutandatangani." },
+        { "speaker": "narator", "text": "Arka mengeluarkan buku catatan dan membukanya di atas lutut. Di halaman kosong ia menarik satu garis lurus: jam di kiri, kejadian di kanan." },
+        { "speaker": "arka", "text": "Satu jam pada satu waktu. Di pojok layar ada tombol Papan. Ketuk satu kepingan, lalu ketuk jam tempatnya." },
+        { "speaker": "arka", "text": "Kalau susunannya salah, tidak apa-apa. Rumah ini akan memberi tahu." },
+        { "speaker": "narator", "text": "Rumah ini mengingat dengan caranya sendiri. Ia tidak menghukum yang keliru. Ia hanya menolak yang bohong." },
+        { "speaker": "arka", "text": "Malam itu dimulai di meja makan. Aku belum memeriksanya." }
+      ],
+      "onEnd": [{"type": "time", "add": 1}]
+    },
+    {
+      "id": "meja_makan_1",
+      "lines": [
+        { "speaker": "narator", "text": "Meja makan yang panjang, beralas taplak yang sudah kelabu oleh debu. Empat lingkaran pucat masih terlihat di kain, bekas empat piring." },
+        { "speaker": "arka", "text": "Empat orang, setiap malam, sampai malam itu." },
+        { "speaker": "narator", "text": "Arka menaruh telapak tangan di tepi meja. Taplaknya hangat, seperti baru ditinggalkan." },
+        { "speaker": "narator", "text": "Sendok menyentuh porselen, dijaga supaya tidak berbunyi keras. Lampu gantung menyala di atas taplak putih. Ada empat piring, satu teko, dan semangkuk sup yang masih mengepul." },
+        { "speaker": "pak_santosa", "text": "Bu, laporan yayasan bulan ini ada selisihnya. Angkanya aneh, ya.", "effects": [{"type": "event", "id": "story:ingatan_ayah"}] },
+        { "speaker": "bu_santosa", "text": "Supnya hampir dingin, Pak. Nadia, tambah nasi untuk Raka.", "effects": [{"type": "event", "id": "story:ingatan_ibu"}] },
+        { "speaker": "narator", "text": "Di bawah meja, jari-jari kecil menekuk satu per satu. Anak itu tidak mengangkat wajah. Ia makan, dan ia menghitung.", "effects": [{"type": "evidence", "id": "ingatan_makan_malam"}] },
+        { "speaker": "narator", "text": "Pak Santosa melirik ke arah anak itu, hanya sebentar, seperti orang yang memeriksa apakah sebuah pintu sudah terkunci." },
+        { "speaker": "arka", "text": "Ia membuka pembicaraan itu sendiri, di depan semua orang, untuk melihat siapa yang berhenti mengunyah." },
+        { "speaker": "arka", "text": "Pukul setengah delapan. Satu kepingan untuk papan." }
+      ],
+      "onEnd": [{"type": "time", "add": 3}]
+    },
+    {
+      "id": "meja_makan_2",
+      "lines": [
+        { "speaker": "arka", "text": "Empat lingkaran pucat di taplak. Meja ini sudah bercerita." }
+      ]
+    },
+    {
+      "id": "papan_fase1_benar",
+      "lines": [
+        { "speaker": "narator", "text": "Susunan itu pas. Di dalam rumah, sesuatu berhenti menarik napas." },
+        { "speaker": "narator", "text": "Arka tidak ingat menaiki tangga. Tetapi ia berdiri di dalam kamar Raka, menghadap pintu dari sisi dalam, di depan goresan-goresan itu.", "effects": [{"type": "room", "id": "kamar_raka"}] },
+        { "speaker": "narator", "text": "Dari luar, satu ketukan. Pelan, hanya cukup untuk dikenali.", "effects": [{"type": "event", "id": "story:ketuk_luar"}] },
+        { "speaker": "narator", "text": "Seseorang di sisi dalam pintu ini membalasnya dengan dua ketukan.", "effects": [{"type": "event", "id": "story:ketuk_dalam_dua"}] },
+        { "speaker": "arka", "text": "Dua ketukan. Aku baik-baik saja. Kata buku harian Nadia, itu bukan jawaban yang jujur." },
+        { "speaker": "nadia", "text": "Nanti kubukakan. Tunggu sampai Ayah tidur.", "effects": [{"type": "event", "id": "story:nadia_ingatan"}] },
+        { "speaker": "narator", "text": "Langkah berhenti di depan pintu. Lama. Lalu menjauh ke arah tangga, pelan, seperti seseorang yang menghitung seberapa jauh ia bisa melangkah sebelum menyesal.", "effects": [{"type": "event", "id": "story:langkah_ragu"}, {"type": "evidence", "id": "ingatan_janji_nadia"}] },
+        { "speaker": "narator", "text": "Pintu itu tidak dibuka." },
+        { "speaker": "arka", "text": "Ia berjanji, dan tidak berani. Dua belas tahun, dan rumah ini masih memutar bagian itu." },
+        { "speaker": "arka", "text": "Pukul 22.45. Raka dikunci. Tapi malam ini baru dimulai." },
+        { "speaker": "arka", "text": "Kaset di ruang kerja punya dua sisi, dan aku hanya pernah memeriksa satu. Dan pintu belakang di dapur: tadi aku menulis tidak ada yang keluar lewat sana. Aku ingin memeriksanya lagi." }
+      ],
+      "onEnd": [{"type": "time", "add": 10}]
+    },
+    {
+      "id": "pintu_belakang_ronda",
+      "lines": [
+        { "speaker": "narator", "text": "Pintu belakang, kayu tebal bercat hijau, dua selot di sisi dalam. Di paku di sampingnya tergantung sebuah buku saku bersampul plastik dan sebuah kunci cadangan." },
+        { "speaker": "arka", "text": "Tadi paku ini kosong. Aku yakin." },
+        { "speaker": "narator", "text": "Buku jaga milik Pak Hadi. Tulisannya tegak dan rapat, halaman terakhirnya ditulis pada malam hujan yang sama.", "effects": [{"type": "evidence", "id": "catatan_ronda_hadi"}] },
+        { "speaker": "pak_hadi", "text": "Hujan. Keliling pukul 01.30. Dari pagar belakang, pintu dapur terbuka. Lampunya tidak dinyalakan. Ada orang berdiri di ambang, tinggi seperti anak muda, jaket gelap." },
+        { "speaker": "pak_hadi", "text": "Saya kira Raka kabur lagi. Anak itu sudah dua kali dimarahi karena kabur, jadi saya diam. Pintu ditutup pelan dari dalam. Saya pulang." },
+        { "speaker": "narator", "text": "Di bawahnya, tulisan yang sama, lebih goyah, ditambahkan keesokan harinya: Seharusnya saya bertanya." },
+        { "speaker": "arka", "text": "Tadi aku bilang tidak ada yang keluar lewat pintu ini. Aku salah, atau seseorang masuk lewat sini, lalu memasang selotnya lagi dari dalam." },
+        { "speaker": "arka", "text": "Pukul 01.30. Raka sudah hampir tiga jam dikunci dari luar. Kalau Pak Hadi benar tentang jamnya, orang di ambang itu bukan Raka yang kukenal. Atau Raka punya jalan keluar yang belum kutemukan." },
+        { "speaker": "arka", "text": "Pak Hadi melapor setelah dua belas tahun. Ia tidak pernah menyebut buku ini." }
+      ],
+      "onEnd": [{"type": "time", "add": 3}]
+    },
+    {
+      "id": "pintu_belakang_3",
+      "lines": [
+        { "speaker": "arka", "text": "Pintu ini tetap terkunci dari dalam. Siapa pun yang membukanya malam itu, ia tahu cara memasang selotnya kembali." }
+      ]
+    },
+    {
+      "id": "meja_kerja_sisi_b",
+      "lines": [
+        { "speaker": "narator", "text": "Pemutar kecil itu masih di bawah map. Arka mengeluarkan kasetnya dan memutarnya di antara jari. Sisi A berlabel tulisan tangan: 21.10. Sisi B kosong, tidak berlabel." },
+        { "speaker": "arka", "text": "Aku memutar sisi A sampai habis. Aku tidak pernah memeriksa sisi B." },
+        { "speaker": "narator", "text": "Di badan pemutar ada tombol kecil bertanda panah ganda. Balik otomatis. Pita itu tidak berhenti ketika sisi A habis: ia berbalik, dan menunggu sampai ada suara." },
+        { "speaker": "narator", "text": "Arka membalik kaset dan memasangnya lagi. Pita sudah berada jauh di dalam sisi B, jauh dari awal, seolah seseorang telah memutarnya sampai ke sana.", "effects": [{"type": "evidence", "id": "rekaman_sisi_b"}] },
+        { "speaker": "arka", "text": "Sisi B ada isinya. Buka Bukti, pilih kaset sisi B, tekan Putar." }
+      ],
+      "onEnd": [{"type": "time", "add": 2}]
+    },
+    {
+      "id": "rekaman_sisi_b_putar",
+      "lines": [
+        { "speaker": "narator", "text": "Arka menekan tombol. Pita berputar dengan bunyi tipis yang basah, lama sekali, melewati bagian yang kosong." },
+        { "speaker": "narator", "text": "Desis. Hujan, jauh. Detak jam besar dari lantai bawah, dua belas tahun lebih muda." },
+        { "speaker": "narator", "text": "Lalu pintu ruang kerja terbuka, dan pita mulai merekam." },
+        { "speaker": "rek_pak_santosa", "text": "Jam tiga kurang sepuluh.", "effects": [{"type": "event", "id": "story:kaset_pria_dingin"}] },
+        { "speaker": "rek_pak_santosa", "text": "Jam tiga kurang sepuluh malam, dan kamu berdiri di ruang kerjaku seperti orang yang diundang.", "effects": [{"type": "event", "id": "story:kaset_pria_dingin"}] },
+        { "speaker": "narator", "text": "Suara kedua menjawab. Rendah, teratur, terlalu pelan untuk ditangkap pita. Hanya iramanya yang terekam: tenang, seperti orang yang sedang menjelaskan sesuatu kepada anak kecil.", "effects": [{"type": "event", "id": "story:suara_asing"}] },
+        { "speaker": "rek_pak_santosa", "text": "Siapa yang membukakan pintu untukmu?", "effects": [{"type": "event", "id": "story:kaset_pria"}] },
+        { "speaker": "narator", "text": "Jawabannya tertutup desis hujan." },
+        { "speaker": "rek_pak_santosa", "text": "Tidak mungkin. Dia tidak akan...", "effects": [{"type": "event", "id": "story:kaset_pria_pendek"}] },
+        { "speaker": "narator", "text": "Kalimat itu tidak selesai. Pita merekam dua orang yang tidak bergerak, lalu sesuatu yang berat bergeser di lantai, lalu bunyi sebuah jari menekan tombol. Pita berhenti. Tidak habis. Dihentikan.", "effects": [{"type": "event", "id": "story:kaset_berhenti"}] },
+        { "speaker": "arka", "text": "Dia tidak akan. Dia siapa? Raka. Nadia. Aku tidak tahu." },
+        { "speaker": "arka", "text": "Tapi satu hal sekarang punya jam: jam tiga kurang sepuluh." },
+        { "speaker": "arka", "text": "Pita dihentikan dengan jari. Seseorang tahu benda ini merekam, dan membiarkannya di sini. Orang yang ingin menghapus sesuatu akan mengambilnya. Orang yang ingin sesuatu ditemukan akan membiarkannya." },
+        { "speaker": "narator", "text": "Arka duduk lama di depan pemutar yang sudah berhenti. Ketika ia melihat jam tangannya, sepuluh menit sudah hilang.", "when": {"notFlags": ["rekaman_sisi_b_didengar"]}, "effects": [{"type": "time", "add": 10}] },
+        { "speaker": "narator", "text": "Rumah tiba-tiba sunyi. Hujan, kayu, dengung yang tidak mungkin ada, semuanya berhenti. Tiga detik. Lalu dari arah dapur, dua selot besi digeser, satu per satu.", "when": {"notFlags": ["rekaman_sisi_b_didengar"]}, "effects": [{"type": "event", "id": "story:selot_dari_dapur"}] },
+        { "speaker": "arka", "text": "Pintu belakang itu terkunci dari dalam. Rumah hanya mengulang ingatannya sendiri.", "when": {"notFlags": ["rekaman_sisi_b_didengar"]} }
+      ]
+    },
+    {
+      "id": "papan_fase2_benar",
+      "lines": [
+        { "speaker": "narator", "text": "Susunan itu kokoh. Di dalam rumah, sesuatu menahan napas, lebih lama daripada tadi." },
+        { "speaker": "narator", "text": "Arka berdiri di lorong lantai atas tanpa ingat menaiki tangga. Lorong itu tidak lagi kosong.", "effects": [{"type": "room", "id": "lantai_atas"}] },
+        { "speaker": "narator", "text": "Dari ruang kerja, suara seorang pria naik, lalu terputus di tengah kalimat. Setelah itu hening. Bukan hening malam. Hening yang baru saja diciptakan.", "effects": [{"type": "event", "id": "story:suara_dari_kerja"}] },
+        { "speaker": "narator", "text": "Langkah ringan berlari menyusuri lorong dan berhenti di depan sebuah pintu. Selot besi digeser, pelan, oleh tangan yang tidak gemetar.", "effects": [{"type": "event", "id": "story:selot_geser"}] },
+        { "speaker": "nadia", "text": "Raka. Dengar aku. Hitung sampai enam puluh, lalu ulangi. Jangan keluar sebelum aku yang memanggil.", "effects": [{"type": "event", "id": "story:nadia_ingatan"}] },
+        { "speaker": "nadia", "text": "Kali ini aku yang menyuruhmu menghitung." },
+        { "speaker": "narator", "text": "Dari dalam, dua ketukan.", "effects": [{"type": "event", "id": "story:ketuk_dalam_dua"}] },
+        { "speaker": "narator", "text": "Lalu langkah Nadia menuruni tangga. Tidak berlari. Seperti orang yang sudah memutuskan.", "effects": [{"type": "event", "id": "story:langkah_turun"}, {"type": "evidence", "id": "ingatan_nadia_berani"}] },
+        { "speaker": "arka", "text": "Ia tidak melarikan diri dari kamar itu. Nadia yang membukanya, dan Nadia yang menyuruhnya bersembunyi." },
+        { "speaker": "arka", "text": "Lalu ia turun. Dialah yang menyongsong orang itu." },
+        { "speaker": "narator", "text": "Lorong kembali sunyi. Arka menunduk. Di karpet, tepat di ujung tangga, ada sesuatu yang tadi tidak ada." },
+        { "speaker": "arka", "text": "Karpet. Aku perlu memeriksa karpet itu." }
+      ],
+      "onEnd": [{"type": "time", "add": 10}]
+    },
+    {
+      "id": "karpet_atas_1",
+      "lines": [
+        { "speaker": "narator", "text": "Karpet lorong, panjang dan tipis, warnanya sudah lama dilupakan. Arka berjongkok di bawah cahaya jendela." },
+        { "speaker": "narator", "text": "Noda-noda gelap sebesar kuku, berjarak hampir sama, dari ujung tangga sampai tepat di depan pintu kamar Raka. Tepinya bulat. Tidak ada yang terseret.", "effects": [{"type": "evidence", "id": "noda_karpet_atas"}] },
+        { "speaker": "arka", "text": "Berkas 2014 menyebutnya jejak pelarian tersangka menuju kamarnya. Aku yang menandatangani kalimat itu." },
+        { "speaker": "arka", "text": "Orang yang berlari meninggalkan noda yang memanjang. Ini jatuh lurus. Dibawa tegak, oleh seseorang yang melangkah dengan panjang langkah yang sama dari awal sampai akhir." },
+        { "speaker": "arka", "text": "Dan kamar yang ia tuju sudah kosong. Anak itu ada di bawah, menahan napas." }
+      ],
+      "onEnd": [{"type": "time", "add": 2}]
+    },
+    {
+      "id": "karpet_atas_2",
+      "lines": [
+        { "speaker": "arka", "text": "Tetes yang sama panjang langkahnya. Pisau itu dibawa seperti barang yang dipindahkan, bukan senjata yang dibuang." }
+      ]
+    },
+    {
+      "id": "papan_fase3_benar",
+      "lines": [
+        { "speaker": "narator", "text": "Susunan terakhir itu jatuh pada tempatnya. Rumah yang sejak tadi menahan napas akhirnya menghembuskannya, panjang, dari bawah lantai." },
+        { "speaker": "narator", "text": "Di ujung lorong, gagang telepon naik sendiri dari ujung kabelnya. Perlahan, seperti diangkat tangan yang gemetar.", "effects": [{"type": "room", "id": "lantai_atas"}, {"type": "event", "id": "story:telepon_ingatan_angkat"}] },
+        { "speaker": "raka", "text": "Halo? Halo, tolong. Saya mau lapor.", "effects": [{"type": "event", "id": "story:suara_telepon"}] },
+        { "speaker": "raka", "text": "Di rumah saya sekarang ada orang. Kakak saya tidak bangun.", "effects": [{"type": "event", "id": "story:suara_telepon"}] },
+        { "speaker": "narator", "text": "Di bawah, di tangga, sebuah langkah naik. Satu anak tangga. Jeda. Satu lagi. Tidak tergesa.", "effects": [{"type": "event", "id": "story:langkah_naik"}] },
+        { "speaker": "arka", "text": "Separuh dari ini tidak pernah sampai ke ruang piket. Salurannya putus sebelum kalimatnya selesai." },
+        { "speaker": "suara", "text": "Kamu su...", "effects": [{"type": "event", "id": "story:suara_telepon_akhir"}] },
+        { "speaker": "narator", "text": "Gagang jatuh dan berayun. Di ruang tamu, jauh di bawah, jam besar berhenti, atau berhenti didengar.", "effects": [{"type": "event", "id": "story:gagang_jatuh"}] },
+        { "speaker": "narator", "text": "Lalu, di lorong, di belakang Arka, seseorang menyebut satu nama. Lembut. Hampir ramah.", "effects": [{"type": "event", "id": "story:panggil_raka"}] },
+        { "speaker": "suara", "text": "Raka.", "effects": [{"type": "evidence", "id": "ingatan_telepon_atas"}] },
+        { "speaker": "narator", "text": "Tidak ada yang mengejar. Tidak ada yang berlari. Hanya seseorang yang memanggil, seperti orang yang yakin akan dijawab." },
+        { "speaker": "arka", "text": "Ia mengenalnya. Dan Raka tidak menjawab." },
+        { "speaker": "arka", "text": "Dan aku, dua belas tahun lalu, di seberang saluran itu, mengira itu anak iseng." }
+      ],
+      "onEnd": [{"type": "time", "add": 12}, {"type": "dialogue", "id": "bab3_akhir"}]
+    },
+    {
+      "id": "telepon_atas_3",
+      "lines": [
+        { "speaker": "arka", "text": "Gagang itu tergantung lagi di ujung kabelnya, berayun sangat pelan, seolah tidak pernah jatuh. Aku sudah mendengar apa yang ingin diperdengarkannya." }
+      ]
+    },
+    {
+      "id": "bab3_akhir",
+      "lines": [
+        { "speaker": "narator", "text": "Papan kronologi itu penuh. Arka menatapnya lama: sembilan kepingan pada sembilan jam. Dan akhirnya ia mengerti mengapa berkas 2014 begitu singkat." },
+        { "speaker": "arka", "text": "Malam itu ada satu orang di rumah ini yang bukan keluarga. Ia masuk lewat pintu belakang pukul 01.30, berbicara dengan tenang pukul 02.50, dan memanggil nama Raka pukul 03.13." },
+        { "speaker": "arka", "text": "Raka bersembunyi. Orang itu menaruh pisau di kamar yang kosong, dengan langkah yang sama panjang. Berkas menyebutnya pelarian." },
+        { "speaker": "arka", "text": "Seseorang menyusun malam ini, supaya cerita yang dipercaya orang bukan ceritanya." },
+        { "speaker": "narator", "text": "Satu kalimat dari surat di kotak surat teras kembali ke kepalanya, kalimat yang dulu ia kira hanya untuk Raka: Pintunya tidak akan kukunci." },
+        { "speaker": "arka", "text": "Siapa pun yang menulis surat itu, ia tidak asing dengan pintu-pintu rumah ini." },
+        { "speaker": "narator", "text": "Jauh di bawah, sebuah pintu menutup pelan.", "effects": [{"type": "event", "id": "story:pintu_jauh"}] },
+        { "speaker": "arka", "text": "Hari mulai terang. Aku belum selesai." }
+      ],
+      "onEnd": [{"type": "flag", "flag": "bab3_selesai"}, {"type": "time", "add": 3}, {"type": "chapter", "chapter": 4}]
+    }
+  ]
+}
