@@ -44,7 +44,9 @@ Zona ketuk hotspot minimal 64 piksel CSS. Tombol HUD minimal 44 piksel. Efek ger
 Ruangan didefinisikan di `data/rooms.json`:
 
 - `art`: kunci pelukis latar di `src/game/roomArt.ts` (grafis dilukis dengan kode, tanpa berkas gambar).
-- `audioProfile`: profil ambience di `audio/profiles.json` (`luar`, `dalam`, `judul`).
+- `audioProfile`: profil ambience di `audio/profiles.json` (`luar`, `dalam`, `tangga`, `lorong`,
+  `dapur`, `padam`, `judul`). `audioVariants` (opsional) mengganti profil menurut progres, misalnya
+  profil `padam` setelah lampu padam.
 - `visual`: kerapatan hujan, jumlah debu, daftar lampu (posisi, warna, kedip, syarat nyala).
 - `hotspots`: kotak di panggung 1600x900 (x, y adalah pojok kiri atas), label, jenis (`periksa`
   atau `pintu`), syarat `when`, dan daftar `interactions`.
@@ -53,7 +55,17 @@ Ruangan didefinisikan di `data/rooms.json`:
 benda bisa punya beberapa keadaan (pertama kali, kedua kali, setelah bukti tertentu), dan rumah
 "berubah sesuai progres" cukup dengan menambah syarat, tanpa kode.
 
-Ruangan sekarang: Teras Depan, Ruang Tamu. Ruangan lain direncanakan per bab (lihat roadmap).
+Ruangan sekarang (Bab 1), terhubung dalam rantai lewat pintu dua arah:
+
+```
+Teras Depan <-> Ruang Tamu <-> Kaki Tangga <-> Lorong <-> Dapur dan Ruang Makan
+```
+
+Ruang Tamu ke Kaki Tangga lewat hotspot `ke_tangga`; kaki tangga ke lorong lewat `tangga_ke_lorong`;
+lorong ke dapur lewat `ke_dapur`. Pintu yang dibuka pertama kali memunculkan dialog masuk, setelah
+itu langsung memindahkan pemain. Cahaya ruangan berubah menurut progres lewat syarat `when` pada
+lampu (misalnya lampu gantung dapur baru menyala setelah surat dibaca, dan cahaya dingin muncul
+setelah `lampu_mati`). Ruangan lain direncanakan per bab (lihat roadmap).
 
 ## 5. Dialog
 
@@ -80,6 +92,7 @@ Semua perubahan cerita memakai satu daftar efek terbatas (`Effect` di `src/core/
 | `event` | Memicu peristiwa cerita bebas (mis. untuk audio) |
 | `dialogue` | Antre dialog lain |
 | `time` | Menambah menit jam game |
+| `clock` | Memajukan jam ke waktu tertentu (`"at": "03:12"`). Tidak pernah memundurkan. Dipakai bila adegan harus jatuh di jam yang pasti tanpa bergantung total efek `time` |
 | `accuse` | Arka menuduh seorang tersangka |
 | `decision` | Keputusan akhir Bab 6 |
 
@@ -87,8 +100,9 @@ Syarat (`Condition`) memakai logika DAN dari: `flags`, `notFlags`, `evidence`, `
 `chapterMin/Max`, `truthMin/Max`.
 
 Pemicu (`story/triggers.json`) menjalankan efek satu kali begitu syarat terpenuhi dan tidak ada dialog
-berjalan. Dipakai untuk kemajuan cerita yang tidak terikat satu benda (contoh: setelah foto, surat,
-dan ingatan jam ditemukan, jam melompat ke 03.12 dan Bab 1 berakhir).
+berjalan. Dipakai untuk kemajuan cerita yang tidak terikat satu benda. Contoh: setelah kedelapan
+bukti Bab 1 ditemukan, pemicu `bab1_0313` memulai dialog peristiwa 03.13 yang memajukan jam ke
+03.12 lalu 03.13 (efek `clock`), memadamkan lampu, dan berakhir di Bab 2.
 
 ## 7. Bukti
 
@@ -123,7 +137,7 @@ ending: "Kamu sudah dengar?".
 ## 10. Waktu dalam game
 
 Jam game dihitung dalam menit sejak tengah malam (`state.minute`) dan ditampilkan di HUD. Bab 1
-mulai 02.41 dan berakhir 03.12. Efek `time` menggeser jam. Jam melambangkan tekanan, bukan batas
+mulai 02.41 dan berakhir 03.13. Efek `time` menggeser jam, efek `clock` memajukannya ke jam tertentu. Jam melambangkan tekanan, bukan batas
 waktu: tidak ada game over karena waktu.
 
 ## 11. Penyimpanan
@@ -136,6 +150,16 @@ Bila `localStorage` diblokir, game tetap jalan dengan penyimpanan di memori.
 Saat menambah field baru ke `GameState`: naikkan `SAVE_VERSION`, tambahkan migrasi, dan tambahkan
 tes di `tests/save.test.ts`.
 
+Riwayat versi simpanan:
+- v1 (0.1.0): irisan awal Bab 1. Pemain yang sudah menamatkan irisan itu ditandai flag
+  `irisan_bab1_selesai`.
+- v2 (0.2.0): Bab 1 penuh. `migrateV1` mencabut flag irisan lama (`irisan_bab1_selesai`,
+  `trigger:bab1_menit_terakhir`, `lampu_mati`) dan memundurkan jam ke paling lambat 03.02 supaya
+  pemain lama bisa menamatkan Bab 1 yang baru dengan benar. Simpanan v1 yang belum sampai akhir
+  irisan tidak diubah.
+- `sanitizeState` menerima bab yang berstatus `direncanakan` (simpanan di Bab 2 tetap dimuat), dan
+  menolak bab yang tidak ada di katalog.
+
 ## 12. Arsitektur
 
 ```
@@ -146,7 +170,7 @@ src/core      logika murni: state, sesi, kondisi, dialog, bukti, kebenaran, endi
 src/audio     peta event ke suara, penjadwal acak (murni) + engine Web Audio dan synth
         |
 src/game      GameController (penyambung), adegan Phaser (hanya render ruangan), jembatan
-src/ui        HTML/CSS: judul, HUD, dialog, panel Bukti, menu, kartu akhir
+src/ui        HTML/CSS: judul, HUD, dialog, panel Bukti, menu, kartu bab
 ```
 
 Aturan arsitektur:

@@ -183,6 +183,71 @@ function voice(env: SynthEnv, out: AudioNode, t: number, o: VoiceOptions): void 
   burst(env, out, t, { dur: o.dur, type: 'bandpass', freq: o.f2, q: 1.2, peak: o.peak * 0.18, attack: attack });
 }
 
+/** Satu suku kata dalam suara telepon: pitch awal dan akhir (Hz), forman, durasi, jeda sesudahnya. */
+type Syllable = readonly [f0: number, f0End: number, f1: number, f2: number, dur: number, gap: number];
+
+/**
+ * Suara anak yang bicara lewat telepon: rangkaian suku kata (vokal berforman) yang melewati
+ * penyaring jalur telepon dan desis halus. Sengaja tidak membentuk kata yang bisa dipahami; kalimatnya
+ * ada di teks dialog. Berakhir menggantung (nada naik) seperti kalimat yang belum selesai.
+ */
+const TELEPON_ANAK: readonly Syllable[] = [
+  [330, 360, 760, 1300, 0.16, 0.05],
+  [350, 330, 520, 2000, 0.2, 0.22],
+  [340, 365, 760, 1250, 0.16, 0.05],
+  [360, 335, 520, 1950, 0.2, 0.3],
+  [345, 330, 430, 900, 0.17, 0.04],
+  [335, 345, 520, 1700, 0.2, 0.04],
+  [350, 335, 480, 800, 0.2, 0.26],
+  [340, 350, 700, 1250, 0.15, 0.04],
+  [355, 345, 330, 2400, 0.16, 0.04],
+  [345, 365, 700, 1300, 0.14, 0.12],
+  [350, 335, 330, 800, 0.17, 0.04],
+  [335, 345, 760, 1200, 0.16, 0.04],
+  [345, 330, 480, 1800, 0.2, 0.25],
+  [345, 372, 350, 800, 0.2, 0.04],
+  [370, 395, 760, 1250, 0.22, 0.1],
+];
+
+/** Kalimat kedua yang lebih pendek (dua suku kata dan satu yang terpotong): kalimat yang tidak selesai. */
+const TELEPON_ANAK_PUTUS: readonly Syllable[] = [
+  [345, 360, 700, 1250, 0.17, 0.05],
+  [350, 335, 480, 1900, 0.2, 0.26],
+  [340, 372, 350, 800, 0.22, 0.0],
+];
+
+/** Memutar rangkaian suku kata lewat penyaring jalur telepon (320 sampai 3200 Hz) dengan desis halus. */
+function phoneVoice(env: SynthEnv, out: AudioNode, t: number, rate: number, syllables: readonly Syllable[]): number {
+  const { ctx } = env;
+  const line = ctx.createGain();
+  const hp = ctx.createBiquadFilter();
+  hp.type = 'highpass';
+  hp.frequency.value = 320;
+  const lp = ctx.createBiquadFilter();
+  lp.type = 'lowpass';
+  lp.frequency.value = 3200;
+  line.connect(hp).connect(lp).connect(out);
+
+  let at = 0;
+  for (const [f0, f0End, f1, f2, dur, gap] of syllables) {
+    voice(env, line, t + at, {
+      f0: f0 * rate,
+      f0End: f0End * rate,
+      dur: dur / rate,
+      peak: 0.42,
+      f1,
+      f2,
+      vibrato: 5,
+      attack: 0.025,
+      hold: (dur * 0.35) / rate,
+    });
+    at += (dur + gap) / rate;
+  }
+  // Desis jalur di bawah suara.
+  burst(env, line, t, { dur: at + 0.2, type: 'bandpass', freq: 1800, q: 0.7, peak: 0.07, attack: 0.1 });
+  return at + 0.2;
+}
+
 const SOUNDS: Record<SoundId, Builder> = {
   langkah_jauh(env, out, t, rate) {
     let at = 0;
@@ -310,6 +375,25 @@ const SOUNDS: Record<SoundId, Builder> = {
     lfo.stop(t + 1.4 / rate);
     burst(env, out, t, { dur: 0.04, type: 'highpass', freq: 3000, q: 0.7, peak: 0.3, attack: 0.003 });
     return 1.5 / rate;
+  },
+
+  tetes_air(env, out, t, rate) {
+    const hit = (at: number, peak: number, pitch: number): void => {
+      tone(env, out, t + at, { type: 'sine', f0: 1500 * pitch * rate, f1: 620 * pitch * rate, dur: 0.11 / rate, peak, attack: 0.003 });
+      burst(env, out, t + at, { dur: 0.03, type: 'bandpass', freq: 2800 * rate, q: 2, peak: peak * 0.35, attack: 0.002 });
+    };
+    hit(0, 0.5, 1);
+    hit(0.2 / rate, 0.16, 0.92);
+    hit(0.36 / rate, 0.07, 0.86);
+    return 0.6 / rate;
+  },
+
+  suara_telepon_anak(env, out, t, rate) {
+    return phoneVoice(env, out, t, rate, TELEPON_ANAK);
+  },
+
+  suara_telepon_putus(env, out, t, rate) {
+    return phoneVoice(env, out, t, rate, TELEPON_ANAK_PUTUS);
   },
 };
 

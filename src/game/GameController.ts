@@ -10,6 +10,7 @@ import pkg from '../../package.json';
 import { AUDIO_MAP, AUDIO_PROFILES } from '../audio/data';
 import { AudioDirector } from '../audio/director';
 import { AudioEngine } from '../audio/engine';
+import { audioProfileFor } from '../core/audioProfile';
 import { CONTENT } from '../core/content';
 import { listEvidence } from '../core/evidence';
 import {
@@ -29,8 +30,10 @@ import { App } from '../ui/App';
 import { prefersReducedMotion } from '../ui/dom';
 import { RoomBridge, type RoomView } from './bridge';
 
-/** Jeda sebelum kartu akhir irisan muncul, supaya suara penutup sempat terdengar. */
-const END_CARD_DELAY_MS = 5200;
+/** Jeda sebelum kartu bab muncul, supaya suara penutup bab sempat terdengar. */
+const CHAPTER_CARD_DELAY_MS = 5200;
+/** Jeda kartu bab saat melanjutkan simpanan di bab yang belum selesai dibuat. */
+const RESUME_CARD_DELAY_MS = 1800;
 
 /** localStorage bila bisa dipakai, kalau tidak (mode privat, diblokir) simpanan di memori saja. */
 function safeStorage(): KeyValueStore {
@@ -63,7 +66,8 @@ export class GameController {
   private lastLine: DialogueLine | null = null;
   private lastViewKey = '';
   private saveQueued = false;
-  private endTimer: number | null = null;
+  private cardTimer: number | null = null;
+  private profile = '';
 
   constructor(root: HTMLElement) {
     this.app = new App(root, {
@@ -88,7 +92,7 @@ export class GameController {
       },
       onDialogAdvance: () => this.session?.advance(),
       onEvidenceClose: () => this.syncLocks(),
-      endCard: {
+      chapterCard: {
         onExplore: () => this.syncLocks(),
         onTitle: () => this.returnToTitle(),
       },
@@ -101,6 +105,7 @@ export class GameController {
     this.engine.configure(this.settings);
     this.engine.arm();
     this.engine.setProfile('judul');
+    this.profile = 'judul';
     this.app.title.setSoundLabel(this.settings.muted);
     this.app.title.show();
 
@@ -142,6 +147,7 @@ export class GameController {
     this.session = session;
     this.lastLine = null;
     this.lastViewKey = '';
+    this.profile = '';
     this.stopListening = [
       session.onEvent((id) => this.onStoryEvent(id)),
       session.onChange(() => this.afterChange()),
@@ -153,6 +159,8 @@ export class GameController {
     if (mode === 'new') session.begin();
     else session.resume();
     this.afterChange();
+    // Simpanan di bab yang belum selesai dibuat: jelaskan di mana pemain berada.
+    if (mode === 'resume' && session.chapter.status !== 'tersedia') this.scheduleChapterCard(session.chapter.id, RESUME_CARD_DELAY_MS);
   }
 
   private loadGame(): Promise<Phaser.Game> {
@@ -167,8 +175,8 @@ export class GameController {
   private detach(): void {
     for (const off of this.stopListening) off();
     this.stopListening = [];
-    if (this.endTimer !== null) window.clearTimeout(this.endTimer);
-    this.endTimer = null;
+    if (this.cardTimer !== null) window.clearTimeout(this.cardTimer);
+    this.cardTimer = null;
   }
 
   private returnToTitle(): void {
@@ -178,28 +186,40 @@ export class GameController {
     this.app.showTitle();
     this.app.title.setHasSave(hasSave(this.storage, CONTENT));
     this.engine.setProfile('judul');
+    this.profile = 'judul';
   }
 
   // ------------------------------------------------------------ peristiwa cerita
 
   private onStoryEvent(id: string): void {
     this.director.handle(id);
-    if (id.startsWith('room:enter:')) {
-      const room = CONTENT.rooms[id.slice('room:enter:'.length)];
-      if (room) this.director.setProfile(room.audioProfile);
-    } else if (id.startsWith('evidence:')) {
+    const chapterStart = /^chapter:(\d+):start$/.exec(id);
+    if (id.startsWith('evidence:')) {
       const item = CONTENT.evidence[id.slice('evidence:'.length)];
       if (item) this.app.toast.show('Bukti baru', `${EVIDENCE_KIND_LABEL[item.kind]}: ${item.title}`);
-    } else if (id === 'story:irisan_selesai') {
-      if (this.endTimer !== null) window.clearTimeout(this.endTimer);
-      this.endTimer = window.setTimeout(() => {
-        this.endTimer = null;
-        if (this.session) {
-          this.app.endCard.show();
-          this.syncLocks();
-        }
-      }, END_CARD_DELAY_MS);
+    } else if (chapterStart && Number(chapterStart[1]) > 1) {
+      // Pindah ke bab berikutnya (selain bab pertama): kartu bab setelah suara penutup selesai.
+      this.scheduleChapterCard(Number(chapterStart[1]), CHAPTER_CARD_DELAY_MS);
     }
+  }
+
+  /** Menampilkan kartu bab setelah jeda. Kartu hanya muncul bila sesi masih berjalan. */
+  private scheduleChapterCard(chapter: number, delayMs: number): void {
+    if (this.cardTimer !== null) window.clearTimeout(this.cardTimer);
+    this.cardTimer = window.setTimeout(() => {
+      this.cardTimer = null;
+      const s = this.session;
+      const def = CONTENT.chapters.find((c) => c.id === chapter);
+      if (!s || !def) return;
+      this.app.chapterCard.show({
+        chapter: def.id,
+        clock: formatClock(s.state.minute),
+        title: def.title,
+        summary: def.summary,
+        planned: def.status !== 'tersedia',
+      });
+      this.syncLocks();
+    }, delayMs);
   }
 
   // ------------------------------------------------------------ menyegarkan UI
@@ -208,6 +228,7 @@ export class GameController {
     const s = this.session;
     if (!s) return;
     this.refreshHud(s);
+    this.refreshAudioProfile(s);
     this.refreshView(s);
     this.refreshDialog(s);
     this.syncLocks();
@@ -218,6 +239,14 @@ export class GameController {
     this.app.hud.setRoom(s.room.name, formatClock(s.state.minute));
     this.app.hud.setEvidenceCount(s.state.evidence.length);
     this.app.evidence.update(listEvidence(s.state, CONTENT.evidence), s.state.truth);
+  }
+
+  /** Suasana suara mengikuti ruangan dan progres (mis. dengung listrik hilang saat lampu padam). */
+  private refreshAudioProfile(s: GameSession): void {
+    const wanted = audioProfileFor(s.room, s.state);
+    if (wanted === this.profile) return;
+    this.profile = wanted;
+    this.director.setProfile(wanted);
   }
 
   private refreshView(s: GameSession): void {
@@ -244,7 +273,7 @@ export class GameController {
 
   /** Dialog dan panel yang terbuka mengunci hotspot dan papan ketik adegan. */
   private syncLocks(): void {
-    const panelOpen = this.app.evidence.visible || this.app.menu.visible || this.app.endCard.visible;
+    const panelOpen = this.app.evidence.visible || this.app.menu.visible || this.app.chapterCard.visible;
     this.app.dialog.setEnabled(!panelOpen);
     this.bridge.setLocked(panelOpen || Boolean(this.session?.locked));
   }

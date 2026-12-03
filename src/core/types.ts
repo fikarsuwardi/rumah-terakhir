@@ -59,6 +59,8 @@ export type Effect =
   | { type: 'dialogue'; id: string }
   /** Menambah waktu dalam game (menit). */
   | { type: 'time'; add: number }
+  /** Memajukan jam ke waktu tertentu ("HH:MM"). Tidak pernah memundurkan jam. */
+  | { type: 'clock'; at: string }
   | { type: 'accuse'; suspect: SuspectId }
   | { type: 'decision'; id: DecisionId };
 
@@ -139,6 +141,13 @@ export interface RoomLight {
   when?: Condition;
 }
 
+/** Profil ambience pengganti yang berlaku di sebuah ruangan selama syaratnya terpenuhi. */
+export interface AudioVariant {
+  when: Condition;
+  /** Kunci profil ambience di audio/profiles.json. */
+  profile: string;
+}
+
 export interface RoomDef {
   id: string;
   name: string;
@@ -146,6 +155,8 @@ export interface RoomDef {
   art: string;
   /** Kunci profil ambience di audio/profiles.json. */
   audioProfile: string;
+  /** Dievaluasi berurutan; yang pertama terpenuhi menggantikan audioProfile (suasana ikut berubah). */
+  audioVariants?: AudioVariant[];
   visual?: {
     /** Kerapatan hujan 0 sampai 1. */
     rain?: number;

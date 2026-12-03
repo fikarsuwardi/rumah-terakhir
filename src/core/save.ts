@@ -5,12 +5,13 @@
  */
 import { BALANCE } from './balance';
 import type { Content } from './content';
-import { emptySuspicion, newGameState } from './state';
+import { firstPlayableChapter } from './content';
+import { emptySuspicion, newGameState, parseClock } from './state';
 import type { DecisionId, GameState, SuspectId } from './types';
 import { DECISIONS, SUSPECTS } from './types';
 
 /** Naikkan saat bentuk GameState berubah, lalu tambahkan fungsi migrasinya di MIGRATIONS. */
-export const SAVE_VERSION = 1;
+export const SAVE_VERSION = 2;
 export const SAVE_KEY = 'rt:save';
 export const SETTINGS_KEY = 'rt:settings';
 
@@ -26,9 +27,33 @@ export interface SaveEnvelope {
   state: unknown;
 }
 
-/** Migrasi dari versi N ke N+1. Kunci adalah versi asal. Kosong selama baru ada versi 1. */
+/** Migrasi dari versi N ke N+1. Kunci adalah versi asal. */
 export type Migrations = Record<number, (envelope: SaveEnvelope) => SaveEnvelope>;
-export const MIGRATIONS: Migrations = {};
+
+/**
+ * Versi 1 (game 0.1.0) mengakhiri irisan Bab 1 dengan pemicu "bab1_menit_terakhir": jam maju 10
+ * menit, lampu padam, dan penanda irisan selesai. Di 0.2.0 akhir itu diganti peristiwa 03.13 yang
+ * baru terjadi setelah semua bukti Bab 1 ditemukan. Simpanan irisan yang sudah selesai dikembalikan
+ * ke sebelum akhir lama supaya pemain bisa menjelajahi ruangan baru lalu mengalami akhir yang baru.
+ */
+function migrateV1(envelope: SaveEnvelope): SaveEnvelope {
+  const raw = envelope.state;
+  if (!isRecord(raw) || !isRecord(raw.flags)) return envelope;
+  const flags: Record<string, unknown> = { ...raw.flags };
+  const finishedOldSlice = flags['irisan_bab1_selesai'] === true || flags['trigger:bab1_menit_terakhir'] === true;
+  if (!finishedOldSlice) return envelope;
+  delete flags['irisan_bab1_selesai'];
+  delete flags['trigger:bab1_menit_terakhir'];
+  delete flags['lampu_mati'];
+  const OLD_FINALE_MINUTES = 10;
+  const minute = typeof raw.minute === 'number' && Number.isFinite(raw.minute) ? raw.minute : 0;
+  return {
+    ...envelope,
+    state: { ...raw, flags, minute: Math.max(parseClock('02:41'), minute - OLD_FINALE_MINUTES) },
+  };
+}
+
+export const MIGRATIONS: Migrations = { 1: migrateV1 };
 
 export type ParseResult = { ok: true; state: GameState; savedAt: number } | { ok: false; error: string };
 
@@ -46,9 +71,11 @@ function clampNumber(value: unknown, min: number, max: number, fallback: number)
  */
 export function sanitizeState(raw: unknown, content: Content): GameState | null {
   if (!isRecord(raw)) return null;
-  const chapter = content.chapters.find((c) => c.id === raw.chapter && c.status === 'tersedia');
+  const chapter = content.chapters.find((c) => c.id === raw.chapter);
   if (!chapter) return null;
-  const base = newGameState(chapter);
+  // Bab yang belum bisa dimainkan (mis. Bab 2 sewaktu masih dibuat) tetap bisa tercatat di simpanan:
+  // nilai cadangan diambil dari bab pertama yang tersedia.
+  const base = newGameState(chapter.status === 'tersedia' ? chapter : firstPlayableChapter(content));
 
   const roomId = typeof raw.roomId === 'string' && content.rooms[raw.roomId] ? raw.roomId : base.roomId;
 

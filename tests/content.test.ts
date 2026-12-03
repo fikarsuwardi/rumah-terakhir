@@ -143,3 +143,121 @@ describe('validasi mendeteksi data yang salah', () => {
     expect(validateContent(raw, options).join('\n')).toContain('format id peristiwa');
   });
 });
+
+describe('isi Bab 1 yang lengkap', () => {
+  const chapter1 = RAW_CONTENT.evidence.filter((e) => e.chapter === 1);
+
+  it('lima ruangan: teras, ruang tamu, kaki tangga, lorong, dapur', () => {
+    expect(RAW_CONTENT.rooms.map((r) => r.id)).toEqual(['teras', 'ruang_tamu', 'tangga', 'lorong', 'dapur']);
+  });
+
+  it('setiap pintu punya jalan pulang: jaringan ruangan terhubung dua arah', () => {
+    const edges = new Map<string, Set<string>>();
+    for (const room of RAW_CONTENT.rooms) {
+      const out = new Set<string>();
+      const dialogueRoom = (id: string | undefined): string[] => {
+        const d = RAW_CONTENT.dialogues.find((x) => x.id === id);
+        if (!d) return [];
+        const effects = [...(d.onEnd ?? []), ...d.lines.flatMap((l) => l.effects ?? [])];
+        return effects.flatMap((e) => (e.type === 'room' ? [e.id] : []));
+      };
+      for (const h of room.hotspots) {
+        for (const it of h.interactions) {
+          for (const e of it.effects ?? []) if (e.type === 'room') out.add(e.id);
+          for (const target of dialogueRoom(it.dialogue)) out.add(target);
+        }
+      }
+      edges.set(room.id, out);
+    }
+    for (const [from, targets] of edges) {
+      for (const to of targets) expect(edges.get(to)?.has(from), `${to} tidak punya jalan kembali ke ${from}`).toBe(true);
+    }
+  });
+
+  it('bukti Bab 1 mencakup foto, catatan, bekas darah, dan ingatan, semuanya menambah kebenaran', () => {
+    const kinds = new Set(chapter1.map((e) => e.kind));
+    for (const kind of ['foto', 'catatan', 'bekas_darah', 'ingatan', 'surat']) expect(kinds.has(kind as never), kind).toBe(true);
+    expect(chapter1).toHaveLength(8);
+    for (const e of chapter1) expect(e.truth ?? 0, e.id).toBeGreaterThan(0);
+  });
+
+  it('ada bukti yang tampak menunjuk Raka dan ada yang menunjuk Bima, supaya salah tuduh masuk akal', () => {
+    expect(chapter1.some((e) => (e.leads?.raka ?? 0) > 0)).toBe(true);
+    expect(chapter1.some((e) => (e.leads?.bima ?? 0) > 0)).toBe(true);
+  });
+
+  it('pemicu akhir Bab 1 menunggu semua bukti Bab 1 dan membawa ke Bab 2', () => {
+    const trigger = RAW_CONTENT.triggers.find((t) => t.id === 'bab1_0313');
+    expect(trigger).toBeTruthy();
+    expect([...(trigger?.when.evidence ?? [])].sort()).toEqual(chapter1.map((e) => e.id).sort());
+    const finale = RAW_CONTENT.dialogues.find((d) => d.id === 'bab1_0313');
+    expect(finale?.onEnd).toContainEqual({ type: 'chapter', chapter: 2 });
+  });
+
+  it('jam tambahan dari efek time di seluruh Bab 1 tidak melewati 03.11, sebelum jam diatur ke 03.12', () => {
+    let total = 0;
+    for (const d of RAW_CONTENT.dialogues) {
+      const effects = [...(d.onEnd ?? []), ...d.lines.flatMap((l) => l.effects ?? [])];
+      for (const e of effects) if (e.type === 'time') total += e.add;
+    }
+    for (const t of RAW_CONTENT.triggers) for (const e of t.effects) if (e.type === 'time') total += e.add;
+    // 02.41 + total harus tetap di bawah 03.12.
+    expect(161 + total).toBeLessThan(3 * 60 + 12);
+    expect(total).toBeGreaterThan(20);
+  });
+
+  it('kalimat penutup "Kamu sudah dengar?" tidak diucapkan utuh di Bab 1', () => {
+    for (const d of RAW_CONTENT.dialogues) {
+      for (const line of d.lines) expect(line.text.toLowerCase(), d.id).not.toContain('kamu sudah dengar');
+    }
+    for (const e of chapter1) expect(`${e.summary} ${e.text}`.toLowerCase()).not.toContain('kamu sudah dengar');
+  });
+
+  it('peristiwa 03.13 dipecah per baris dialog: keheningan, dering, gagang, suara anak, kalimat terputus', () => {
+    const dialog = RAW_CONTENT.dialogues.find((d) => d.id === 'bab1_0313');
+    expect(dialog).toBeDefined();
+    const lines = dialog?.lines ?? [];
+    const lineOf = (id: string): number =>
+      lines.findIndex((l) => (l.effects ?? []).some((e) => e.type === 'event' && e.id === id));
+    const order = [
+      'story:telepon_0313',
+      'story:telepon_berdering',
+      'story:telepon_diangkat',
+      'story:suara_telepon',
+      'story:suara_telepon_akhir',
+      'story:jawaban_dari_bawah',
+    ];
+    const at = order.map(lineOf);
+    for (const [i, id] of order.entries()) expect(at[i], id).toBeGreaterThan(-1);
+    for (let i = 1; i < at.length; i++) expect(at[i], order[i]).toBeGreaterThan(at[i - 1]);
+
+    const stepsOf = (id: string) => AUDIO_MAP.events[id].steps;
+    const playsOf = (id: string) => stepsOf(id).flatMap((s) => (s.type === 'play' ? [s] : []));
+
+    // Keheningan total dulu, tanpa suara lain di peristiwa itu.
+    expect(stepsOf('story:telepon_0313').map((s) => s.type)).toEqual(['silence']);
+    // Setiap suara menyusul barisnya sendiri, bukan jam tetap: sinkron dengan kecepatan baca pemain.
+    expect(playsOf('story:telepon_berdering').map((p) => p.sound)).toEqual(['nada_telepon', 'nada_telepon']);
+    expect(playsOf('story:telepon_diangkat').map((p) => p.sound)).toEqual(['nada_telepon', 'telepon_diangkat']);
+    expect(playsOf('story:telepon_diangkat')[0].truncate ?? 1).toBeLessThan(1);
+    expect(playsOf('story:suara_telepon').map((p) => p.sound)).toEqual(['suara_telepon_anak']);
+    expect(playsOf('story:suara_telepon_akhir').map((p) => p.sound)).toEqual(['suara_telepon_putus']);
+    // Kedua suara anak berakhir menggantung: terpotong, tidak diputar sampai habis.
+    for (const id of ['story:suara_telepon', 'story:suara_telepon_akhir']) {
+      expect(playsOf(id)[0].truncate ?? 1, id).toBeLessThan(1);
+      expect(playsOf(id)[0].direction, id).toBe('atas');
+    }
+    // Teks dan suara cocok: suara anak diucapkan oleh "suara" dan kalimat kedua berhenti di tengah kata.
+    expect(lines[lineOf('story:telepon_berdering')].text).toContain('berdering');
+    expect(lines[lineOf('story:suara_telepon')]).toMatchObject({ speaker: 'suara' });
+    expect(lines[lineOf('story:suara_telepon')].text).toMatch(/^Halo/);
+    expect(lines[lineOf('story:suara_telepon_akhir')]).toMatchObject({ speaker: 'suara', text: 'Kamu su...' });
+  });
+
+  it('ruangan dalam rumah punya variasi suara "padam" setelah lampu mati', () => {
+    for (const id of ['ruang_tamu', 'tangga', 'lorong', 'dapur']) {
+      const room = RAW_CONTENT.rooms.find((r) => r.id === id);
+      expect(room?.audioVariants?.[0], id).toEqual({ when: { flags: ['lampu_mati'] }, profile: 'padam' });
+    }
+  });
+});

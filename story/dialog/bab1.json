@@ -118,28 +118,6 @@
     {
       "id": "jam_besar_2",
       "lines": [{ "speaker": "arka", "text": "Jam itu terus berdetak. Atau sedang menghitung sesuatu." }]
-    },
-    {
-      "id": "bab1_menit_terakhir",
-      "lines": [
-        { "speaker": "narator", "text": "Jam tangan Arka menunjukkan 03.12." },
-        { "speaker": "arka", "text": "Satu menit lagi." },
-        {
-          "speaker": "narator",
-          "text": "Hujan masih turun, tapi Arka tidak lagi mendengarnya.",
-          "effects": [{ "type": "event", "id": "story:menit_terakhir" }]
-        },
-        {
-          "speaker": "narator",
-          "text": "Lampu meja itu padam. Tanpa suara. Tanpa ada yang menyentuhnya.",
-          "effects": [{ "type": "flag", "flag": "lampu_mati" }]
-        },
-        { "speaker": "narator", "text": "Di lantai atas, seseorang mengangkat gagang telepon." }
-      ],
-      "onEnd": [
-        { "type": "flag", "flag": "irisan_bab1_selesai" },
-        { "type": "event", "id": "story:irisan_selesai" }
-      ]
     }
   ]
 }

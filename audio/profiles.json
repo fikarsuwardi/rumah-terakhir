@@ -1,39 +1,394 @@
 {
   "profiles": {
     "judul": {
-      "layers": { "angin": 0.3, "dengung": 0.12 },
+      "layers": {
+        "angin": 0.3,
+        "dengung": 0.12
+      },
       "pool": "judul",
-      "interval": [22, 46]
+      "interval": [
+        22,
+        46
+      ]
     },
     "luar": {
-      "layers": { "hujan": 0.8, "angin": 0.45 },
+      "layers": {
+        "hujan": 0.8,
+        "angin": 0.45
+      },
       "pool": "luar",
-      "interval": [16, 38]
+      "interval": [
+        16,
+        38
+      ]
     },
     "dalam": {
-      "layers": { "hujan": 0.22, "angin": 0.1, "dengung": 0.4, "jam": 0.55 },
+      "layers": {
+        "hujan": 0.22,
+        "angin": 0.1,
+        "dengung": 0.4,
+        "jam": 0.55
+      },
       "pool": "rumah_malam",
-      "interval": [11, 28]
+      "interval": [
+        11,
+        28
+      ]
+    },
+    "lorong": {
+      "layers": {
+        "hujan": 0.12,
+        "angin": 0.08,
+        "dengung": 0.5,
+        "jam": 0.22
+      },
+      "pool": "lorong_malam",
+      "interval": [
+        10,
+        26
+      ]
+    },
+    "dapur": {
+      "layers": {
+        "hujan": 0.3,
+        "angin": 0.06,
+        "dengung": 0.62
+      },
+      "pool": "dapur_malam",
+      "interval": [
+        9,
+        24
+      ]
+    },
+    "tangga": {
+      "layers": {
+        "hujan": 0.14,
+        "angin": 0.16,
+        "dengung": 0.3,
+        "jam": 0.4
+      },
+      "pool": "tangga_malam",
+      "interval": [
+        10,
+        26
+      ]
+    },
+    "padam": {
+      "layers": {
+        "hujan": 0.2,
+        "angin": 0.14
+      },
+      "pool": "padam",
+      "interval": [
+        12,
+        28
+      ]
     }
   },
   "pools": {
     "judul": [
-      { "sound": "derit_kayu", "weight": 1, "direction": "jauh", "volume": [0.05, 0.1] },
-      { "sound": "langkah_jauh", "weight": 1, "direction": "jauh", "volume": [0.04, 0.08] }
+      {
+        "sound": "derit_kayu",
+        "weight": 1,
+        "direction": "jauh",
+        "volume": [
+          0.05,
+          0.1
+        ]
+      },
+      {
+        "sound": "langkah_jauh",
+        "weight": 1,
+        "direction": "jauh",
+        "volume": [
+          0.04,
+          0.08
+        ]
+      }
     ],
     "luar": [
-      { "sound": "langkah_jauh", "weight": 1, "direction": "jauh", "volume": [0.05, 0.12] },
-      { "sound": "derit_kayu", "weight": 2, "direction": "ruang_sebelah", "volume": [0.08, 0.16] },
-      { "sound": "ketukan", "weight": 0.6, "direction": "ruang_sebelah", "volume": [0.06, 0.12] }
+      {
+        "sound": "langkah_jauh",
+        "weight": 1,
+        "direction": "jauh",
+        "volume": [
+          0.05,
+          0.12
+        ]
+      },
+      {
+        "sound": "derit_kayu",
+        "weight": 2,
+        "direction": "ruang_sebelah",
+        "volume": [
+          0.08,
+          0.16
+        ]
+      },
+      {
+        "sound": "ketukan",
+        "weight": 0.6,
+        "direction": "ruang_sebelah",
+        "volume": [
+          0.06,
+          0.12
+        ]
+      }
     ],
     "rumah_malam": [
-      { "sound": "langkah_jauh", "weight": 3, "direction": "atas", "volume": [0.1, 0.22] },
-      { "sound": "derit_kayu", "weight": 3, "direction": "acak", "volume": [0.1, 0.22] },
-      { "sound": "kursi_geser", "weight": 1.5, "direction": "ruang_sebelah", "volume": [0.1, 0.2] },
-      { "sound": "ketukan", "weight": 1, "direction": "ruang_sebelah", "volume": [0.08, 0.18] },
-      { "sound": "bisikan", "weight": 1, "direction": "acak", "volume": [0.05, 0.1], "truncate": 0.7 },
-      { "sound": "tangis_anak", "weight": 0.5, "direction": "atas", "volume": [0.04, 0.09], "truncate": 0.6 },
-      { "sound": "napas_anak", "weight": 0.5, "direction": "belakang", "volume": [0.03, 0.07], "truncate": 0.8 }
+      {
+        "sound": "langkah_jauh",
+        "weight": 3,
+        "direction": "atas",
+        "volume": [
+          0.1,
+          0.22
+        ]
+      },
+      {
+        "sound": "derit_kayu",
+        "weight": 3,
+        "direction": "acak",
+        "volume": [
+          0.1,
+          0.22
+        ]
+      },
+      {
+        "sound": "kursi_geser",
+        "weight": 1.5,
+        "direction": "ruang_sebelah",
+        "volume": [
+          0.1,
+          0.2
+        ]
+      },
+      {
+        "sound": "ketukan",
+        "weight": 1,
+        "direction": "ruang_sebelah",
+        "volume": [
+          0.08,
+          0.18
+        ]
+      },
+      {
+        "sound": "bisikan",
+        "weight": 1,
+        "direction": "acak",
+        "volume": [
+          0.05,
+          0.1
+        ],
+        "truncate": 0.7
+      },
+      {
+        "sound": "tangis_anak",
+        "weight": 0.5,
+        "direction": "atas",
+        "volume": [
+          0.04,
+          0.09
+        ],
+        "truncate": 0.6
+      },
+      {
+        "sound": "napas_anak",
+        "weight": 0.5,
+        "direction": "belakang",
+        "volume": [
+          0.03,
+          0.07
+        ],
+        "truncate": 0.8
+      }
+    ],
+    "lorong_malam": [
+      {
+        "sound": "langkah_jauh",
+        "weight": 2,
+        "direction": "atas",
+        "volume": [
+          0.08,
+          0.18
+        ]
+      },
+      {
+        "sound": "derit_kayu",
+        "weight": 3,
+        "direction": "acak",
+        "volume": [
+          0.08,
+          0.18
+        ]
+      },
+      {
+        "sound": "ketukan",
+        "weight": 1,
+        "direction": "ruang_sebelah",
+        "volume": [
+          0.06,
+          0.14
+        ]
+      },
+      {
+        "sound": "bisikan",
+        "weight": 0.7,
+        "direction": "belakang",
+        "volume": [
+          0.04,
+          0.08
+        ],
+        "truncate": 0.7
+      }
+    ],
+    "dapur_malam": [
+      {
+        "sound": "tetes_air",
+        "weight": 4,
+        "direction": "kiri",
+        "volume": [
+          0.06,
+          0.14
+        ]
+      },
+      {
+        "sound": "derit_kayu",
+        "weight": 1.5,
+        "direction": "atas",
+        "volume": [
+          0.08,
+          0.16
+        ]
+      },
+      {
+        "sound": "kursi_geser",
+        "weight": 0.8,
+        "direction": "ruang_sebelah",
+        "volume": [
+          0.08,
+          0.16
+        ]
+      },
+      {
+        "sound": "langkah_jauh",
+        "weight": 1,
+        "direction": "atas",
+        "volume": [
+          0.08,
+          0.16
+        ]
+      },
+      {
+        "sound": "napas_anak",
+        "weight": 0.4,
+        "direction": "belakang",
+        "volume": [
+          0.03,
+          0.06
+        ],
+        "truncate": 0.8
+      }
+    ],
+    "tangga_malam": [
+      {
+        "sound": "derit_kayu",
+        "weight": 4,
+        "direction": "atas",
+        "volume": [
+          0.1,
+          0.2
+        ]
+      },
+      {
+        "sound": "langkah_jauh",
+        "weight": 3,
+        "direction": "atas",
+        "volume": [
+          0.1,
+          0.2
+        ]
+      },
+      {
+        "sound": "napas_anak",
+        "weight": 0.7,
+        "direction": "belakang",
+        "volume": [
+          0.03,
+          0.07
+        ],
+        "truncate": 0.8
+      },
+      {
+        "sound": "tangis_anak",
+        "weight": 0.6,
+        "direction": "atas",
+        "volume": [
+          0.04,
+          0.08
+        ],
+        "truncate": 0.6
+      },
+      {
+        "sound": "tawa_anak",
+        "weight": 0.3,
+        "direction": "atas",
+        "volume": [
+          0.04,
+          0.08
+        ],
+        "truncate": 0.5
+      }
+    ],
+    "padam": [
+      {
+        "sound": "derit_kayu",
+        "weight": 3,
+        "direction": "acak",
+        "volume": [
+          0.1,
+          0.2
+        ]
+      },
+      {
+        "sound": "napas_anak",
+        "weight": 1,
+        "direction": "belakang",
+        "volume": [
+          0.04,
+          0.08
+        ],
+        "truncate": 0.8
+      },
+      {
+        "sound": "bisikan",
+        "weight": 1,
+        "direction": "acak",
+        "volume": [
+          0.05,
+          0.1
+        ],
+        "truncate": 0.6
+      },
+      {
+        "sound": "tangis_anak",
+        "weight": 0.5,
+        "direction": "atas",
+        "volume": [
+          0.04,
+          0.08
+        ],
+        "truncate": 0.5
+      },
+      {
+        "sound": "langkah_jauh",
+        "weight": 1,
+        "direction": "atas",
+        "volume": [
+          0.1,
+          0.2
+        ]
+      }
     ]
   }
 }

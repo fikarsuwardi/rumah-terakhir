@@ -5,8 +5,8 @@ yang kosong selama dua belas tahun, setelah laporan warga: suara anak kecil terd
 pukul 03.13. Tanpa jumpscare, tanpa monster, tanpa combat. Ketakutan dibangun dari suasana,
 keheningan, dan suara yang datang dari arah yang salah.
 
-Status: **versi 0.1.0, irisan awal Bab 1 bisa dimainkan.** Bab 2 sampai 6, puzzle, dan keempat
-ending masih direncanakan (lihat `docs/roadmap.md`). Gunakan headphone.
+Status: **versi 0.2.0, Bab 1 (Panggilan Terakhir) bisa dimainkan penuh.** Bab 2 sampai 6, puzzle,
+dan keempat ending masih direncanakan (lihat `docs/roadmap.md`). Gunakan headphone.
 
 Peringatan isi: kematian dan kekerasan dalam rumah tangga.
 
@@ -41,13 +41,19 @@ Hasil build berada di `dist/` dan bisa disajikan dari folder mana saja (`base: '
 ## Yang bisa dicoba sekarang
 
 - Layar judul dengan Mulai dan Lanjutkan (bila ada simpanan), tombol Suara.
-- Teras Depan dan Ruang Tamu. Ketuk atau klik benda yang berpendar samar, seret atau pakai tombol
-  panah untuk melihat sekeliling.
-- Empat bukti: catatan laporan, surat tanpa perangko, foto keluarga, ingatan dari jam besar.
+- Lima ruangan: Teras Depan, Ruang Tamu, Kaki Tangga, Lorong, Dapur dan Ruang Makan. Ketuk atau klik
+  benda yang berpendar samar, seret atau pakai tombol panah untuk melihat sekeliling.
+- Delapan bukti: catatan laporan, surat tanpa perangko, foto keluarga, ingatan dari jam besar, noda
+  tua di kaki tangga, foto goresan di bawah kursi makan, catatan pisau yang hilang, ingatan dari
+  telepon yang mati. Urutan menemukannya bebas.
+- Rumah berubah menurut progres: lampu dapur menyala setelah surat dibaca, dan pada pukul 03.13
+  semua lampu padam dan suasana suara berganti.
+- Peristiwa 03.13: keheningan total, telepon berdering di lantai atas, suara anak yang terputus.
 - Panel Bukti, Menu (volume, bisu, simpan, kembali ke judul), simpan otomatis.
 - Audio sintetis: hujan, angin, dengung listrik, jam, suara acak, suara arah, keheningan 2 sampai
   3 detik sebelum momen penting, dan suara yang sengaja tidak selesai.
-- Kartu akhir irisan pada pukul 03.12.
+- Kartu Bab 2 setelah peristiwa 03.13. Bab 2 belum bisa dimainkan, tetapi kemajuan sudah tersimpan
+  di Bab 2 (Lanjutkan membawa kembali ke kartu itu). Simpanan lama dari 0.1.0 tetap bisa dimuat.
 
 Kontrol: ketuk atau klik benda untuk memeriksa. Papan ketik: panah kiri dan kanan menggeser
 pandangan, panah atas dan bawah memilih benda, Enter memeriksa, Escape menutup panel.
@@ -77,7 +83,7 @@ rumah-terakhir/
     core/               logika murni (state, sesi, dialog, bukti, kebenaran, ending, simpanan)
     audio/              peta event ke suara, penjadwal, engine Web Audio, sintesis
     game/               penyambung (GameController), adegan Phaser, pelukis latar
-    ui/                 HTML/CSS: judul, HUD, dialog, panel bukti, menu, kartu akhir
+    ui/                 HTML/CSS: judul, HUD, dialog, panel bukti, menu, kartu bab
     styles/             main.css
   story/                teks cerita (bab, karakter, ending, dialog, pemicu) sebagai JSON
   data/                 ruangan, hotspot, bukti sebagai JSON

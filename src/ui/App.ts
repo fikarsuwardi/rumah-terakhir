@@ -3,7 +3,7 @@
  * akses ke komponennya. Tidak berisi logika permainan; GameController yang menyambungkannya.
  */
 import { DialogBox } from './DialogBox';
-import { EndCard } from './EndCard';
+import { ChapterCard } from './ChapterCard';
 import { EvidencePanel } from './EvidencePanel';
 import { Hud } from './Hud';
 import { MenuPanel, type MenuOptions } from './MenuPanel';
@@ -17,7 +17,7 @@ export interface AppOptions {
   hud: { onEvidence: () => void; onMenu: () => void; onPan: (direction: -1 | 1) => void };
   onDialogAdvance: () => void;
   onEvidenceClose: () => void;
-  endCard: { onExplore: () => void; onTitle: () => void };
+  chapterCard: { onExplore: () => void; onTitle: () => void };
 }
 
 export class App {
@@ -29,7 +29,7 @@ export class App {
   readonly evidence: EvidencePanel;
   readonly menu: MenuPanel;
   readonly toast = new Toast();
-  readonly endCard: EndCard;
+  readonly chapterCard: ChapterCard;
   private readonly game: HTMLElement;
 
   constructor(readonly root: HTMLElement, opts: AppOptions) {
@@ -38,7 +38,7 @@ export class App {
     this.dialog = new DialogBox(opts.onDialogAdvance);
     this.evidence = new EvidencePanel(opts.onEvidenceClose);
     this.menu = new MenuPanel(opts.menu);
-    this.endCard = new EndCard(opts.endCard);
+    this.chapterCard = new ChapterCard(opts.chapterCard);
 
     const vignette = h('div', 'vignette');
     vignette.setAttribute('aria-hidden', 'true');
@@ -47,7 +47,7 @@ export class App {
     game.append(this.stage, vignette, this.hud.el, this.toast.el, this.dialog.el);
     this.game = game;
 
-    root.replaceChildren(game, this.title.el, this.evidence.el, this.menu.el, this.endCard.el);
+    root.replaceChildren(game, this.title.el, this.evidence.el, this.menu.el, this.chapterCard.el);
   }
 
   showGame(): void {
@@ -61,7 +61,7 @@ export class App {
     this.hud.setCaption(null);
     this.evidence.close();
     this.menu.close();
-    this.endCard.hide();
+    this.chapterCard.hide();
     this.game.hidden = true;
     this.title.show();
   }

@@ -9,8 +9,22 @@
         "rain": 0.9,
         "dust": 0,
         "lights": [
-          { "x": 1450, "y": 300, "radius": 420, "color": "#9fb8c8", "intensity": 0.32, "flicker": 0.15 },
-          { "x": 780, "y": 560, "radius": 640, "color": "#d8cfb8", "intensity": 0.2, "flicker": 0.05 }
+          {
+            "x": 1450,
+            "y": 300,
+            "radius": 420,
+            "color": "#9fb8c8",
+            "intensity": 0.32,
+            "flicker": 0.15
+          },
+          {
+            "x": 780,
+            "y": 560,
+            "radius": 640,
+            "color": "#d8cfb8",
+            "intensity": 0.2,
+            "flicker": 0.05
+          }
         ]
       },
       "hotspots": [
@@ -23,8 +37,17 @@
           "w": 150,
           "h": 200,
           "interactions": [
-            { "when": { "evidence": ["surat_untuk_raka"] }, "dialogue": "teras_kotak_surat_2" },
-            { "dialogue": "teras_kotak_surat_1" }
+            {
+              "when": {
+                "evidence": [
+                  "surat_untuk_raka"
+                ]
+              },
+              "dialogue": "teras_kotak_surat_2"
+            },
+            {
+              "dialogue": "teras_kotak_surat_1"
+            }
           ]
         },
         {
@@ -36,8 +59,22 @@
           "w": 220,
           "h": 420,
           "interactions": [
-            { "when": { "flags": ["pintu_depan_dibuka"] }, "effects": [{ "type": "room", "id": "ruang_tamu" }] },
-            { "dialogue": "teras_pintu_pertama" }
+            {
+              "when": {
+                "flags": [
+                  "pintu_depan_dibuka"
+                ]
+              },
+              "effects": [
+                {
+                  "type": "room",
+                  "id": "ruang_tamu"
+                }
+              ]
+            },
+            {
+              "dialogue": "teras_pintu_pertama"
+            }
           ]
         }
       ]
@@ -51,8 +88,40 @@
         "rain": 0,
         "dust": 26,
         "lights": [
-          { "x": 1085, "y": 440, "radius": 470, "color": "#ffb866", "intensity": 0.62, "flicker": 0.4, "when": { "notFlags": ["lampu_mati"] } },
-          { "x": 680, "y": 300, "radius": 520, "color": "#6f8fb0", "intensity": 0.18, "flicker": 0.05 }
+          {
+            "x": 1085,
+            "y": 440,
+            "radius": 470,
+            "color": "#ffb866",
+            "intensity": 0.62,
+            "flicker": 0.4,
+            "when": {
+              "notFlags": [
+                "lampu_mati"
+              ]
+            }
+          },
+          {
+            "x": 680,
+            "y": 300,
+            "radius": 520,
+            "color": "#6f8fb0",
+            "intensity": 0.18,
+            "flicker": 0.05
+          },
+          {
+            "x": 1450,
+            "y": 300,
+            "radius": 430,
+            "color": "#7fa6c8",
+            "intensity": 0.3,
+            "flicker": 0.25,
+            "when": {
+              "flags": [
+                "lampu_mati"
+              ]
+            }
+          }
         ]
       },
       "hotspots": [
@@ -64,7 +133,16 @@
           "y": 220,
           "w": 200,
           "h": 420,
-          "interactions": [{ "effects": [{ "type": "room", "id": "teras" }] }]
+          "interactions": [
+            {
+              "effects": [
+                {
+                  "type": "room",
+                  "id": "teras"
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "jam_besar",
@@ -75,8 +153,17 @@
           "w": 150,
           "h": 490,
           "interactions": [
-            { "when": { "evidence": ["ingatan_jam"] }, "dialogue": "jam_besar_2" },
-            { "dialogue": "jam_besar_1" }
+            {
+              "when": {
+                "evidence": [
+                  "ingatan_jam"
+                ]
+              },
+              "dialogue": "jam_besar_2"
+            },
+            {
+              "dialogue": "jam_besar_1"
+            }
           ]
         },
         {
@@ -88,8 +175,508 @@
           "w": 150,
           "h": 130,
           "interactions": [
-            { "when": { "evidence": ["foto_keluarga"] }, "dialogue": "foto_keluarga_2" },
-            { "dialogue": "foto_keluarga_1" }
+            {
+              "when": {
+                "evidence": [
+                  "foto_keluarga"
+                ]
+              },
+              "dialogue": "foto_keluarga_2"
+            },
+            {
+              "dialogue": "foto_keluarga_1"
+            }
+          ]
+        },
+        {
+          "id": "ke_tangga",
+          "label": "Tangga",
+          "kind": "pintu",
+          "x": 1240,
+          "y": 300,
+          "w": 330,
+          "h": 340,
+          "interactions": [
+            {
+              "when": {
+                "flags": [
+                  "tangga_dikunjungi"
+                ]
+              },
+              "effects": [
+                {
+                  "type": "room",
+                  "id": "tangga"
+                }
+              ]
+            },
+            {
+              "dialogue": "tangga_masuk"
+            }
+          ]
+        }
+      ],
+      "audioVariants": [
+        {
+          "when": {
+            "flags": [
+              "lampu_mati"
+            ]
+          },
+          "profile": "padam"
+        }
+      ]
+    },
+    {
+      "id": "tangga",
+      "name": "Kaki Tangga",
+      "art": "tangga",
+      "audioProfile": "tangga",
+      "audioVariants": [
+        {
+          "when": {
+            "flags": [
+              "lampu_mati"
+            ]
+          },
+          "profile": "padam"
+        }
+      ],
+      "visual": {
+        "rain": 0,
+        "dust": 22,
+        "lights": [
+          {
+            "x": 400,
+            "y": 320,
+            "radius": 430,
+            "color": "#ffb866",
+            "intensity": 0.4,
+            "flicker": 0.5,
+            "when": {
+              "notFlags": [
+                "lampu_mati"
+              ]
+            }
+          },
+          {
+            "x": 800,
+            "y": 520,
+            "radius": 640,
+            "color": "#6f8fb0",
+            "intensity": 0.1,
+            "flicker": 0.05
+          },
+          {
+            "x": 800,
+            "y": 230,
+            "radius": 520,
+            "color": "#8fb0d0",
+            "intensity": 0.34,
+            "flicker": 0.3,
+            "when": {
+              "flags": [
+                "lampu_mati"
+              ]
+            }
+          }
+        ]
+      },
+      "hotspots": [
+        {
+          "id": "tangga_ke_ruang_tamu",
+          "label": "Ruang tamu",
+          "kind": "pintu",
+          "x": 40,
+          "y": 230,
+          "w": 210,
+          "h": 420,
+          "interactions": [
+            {
+              "effects": [
+                {
+                  "type": "room",
+                  "id": "ruang_tamu"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tangga_ke_lorong",
+          "label": "Lorong",
+          "kind": "pintu",
+          "x": 1380,
+          "y": 230,
+          "w": 180,
+          "h": 420,
+          "interactions": [
+            {
+              "when": {
+                "flags": [
+                  "lorong_dikunjungi"
+                ]
+              },
+              "effects": [
+                {
+                  "type": "room",
+                  "id": "lorong"
+                }
+              ]
+            },
+            {
+              "dialogue": "lorong_masuk"
+            }
+          ]
+        },
+        {
+          "id": "noda_tangga",
+          "label": "Noda di lantai",
+          "kind": "periksa",
+          "x": 620,
+          "y": 770,
+          "w": 380,
+          "h": 100,
+          "interactions": [
+            {
+              "when": {
+                "evidence": [
+                  "noda_kaki_tangga"
+                ]
+              },
+              "dialogue": "noda_tangga_2"
+            },
+            {
+              "dialogue": "noda_tangga_1"
+            }
+          ]
+        },
+        {
+          "id": "jejak_lembap",
+          "label": "Jejak di anak tangga",
+          "kind": "periksa",
+          "x": 680,
+          "y": 470,
+          "w": 240,
+          "h": 240,
+          "interactions": [
+            {
+              "when": {
+                "flags": [
+                  "hotspot:jejak_lembap"
+                ]
+              },
+              "dialogue": "jejak_lembap_2"
+            },
+            {
+              "dialogue": "jejak_lembap_1"
+            }
+          ]
+        },
+        {
+          "id": "panel_bawah_tangga",
+          "label": "Dinding di bawah tangga",
+          "kind": "periksa",
+          "x": 1090,
+          "y": 460,
+          "w": 200,
+          "h": 190,
+          "interactions": [
+            {
+              "when": {
+                "flags": [
+                  "hotspot:panel_bawah_tangga"
+                ]
+              },
+              "dialogue": "panel_bawah_tangga_2"
+            },
+            {
+              "dialogue": "panel_bawah_tangga_1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lorong",
+      "name": "Lorong",
+      "art": "lorong",
+      "audioProfile": "lorong",
+      "audioVariants": [
+        {
+          "when": {
+            "flags": [
+              "lampu_mati"
+            ]
+          },
+          "profile": "padam"
+        }
+      ],
+      "visual": {
+        "rain": 0,
+        "dust": 18,
+        "lights": [
+          {
+            "x": 800,
+            "y": 190,
+            "radius": 560,
+            "color": "#ffc27a",
+            "intensity": 0.5,
+            "flicker": 0.7,
+            "when": {
+              "notFlags": [
+                "lampu_mati"
+              ]
+            }
+          },
+          {
+            "x": 800,
+            "y": 500,
+            "radius": 260,
+            "color": "#ffb866",
+            "intensity": 0.22,
+            "flicker": 0.3,
+            "when": {
+              "evidence": [
+                "surat_untuk_raka"
+              ],
+              "notFlags": [
+                "lampu_mati"
+              ]
+            }
+          },
+          {
+            "x": 800,
+            "y": 450,
+            "radius": 700,
+            "color": "#6f8fb0",
+            "intensity": 0.1,
+            "flicker": 0.05
+          }
+        ]
+      },
+      "hotspots": [
+        {
+          "id": "lorong_ke_tangga",
+          "label": "Kaki tangga",
+          "kind": "pintu",
+          "x": 20,
+          "y": 120,
+          "w": 130,
+          "h": 770,
+          "interactions": [
+            {
+              "effects": [
+                {
+                  "type": "room",
+                  "id": "tangga"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pintu_kamar_nadia",
+          "label": "Pintu kamar",
+          "kind": "periksa",
+          "x": 230,
+          "y": 213,
+          "w": 170,
+          "h": 576,
+          "interactions": [
+            {
+              "when": {
+                "flags": [
+                  "hotspot:pintu_kamar_nadia"
+                ]
+              },
+              "dialogue": "kamar_nadia_2"
+            },
+            {
+              "dialogue": "kamar_nadia_1"
+            }
+          ]
+        },
+        {
+          "id": "ke_dapur",
+          "label": "Dapur",
+          "kind": "pintu",
+          "x": 730,
+          "y": 380,
+          "w": 140,
+          "h": 220,
+          "interactions": [
+            {
+              "when": {
+                "flags": [
+                  "dapur_dikunjungi"
+                ]
+              },
+              "effects": [
+                {
+                  "type": "room",
+                  "id": "dapur"
+                }
+              ]
+            },
+            {
+              "dialogue": "dapur_masuk"
+            }
+          ]
+        },
+        {
+          "id": "telepon_lorong",
+          "label": "Telepon",
+          "kind": "periksa",
+          "x": 1230,
+          "y": 470,
+          "w": 240,
+          "h": 230,
+          "interactions": [
+            {
+              "when": {
+                "evidence": [
+                  "ingatan_telepon"
+                ]
+              },
+              "dialogue": "telepon_lorong_2"
+            },
+            {
+              "dialogue": "telepon_lorong_1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dapur",
+      "name": "Dapur dan Ruang Makan",
+      "art": "dapur",
+      "audioProfile": "dapur",
+      "audioVariants": [
+        {
+          "when": {
+            "flags": [
+              "lampu_mati"
+            ]
+          },
+          "profile": "padam"
+        }
+      ],
+      "visual": {
+        "rain": 0,
+        "dust": 14,
+        "lights": [
+          {
+            "x": 800,
+            "y": 520,
+            "radius": 580,
+            "color": "#ffb866",
+            "intensity": 0.52,
+            "flicker": 0.25,
+            "when": {
+              "evidence": [
+                "surat_untuk_raka"
+              ],
+              "notFlags": [
+                "lampu_mati"
+              ]
+            }
+          },
+          {
+            "x": 680,
+            "y": 260,
+            "radius": 500,
+            "color": "#6f8fb0",
+            "intensity": 0.17,
+            "flicker": 0.05
+          }
+        ]
+      },
+      "hotspots": [
+        {
+          "id": "dapur_ke_lorong",
+          "label": "Lorong",
+          "kind": "pintu",
+          "x": 1440,
+          "y": 200,
+          "w": 140,
+          "h": 440,
+          "interactions": [
+            {
+              "effects": [
+                {
+                  "type": "room",
+                  "id": "lorong"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kursi_makan",
+          "label": "Kursi yang ditarik keluar",
+          "kind": "periksa",
+          "x": 250,
+          "y": 640,
+          "w": 230,
+          "h": 240,
+          "interactions": [
+            {
+              "when": {
+                "evidence": [
+                  "foto_goresan_kursi"
+                ]
+              },
+              "dialogue": "kursi_makan_2"
+            },
+            {
+              "dialogue": "kursi_makan_1"
+            }
+          ]
+        },
+        {
+          "id": "rak_pisau",
+          "label": "Rak pisau",
+          "kind": "periksa",
+          "x": 1090,
+          "y": 280,
+          "w": 280,
+          "h": 80,
+          "interactions": [
+            {
+              "when": {
+                "evidence": [
+                  "catatan_rak_pisau"
+                ]
+              },
+              "dialogue": "rak_pisau_2"
+            },
+            {
+              "dialogue": "rak_pisau_1"
+            }
+          ]
+        },
+        {
+          "id": "pintu_belakang",
+          "label": "Pintu belakang",
+          "kind": "periksa",
+          "x": 70,
+          "y": 180,
+          "w": 200,
+          "h": 420,
+          "interactions": [
+            {
+              "when": {
+                "flags": [
+                  "hotspot:pintu_belakang"
+                ]
+              },
+              "dialogue": "pintu_belakang_2"
+            },
+            {
+              "dialogue": "pintu_belakang_1"
+            }
           ]
         }
       ]

@@ -17,7 +17,9 @@
       "text": "Amplop kusam, tanpa perangko dan tanpa alamat pengirim. Tulisan tangan di depannya: Untuk Raka.\n\n\"Aku masih datang tiap tahun, di hari yang sama. Aku tidak marah. Aku cuma ingin tahu kamu baik-baik saja.\n\nKalau kamu baca ini, pulanglah. Pintunya tidak akan kukunci.\n\nB.\"\n\nCatatan Arka: tintanya belum memudar. Surat ini ditulis tahun ini.",
       "chapter": 1,
       "truth": 3,
-      "leads": { "bima": 2 }
+      "leads": {
+        "bima": 2
+      }
     },
     {
       "id": "foto_keluarga",
@@ -34,6 +36,45 @@
       "title": "Ingatan: anak di bawah jam",
       "summary": "Seorang anak menghitung detik di depan jam besar, sampai sesuatu jatuh di lantai atas.",
       "text": "Sebuah ingatan yang tidak dimiliki Arka, diperlihatkan rumah ini ketika ia menyentuh kaca jam besar.\n\nSeorang anak laki-laki bertelanjang kaki berdiri terlalu dekat dengan jam, napasnya mengembunkan kaca. Ia menghitung bunyi detiknya dengan berbisik. Di lantai atas, sesuatu jatuh. Anak itu berhenti menghitung. Jam itu berhenti bersamanya.\n\nPukul 03.13.",
+      "chapter": 1,
+      "truth": 4
+    },
+    {
+      "id": "noda_kaki_tangga",
+      "kind": "bekas_darah",
+      "title": "Noda tua di kaki tangga",
+      "summary": "Tempat Nadia ditemukan. Tangannya menjangkau ke bawah tangga, bukan ke pintu.",
+      "text": "Noda gelap seluas telapak tangan terbuka di lantai kayu, tepat di depan anak tangga paling bawah. Dua belas tahun tidak cukup untuk menghapusnya: darah itu sudah menyatu dengan serat kayu.\n\nBerkas 2014: di sinilah Nadia Santosa ditemukan, telentang, satu tangan terulur ke dinding papan di bawah tangga. Bukan ke pintu keluar.\n\nCatatan Arka: lantai di sekeliling noda sudah dipel dan dipoles dalam beberapa tahun terakhir. Noda itu sendiri sengaja tidak disentuh.",
+      "chapter": 1,
+      "truth": 3
+    },
+    {
+      "id": "foto_goresan_kursi",
+      "kind": "foto",
+      "title": "Foto: goresan di bawah kursi makan",
+      "summary": "Puluhan garis lima-lima dan huruf R. Kelompok terakhir belum genap.",
+      "text": "Difoto dengan ponsel Arka, di bawah dudukan kursi yang ditarik keluar di ruang makan.\n\nGoresan dalam, dibuat dengan ujung sendok atau kuku, dikelompokkan lima-lima dengan satu garis miring melintang di tiap kelompok. Ada tujuh kelompok penuh. Kelompok kedelapan baru empat garis.\n\nDi ujung dudukan, lebih dalam dari yang lain: huruf R.\n\nCatatan Arka: kursi ini satu-satunya benda di dapur yang tidak berdebu.",
+      "chapter": 1,
+      "truth": 3
+    },
+    {
+      "id": "catatan_rak_pisau",
+      "kind": "catatan",
+      "title": "Catatan: pisau daging yang hilang",
+      "summary": "Satu slot kosong di rak. Berkas 2014: pisau itu ditemukan di kamar Raka, dengan sidik jarinya.",
+      "text": "Rak pisau magnetik di dinding atas meja dapur. Lima pisau berjajar dari yang terbesar. Satu slot kosong di ujung, tempat pisau daging.\n\nBerkas 2014, tulisan Arka: pisau daging ditemukan di laci kamar Raka Santosa. Sidik jari Raka di gagang. Darah Pak Santosa di bilah.\n\nCatatan Arka hari ini: sidik jarinya lengkap dan rapi, seperti dicetak. Bukan seperti sidik orang yang menggenggam dengan panik.",
+      "chapter": 1,
+      "truth": 1,
+      "leads": {
+        "raka": 3
+      }
+    },
+    {
+      "id": "ingatan_telepon",
+      "kind": "ingatan",
+      "title": "Ingatan: telepon yang mati",
+      "summary": "Seorang anak memutar nomor berkali-kali di telepon lorong. Tidak ada nada sambung. Lalu ia berlari ke atas.",
+      "text": "Ingatan yang bukan milik Arka, diperlihatkan rumah ketika ia mengangkat gagang telepon di lorong.\n\nSebuah tangan, gemetar, memutar nomor yang sama berulang kali. Tidak ada nada sambung. Kabelnya terpotong rapi di dekat dinding. Di atas kepalanya, langkah-langkah berat berjalan di lantai dua.\n\nTangan itu melepas gagang dan lari ke arah tangga. Bukan ke pintu keluar.",
       "chapter": 1,
       "truth": 4
     }

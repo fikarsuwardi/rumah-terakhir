@@ -17,6 +17,19 @@ describe('jam dalam game', () => {
   });
 });
 
+describe('efek jam', () => {
+  it('clock memajukan jam ke waktu tertentu dan tidak pernah memundurkannya', () => {
+    const s = miniSession();
+    expect(formatClock(s.state.minute)).toBe('02.41');
+    s.applyEffects([{ type: 'clock', at: '03:12' }]);
+    expect(formatClock(s.state.minute)).toBe('03.12');
+    s.applyEffects([{ type: 'clock', at: '02:50' }]);
+    expect(formatClock(s.state.minute)).toBe('03.12');
+    s.applyEffects([{ type: 'time', add: 1 }, { type: 'clock', at: '03:13' }]);
+    expect(formatClock(s.state.minute)).toBe('03.13');
+  });
+});
+
 describe('state awal', () => {
   it('dimulai dari ruangan dan jam bab, tanpa bukti', () => {
     const content = miniContent();

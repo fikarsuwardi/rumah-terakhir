@@ -18,6 +18,7 @@ import chaptersJson from '../../story/chapters.json';
 import endingsJson from '../../story/endings.json';
 import triggersJson from '../../story/triggers.json';
 import dialogBab1Json from '../../story/dialog/bab1.json';
+import dialogBab1RumahJson from '../../story/dialog/bab1_rumah.json';
 import roomsJson from '../../data/rooms.json';
 import evidenceJson from '../../data/evidence.json';
 
@@ -71,7 +72,10 @@ export const RAW_CONTENT: RawContent = {
   chapters: chaptersJson.chapters as unknown as ChapterDef[],
   rooms: roomsJson.rooms as unknown as RoomDef[],
   evidence: evidenceJson.evidence as unknown as EvidenceDef[],
-  dialogues: [...(dialogBab1Json.dialogues as unknown as DialogueDef[])],
+  dialogues: [
+    ...(dialogBab1Json.dialogues as unknown as DialogueDef[]),
+    ...(dialogBab1RumahJson.dialogues as unknown as DialogueDef[]),
+  ],
   endings: endingsJson.endings as unknown as EndingDef[],
   triggers: triggersJson.triggers as unknown as TriggerDef[],
 };

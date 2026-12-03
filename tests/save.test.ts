@@ -16,8 +16,9 @@ import {
   serialize,
   type KeyValueStore,
 } from '../src/core/save';
+import { CONTENT } from '../src/core/content';
 import { addEvidence } from '../src/core/evidence';
-import { newGameState } from '../src/core/state';
+import { formatClock, newGameState } from '../src/core/state';
 import { fakeStore, miniContent } from './helpers';
 
 function played() {
@@ -143,9 +144,9 @@ describe('simpanan yang bermasalah', () => {
     expect(r.ok).toBe(false);
   });
 
-  it('tabel migrasi bawaan kosong selama baru ada versi 1', () => {
-    expect(SAVE_VERSION).toBe(1);
-    expect(Object.keys(MIGRATIONS)).toEqual([]);
+  it('tabel migrasi bawaan punya satu langkah per versi lama', () => {
+    expect(SAVE_VERSION).toBe(2);
+    expect(Object.keys(MIGRATIONS)).toEqual(['1']);
   });
 });
 
@@ -175,8 +176,19 @@ describe('merapikan state yang dimuat', () => {
     expect(s?.flags).toEqual({ a: true });
   });
 
-  it('menolak bab yang belum tersedia atau tidak ada', () => {
-    expect(sanitizeState({ chapter: 2 }, content)).toBeNull();
+  it('menerima bab yang belum bisa dimainkan (simpanan di awal Bab 2) dengan nilai cadangan dari bab pertama', () => {
+    const s = sanitizeState({ chapter: 2, roomId: 'b', minute: 193, evidence: ['foto'] }, content);
+    expect(s?.chapter).toBe(2);
+    expect(s?.roomId).toBe('b');
+    expect(s?.minute).toBe(193);
+    expect(s?.evidence).toEqual(['foto']);
+    const bare = sanitizeState({ chapter: 2, roomId: 'hilang' }, content);
+    expect(bare?.roomId).toBe('a');
+    expect(bare?.minute).toBe(161);
+  });
+
+  it('menolak bab yang tidak ada atau bentuk yang salah', () => {
+    expect(sanitizeState({ chapter: 99 }, content)).toBeNull();
     expect(sanitizeState({ chapter: 'satu' }, content)).toBeNull();
     expect(sanitizeState(null, content)).toBeNull();
   });
@@ -202,5 +214,94 @@ describe('pengaturan', () => {
     expect(loadSettings(store).volume).toBe(1);
     store.setItem(SETTINGS_KEY, JSON.stringify({ volume: -2 }));
     expect(loadSettings(store).volume).toBe(0);
+  });
+});
+
+/** Simpanan nyata dari game 0.1.0 yang sudah sampai akhir irisan (kartu "Satu menit lagi"). */
+const SAVE_V1_FINISHED_SLICE =
+  '{"version":1,"savedAt":1796318880274,"state":{"chapter":1,"roomId":"teras","minute":192,"visited":["teras","ruang_tamu"],' +
+  '"flags":{"bab1_tiba_selesai":true,"hotspot:pintu_depan":true,"pintu_depan_dibuka":true,"hotspot:jam_besar":true,' +
+  '"hotspot:foto_keluarga":true,"hotspot:pintu_teras":true,"hotspot:kotak_surat":true,"trigger:bab1_menit_terakhir":true,' +
+  '"lampu_mati":true,"irisan_bab1_selesai":true},"evidence":["catatan_laporan","ingatan_jam","foto_keluarga","surat_untuk_raka"],' +
+  '"truth":12,"suspicion":{"raka":0,"bima":2,"pak_hadi":0},"accusation":null,"accusations":[],"decision":null}}';
+
+/** Simpanan 0.1.0 di tengah irisan (belum sampai akhir). */
+const SAVE_V1_MID_SLICE =
+  '{"version":1,"savedAt":1796318000000,"state":{"chapter":1,"roomId":"ruang_tamu","minute":179,"visited":["teras","ruang_tamu"],' +
+  '"flags":{"bab1_tiba_selesai":true,"pintu_depan_dibuka":true,"hotspot:foto_keluarga":true},' +
+  '"evidence":["catatan_laporan","foto_keluarga"],"truth":5,"suspicion":{"raka":0,"bima":0,"pak_hadi":0},' +
+  '"accusation":null,"accusations":[],"decision":null}}';
+
+describe('migrasi simpanan 0.1.0 ke 0.2.0', () => {
+  it('simpanan irisan yang sudah selesai dikembalikan ke sebelum akhir lama, bukti dan progres utuh', () => {
+    const r = parseSave(SAVE_V1_FINISHED_SLICE, CONTENT);
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.state.chapter).toBe(1);
+    expect(r.state.flags.irisan_bab1_selesai).toBeUndefined();
+    expect(r.state.flags['trigger:bab1_menit_terakhir']).toBeUndefined();
+    expect(r.state.flags.lampu_mati).toBeUndefined();
+    expect(r.state.flags.pintu_depan_dibuka).toBe(true);
+    expect(r.state.evidence).toEqual(['catatan_laporan', 'ingatan_jam', 'foto_keluarga', 'surat_untuk_raka']);
+    // 03.12 dikurangi 10 menit akhir lama: sama dengan pemain yang baru selesai memeriksa semua benda lama.
+    expect(formatClock(r.state.minute)).toBe('03.02');
+    expect(r.state.truth).toBe(12);
+    expect(r.state.visited).toEqual(['teras', 'ruang_tamu']);
+    expect(r.savedAt).toBe(1796318880274);
+  });
+
+  it('simpanan di tengah irisan tidak diubah sama sekali', () => {
+    const r = parseSave(SAVE_V1_MID_SLICE, CONTENT);
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(formatClock(r.state.minute)).toBe('02.59');
+    expect(r.state.flags).toEqual({ bab1_tiba_selesai: true, pintu_depan_dibuka: true, 'hotspot:foto_keluarga': true });
+    expect(r.state.evidence).toEqual(['catatan_laporan', 'foto_keluarga']);
+  });
+
+  it('simpanan lama yang dimigrasi bisa dilanjutkan sampai Bab 2 dan jamnya tidak melewati 03.13', async () => {
+    const { GameSession } = await import('../src/core/session');
+    const { finishDialogues } = await import('./helpers');
+    const r = parseSave(SAVE_V1_FINISHED_SLICE, CONTENT);
+    if (!r.ok) throw new Error('simpanan lama harus bisa dimuat');
+    const session = new GameSession(CONTENT, r.state);
+    session.resume();
+    // Pemain 0.1.0 berada di teras, lalu menjelajahi ruangan baru.
+    const walk: string[] = [
+      'pintu_depan',
+      'ke_tangga',
+      'noda_tangga',
+      'jejak_lembap',
+      'panel_bawah_tangga',
+      'tangga_ke_lorong',
+      'telepon_lorong',
+      'ke_dapur',
+      'kursi_makan',
+      'rak_pisau',
+    ];
+    for (const id of walk) {
+      expect(session.interact(id)).toBe(true);
+      finishDialogues(session);
+    }
+    expect(session.state.chapter).toBe(2);
+    expect(formatClock(session.state.minute)).toBe('03.13');
+  });
+
+  it('simpanan Bab 2 dari 0.2.0 bisa dimuat ulang dan dilanjutkan', () => {
+    const state = newGameState(CONTENT.chapters[0]);
+    state.chapter = 2;
+    state.roomId = 'tangga';
+    state.minute = 193;
+    state.flags.bab1_selesai = true;
+    const store = fakeStore();
+    expect(saveGame(store, state)).toBe(true);
+    const loaded = loadGame(store, CONTENT);
+    expect(loaded?.ok).toBe(true);
+    if (loaded?.ok) {
+      expect(loaded.state.chapter).toBe(2);
+      expect(loaded.state.roomId).toBe('tangga');
+      expect(loaded.state.flags.bab1_selesai).toBe(true);
+    }
+    expect(hasSave(store, CONTENT)).toBe(true);
   });
 });

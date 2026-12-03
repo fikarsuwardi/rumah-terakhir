@@ -87,6 +87,9 @@ export function validateContent(raw: RawContent, options: ValidateOptions): stri
         case 'event':
           if (!/^[a-z0-9_]+(:[a-z0-9_]+)+$/.test(effect.id)) say(`${where}: format id peristiwa salah: ${effect.id}`);
           break;
+        case 'clock':
+          if (!/^\d{1,2}:\d{2}$/.test(effect.at)) say(`${where}: format jam salah: ${effect.at}`);
+          break;
         case 'flag':
         case 'truth':
         case 'time':
@@ -111,6 +114,12 @@ export function validateContent(raw: RawContent, options: ValidateOptions): stri
     if (!options.artIds.includes(room.art)) say(`Ruangan ${room.id}: pelukis latar tidak ada: ${room.art}`);
     if (!options.audioProfileIds.includes(room.audioProfile)) {
       say(`Ruangan ${room.id}: profil audio tidak ada: ${room.audioProfile}`);
+    }
+    for (const variant of room.audioVariants ?? []) {
+      checkCondition(variant.when, `Variasi audio di ${room.id}`);
+      if (!options.audioProfileIds.includes(variant.profile)) {
+        say(`Ruangan ${room.id}: profil audio variasi tidak ada: ${variant.profile}`);
+      }
     }
     for (const light of room.visual?.lights ?? []) checkCondition(light.when, `Lampu di ${room.id}`);
     for (const h of room.hotspots) {

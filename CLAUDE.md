@@ -46,13 +46,18 @@ docs/            game-design, story-bible, audio-design, roadmap
   diteruskan Phaser. Handler hotspot di `RoomScene.addHotspot` memeriksa `p.event.target ===
   game.canvas`. Jangan dihapus.
 - `Scene.lights` di Phaser sudah dipakai bawaan; lampu ruangan dinamai `lamps`.
+- Suasana suara yang berubah menurut progres memakai `RoomDef.audioVariants` dan
+  `audioProfileFor` (`src/core/audioProfile.ts`), bukan kode di scene. Jam yang harus jatuh di
+  waktu pasti memakai efek `clock`, bukan menjumlahkan efek `time`.
+- Menambah ruangan berarti mengisi pintu dua arah (tes `isi Bab 1 yang lengkap` memeriksa
+  keterjangkauan) dan, bila alurnya baru, memperbarui helper rute di `tests/slice.test.ts`.
 
 ## Verifikasi sebelum menyatakan selesai
 
 1. `npm run typecheck`, `npm test`, `npm run build` harus sukses.
 2. Buka hasil build di browser pada ukuran desktop (sekitar 1280x720) dan HP (375x812) tanpa galat
    konsol. Jalankan alur: Mulai, dialog, periksa benda, panel Bukti, Menu, simpan, muat ulang,
-   Lanjutkan, kartu akhir. Jalur cepat: `npm run build`, `npx vite preview --port <bebas>
+   Lanjutkan, kartu bab. Jalur cepat: `npm run build`, `npx vite preview --port <bebas>
    --strictPort`, lalu Chrome headless (`--headless=new`) dikendalikan lewat CDP (WebSocket bawaan
    Node 22). Pakai port debug dan profil sementara sendiri, jangan menyentuh Chrome milik pengguna.
    Matikan server dan Chrome headless setelahnya.
@@ -70,5 +75,6 @@ docs/            game-design, story-bible, audio-design, roadmap
 
 ## Tahap berikutnya
 
-Lihat `docs/roadmap.md`. Urutan yang disarankan: Bab 1 penuh, Bab 2 sampai 6, puzzle, UI tuduhan
-dan keputusan akhir, ending, polish audio (kalibrasi dengan telinga), uji HP sungguhan.
+Lihat `docs/roadmap.md`. Tahap 0 (fondasi) dan Tahap 1 (Bab 1 penuh, versi 0.2.0) selesai.
+Urutan yang disarankan berikutnya: Bab 2 sampai 6, puzzle, UI tuduhan dan keputusan akhir, ending,
+polish audio (kalibrasi dengan telinga), uji HP sungguhan.

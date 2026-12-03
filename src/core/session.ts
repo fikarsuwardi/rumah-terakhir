@@ -14,7 +14,7 @@ import { firstPlayableChapter } from './content';
 import { DialogueRunner } from './dialogue';
 import { evaluateEnding, type EndingResult } from './ending';
 import { addEvidence } from './evidence';
-import { newGameState } from './state';
+import { newGameState, parseClock } from './state';
 import { accuse, adjustTruth, type AccuseResult } from './truth';
 import type {
   ChapterDef,
@@ -254,6 +254,9 @@ export class GameSession {
         break;
       case 'time':
         this.state.minute += effect.add;
+        break;
+      case 'clock':
+        this.state.minute = Math.max(this.state.minute, parseClock(effect.at));
         break;
       case 'accuse':
         accuse(this.state, effect.suspect);

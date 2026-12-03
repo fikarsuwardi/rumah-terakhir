@@ -1,12 +1,20 @@
 {
   "triggers": [
     {
-      "id": "bab1_menit_terakhir",
-      "when": { "evidence": ["foto_keluarga", "surat_untuk_raka", "ingatan_jam"] },
-      "effects": [
-        { "type": "time", "add": 10 },
-        { "type": "dialogue", "id": "bab1_menit_terakhir" }
-      ]
+      "id": "bab1_0313",
+      "when": {
+        "evidence": [
+          "catatan_laporan",
+          "surat_untuk_raka",
+          "foto_keluarga",
+          "ingatan_jam",
+          "noda_kaki_tangga",
+          "foto_goresan_kursi",
+          "catatan_rak_pisau",
+          "ingatan_telepon"
+        ]
+      },
+      "effects": [{ "type": "dialogue", "id": "bab1_0313" }]
     }
   ]
 }

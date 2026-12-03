@@ -3,7 +3,8 @@
 Dokumen kerja untuk sesi berikutnya. Perbarui bagian "Selesai" dan centang langkah setiap kali
 satu tahap rampung. Urutan tahap adalah urutan yang disarankan, bukan keharusan.
 
-Status saat ini: **Tahap 0 (fondasi) selesai. Irisan awal Bab 1 bisa dimainkan.** Versi 0.1.0.
+Status saat ini: **Tahap 0 (fondasi) dan Tahap 1 (Bab 1 penuh) selesai.** Versi 0.2.0. Bab 1 bisa
+dimainkan dari Mulai sampai peristiwa 03.13 dan kartu Bab 2.
 
 ## Selesai (Tahap 0: fondasi dan irisan Bab 1)
 
@@ -33,7 +34,7 @@ Audio:
 - [x] Peta event ke suara (`audio/event-map.json`) dengan validator dan tes.
 - [x] AudioContext hanya setelah gestur (diperbaiki untuk sentuhan: `pointerup` dan `touchend`).
 
-Konten Bab 1 (irisan):
+Konten Bab 1 (irisan 0.1.0, sudah digantikan Tahap 1):
 - [x] Teras Depan dan Ruang Tamu, 5 hotspot, 4 bukti (catatan, surat, foto, ingatan), 10 dialog,
       satu pemicu "satu menit terakhir", kartu akhir irisan.
 - [x] Layar judul dengan peringatan isi, responsif 375x812 sampai desktop.
@@ -52,20 +53,71 @@ Perbaikan yang ditemukan saat verifikasi (sudah dikerjakan):
 - Lepas-jari dari tombol HTML di atas kanvas (panah geser, Tutup) diteruskan Phaser dan bisa
   memeriksa benda di bawahnya: hotspot kini hanya merespons ketukan yang berawal di kanvas.
 
-## Tahap 1: Bab 1 penuh
+## Selesai (Tahap 1: Bab 1 penuh, versi 0.2.0)
 
 Target: Bab 1 selesai dari kedatangan sampai kejadian pukul 03.13 yang mengubah arah cerita.
 
-- [ ] Tambah ruangan: Lorong, Dapur (atau Ruang Makan), Tangga. Pintu antar ruangan, perubahan
-      cahaya mengikuti progres.
-- [ ] Hotspot dan dialog baru: kursi di ruang sebelah (menjelaskan kursi bergeser), telepon lantai
-      atas, jejak lembap di tangga.
-- [ ] Bukti baru: sedikitnya satu foto, satu catatan, satu bekas darah lama, satu ingatan.
-- [ ] Peristiwa 03.13 yang sesungguhnya (telepon berdering), suara anak kecil bicara dengan kalimat
-      tidak selesai.
-- [ ] Transisi ke Bab 2 (efek `chapter`), kartu bab.
-- [ ] Hubungkan Arka dengan panggilan 03.13 (keputusan kreatif nomor 1 di story bible).
-- [ ] Tes alur penuh Bab 1 di `tests/slice.test.ts` (atau berkas baru) dan penyetelan level audio.
+- [x] Tiga ruangan baru: Kaki Tangga, Lorong, Dapur dan Ruang Makan, dengan pintu dua arah
+      (Teras, Ruang Tamu, Kaki Tangga, Lorong, Dapur berbentuk rantai). Pelukis latar baru di
+      `src/game/roomArt.ts`. Cahaya berubah mengikuti progres (lampu dapur setelah surat, cahaya
+      di ujung lorong, lampu padam dan cahaya dingin dari tangga setelah 03.13).
+- [x] Hotspot dan dialog baru (20 dialog di `story/dialog/bab1_rumah.json`): kursi makan (menjelaskan
+      kursi bergeser), telepon lorong, jejak lembap, noda lantai, dinding bawah tangga, kamar Nadia
+      (terkunci), rak pisau, pintu belakang.
+- [x] Empat bukti baru (total delapan, kebenaran 23): bekas darah (`noda_kaki_tangga`), foto
+      (`foto_goresan_kursi`), catatan yang menunjuk Raka (`catatan_rak_pisau`), ingatan
+      (`ingatan_telepon`).
+- [x] Peristiwa 03.13: jam dimajukan lewat efek `clock`, lampu padam, keheningan total 3 detik,
+      telepon berdering di lantai atas, gagang diangkat, suara anak yang terputus ("Kamu su...").
+      Tanpa jumpscare, tanpa sosok. Setiap bunyi digerakkan baris dialog, bukan jam tetap.
+- [x] Transisi ke Bab 2 (efek `chapter`) dengan kartu bab (`src/ui/ChapterCard.ts`, menggantikan
+      kartu akhir irisan). Kartu mengatakan Bab 2 sedang dibuat, simpanan sudah di Bab 2, dan
+      Lanjutkan membawa kembali ke kartu itu.
+- [x] Arka dihubungkan dengan panggilan 03.13 (keputusan kreatif nomor 1, disetujui Fikar 4 Des
+      2026): ia ingat pernah mengangkat telepon itu di meja piket. Kalimat utuh "Kamu sudah dengar?"
+      disimpan untuk ending.
+- [x] Simpanan 0.1.0 tetap bisa dimuat: `SAVE_VERSION` 2 dengan `migrateV1`, tes di
+      `tests/save.test.ts`.
+- [x] Tes alur penuh Bab 1 di `tests/slice.test.ts` (rute antar ruangan, urutan acak, event dan
+      audio) dan validasi isi baru di `tests/content.test.ts`.
+- [x] Suasana suara bergantung progres: `RoomDef.audioVariants` dan `audioProfileFor`.
+      Profil baru `tangga`, `lorong`, `dapur`, `padam`. Suara baru `tetes_air`,
+      `suara_telepon_anak`, `suara_telepon_putus`.
+
+Verifikasi: `npm run typecheck` bersih, `npm test` 166 dari 166 lolos (9 berkas), `npm run build`
+sukses (index 89,03 kB, 27,61 kB gzip; phaserGame 29,30 kB; phaser 1.481,77 kB, 339,84 kB gzip),
+Bab 1 dimainkan dari Mulai sampai kartu Bab 2, Lanjutkan, dan menjelajah di Bab 2 pada Chrome
+headless desktop (1280x720) dan HP (375x812, dpr 2, sentuhan) tanpa galat konsol. Sintesis 16
+suara dirender offline tanpa NaN.
+
+Bug yang ditemukan saat verifikasi (sudah dikerjakan):
+- Suara 03.13 tidak sinkron dengan teks: satu peristiwa berjeda tetap membuat dering terdengar
+  sebelum baris "telepon berdering" muncul pada kecepatan baca sedang, dan suara anak mendahului
+  teksnya sekitar 6 detik. Diperbaiki dengan memecahnya: `story:telepon_0313` kini hanya keheningan, dan empat
+  peristiwa lain menempel pada baris dialognya (`story:telepon_berdering`, `story:telepon_diangkat`, `story:suara_telepon`,
+  `story:suara_telepon_akhir`). Suara anak kedua ("Kamu su...") sekarang punya suara sendiri.
+
+Tertunda dari Tahap 1 (sengaja tidak dikerjakan):
+- [ ] **Petunjuk bila pemain buntu.** Bab 1 punya delapan bukti wajib. Belum ada gumaman Arka bila
+      pemain lama tidak menemukan bukti terakhir (lihat Tahap 3).
+- [ ] **Level audio belum disetel telinga.** Termasuk selisih dering dan teks, panjang keheningan 3
+      detik, dan seberapa jelas "mungkin cuma angin" untuk tangis di kaki tangga.
+- [ ] **Kamar Nadia terkunci dan dinding bawah tangga** adalah kait untuk Bab 2 (kunci, buku harian,
+      ruang rahasia). Belum bisa dibuka.
+- [ ] **Bab 2 belum ada.** Setelah kartu Bab 2, pemain bisa menjelajah rumah (lampu padam) tetapi
+      tidak ada isi baru. Event audio Bab 2 dan seterusnya (`story:buka_kamar_raka`,
+      `story:putar_rekaman_lama`, `story:bukti_bima`, `story:hampir_kebenaran`) masih belum dipicu.
+- [ ] **Simpanan lama 0.1.0 yang sudah mencapai kartu akhir irisan** dikembalikan ke jam 03.02 dan
+      tetap membawa empat bukti lamanya, jadi pemain itu harus menemukan empat bukti baru untuk
+      sampai ke 03.13. Disengaja dan teruji, tetapi ini perubahan perilaku yang patut diketahui pemilik.
+- [ ] **Kap lampu yang dilukis tetap tampak terang setelah padam.** Latar ruangan statis: cahaya
+      (lampu) bisa dimatikan, tetapi kap lampu di lukisan tangga dan ruang tamu tetap berwarna
+      hangat. Perlu varian latar atau lapisan peredup (Tahap 6).
+- [ ] **Klik pada hotspot saat transisi ruangan diabaikan** (sekitar satu detik). Tidak bermasalah,
+      tetapi pemain yang mengetuk cepat bisa mengira ketukannya gagal. Pertimbangkan antrean satu
+      ketukan atau penanda transisi.
+- [ ] **Uji di HP sungguhan** (sentuhan, audio setelah gestur) tetap ada di Tahap 7. Verifikasi
+      Tahap 1 memakai Chrome headless dengan emulasi sentuhan.
 
 ## Tahap 2: Bab 2 sampai Bab 6 (cerita dan ruangan)
 
@@ -176,7 +228,8 @@ persetujuan pemilik sebelum mengunduh apa pun.
 ## Risiko dan catatan terbuka
 
 - **Level audio belum diuji telinga.** Semua volume adalah perkiraan awal.
-- **Keputusan kreatif belum disetujui** pemilik (lihat bagian terakhir `docs/story-bible.md`).
+- **Keputusan kreatif nomor 1 disetujui** (Fikar, 4 Des 2026). Nomor 2 sampai 7 masih usulan, dan
+  Tahap 1 menambah usulan 8 sampai 10 (lihat bagian terakhir `docs/story-bible.md`).
 - **Chunk Phaser besar** (1,48 MB, 340 kB gzip). Bisa dipertimbangkan build Phaser kustom atau
   pengurangan modul. Dimuat malas, jadi layar judul tetap cepat.
 - **Latar visual dilukis dengan kode.** Cukup untuk irisan, tetapi ruangan kompleks mungkin lebih
