@@ -7,6 +7,7 @@
  * (peta event audio, toast UI) mendengarkan. Pola id:
  *   chapter:<n>:start   room:enter:<id>   room:first:<id>   hotspot:<id>
  *   evidence:<id>       dialogue:end:<id> accuse:<suspect>  decision:<id>   story:<nama>
+ *   recording:start:<id bukti>
  */
 import { checkCondition } from './condition';
 import type { Content } from './content';
@@ -30,6 +31,16 @@ import type {
 
 type EventListener = (id: StoryEventId) => void;
 type ChangeListener = () => void;
+
+/** Keadaan sebuah rekaman di panel Bukti. */
+export interface RecordingStatus {
+  /** Bisa diputar sekarang. */
+  playable: boolean;
+  /** Sudah pernah didengar sampai habis. */
+  heard: boolean;
+  /** Alasan bila belum bisa diputar. */
+  hint?: string;
+}
 
 /** Batas pengaman agar pemicu yang saling memicu tidak berputar selamanya. */
 const MAX_TRIGGER_PASSES = 20;
@@ -117,6 +128,33 @@ export class GameSession {
     return this.state.flags[`hotspot:${id}`] === true;
   }
 
+  /** Keadaan rekaman di inventory, atau null bila bukti itu bukan rekaman yang sudah dimiliki. */
+  recordingStatus(evidenceId: string): RecordingStatus | null {
+    const def = this.content.evidence[evidenceId];
+    const recording = def?.recording;
+    if (!recording || !this.state.evidence.includes(evidenceId)) return null;
+    const unlocked = checkCondition(recording.requires, this.state);
+    return {
+      playable: unlocked && !this.locked,
+      heard: this.state.flags[recording.heardFlag] === true,
+      hint: unlocked ? undefined : recording.lockedHint,
+    };
+  }
+
+  /**
+   * Memutar rekaman dari inventory: teksnya tampil sebagai dialog (subtitle), suaranya dipicu
+   * peristiwa pada tiap baris. Mengembalikan false bila belum bisa diputar.
+   */
+  playRecording(evidenceId: string): boolean {
+    const status = this.recordingStatus(evidenceId);
+    const recording = this.content.evidence[evidenceId]?.recording;
+    if (!status?.playable || !recording) return false;
+    this.emit(`recording:start:${evidenceId}`);
+    this.startDialogue(recording.dialogue);
+    this.notify();
+    return true;
+  }
+
   // ------------------------------------------------------------ alur permainan
 
   /** Memulai permainan baru: peristiwa awal bab, masuk ruangan, lalu dialog pembuka. */
@@ -181,6 +219,11 @@ export class GameSession {
 
   private finishDialogue(runner: DialogueRunner): void {
     this.dialogue = null;
+    // Rekaman yang sampai habis dianggap sudah didengar (syarat cerita memakai flag ini).
+    for (const id of this.state.evidence) {
+      const recording = this.content.evidence[id]?.recording;
+      if (recording && recording.dialogue === runner.def.id) this.state.flags[recording.heardFlag] = true;
+    }
     if (runner.def.onEnd) this.applyEffects(runner.def.onEnd);
     this.emit(`dialogue:end:${runner.def.id}`);
     const next = this.queue.shift();

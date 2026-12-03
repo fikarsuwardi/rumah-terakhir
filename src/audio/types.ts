@@ -22,6 +22,13 @@ export const SOUND_IDS = [
   'tetes_air',
   'suara_telepon_anak',
   'suara_telepon_putus',
+  'kaset_pria',
+  'kaset_wanita',
+  'kaset_anak',
+  'kaset_putar',
+  'kaset_berhenti',
+  'kunci_putar',
+  'jam_tik',
 ] as const;
 export type SoundId = (typeof SOUND_IDS)[number];
 

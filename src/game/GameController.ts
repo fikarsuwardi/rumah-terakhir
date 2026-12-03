@@ -10,6 +10,7 @@ import pkg from '../../package.json';
 import { AUDIO_MAP, AUDIO_PROFILES } from '../audio/data';
 import { AudioDirector } from '../audio/director';
 import { AudioEngine } from '../audio/engine';
+import { artFor } from '../core/artVariant';
 import { audioProfileFor } from '../core/audioProfile';
 import { CONTENT } from '../core/content';
 import { listEvidence } from '../core/evidence';
@@ -91,7 +92,11 @@ export class GameController {
         onPan: (direction) => this.bridge.panBy(direction),
       },
       onDialogAdvance: () => this.session?.advance(),
-      onEvidenceClose: () => this.syncLocks(),
+      evidence: {
+        onClose: () => this.syncLocks(),
+        onPlay: (id) => this.playRecording(id),
+        status: (id) => this.session?.recordingStatus(id) ?? null,
+      },
       chapterCard: {
         onExplore: () => this.syncLocks(),
         onTitle: () => this.returnToTitle(),
@@ -252,14 +257,16 @@ export class GameController {
   private refreshView(s: GameSession): void {
     const hotspots = s.visibleHotspots().map((def) => ({ def, seen: s.hasSeenHotspot(def.id) }));
     const lights = s.visibleLights();
+    const art = artFor(s.room, s.state);
     const key = [
       s.room.id,
+      art,
       hotspots.map((h) => `${h.def.id}${h.seen ? '+' : '-'}`).join(','),
       lights.map((l) => `${l.x}:${l.y}`).join(','),
     ].join('|');
     if (key === this.lastViewKey) return;
     this.lastViewKey = key;
-    const view: RoomView = { room: s.room, hotspots, lights };
+    const view: RoomView = { room: s.room, art, hotspots, lights };
     this.bridge.setView(view);
   }
 
@@ -285,6 +292,14 @@ export class GameController {
     if (!s) return;
     this.app.evidence.open(listEvidence(s.state, CONTENT.evidence), s.state.truth, this.app.hud.evidenceBtn);
     this.syncLocks();
+  }
+
+  /** Memutar rekaman dari panel bukti: panel ditutup dulu, lalu teks rekaman tampil sebagai dialog. */
+  private playRecording(id: string): void {
+    const s = this.session;
+    if (!s) return;
+    this.app.evidence.close();
+    s.playRecording(id);
   }
 
   private openMenu(): void {

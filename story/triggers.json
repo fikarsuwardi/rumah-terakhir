@@ -15,6 +15,43 @@
         ]
       },
       "effects": [{ "type": "dialogue", "id": "bab1_0313" }]
+    },
+    {
+      "id": "bab2_akhir",
+      "when": {
+        "chapterMin": 2,
+        "chapterMax": 2,
+        "evidence": [
+          "foto_asli_keluarga",
+          "ingatan_selot_kamar",
+          "laci_kamar_raka",
+          "rekaman_ayah",
+          "kaset_keluarga",
+          "buku_harian_nadia",
+          "salinan_dokumen_yayasan",
+          "ingatan_ruang_rahasia"
+        ],
+        "flags": ["rekaman_ayah_didengar", "kaset_keluarga_didengar"]
+      },
+      "effects": [{ "type": "dialogue", "id": "bab2_akhir" }]
+    },
+    {
+      "id": "bab2_putar_rekaman",
+      "when": {
+        "chapterMin": 2,
+        "chapterMax": 2,
+        "evidence": [
+          "foto_asli_keluarga",
+          "ingatan_selot_kamar",
+          "laci_kamar_raka",
+          "rekaman_ayah",
+          "kaset_keluarga",
+          "buku_harian_nadia",
+          "salinan_dokumen_yayasan",
+          "ingatan_ruang_rahasia"
+        ]
+      },
+      "effects": [{ "type": "dialogue", "id": "bab2_putar_rekaman" }]
     }
   ]
 }

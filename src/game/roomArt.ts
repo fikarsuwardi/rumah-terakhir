@@ -208,7 +208,8 @@ function paintTeras(ctx: CanvasRenderingContext2D): void {
 
 // ------------------------------------------------------------ ruang tamu
 
-function paintRuangTamu(ctx: CanvasRenderingContext2D): void {
+/** `unlit`: listrik sudah padam, kap lampu tidak lagi tampak menyala. */
+function paintRuangTamu(ctx: CanvasRenderingContext2D, unlit = false): void {
   const rng = seededRng(2014);
 
   // Dinding belakang.
@@ -343,8 +344,8 @@ function paintRuangTamu(ctx: CanvasRenderingContext2D): void {
   ctx.fillStyle = '#18100a';
   ctx.fillRect(1072, 478, 8, 62);
   ellipse(ctx, 1076, 540, 22, 5, '#18100a');
-  poly(ctx, [[1040, 452], [1112, 452], [1100, 396], [1052, 396]], '#c79556');
-  poly(ctx, [[1040, 452], [1112, 452], [1108, 462], [1044, 462]], '#8f6a3a');
+  poly(ctx, [[1040, 452], [1112, 452], [1100, 396], [1052, 396]], unlit ? '#2b2219' : '#c79556');
+  poly(ctx, [[1040, 452], [1112, 452], [1108, 462], [1044, 462]], unlit ? '#1c150f' : '#8f6a3a');
   ctx.save();
   ctx.translate(1136, 520);
   ctx.rotate(-0.09);
@@ -393,7 +394,7 @@ function paintRuangTamu(ctx: CanvasRenderingContext2D): void {
 
 // ------------------------------------------------------------ kaki tangga
 
-function paintTangga(ctx: CanvasRenderingContext2D): void {
+function paintTangga(ctx: CanvasRenderingContext2D, unlit = false): void {
   const rng = seededRng(7013);
 
   // Dinding belakang bermotif garis, lambris papan di bagian bawah.
@@ -523,7 +524,7 @@ function paintTangga(ctx: CanvasRenderingContext2D): void {
   // Lampu dinding di kiri tangga (menyala selama listrik gaib masih hidup).
   ctx.fillStyle = '#1b130d';
   ctx.fillRect(386, 292, 28, 50);
-  poly(ctx, [[380, 296], [420, 296], [412, 262], [388, 262]], '#c79556');
+  poly(ctx, [[380, 296], [420, 296], [412, 262], [388, 262]], unlit ? '#2b2219' : '#c79556');
 
   // Noda tua di kaki tangga, dengan goresan yang mengarah ke panel.
   ellipse(ctx, 730, 808, 92, 20, 'rgba(46,8,8,0.62)');
@@ -557,7 +558,7 @@ function mirrorX(p: Pt): Pt {
   return [W - p[0], p[1]];
 }
 
-function paintLorong(ctx: CanvasRenderingContext2D): void {
+function paintLorong(ctx: CanvasRenderingContext2D, unlit = false): void {
   const rng = seededRng(5521);
 
   // Bidang utama: langit-langit, lantai, dinding kiri dan kanan.
@@ -641,8 +642,8 @@ function paintLorong(ctx: CanvasRenderingContext2D): void {
   // Bola lampu menggantung dari langit-langit.
   line(ctx, 800, 0, 800, 150, '#050403', 3);
   poly(ctx, [[784, 150], [816, 150], [820, 172], [780, 172]], '#2a2118');
-  ellipse(ctx, 800, 182, 16, 18, '#d8b377');
-  ellipse(ctx, 800, 182, 7, 8, 'rgba(255,245,215,0.7)');
+  ellipse(ctx, 800, 182, 16, 18, unlit ? '#3a3228' : '#d8b377');
+  if (!unlit) ellipse(ctx, 800, 182, 7, 8, 'rgba(255,245,215,0.7)');
 
   // Cermin di dinding kanan.
   const mirror = [leftWall(230, -0.55), leftWall(380, -0.55), leftWall(380, 0.0), leftWall(230, 0.0)].map(mirrorX);
@@ -677,7 +678,7 @@ function paintLorong(ctx: CanvasRenderingContext2D): void {
 
 // ------------------------------------------------------------ dapur dan ruang makan
 
-function paintDapur(ctx: CanvasRenderingContext2D): void {
+function paintDapur(ctx: CanvasRenderingContext2D, unlit = false): void {
   const rng = seededRng(9930);
 
   // Dinding: cat hijau pudar di atas, ubin gelap di bawah.
@@ -827,15 +828,525 @@ function paintDapur(ctx: CanvasRenderingContext2D): void {
   // Lampu gantung di atas meja.
   line(ctx, 800, 0, 800, 470, '#060705', 3);
   poly(ctx, [[742, 520], [858, 520], [826, 470], [774, 470]], '#2e2a22');
-  ellipse(ctx, 800, 524, 56, 7, '#c79556');
+  ellipse(ctx, 800, 524, 56, 7, unlit ? '#2b2219' : '#c79556');
+}
+
+// ------------------------------------------------------------ lantai atas
+
+/** Dinding polos lantai atas: lambris, lis, dan lantai kayu dengan bintik halus. */
+function upstairsShell(ctx: CanvasRenderingContext2D, rng: Rng, floorY: number): void {
+  ctx.fillStyle = vertical(ctx, 0, floorY, [
+    [0, '#0b0e12'],
+    [0.5, '#151a1f'],
+    [1, '#11151a'],
+  ]);
+  ctx.fillRect(0, 0, W, floorY);
+  for (let x = 0; x < W; x += 58) {
+    ctx.fillStyle = 'rgba(200,220,255,0.022)';
+    ctx.fillRect(x, 64, 24, floorY - 64);
+  }
+  grain(ctx, rng, 0, 0, W, floorY, 1300, 'rgba(255,255,255,0.02)');
+  ctx.fillStyle = '#06080b';
+  ctx.fillRect(0, 0, W, 64);
+  line(ctx, 0, 66, W, 66, 'rgba(200,220,255,0.07)', 3);
+  ctx.fillStyle = '#10151a';
+  ctx.fillRect(0, floorY - 150, W, 150);
+  line(ctx, 0, floorY - 150, W, floorY - 150, 'rgba(200,220,255,0.07)', 3);
+  for (let x = 0; x < W; x += 160) {
+    ctx.strokeStyle = 'rgba(0,0,0,0.38)';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(x + 16, floorY - 132, 128, 112);
+  }
+  ctx.fillStyle = '#0b0807';
+  ctx.fillRect(0, floorY - 16, W, 16);
+  ctx.fillStyle = vertical(ctx, floorY, H, [
+    [0, '#241913'],
+    [1, '#120d0a'],
+  ]);
+  ctx.fillRect(0, floorY, W, H - floorY);
+  for (let x = -1400; x <= 3000; x += 150) line(ctx, 800 + (x - 800) * 0.22, floorY, x, H, 'rgba(0,0,0,0.35)', 2);
+  for (let k = 0; k < 12; k++) {
+    const y = floorY + Math.pow(k / 11, 1.5) * (H - floorY);
+    for (let x = rng() * 150; x < W; x += 150 + rng() * 120) line(ctx, x, y, x, y + 14 + k * 2, 'rgba(0,0,0,0.3)', 2);
+  }
+}
+
+/** Jendela berpalang dengan cahaya dingin dan tirai tipis. */
+function coldWindow(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number): void {
+  ctx.fillStyle = '#0a0d10';
+  ctx.fillRect(x - 12, y - 12, w + 24, h + 24);
+  ctx.fillStyle = vertical(ctx, y, y + h, [
+    [0, '#0b151f'],
+    [1, '#1c2d3d'],
+  ]);
+  ctx.fillRect(x, y, w, h);
+  line(ctx, x + w / 2, y, x + w / 2, y + h, '#0a0d10', 8);
+  line(ctx, x, y + h * 0.5, x + w, y + h * 0.5, '#0a0d10', 8);
+  for (let i = 0; i < 7; i++) line(ctx, x + 6 + i * (w / 7), y + 4, x + i * (w / 7), y + h - 4, 'rgba(170,200,230,0.07)', 2);
+  poly(ctx, [[x, y], [x + w * 0.22, y], [x + w * 0.16, y + h + 20], [x, y + h + 20]], 'rgba(26,22,24,0.85)');
+  poly(ctx, [[x + w, y], [x + w * 0.8, y], [x + w * 0.86, y + h + 20], [x + w, y + h + 20]], 'rgba(26,22,24,0.85)');
+  ctx.fillStyle = '#0e1215';
+  ctx.fillRect(x - 18, y + h + 12, w + 36, 14);
+}
+
+function door(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, knobLeft = false): void {
+  ctx.fillStyle = '#0a0806';
+  ctx.fillRect(x - 14, y - 14, w + 28, h + 14);
+  ctx.fillStyle = vertical(ctx, y, y + h, [
+    [0, '#2a1d15'],
+    [1, '#1a110c'],
+  ]);
+  ctx.fillRect(x, y, w, h);
+  line(ctx, x + w / 2, y, x + w / 2, y + h, 'rgba(0,0,0,0.35)', 3);
+  for (const [fy, fh] of [[y + 24, h * 0.34], [y + h * 0.46, h * 0.46]] as const) {
+    ctx.fillStyle = 'rgba(0,0,0,0.26)';
+    ctx.fillRect(x + 18, fy, w - 36, fh);
+    line(ctx, x + 18, fy + fh, x + w - 18, fy + fh, 'rgba(255,220,180,0.06)', 2);
+  }
+  ellipse(ctx, knobLeft ? x + 20 : x + w - 20, y + h * 0.52, 7, 7, '#7a5d34');
+}
+
+function paintLantaiAtas(ctx: CanvasRenderingContext2D): void {
+  const rng = seededRng(8801);
+  const floorY = 690;
+  upstairsShell(ctx, rng, floorY);
+
+  // Bukaan tangga di kiri: pagar dan gelap yang turun ke lantai bawah.
+  ctx.fillStyle = '#030405';
+  ctx.fillRect(30, 230, 230, 460);
+  ctx.fillStyle = vertical(ctx, 230, 690, [
+    [0, '#05080b'],
+    [1, '#0d141b'],
+  ]);
+  ctx.fillRect(44, 244, 202, 436);
+  poly(ctx, [[44, 560], [246, 640], [246, 680], [44, 680]], 'rgba(120,150,180,0.06)');
+  line(ctx, 30, 520, 270, 520, '#1b130d', 12);
+  for (let x = 44; x < 262; x += 36) line(ctx, x, 520, x, 690, '#150e0a', 8);
+  line(ctx, 262, 230, 262, 690, '#1b130d', 14);
+  ctx.fillStyle = '#10151a';
+  ctx.fillRect(244, 676, 60, 14);
+
+  door(ctx, 380, 230, 190, 430);
+  door(ctx, 700, 210, 230, 450);
+  // Selot besi baru di sisi luar pintu kamar Raka, catnya lebih terang dari kayunya.
+  ctx.fillStyle = '#3a3d3f';
+  ctx.fillRect(522, 340, 40, 12);
+  ctx.fillStyle = '#1a1c1d';
+  ctx.fillRect(536, 336, 8, 20);
+  // Papan nama di pintu ruang kerja.
+  ctx.fillStyle = '#4a3a22';
+  ctx.fillRect(784, 262, 62, 20);
+  ctx.fillStyle = 'rgba(210,190,150,0.35)';
+  ctx.fillRect(790, 270, 50, 3);
+
+  coldWindow(ctx, 1080, 130, 230, 290);
+  poly(ctx, [[1090, 440], [1300, 440], [1420, 690], [1000, 690]], 'rgba(110,140,175,0.045)');
+
+  // Meja kecil dengan pesawat telepon.
+  ctx.fillStyle = '#25190f';
+  ctx.fillRect(1130, 560, 260, 14);
+  ctx.fillRect(1148, 574, 14, 116);
+  ctx.fillRect(1358, 574, 14, 116);
+  ctx.fillStyle = '#130d08';
+  ctx.fillRect(1140, 614, 230, 8);
+  poly(ctx, [[1200, 560], [1320, 560], [1304, 516], [1216, 516]], '#16191c');
+  ellipse(ctx, 1260, 520, 46, 8, '#1d2125');
+  ellipse(ctx, 1260, 536, 20, 10, '#0a0c0e');
+  poly(ctx, [[1190, 508], [1330, 508], [1322, 496], [1198, 496]], '#1a1e22');
+  ellipse(ctx, 1196, 502, 12, 6, '#101316');
+  ellipse(ctx, 1324, 502, 12, 6, '#101316');
+  line(ctx, 1340, 540, 1392, 604, '#0b0d0f', 3);
+
+  // Bingkai-bingkai di antara pintu, satu di antaranya kosong.
+  for (const [fx, fy, fw, fh, empty] of [[610, 260, 56, 76, false], [990, 250, 62, 84, true]] as const) {
+    ctx.fillStyle = '#1a120d';
+    ctx.fillRect(fx, fy, fw, fh);
+    ctx.fillStyle = empty ? '#07090b' : '#4a4034';
+    ctx.fillRect(fx + 7, fy + 7, fw - 14, fh - 14);
+  }
+  // Karpet panjang.
+  poly(ctx, [[360, 780], [1180, 780], [1260, H], [280, H]], '#1b0e10');
+  poly(ctx, [[392, 796], [1148, 796], [1210, H], [330, H]], '#140a0c');
+  ctx.strokeStyle = 'rgba(180,140,90,0.14)';
+  ctx.lineWidth = 3;
+  ctx.strokeRect(430, 806, 740, 5);
+}
+
+// ------------------------------------------------------------ kamar Raka
+
+function paintKamarRaka(ctx: CanvasRenderingContext2D): void {
+  const rng = seededRng(8802);
+  const floorY = 700;
+  upstairsShell(ctx, rng, floorY);
+
+  coldWindow(ctx, 600, 150, 240, 250);
+  poly(ctx, [[610, 420], [830, 420], [980, 800], [480, 800]], 'rgba(110,140,175,0.05)');
+
+  // Tempat tidur tanpa seprai di kiri.
+  ctx.fillStyle = '#0d0907';
+  ctx.fillRect(90, 470, 14, 250);
+  ctx.fillRect(400, 500, 14, 220);
+  ctx.fillRect(90, 440, 330, 20);
+  poly(ctx, [[104, 560], [400, 560], [420, 620], [90, 620]], '#2e2d2a');
+  poly(ctx, [[104, 540], [400, 540], [400, 562], [104, 562]], '#3a3935');
+  ctx.fillStyle = '#15110e';
+  ctx.fillRect(100, 600, 310, 22);
+  ellipse(ctx, 160, 528, 46, 14, '#3d3b37');
+  for (let i = 0; i < 5; i++) line(ctx, 120 + i * 62, 566, 130 + i * 62, 614, 'rgba(0,0,0,0.2)', 2);
+
+  // Meja belajar di bawah jendela, buku-buku tersusun rapi, lampu belajar padam.
+  ctx.fillStyle = '#2a1d13';
+  ctx.fillRect(500, 560, 380, 16);
+  ctx.fillStyle = '#18100a';
+  ctx.fillRect(516, 576, 16, 124);
+  ctx.fillRect(848, 576, 16, 124);
+  ctx.fillRect(532, 600, 316, 70);
+  line(ctx, 690, 600, 690, 670, 'rgba(0,0,0,0.4)', 3);
+  for (const [bx, bw, bh, c] of [[540, 26, 70, '#2b3a44'], [568, 22, 58, '#4a2a22'], [592, 30, 76, '#26352a'], [624, 20, 64, '#403a26']] as const) {
+    ctx.fillStyle = c;
+    ctx.fillRect(bx, 560 - bh, bw, bh);
+  }
+  poly(ctx, [[760, 560], [820, 560], [800, 540], [770, 540]], '#1a1d1f');
+  line(ctx, 790, 540, 770, 500, '#1a1d1f', 5);
+  poly(ctx, [[740, 500], [790, 488], [800, 508], [756, 516]], '#232629');
+  ctx.fillStyle = '#6a6254';
+  ctx.fillRect(660, 546, 70, 14);
+  // Kursi diletakkan rapi di bawah meja.
+  ctx.fillStyle = '#1a120c';
+  ctx.fillRect(600, 598, 160, 14);
+  ctx.fillRect(610, 612, 10, 88);
+  ctx.fillRect(740, 612, 10, 88);
+
+  // Lemari pakaian kayu di kanan tengah.
+  ctx.fillStyle = '#0c0907';
+  ctx.fillRect(966, 366, 290, 344);
+  ctx.fillStyle = vertical(ctx, 380, 700, [
+    [0, '#2c1f16'],
+    [1, '#1b120c'],
+  ]);
+  ctx.fillRect(980, 380, 262, 310);
+  line(ctx, 1111, 380, 1111, 690, '#0a0705', 4);
+  for (const x of [992, 1122]) {
+    ctx.fillStyle = 'rgba(0,0,0,0.26)';
+    ctx.fillRect(x, 396, 108, 120);
+    ctx.fillRect(x, 536, 108, 140);
+  }
+  ellipse(ctx, 1098, 540, 6, 6, '#7a5d34');
+  ellipse(ctx, 1124, 540, 6, 6, '#7a5d34');
+  ctx.fillStyle = '#0a0705';
+  ctx.fillRect(966, 690, 290, 24);
+
+  // Pintu keluar di kanan; sisi dalamnya penuh goresan di bagian bawah, setinggi anak-anak.
+  ctx.fillStyle = '#0a0806';
+  ctx.fillRect(1284, 176, 254, 500);
+  ctx.fillStyle = vertical(ctx, 190, 676, [
+    [0, '#281c14'],
+    [1, '#19110b'],
+  ]);
+  ctx.fillRect(1300, 190, 222, 486);
+  ctx.fillStyle = 'rgba(0,0,0,0.26)';
+  ctx.fillRect(1318, 210, 186, 190);
+  ctx.fillRect(1318, 424, 186, 230);
+  ellipse(ctx, 1334, 440, 7, 7, '#7a5d34');
+  for (let i = 0; i < 26; i++) {
+    const gx = 1330 + rng() * 160;
+    const gy = 500 + rng() * 150;
+    line(ctx, gx, gy, gx + (rng() - 0.5) * 22, gy + 16 + rng() * 40, `rgba(215,190,150,${0.1 + rng() * 0.16})`, 1.5);
+  }
+  // Satu garis yang lebih dalam dan lurus dari engsel ke gagang.
+  line(ctx, 1342, 470, 1496, 520, 'rgba(210,180,140,0.18)', 2);
+  poly(ctx, [[1300, 676], [1522, 676], [1600, 760], [1260, 760]], 'rgba(120,155,185,0.04)');
+}
+
+// ------------------------------------------------------------ ruang kerja
+
+function paintRuangKerja(ctx: CanvasRenderingContext2D): void {
+  const rng = seededRng(8803);
+  const floorY = 710;
+  upstairsShell(ctx, rng, floorY);
+  // Dinding diberi panel kayu gelap, ruangan seorang yang dihormati.
+  for (let x = 0; x < W; x += 110) {
+    ctx.fillStyle = 'rgba(40,26,16,0.5)';
+    ctx.fillRect(x + 6, 90, 98, floorY - 260);
+    ctx.fillStyle = 'rgba(255,220,180,0.03)';
+    ctx.fillRect(x + 6, 90, 98, 4);
+  }
+
+  coldWindow(ctx, 650, 130, 300, 270);
+  poly(ctx, [[660, 420], [940, 420], [1160, 820], [450, 820]], 'rgba(110,140,175,0.05)');
+
+  // Pintu keluar di kiri.
+  door(ctx, 30, 200, 180, 460, true);
+
+  // Piagam dan foto berjejer di dinding kanan.
+  const frames: [number, number, number, number, string][] = [
+    [1170, 150, 120, 84, '#6e6552'],
+    [1310, 150, 130, 84, '#5c5a52'],
+    [1170, 252, 70, 60, '#3a4650'],
+    [1262, 252, 178, 60, '#6a6252'],
+  ];
+  for (const [fx, fy, fw, fh, c] of frames) {
+    ctx.fillStyle = '#1d140d';
+    ctx.fillRect(fx - 6, fy - 6, fw + 12, fh + 12);
+    ctx.fillStyle = c;
+    ctx.fillRect(fx, fy, fw, fh);
+    for (let i = 0; i < 4; i++) line(ctx, fx + 10, fy + 14 + i * (fh / 5), fx + fw - 10 - rng() * 30, fy + 14 + i * (fh / 5), 'rgba(40,30,20,0.35)', 2);
+  }
+  // Satu foto kosong dengan bekas bingkai yang diambil.
+  ctx.fillStyle = 'rgba(0,0,0,0.25)';
+  ctx.fillRect(1130, 120, 8, 8);
+
+  // Lemari arsip besi.
+  ctx.fillStyle = '#0a0d0f';
+  ctx.fillRect(1180, 340, 280, 380);
+  ctx.fillStyle = vertical(ctx, 350, 710, [
+    [0, '#2c3236'],
+    [1, '#1a1e21'],
+  ]);
+  ctx.fillRect(1194, 352, 252, 356);
+  for (let i = 0; i < 4; i++) {
+    const y = 360 + i * 88;
+    ctx.fillStyle = 'rgba(0,0,0,0.25)';
+    ctx.fillRect(1204, y, 232, 80);
+    ctx.fillStyle = '#4a5054';
+    ctx.fillRect(1290, y + 20, 60, 8);
+    ctx.fillStyle = '#9a9a8c';
+    ctx.fillRect(1296, y + 40, 48, 22);
+    ctx.fillStyle = '#c8c4b0';
+    ctx.fillRect(1299, y + 43, 42, 16);
+  }
+
+  // Meja kerja besar, kursi berlengan, dan pemutar kaset kecil di sudutnya.
+  ctx.fillStyle = '#2a1c12';
+  ctx.fillRect(470, 530, 660, 22);
+  ctx.fillStyle = '#18100a';
+  ctx.fillRect(490, 552, 620, 150);
+  ctx.fillRect(490, 552, 24, 168);
+  ctx.fillRect(1086, 552, 24, 168);
+  line(ctx, 800, 556, 800, 700, 'rgba(0,0,0,0.5)', 3);
+  line(ctx, 470, 531, 1130, 531, 'rgba(255,220,180,0.1)', 2);
+  ctx.fillStyle = '#1d1d1d';
+  ctx.fillRect(520, 506, 120, 24);
+  ctx.fillStyle = '#5a5648';
+  ctx.fillRect(700, 516, 130, 14);
+  ctx.fillStyle = '#6a6252';
+  ctx.fillRect(860, 508, 80, 22);
+  ctx.fillStyle = '#9a9484';
+  ctx.fillRect(1010, 498, 82, 32);
+  ctx.fillStyle = '#262626';
+  ctx.fillRect(1018, 506, 66, 16);
+  ellipse(ctx, 1036, 514, 5, 5, '#0c0c0c');
+  ellipse(ctx, 1066, 514, 5, 5, '#0c0c0c');
+  // Kursi pemilik ruangan, menghadap ke jendela.
+  ctx.fillStyle = '#120c08';
+  ctx.fillRect(710, 410, 120, 150);
+  ctx.fillStyle = '#1b130d';
+  ctx.fillRect(696, 400, 148, 26);
+  line(ctx, 770, 560, 770, 700, '#0b0705', 8);
+  poly(ctx, [[460, H], [1140, H], [1060, 790], [540, 790]], '#1a0f10');
+}
+
+// ------------------------------------------------------------ kamar Nadia
+
+function paintKamarNadia(ctx: CanvasRenderingContext2D): void {
+  const rng = seededRng(8804);
+  const floorY = 700;
+  upstairsShell(ctx, rng, floorY);
+
+  // Pintu keluar di kiri.
+  door(ctx, 30, 210, 190, 450, true);
+  // Poster pudar di dinding antara pintu dan meja rias.
+  ctx.fillStyle = '#272a26';
+  ctx.fillRect(290, 300, 120, 160);
+  ctx.fillStyle = '#323830';
+  ctx.fillRect(300, 312, 100, 100);
+  line(ctx, 300, 312, 400, 412, 'rgba(0,0,0,0.25)', 2);
+
+  // Meja rias dengan cermin dan lampu kecil.
+  ctx.fillStyle = '#0b0807';
+  ctx.fillRect(490, 210, 330, 330);
+  const glass = ctx.createLinearGradient(0, 220, 0, 530);
+  glass.addColorStop(0, '#18242d');
+  glass.addColorStop(1, '#0e171e');
+  ctx.fillStyle = glass;
+  ctx.fillRect(502, 224, 306, 300);
+  line(ctx, 520, 240, 640, 510, 'rgba(180,210,235,0.06)', 18);
+  line(ctx, 700, 240, 780, 400, 'rgba(180,210,235,0.04)', 12);
+  ctx.fillStyle = '#2b1e15';
+  ctx.fillRect(480, 560, 350, 20);
+  ctx.fillStyle = '#18100a';
+  ctx.fillRect(496, 580, 14, 120);
+  ctx.fillRect(796, 580, 14, 120);
+  ctx.fillRect(510, 590, 286, 42);
+  ellipse(ctx, 650, 612, 6, 6, '#7a5d34');
+  poly(ctx, [[600, 560], [660, 560], [650, 526], [610, 526]], '#2a2118');
+  ellipse(ctx, 740, 548, 14, 12, '#2d3a40');
+  ctx.fillStyle = '#3a2b24';
+  ctx.fillRect(540, 546, 14, 14);
+  ctx.fillRect(560, 540, 10, 20);
+  // Kotak kayu kecil di lantai, di bawah meja rias.
+  ctx.fillStyle = '#1f150d';
+  ctx.fillRect(540, 710, 260, 70);
+  ctx.fillStyle = '#2d2016';
+  ctx.fillRect(540, 706, 260, 16);
+  ctx.fillStyle = '#6a6040';
+  ctx.fillRect(660, 722, 20, 14);
+  // Kain penutup yang tersampir di atas kotak.
+  poly(ctx, [[536, 706], [804, 706], [790, 732], [700, 746], [600, 738], [548, 730]], '#2a3038');
+  line(ctx, 620, 708, 612, 736, 'rgba(0,0,0,0.3)', 3);
+  line(ctx, 720, 708, 726, 744, 'rgba(0,0,0,0.3)', 3);
+  // Foto polaroid terselip di cermin meja rias.
+  ctx.fillStyle = '#c7c1b0';
+  ctx.fillRect(706, 470, 36, 42);
+  ctx.fillStyle = '#4a4a44';
+  ctx.fillRect(710, 474, 28, 28);
+
+  coldWindow(ctx, 890, 150, 190, 260);
+  poly(ctx, [[900, 430], [1070, 430], [1180, 760], [790, 760]], 'rgba(110,140,175,0.04)');
+
+  // Rak buku tinggi di kanan, buku-bukunya tersusun terlalu rapi.
+  ctx.fillStyle = '#0b0807';
+  ctx.fillRect(1090, 190, 380, 470);
+  ctx.fillStyle = '#1c130c';
+  ctx.fillRect(1104, 204, 352, 442);
+  for (let r = 0; r < 4; r++) {
+    const y = 214 + r * 108;
+    ctx.fillStyle = '#2a1c12';
+    ctx.fillRect(1104, y + 94, 352, 14);
+    let x = 1114;
+    while (x < 1440) {
+      const bw = 12 + Math.floor(rng() * 16);
+      const bh = 64 + Math.floor(rng() * 28);
+      const c = ['#2b3a44', '#4a2a22', '#26352a', '#403a26', '#3a2a40', '#463a30'][Math.floor(rng() * 6)];
+      ctx.fillStyle = c;
+      ctx.fillRect(x, y + 94 - bh, bw, bh);
+      x += bw + 1;
+    }
+  }
+  // Satu buku bersampul gelap menonjol sedikit dari deretan kedua.
+  ctx.fillStyle = '#251c16';
+  ctx.fillRect(1260, 326, 22, 84);
+  ctx.fillStyle = '#7a6a3c';
+  ctx.fillRect(1266, 400, 10, 6);
+
+  // Tempat tidur tunggal di dasar dinding tengah.
+  ctx.fillStyle = '#16100c';
+  ctx.fillRect(880, 600, 170, 100);
+  poly(ctx, [[880, 590], [1050, 590], [1060, 620], [870, 620]], '#38403a');
+  poly(ctx, [[1100, 706], [1470, 706], [1540, 780], [1030, 780]], '#16100c');
+  poly(ctx, [[450, 800], [1150, 800], [1220, H], [380, H]], '#1a1210');
+}
+
+// ------------------------------------------------------------ ruang di bawah tangga
+
+function paintRuangRahasia(ctx: CanvasRenderingContext2D): void {
+  const rng = seededRng(8805);
+
+  // Dinding kayu tua dan langit-langit miring (di bawah anak tangga).
+  ctx.fillStyle = vertical(ctx, 0, H, [
+    [0, '#07090b'],
+    [0.5, '#12151a'],
+    [1, '#0b0d10'],
+  ]);
+  ctx.fillRect(0, 0, W, H);
+  for (let x = 0; x < W; x += 54) {
+    ctx.fillStyle = 'rgba(190,210,240,0.025)';
+    ctx.fillRect(x, 0, 22, 740);
+  }
+  grain(ctx, rng, 0, 0, W, H, 1500, 'rgba(255,255,255,0.02)');
+  poly(ctx, [[0, 0], [W, 0], [W, 240], [0, 70]], '#040506');
+  for (let i = 0; i < 9; i++) {
+    line(ctx, i * 200, 70 + i * 21, i * 200 + 90, 70 + i * 21 + 12, 'rgba(255,255,255,0.03)', 3);
+  }
+  poly(ctx, [[0, 70], [W, 240], [W, 262], [0, 92]], 'rgba(0,0,0,0.7)');
+
+  // Lantai papan, bersih dari debu di bagian tengah.
+  ctx.fillStyle = vertical(ctx, 740, H, [
+    [0, '#1c1511'],
+    [1, '#0e0a08'],
+  ]);
+  ctx.fillRect(0, 740, W, 160);
+  for (let x = 0; x <= W; x += 120) line(ctx, x, 740, x - 60, H, 'rgba(0,0,0,0.4)', 3);
+  line(ctx, 0, 740, W, 740, 'rgba(255,255,255,0.05)', 2);
+  ellipse(ctx, 840, 760, 420, 28, 'rgba(160,185,210,0.05)');
+
+  // Rak kayu di kiri dengan kotak kardus.
+  ctx.fillStyle = '#0a0806';
+  ctx.fillRect(110, 400, 400, 340);
+  ctx.fillStyle = '#1b130d';
+  ctx.fillRect(122, 412, 376, 14);
+  ctx.fillRect(122, 600, 376, 14);
+  ctx.fillRect(122, 728, 376, 12);
+  ctx.fillStyle = '#4a4036';
+  ctx.fillRect(150, 480, 320, 120);
+  ctx.fillStyle = '#5a5044';
+  ctx.fillRect(150, 470, 320, 14);
+  line(ctx, 310, 470, 310, 600, 'rgba(0,0,0,0.3)', 3);
+  ctx.fillStyle = '#8a8070';
+  ctx.fillRect(280, 520, 60, 34);
+  ctx.fillStyle = '#2b2620';
+  ctx.fillRect(170, 628, 110, 100);
+  ctx.fillRect(300, 650, 90, 78);
+  for (let i = 0; i < 6; i++) line(ctx, 160, 436 + i * 5, 190 + rng() * 70, 436 + i * 5, 'rgba(255,255,255,0.05)', 2);
+
+  // Dinding tengah penuh goresan hitungan, kelompok lima-lima.
+  ctx.fillStyle = 'rgba(0,0,0,0.25)';
+  ctx.fillRect(440, 190, 520, 300);
+  const marks = 21;
+  for (let i = 0; i < marks; i++) {
+    const g = Math.floor(i / 5);
+    const k = i % 5;
+    const gx = 470 + (g % 6) * 80;
+    const gy = 230 + Math.floor(g / 6) * 100;
+    if (k < 4) line(ctx, gx + k * 12, gy, gx + k * 12 + 1, gy + 46, 'rgba(215,195,160,0.32)', 2);
+    else line(ctx, gx - 6, gy + 38, gx + 52, gy + 6, 'rgba(215,195,160,0.32)', 2);
+  }
+  // Sebuah tangan kecil tergores di bagian bawah, tinggi anak yang duduk.
+  for (let i = 0; i < 7; i++) line(ctx, 520 + i * 9, 430, 524 + i * 9 + (rng() - 0.5) * 5, 462 + rng() * 14, 'rgba(215,195,160,0.18)', 2);
+
+  // Selimut tebal terlipat setengah di lantai, bantal tipis di dekat dinding.
+  poly(ctx, [[640, 742], [1100, 742], [1150, 800], [600, 800]], '#2c3a46');
+  poly(ctx, [[640, 742], [1100, 742], [1090, 760], [650, 760]], '#38495a');
+  poly(ctx, [[700, 780], [1040, 780], [1070, 806], [670, 806]], '#24303a');
+  for (let i = 0; i < 6; i++) line(ctx, 660 + i * 80, 746, 650 + i * 84, 800, 'rgba(0,0,0,0.25)', 3);
+  ellipse(ctx, 700, 738, 52, 16, '#46505a');
+  // Senter kecil dan kemasan makanan kosong di samping selimut.
+  ctx.fillStyle = '#25282b';
+  ctx.fillRect(1130, 770, 44, 14);
+  ellipse(ctx, 1176, 777, 8, 8, '#2f3438');
+  ctx.fillStyle = '#4a4538';
+  ctx.fillRect(1198, 776, 36, 20);
+
+  // Bukaan papan di kanan, tempat Arka masuk: celah terang redup dari kaki tangga.
+  ctx.fillStyle = '#030405';
+  ctx.fillRect(1350, 230, 230, 520);
+  ctx.fillStyle = vertical(ctx, 250, 740, [
+    [0, '#0f1a25'],
+    [1, '#1b2b3a'],
+  ]);
+  ctx.fillRect(1372, 252, 190, 488);
+  poly(ctx, [[1372, 252], [1440, 252], [1372, 740]], 'rgba(0,0,0,0.5)');
+  poly(ctx, [[1372, 740], [1562, 740], [1380, 900], [1160, 900]], 'rgba(120,150,180,0.05)');
+  ctx.fillStyle = '#16110d';
+  ctx.fillRect(1350, 230, 22, 520);
+  ellipse(ctx, 1361, 520, 5, 5, '#7a5d34');
 }
 
 export const ROOM_ART: Record<string, Painter> = {
   teras: paintTeras,
-  ruang_tamu: paintRuangTamu,
-  tangga: paintTangga,
-  lorong: paintLorong,
-  dapur: paintDapur,
+  ruang_tamu: (ctx) => paintRuangTamu(ctx, false),
+  ruang_tamu_padam: (ctx) => paintRuangTamu(ctx, true),
+  tangga: (ctx) => paintTangga(ctx, false),
+  tangga_padam: (ctx) => paintTangga(ctx, true),
+  lorong: (ctx) => paintLorong(ctx, false),
+  lorong_padam: (ctx) => paintLorong(ctx, true),
+  dapur: (ctx) => paintDapur(ctx, false),
+  dapur_padam: (ctx) => paintDapur(ctx, true),
+  lantai_atas: paintLantaiAtas,
+  kamar_raka: paintKamarRaka,
+  ruang_kerja: paintRuangKerja,
+  kamar_nadia: paintKamarNadia,
+  ruang_rahasia: paintRuangRahasia,
 };
 
 export const ROOM_ART_IDS: string[] = Object.keys(ROOM_ART);

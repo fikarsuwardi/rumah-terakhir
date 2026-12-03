@@ -50,7 +50,19 @@ docs/            game-design, story-bible, audio-design, roadmap
   `audioProfileFor` (`src/core/audioProfile.ts`), bukan kode di scene. Jam yang harus jatuh di
   waktu pasti memakai efek `clock`, bukan menjumlahkan efek `time`.
 - Menambah ruangan berarti mengisi pintu dua arah (tes `isi Bab 1 yang lengkap` memeriksa
-  keterjangkauan) dan, bila alurnya baru, memperbarui helper rute di `tests/slice.test.ts`.
+  keterjangkauan) dan, bila alurnya baru, memperbarui helper rute di `tests/playthrough.ts`
+  (`DOORS`, `BAB2_STEPS`, `playBab1`, dipakai bersama oleh `tests/slice.test.ts` dan
+  `tests/bab2.test.ts`).
+- Latar yang berubah menurut progres memakai `RoomDef.artVariants` dan `artFor`
+  (`src/core/artVariant.ts`), bukan kode di scene. Lukisan latar baru memudar masuk di atas yang
+  lama (`RoomScene.syncArt`).
+- Rekaman yang bisa diputar memakai `EvidenceDef.recording` dan `GameSession.playRecording`.
+  Teksnya dialog dengan pembicara `rek_*`, suaranya per baris lewat efek `event`, flag didengar
+  diisi sesi. Jangan memutar suara rekaman dari UI atau scene.
+- Suara keluarga dari pita (`kaset_*`) sengaja tipis dan tidak terbaca sebagai kata. Jangan diganti
+  dengan sampel suara orang sungguhan tanpa persetujuan pemilik.
+- Bab yang sudah `tersedia` tampil di kartu bab sebagai pembuka (tombol Lanjut). Bab yang
+  `direncanakan` menampilkan "sedang dibuat" dan kemajuan tetap tersimpan.
 
 ## Verifikasi sebelum menyatakan selesai
 
@@ -61,6 +73,12 @@ docs/            game-design, story-bible, audio-design, roadmap
    --strictPort`, lalu Chrome headless (`--headless=new`) dikendalikan lewat CDP (WebSocket bawaan
    Node 22). Pakai port debug dan profil sementara sendiri, jangan menyentuh Chrome milik pengguna.
    Matikan server dan Chrome headless setelahnya.
+   Skrip main penuh (Bab 1 sampai kartu Bab 3, juga dari simpanan 0.2.0) bukan bagian repo:
+   `node main-penuh.mjs <desktop|hp> [url] [semua|baru|lanjut]` di scratchpad sesi, dengan
+   klik/ketuk nyata lewat CDP. Bila tidak ada, tulis ulang dengan pola yang sama: hitung koordinat
+   klik dari `data/rooms.json`, geser kamera dengan panah di HP, tunggu sekitar 1,4 detik setelah
+   pindah ruangan (klik saat transisi diabaikan), dan gulirkan item panel Bukti ke tengah sebelum
+   mengetuknya.
 3. Pindai em dash dan en dash di seluruh proyek hingga nol (tes `no-dash` sudah melakukannya).
 4. Perbarui `docs/roadmap.md` (yang selesai, langkah berikutnya). Simpan progres di dokumen supaya
    sesi berikutnya bisa lanjut.
@@ -75,6 +93,8 @@ docs/            game-design, story-bible, audio-design, roadmap
 
 ## Tahap berikutnya
 
-Lihat `docs/roadmap.md`. Tahap 0 (fondasi) dan Tahap 1 (Bab 1 penuh, versi 0.2.0) selesai.
-Urutan yang disarankan berikutnya: Bab 2 sampai 6, puzzle, UI tuduhan dan keputusan akhir, ending,
-polish audio (kalibrasi dengan telinga), uji HP sungguhan.
+Lihat `docs/roadmap.md`. Tahap 0 (fondasi), Tahap 1 (Bab 1 penuh, 0.2.0), dan Bab 2 (0.3.0)
+selesai. Urutan yang disarankan berikutnya: Bab 3 sampai 6, puzzle, UI tuduhan dan keputusan akhir,
+ending, polish audio (kalibrasi dengan telinga), uji HP sungguhan. Keputusan kreatif yang diambil
+tanpa konfirmasi (nomor 3, 6, 7, 10, 11 sampai 19) bertanda "bisa diubah" di
+`docs/story-bible.md` bagian 10; minta pemilik membacanya.

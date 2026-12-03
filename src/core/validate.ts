@@ -121,6 +121,10 @@ export function validateContent(raw: RawContent, options: ValidateOptions): stri
         say(`Ruangan ${room.id}: profil audio variasi tidak ada: ${variant.profile}`);
       }
     }
+    for (const variant of room.artVariants ?? []) {
+      checkCondition(variant.when, `Variasi latar di ${room.id}`);
+      if (!options.artIds.includes(variant.art)) say(`Ruangan ${room.id}: pelukis latar variasi tidak ada: ${variant.art}`);
+    }
     for (const light of room.visual?.lights ?? []) checkCondition(light.when, `Lampu di ${room.id}`);
     for (const h of room.hotspots) {
       const where = `Hotspot ${h.id}`;
@@ -145,6 +149,14 @@ export function validateContent(raw: RawContent, options: ValidateOptions): stri
       if (!SUSPECTS.includes(key as (typeof SUSPECTS)[number])) say(`Bukti ${e.id}: tersangka tidak dikenal: ${key}`);
     }
     if (!chapterIds.has(e.chapter)) say(`Bukti ${e.id}: bab tidak ada: ${e.chapter}`);
+    if (e.recording) {
+      const where = `Bukti ${e.id} (rekaman)`;
+      if (e.kind !== 'rekaman') say(`${where}: hanya bukti jenis rekaman yang bisa diputar`);
+      if (!dialogueIds.has(e.recording.dialogue)) say(`${where}: dialog tidak ada: ${e.recording.dialogue}`);
+      if (!/^[a-z0-9_]+$/.test(e.recording.heardFlag)) say(`${where}: nama flag didengar salah format`);
+      if (e.recording.requires && !e.recording.lockedHint) say(`${where}: syarat tanpa petunjuk (lockedHint)`);
+      checkCondition(e.recording.requires, where);
+    }
   }
 
   for (const t of raw.triggers) {

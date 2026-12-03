@@ -68,7 +68,7 @@ export class TitleScreen {
     content.append(h('p', 'title__kicker', 'Horor investigasi'), heading, tagline, actions, notes);
 
     this.soundBtn = button('', 'title__sound', () => opts.onToggleSound());
-    const foot = h('p', 'title__version', `Bab 1 lengkap, versi ${opts.version}`);
+    const foot = h('p', 'title__version', `Bab 1 dan 2, versi ${opts.version}`);
     this.el.append(scene, content, this.soundBtn, foot);
     this.refresh();
   }

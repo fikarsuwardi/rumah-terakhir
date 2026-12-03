@@ -44,9 +44,13 @@ Zona ketuk hotspot minimal 64 piksel CSS. Tombol HUD minimal 44 piksel. Efek ger
 Ruangan didefinisikan di `data/rooms.json`:
 
 - `art`: kunci pelukis latar di `src/game/roomArt.ts` (grafis dilukis dengan kode, tanpa berkas gambar).
+  `artVariants` (opsional, daftar `{ when, art }`) mengganti lukisan menurut progres. Dipakai untuk
+  `*_padam`: setelah `lampu_mati`, kap lampu di ruang tamu, kaki tangga, lorong, dan dapur tidak lagi
+  tampak menyala. `artFor(room, state)` di `src/core/artVariant.ts` memilih latar (murni dan teruji),
+  dan RoomScene memudarkan lukisan baru di atas yang lama bila berganti di ruangan yang sama.
 - `audioProfile`: profil ambience di `audio/profiles.json` (`luar`, `dalam`, `tangga`, `lorong`,
-  `dapur`, `padam`, `judul`). `audioVariants` (opsional) mengganti profil menurut progres, misalnya
-  profil `padam` setelah lampu padam.
+  `dapur`, `padam`, `atas`, `rahasia`, `judul`). `audioVariants` (opsional) mengganti profil
+  menurut progres, misalnya profil `padam` setelah lampu padam.
 - `visual`: kerapatan hujan, jumlah debu, daftar lampu (posisi, warna, kedip, syarat nyala).
 - `hotspots`: kotak di panggung 1600x900 (x, y adalah pojok kiri atas), label, jenis (`periksa`
   atau `pintu`), syarat `when`, dan daftar `interactions`.
@@ -55,17 +59,29 @@ Ruangan didefinisikan di `data/rooms.json`:
 benda bisa punya beberapa keadaan (pertama kali, kedua kali, setelah bukti tertentu), dan rumah
 "berubah sesuai progres" cukup dengan menambah syarat, tanpa kode.
 
-Ruangan sekarang (Bab 1), terhubung dalam rantai lewat pintu dua arah:
+Ruangan sekarang (Bab 1 dan 2, sepuluh ruangan), semua pintu dua arah:
 
 ```
 Teras Depan <-> Ruang Tamu <-> Kaki Tangga <-> Lorong <-> Dapur dan Ruang Makan
+                                  |    |          |
+                                  |    |          +-> Kamar Nadia (terkunci sampai kunci jam besar)
+                                  |    +-> Ruang di Bawah Tangga (panel, setelah buku harian)
+                                  +-> Lorong Lantai Atas <-> Kamar Raka
+                                                         <-> Ruang Kerja Pak Santosa
 ```
+
+Hotspot pintu baru Bab 2: `tangga_naik` (kaki tangga, hanya sejak Bab 2), `pintu_kamar_raka`,
+`pintu_ruang_kerja`, `pintu_kamar_nadia` (di lorong, interaksi berurutan: sudah dibuka, kunci sudah
+ada, masih terkunci), `panel_bawah_tangga` (interaksi pertama: ruang rahasia sudah terbuka, buku
+harian sudah dimiliki, selain itu dialog Bab 1). Gerbang petunjuk: `foto_keluarga` (Bab 2) memberi
+foto asli, `jam_besar` memberi kunci. Tata letak, isi, dan tempat bukti ada di
+`docs/story-bible.md` (Isi Bab 2).
 
 Ruang Tamu ke Kaki Tangga lewat hotspot `ke_tangga`; kaki tangga ke lorong lewat `tangga_ke_lorong`;
 lorong ke dapur lewat `ke_dapur`. Pintu yang dibuka pertama kali memunculkan dialog masuk, setelah
 itu langsung memindahkan pemain. Cahaya ruangan berubah menurut progres lewat syarat `when` pada
 lampu (misalnya lampu gantung dapur baru menyala setelah surat dibaca, dan cahaya dingin muncul
-setelah `lampu_mati`). Ruangan lain direncanakan per bab (lihat roadmap).
+setelah `lampu_mati`). Ruangan Bab 3 dan seterusnya direncanakan (lihat roadmap).
 
 ## 5. Dialog
 
@@ -110,6 +126,31 @@ Enam jenis: foto, rekaman, surat, bekas darah, catatan, ingatan. Setiap bukti ad
 `data/evidence.json` dengan `kind`, `title`, `summary`, `text`, `chapter`, `truth`, dan `leads`.
 Panel Bukti memuat daftar, penyaring per jenis, dan teks lengkap. Bukti yang sudah dimiliki tidak
 bisa dobel dan tidak bisa hilang.
+
+### Rekaman yang bisa diputar (0.3.0)
+
+Bukti jenis `rekaman` boleh punya field `recording` (`RecordingDef` di `src/core/types.ts`):
+
+```json
+"recording": {
+  "dialogue": "rekaman_ayah_putar",
+  "heardFlag": "rekaman_ayah_didengar",
+  "requires": { "flags": ["pemutar_kaset"] },
+  "lockedHint": "Aku butuh pemutar kaset. Mungkin di ruang kerjanya."
+}
+```
+
+- Di detail bukti muncul tombol **Putar rekaman** (atau **Putar lagi**), nonaktif dengan petunjuk
+  `lockedHint` selama `requires` belum terpenuhi (Bab 2: flag `pemutar_kaset` dari meja kerja).
+- `GameSession.recordingStatus(id)` mengembalikan `{ playable, heard, hint }` (null bila bukan
+  rekaman yang dimiliki). `GameSession.playRecording(id)` memancarkan `recording:start:<id>`, lalu
+  memulai dialog rekaman. Panel ditutup oleh `GameController` sebelum dialog tampil.
+- Teks rekaman adalah dialog biasa dengan pembicara karakter `rek_*` (tampil italic dan redup, kelas
+  `dialog--tape`). Suara menyusul tiap baris lewat efek `event` pada baris itu (lihat
+  `docs/audio-design.md`).
+- Sesi mengisi `heardFlag` otomatis saat dialog rekaman selesai. Pemicu cerita memakai flag itu.
+- Baris yang hanya berlaku pada pemutaran pertama memakai `when: { notFlags: [heardFlag] }` (waktu
+  berlalu, jawaban dunia nyata), sehingga mendengar ulang aman.
 
 ## 8. Sistem kebenaran dan tuduhan
 
@@ -157,6 +198,10 @@ Riwayat versi simpanan:
   `trigger:bab1_menit_terakhir`, `lampu_mati`) dan memundurkan jam ke paling lambat 03.02 supaya
   pemain lama bisa menamatkan Bab 1 yang baru dengan benar. Simpanan v1 yang belum sampai akhir
   irisan tidak diubah.
+- v2 tetap berlaku di 0.3.0. Bab 2 hanya menambah flag, bukti, dan ruangan, jadi tidak ada migrasi.
+  Simpanan asli 0.2.0 di kartu Bab 2 (chapter 2, Kaki Tangga, 03.13, delapan bukti) langsung
+  Lanjutkan ke isi Bab 2 dan dibekukan sebagai fixture `SAVE_V2_BAB2_CARD` di `tests/playthrough.ts`.
+  Simpanan di Bab 3 (bab yang belum selesai dibuat) dimuat dan menampilkan kartu "sedang dibuat".
 - `sanitizeState` menerima bab yang berstatus `direncanakan` (simpanan di Bab 2 tetap dimuat), dan
   menolak bab yang tidak ada di katalog.
 
@@ -208,7 +253,11 @@ Aturan arsitektur:
 **Hotspot baru:** tambah ke `hotspots` ruangan, tulis dialognya di `story/dialog/`, daftarkan berkas
 dialog baru di `src/core/content.ts` bila berkasnya baru.
 
-**Bukti baru:** tambah ke `data/evidence.json`, beri efek `evidence` pada interaksi.
+**Bukti baru:** tambah ke `data/evidence.json`, beri efek `evidence` pada interaksi. Untuk rekaman
+yang bisa diputar, isi `recording` (lihat Bagian 7).
+
+**Latar yang berubah menurut progres:** tambah pelukis varian di `roomArt.ts` (mis. `ruang_x_padam`)
+dan `artVariants` pada ruangan.
 
 **Peristiwa audio baru:** tambah id ke `audio/event-map.json` (lihat `docs/audio-design.md`).
 

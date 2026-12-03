@@ -69,6 +69,9 @@ Draf untuk Bab 3. Semua jam adalah rancangan, bisa digeser.
 Catatan: "sesuatu jatuh di lantai atas", "anak menghitung detik di depan jam", kabel telepon lantai
 bawah yang dipotong (Raka lari ke atas karena saluran bawah sudah mati), dan tangan Nadia yang
 terulur ke dinding di bawah tangga sudah dipakai di Bab 1 dan harus cocok dengan kronologi ini.
+Bab 2 (0.3.0) sudah memakai dua baris: 21.10 (kaset di ruang kerja, direkam diam-diam dan berakhir
+dengan satu ketukan Nadia di pintu) dan 04.10 (ingatan di ruang di bawah tangga: Raka menahan napas
+sampai fajar, langkah tidak tergesa berhenti tepat di atas papan). Jangan memindahkan jam keduanya.
 
 ## 5. Karakter
 
@@ -136,7 +139,7 @@ anak kecil. Tidak pernah ditampilkan sebagai sosok.
 | Bab | Judul | Inti | Status |
 |---|---|---|---|
 | 1 | Panggilan Terakhir | Arka tiba, laporan suara anak pukul 03.13, teras, kotak surat, ruang tamu, kaki tangga, lorong, dapur, telepon 03.13 | Dapat dimainkan penuh (0.2.0) |
-| 2 | Rumah yang Berbohong | Buku harian, foto keluarga, rekaman lama, ruang tersembunyi di bawah tangga | Direncanakan |
+| 2 | Rumah yang Berbohong | Buku harian, foto keluarga, rekaman lama, ruang tersembunyi di bawah tangga | Dapat dimainkan penuh (0.3.0) |
 | 3 | Malam Pembunuhan | Arka menyusun ulang malam tragedi dari rekaman dan petunjuk | Direncanakan |
 | 4 | Raka Bukan Satu-satunya | Arka menemukan Bima, memahami Raka dijadikan kambing hitam | Direncanakan |
 | 5 | Rumah Memilih Sisi | Rumah "menyerang" secara psikologis: suara, ruangan berubah, ingatan keluarga | Direncanakan |
@@ -178,7 +181,7 @@ Peristiwa 03.13 (tanpa jumpscare, tanpa sosok):
    telepon pukul 03.13 dan mengira itu anak iseng.
 5. Suara itu lagi, kalimat yang tidak selesai: "Kamu su...". Di balik dinding papan di bawah tangga
    sesuatu bergeser, pelan, seperti jawaban.
-6. Bab 2 dimulai. Kartu bab muncul (Bab 2 belum dapat dimainkan, kemajuan tersimpan di Bab 2).
+6. Bab 2 dimulai. Kartu pembuka Bab 2 muncul dengan tombol Lanjut (sejak 0.3.0 Bab 2 dapat dimainkan).
 
 Penjelasan di dalam cerita (supaya penulis tidak ragu, aturan 5):
 - Kursi bergeser di dapur: rumah memutar ulang bunyi kursi yang ditarik Raka, kursi tempat ia sering
@@ -189,6 +192,88 @@ Penjelasan di dalam cerita (supaya penulis tidak ragu, aturan 5):
   bawah. Raka lari ke lantai atas dan tetap berhasil menelepon pukul 03.13. Berkas resmi memuat
   "jalur diputus 2015" (tanggal pemutusan administrasi), yang tidak sama dengan potongan fisiknya.
 - Pisau daging: sidik jari Raka "terlalu rapi", rekayasa Bima di jam 03.30.
+
+### Isi Bab 2: Rumah yang Berbohong (dapat dimainkan, 0.3.0)
+
+Bab 2 dimulai di kaki tangga pukul 03.13, dengan lampu sudah padam. Pemain menaiki tangga ke lantai
+atas, membuka tiga ruangan baru, lalu turun lagi dan mendapati bahwa rumah bawah menyimpan lebih
+banyak daripada yang terlihat di Bab 1. Delapan bukti baru dikumpulkan, dua di antaranya rekaman yang
+harus didengarkan. Bab berakhir otomatis ketika delapan bukti terkumpul dan kedua rekaman sudah
+didengar (pemicu `bab2_akhir`), lalu kartu Bab 3 muncul.
+
+Tata letak (sepuluh ruangan, pintu selalu dua arah):
+
+```
+ Teras --- Ruang Tamu --- Kaki Tangga --- Lorong --- Dapur
+                              |    \          |
+                              |     \         +--- Kamar Nadia (terkunci sampai kunci ditemukan)
+                              |      +--- Ruang di Bawah Tangga (panel terbuka setelah buku harian)
+                              |
+                        Lorong Lantai Atas
+                         /            \
+                  Kamar Raka       Ruang Kerja Pak Santosa
+```
+
+- **Lorong Lantai Atas:** dicapai dari kaki tangga (`tangga_naik`, mulai Bab 2). Tiga pintu dan
+  satu telepon di meja kecil yang gagangnya menjuntai (kabel lantai atas masih utuh, Raka menelepon
+  dari sini). Pintu kamar Raka punya selot besi di sisi luar, catnya lebih baru daripada pintunya.
+- **Kamar Raka:** goresan hitungan di sisi dalam pintu setinggi anak-anak (ingatan: selot digeser
+  dari luar, suara Bu Santosa berbisik "hitung saja"), lemari dengan laci berisi cetakan pisau
+  (bukti rekayasa: kainnya bersih, pisau ditata lurus, bukan disembunyikan panik), dan meja belajar
+  yang buku-bukunya tersusun terlalu rapi.
+- **Ruang Kerja Pak Santosa:** pemutar kaset kecil di meja kerja (kaset berlabel 21.10 yang direkam
+  diam-diam, dan pemutar yang dipakai untuk semua rekaman), lemari arsip yang semua map-nya
+  dikosongkan (seseorang memindahkan sesuatu ke tempat yang lebih aman), piagam dan foto peresmian
+  di mana tangan Pak Santosa selalu ada di bahu salah satu anak.
+- **Kamar Nadia:** terbuka dengan kunci kuningan dari jam besar. Buku harian Nadia, kaset syukuran
+  yayasan Juni 2009, foto polaroid Raka tertawa di meja rias ("Raka tertawa. Ingat ini.").
+- **Ruang di Bawah Tangga:** terbuka setelah buku harian dibaca (petunjuk: paku berkepala mengilap,
+  kunci kecil di sampul buku). Kotak salinan dokumen yayasan, selimut terlipat, dua puluh satu goresan
+  hitungan di dinding (empat kelompok lima dan satu garis yang belum selesai).
+
+Gerbang petunjuk (satu saja, ringan): foto keluarga di ruang tamu ternyata dibingkai ulang. Di
+balik bingkai ada foto asli yang belum dihaluskan, dan di baliknya tulisan Nadia: kunci ada "di
+tempat Raka menghitung, di belakang yang tidak pernah berhenti". Pintu kamar Nadia yang terkunci
+sudah mengarahkan Arka ke bingkai itu ("Aku mulai curiga pada sebuah bingkai di ruang tamu").
+Kursi makan di dapur adalah umpan yang salah (Raka menghitung hari di sana, tetapi hari-hari itu
+berhenti dan Arka menunjuk tempat lain yang bergerak sendiri). Jawabannya jam besar: jarumnya
+berhenti di 03.13 tetapi pendulumnya berayun, dan kunci kuningan terselip di balik pemberat
+pendulum dengan kertas "Kamar N".
+
+Mekanik rekaman (baru di 0.3.0, dipakai ulang di Bab 3 dan seterusnya): bukti jenis rekaman punya
+tombol Putar di panel Bukti. Teks rekaman tampil sebagai subtitle (pembicara `rek_pak_santosa`,
+`rek_bu_santosa`, `rek_nadia`, `rek_raka`, berpita dan italic), suaranya dari sintetis Web Audio
+(`kaset_pria`, `kaset_wanita`, `kaset_anak`), dan setiap baris memicu peristiwa audionya sendiri.
+Setelah rekaman, dunia nyata menjawab: pintu atas terbuka, atau rumah hening 3 detik lalu satu
+ketukan dari bawah lantai. Rekaman bisa didengar ulang tanpa menambah waktu atau mengulang kejadian.
+
+Isi dua rekaman:
+- **Kaset 21.10 (ruang kerja):** Pak Santosa di telepon, laporan dana yayasan "tidak akan sampai ke
+  auditor". Lalu Raka dipanggil masuk dan diancam: tidak akan ada yang percaya anak angkat yang dua
+  kali kabur dari rumah. Di akhir pita, satu ketukan pelan di pintu ruang kerja dari luar: Nadia
+  (kode: satu ketukan berarti "aku di sini").
+- **Kaset syukuran (kamar Nadia):** pidato Pak Santosa di depan tamu, tawa sopan Bu Santosa, Raka
+  kecil yang ingin membacakan puisi dan ditepis ("Nanti, Nak"). Setelah tamu pulang pita tetap
+  berputar: Pak Santosa dingin kepada Raka karena berbicara di depan tamu, Bu Santosa hanya berkata
+  "Sudah, Pak. Jangan di sini. Masih ada tamu di halaman."
+
+Kalimat "Kamu sudah dengar?" tidak diucapkan utuh di Bab 2 (keputusan 2, disetujui).
+
+Rumah berubah mengikuti progres:
+- Kap lampu di ruang tamu, kaki tangga, lorong, dan dapur tidak lagi tampak menyala setelah 03.13
+  (latar `*_padam`, perbaikan bug 0.2.0).
+- Setelah kaset keluarga pertama kali diputar, pintu ruang kerja terbuka sejengkal dan lorong atas
+  mendapat cahaya hangat samar di ambangnya.
+- Di ruang rahasia, lantai di sekitar selimut bebas debu: seseorang masih menyapu tempat ini.
+
+Akhir Bab 2 (`bab2_akhir`, tanpa jumpscare): Arka menyimpulkan keluarga Santosa menyembunyikan
+kejahatan, Raka tidak melarikan diri melainkan bersembunyi di bawah tangga, dan ada orang lain
+malam itu (langkah tidak tergesa, pisau diletakkan lurus di laci) tanpa menyebut nama. Semua suara
+rumah berhenti 3 detik, jam besar yang berhenti sejak 03.13 berdetak sekali, dan dari balik papan
+sebuah bisikan: "satu", seperti anak yang mulai menghitung dari awal. Bab 3 dimulai, kartu Bab 3
+muncul, kemajuan tercatat di awal Bab 3.
+
+Timeline (jam game): Bab 2 menambah sekitar 50 menit, dari 03.13 sampai sekitar 04.03.
 
 ## 7. Ending
 
@@ -226,10 +311,29 @@ Sudah ada (Bab 1), delapan bukti dengan total kebenaran 23:
 Nilai kebenarannya sengaja rendah: pemain yang menuduh dari satu bukti ini akan salah. Tuduhan baru
 dibuka di Bab 4, jadi di Bab 1 yang tersisa hanya kesan awal yang bisa dibawa pemain.
 
-Direncanakan (judul kerja): buku harian Nadia (catatan), buku besar yayasan (catatan), rekaman ayah
-di ruang kerja (rekaman), rekaman lama kaset keluarga (rekaman), bekas darah di kamar Raka, pisau di
-laci kamar Raka (hasil rekayasa), surat Bima yang lain (surat), foto adopsi dua anak (foto),
-ingatan malam pembunuhan (beberapa), rekaman terakhir Raka (rekaman).
+Sudah ada (Bab 2), delapan bukti dengan total kebenaran 28:
+
+| Id | Jenis | Kebenaran | Menunjuk | Di mana |
+|---|---|---|---|---|
+| `foto_asli_keluarga` | foto | 3 | - | Foto keluarga di ruang tamu (setelah Bab 1) |
+| `ingatan_selot_kamar` | ingatan | 3 | - | Goresan di sisi dalam pintu kamar Raka |
+| `laci_kamar_raka` | bekas darah | 2 | Raka 4 | Lemari pakaian, kamar Raka (bukti rekayasa) |
+| `rekaman_ayah` | rekaman | 5 | - | Meja kerja, ruang kerja (kaset 21.10) |
+| `kaset_keluarga` | rekaman | 3 | - | Kotak di bawah meja rias, kamar Nadia |
+| `buku_harian_nadia` | catatan | 4 | Raka 2, Bima 2, Pak Hadi 1 | Rak buku, kamar Nadia |
+| `salinan_dokumen_yayasan` | catatan | 4 | - | Kotak dokumen, ruang di bawah tangga |
+| `ingatan_ruang_rahasia` | ingatan | 4 | - | Selimut, ruang di bawah tangga |
+
+Total setelah Bab 2: 16 bukti, kebenaran 51 (23 + 28), kecurigaan Raka 9 (3 + 4 + 2), Bima 4
+(2 + 2), Pak Hadi 1. Raka tetap tampak paling mencurigakan di permukaan karena `laci_kamar_raka`
+sengaja menunjuk Raka (rekayasa Bima yang kainnya terlalu bersih) dan buku harian menyebut Raka yang
+menyimpan surat B dan menemukan angka. Bima baru samar muncul lewat surat B. Salah tuduh masih
+masuk akal sampai Bab 4. Skor ending ada di Bagian 7: 60 untuk Kebenaran Terbuka, 85 untuk Ending
+Rahasia, jadi setelah Bab 2 (51) masih ada 4 bab untuk mengejar.
+
+Direncanakan (judul kerja): buku besar yayasan versi asli (catatan), surat Bima yang lain (surat),
+foto adopsi dua anak (foto), rekaman malam pembunuhan (beberapa), bekas darah di kamar Raka versi
+sebenarnya, ingatan malam pembunuhan (beberapa), rekaman terakhir Raka (rekaman).
 
 Setiap bukti punya "truth" (menambah skor kebenaran) dan "leads" (menunjuk kecurigaan ke
 tersangka di permukaan). Bukti yang tampak menunjuk Raka tetap harus ada, supaya salah tuduh adalah
@@ -253,29 +357,79 @@ pilihan yang masuk akal bagi pemain.
 
 ## 10. Keputusan kreatif yang butuh persetujuan pemilik
 
+Penanda status:
+- **Disetujui Fikar (4 Des 2026):** diputuskan pemilik, jangan diubah tanpa persetujuan.
+- **Diambil tanpa konfirmasi Fikar (4 Des 2026), bisa diubah:** pilihan yang direkomendasikan
+  penulis dan sudah dipakai supaya pekerjaan tidak berhenti selagi pemilik tidak bisa dihubungi.
+  Pemilik boleh mengganti kapan saja; yang terpengaruh dicatat di tiap butir.
+
 1. **Disetujui Fikar (4 Des 2026).** Arka bertugas di meja piket dan menerima telepon 03.13 yang
    terputus (Bagian 5). Mengikat Arka secara pribadi dengan rumah dan dengan kalimat penutup.
    Dipakai di akhir Bab 1.
-2. Kalimat terakhir Raka di telepon adalah "Kamu sudah dengar?" (Bagian 4). Sama dengan kalimat
-   penutup game.
-3. Motif Bima: rasa memiliki dan keinginan agar Raka tidak punya tempat pulang selain padanya.
-4. Usia dan latar waktu: Raka 16 tahun pada 2014, Bima beberapa tahun lebih tua, Nadia awal dua
-   puluhan, cerita berlangsung 2026.
-5. Ruang di bawah tangga sebagai tempat Raka bersembunyi dan, pada Ending Rahasia, tempat ia
-   tinggal.
-6. Keterlibatan Raka pada Keadilan Pahit: ia membukakan pintu bagi Bima dan menahan pintu ruang
-   kerja agar ayah angkatnya tidak keluar. Perlu dipastikan ini terasa sebagai pembalasan yang bisa
-   dipahami, bukan pembunuhan.
-7. Apakah keterlibatan Raka itu kenyataan tetap (selalu terjadi, hanya kadang tidak ditemukan Arka)
-   atau bergantung jalur pemain. Penilai ending sekarang memakai flag `raka_terlibat` yang diisi
-   saat rekaman terakhir didengar penuh, jadi keduanya mungkin secara teknis.
-8. Usulan (Tahap 1): kursi dapur dengan goresan hitungan hari menandakan Raka berulang kali dikurung
-   sebelum malam pembunuhan, bukan hanya malam itu. Ini menguatkan kekerasan domestik tanpa detail
-   gambar, tetapi menambah beban emosi. Perlu dipastikan sesuai nada yang diinginkan.
-9. Usulan (Tahap 1): Nadia terbunuh dengan tangan terulur ke dinding di bawah tangga, bukan ke pintu
-   keluar. Rencana: di balik dinding itu ada ruang kecil tempat Nadia menyimpan salinan dokumen
-   Raka, dan tempat Raka bersembunyi pukul 04.10. Sesuatu yang bergeser pelan di sana pada akhir
-   Bab 1 bisa jadi Raka yang masih hidup (jalur Ending Rahasia) atau hanya ingatan rumah. Sengaja
-   dibiarkan ambigu sampai Bab 2.
-10. Usulan (Tahap 1): kamar Nadia terkunci di lorong dengan hawa hangat dan bau sabun murah. Kuncinya
-    ditemukan di Bab 2 dan isinya (buku harian) membuka sisi Nadia.
+2. **Disetujui Fikar (4 Des 2026).** Kalimat terakhir Raka di telepon adalah "Kamu sudah dengar?"
+   (Bagian 4), sama dengan kalimat penutup game. Di Bab 1 dan Bab 2 kalimat itu tidak pernah
+   diucapkan utuh (hanya terputus, "Kamu su...", atau dirujuk). Simpan untuk ending. Dijaga oleh tes.
+3. **Diambil tanpa konfirmasi Fikar (4 Des 2026), bisa diubah.** Motif Bima: rasa memiliki. Raka
+   tidak punya tempat pulang selain Bima, dan Bima tidak sanggup membiarkan keluarga Santosa
+   menjadi tempat pulang itu. Alasan memilihnya: pelaku yang dapat dipahami lebih menyeramkan
+   daripada pelaku yang jahat, cocok dengan kursi dapur yang hangat dan rumah yang dirawat (Bima
+   datang setiap tahun), dan memberi jalan ke Ending Rahasia (ia sengaja tidak membuka papan di
+   bawah tangga, butir 15). Alternatif: balas dendam atas pemisahan masa kecil, atau melindungi
+   Raka dari keluarga yang berlebihan. Tidak diungkap di Bab 2 (hanya surat B dan Bima samar
+   muncul). Baru dibuka di Bab 4 dan Bab 6.
+4. **Disetujui Fikar (4 Des 2026).** Usia dan latar waktu: Raka 16 tahun pada 2014, Bima beberapa
+   tahun lebih tua, Nadia awal dua puluhan, cerita berlangsung 2026. Terpakai di Bab 2: Raka
+   berumur sembilan tahun di foto keluarga dan sebelas tahun di kaset syukuran 2009 (Juni 2009).
+5. **Disetujui Fikar (4 Des 2026).** Ruang di bawah tangga adalah tempat Nadia menyimpan salinan
+   dokumen Raka, dan tempat Raka bersembunyi pukul 04.10 lalu pergi saat fajar. Terpakai di Bab 2
+   (kotak salinan, selimut terlipat, ingatan menunggu fajar).
+6. **Diambil tanpa konfirmasi Fikar (4 Des 2026), bisa diubah.** Keterlibatan Raka pada Keadilan
+   Pahit: Raka membukakan pintu bagi Bima dan menahan pintu ruang kerja agar ayah angkatnya tidak
+   keluar. Alasan: pembalasan yang bisa dipahami (korban yang sudah dikurung berulang kali), bukan
+   pembunuhan, sehingga Keadilan Pahit terasa pahit tanpa menghapus simpati. Tidak diungkap di Bab
+   2. Bab 2 sengaja hanya memperlihatkan Raka sebagai korban dan saksi. Dipakai di Bab 3 dan
+   rekaman terakhir Raka (Bab 6).
+7. **Diambil tanpa konfirmasi Fikar (4 Des 2026), bisa diubah.** Keterlibatan Raka bersifat
+   kenyataan tetap di dunia cerita (selalu terjadi), tetapi pengungkapannya bergantung jalur
+   pemain: flag `raka_terlibat` diisi saat rekaman terakhir didengar penuh. Pemain yang melewatkan
+   rekaman itu tidak tahu, dan penilai ending membedakan jalurnya. Cocok dengan implementasi saat ini.
+8. **Disetujui Fikar (4 Des 2026).** Goresan hitungan di kursi dapur berarti Raka berulang kali
+   dikurung sebelum malam pembunuhan, bukan hanya malam itu. Dipakai di Bab 2 dengan dampaknya
+   saja, tanpa detail kekerasan: buku harian Nadia (kursi makan dua hari, selot di luar pintu,
+   roti di bawah pintu, kode ketukan), goresan di sisi dalam pintu kamar, ingatan suara "hitung saja".
+9. **Disetujui Fikar (4 Des 2026).** Nadia terbunuh dengan tangan terulur ke dinding di bawah
+   tangga, bukan ke pintu keluar. Apakah Raka masih hidup dibiarkan samar sampai Ending Rahasia.
+   Bab 2 menjaganya samar: lantai ruang rahasia bebas debu ("seseorang masih menyapu tempat ini"),
+   tetapi tidak ada bukti siapa (Raka atau Bima yang merawat rumah).
+10. **Diambil tanpa konfirmasi Fikar (4 Des 2026), bisa diubah.** Kamar Nadia terkunci di lorong,
+    kuncinya ditemukan di Bab 2 (di balik pendulum jam besar, lewat foto asli keluarga), isinya
+    buku harian, kaset syukuran, dan polaroid Raka tertawa. Terpakai penuh di 0.3.0. Bila diganti,
+    ubah `data/rooms.json` (interaksi pintu kamar Nadia dan jam besar) dan dialog `kamar_nadia_3`,
+    `jam_kunci`, `nadia_kunci_pintu`.
+
+Usulan baru dari Bab 2 (0.3.0). Semuanya **Diambil tanpa konfirmasi Fikar (4 Des 2026), bisa
+diubah**, dan jangan dianggap pasti sebelum Fikar membacanya:
+
+11. Kode ketukan Nadia dan Raka: satu ketukan "aku di sini", dua "aku baik-baik saja", tiga
+    "tolong". Dipakai di buku harian, di akhir kaset 21.10 (satu ketukan di pintu ruang kerja,
+    Nadia), dan menjelaskan satu ketukan jawaban dari bawah di akhir Bab 1. Rencana: tiga ketukan
+    di Bab 5 dan Ending Rahasia (ketukan dua kali dari bawah tangga: Raka baik-baik saja).
+12. Satu gerbang petunjuk ringan: foto asli di balik bingkai memberi petunjuk, jam besar menyimpan
+    kunci kamar Nadia, kursi makan dapur menjadi umpan yang salah. Pemain tidak pernah buntu: pintu
+    kamar Nadia sendiri mengarahkan Arka ke bingkai.
+13. Bu Santosa bukan hanya diam: ia membisikkan "hitung saja" kepada anak yang dikurung (ingatan
+    selot kamar). Menjadikan keputusan "memilih diam" lebih gelap dan lebih manusiawi sekaligus.
+14. Isak Nadia ikut terekam di kaset syukuran setelah semua orang pergi, dan Nadia tidak
+    mematikan pita. Ia merekam supaya ada yang tahu.
+15. Langkah di atas papan yang berhenti lama (ingatan selimut): pelaku turun ke tangga, berhenti
+    tepat di atas papan ruang rahasia, tidak bergerak untuk waktu yang sangat lama, lalu pergi
+    tanpa membukanya. Ambigu sengaja: pelaku tidak tahu, atau tahu dan membiarkan Raka hidup.
+    Mendukung butir 3 dan Ending Rahasia. Jangan dijelaskan sebelum Bab 4.
+16. Lantai ruang rahasia bebas debu, "seseorang masih menyapu tempat ini". Tidak menyebut siapa.
+17. Jam besar yang berhenti sejak 03.13 berdetak satu kali di akhir Bab 2, bukan berbunyi lonceng.
+    Pendulumnya berayun sendiri walau jarum berhenti (petunjuk kunci).
+18. Semua map di lemari arsip ruang kerja kosong dan ada bekas kotak yang ditarik dari laci paling
+    bawah: Nadia memindahkan arsip asli ke bawah tangga. Dipakai agar salinan dokumen terasa
+    sebagai hasil keberanian Nadia, bukan kebetulan.
+19. Bisikan di akhir Bab 2 adalah angka "satu", seperti anak yang mulai menghitung dari awal.
+    Kemungkinan dipakai lagi di Bab 5 (hitungan naik) dan berhenti pada angka tertentu di akhir game.

@@ -248,6 +248,65 @@ function phoneVoice(env: SynthEnv, out: AudioNode, t: number, rate: number, syll
   return at + 0.2;
 }
 
+/** Vokal untuk suara bicara dari kaset: forman pertama dan kedua (Hz) untuk a, i, u, e, o. */
+const VOWELS: readonly (readonly [f1: number, f2: number])[] = [
+  [700, 1220],
+  [300, 2300],
+  [320, 800],
+  [530, 1840],
+  [570, 840],
+];
+
+interface TapeVoiceOptions {
+  /** Nada dasar suara (Hz). */
+  f0: number;
+  /** Pengali forman: kurang dari 1 untuk suara berat, lebih dari 1 untuk suara anak. */
+  formant: number;
+  /** Rentang jumlah suku kata (kalimat pendek sampai panjang). */
+  syllables: readonly [min: number, max: number];
+  peak: number;
+}
+
+/**
+ * Suara orang bicara di kaset tua: rangkaian suku kata berforman yang sengaja tidak membentuk
+ * kata (kalimatnya ada di teks subtitle), melewati penyaring pita (200 sampai 3600 Hz) dengan desis.
+ * Suku kata dan jeda diacak tiap kali supaya pemutaran ulang tidak identik.
+ */
+function tapeVoice(env: SynthEnv, out: AudioNode, t: number, rate: number, o: TapeVoiceOptions): number {
+  const { ctx } = env;
+  const tape = ctx.createGain();
+  const hp = ctx.createBiquadFilter();
+  hp.type = 'highpass';
+  hp.frequency.value = 200;
+  const lp = ctx.createBiquadFilter();
+  lp.type = 'lowpass';
+  lp.frequency.value = 3600;
+  tape.connect(hp).connect(lp).connect(out);
+
+  const count = o.syllables[0] + Math.floor(Math.random() * (o.syllables[1] - o.syllables[0] + 1));
+  let at = 0;
+  for (let i = 0; i < count; i++) {
+    const [f1, f2] = VOWELS[Math.floor(Math.random() * VOWELS.length)];
+    const dur = (0.09 + Math.random() * 0.11) / rate;
+    // Nada turun pelan sepanjang kalimat, seperti orang yang bicara dengan tenang.
+    const f0 = o.f0 * rate * (1 - 0.12 * (i / count)) * (1 + (Math.random() - 0.5) * 0.1);
+    voice(env, tape, t + at, {
+      f0,
+      f0End: f0 * (0.94 + Math.random() * 0.1),
+      dur,
+      peak: o.peak,
+      f1: f1 * o.formant,
+      f2: f2 * o.formant,
+      vibrato: 4.5,
+      attack: 0.02,
+      hold: dur * 0.4,
+    });
+    at += dur + (i % 3 === 2 ? 0.16 + Math.random() * 0.14 : 0.025 + Math.random() * 0.05) / rate;
+  }
+  burst(env, tape, t, { dur: at + 0.15, type: 'highpass', freq: 3200, q: 0.5, peak: 0.05, attack: 0.05 });
+  return at + 0.15;
+}
+
 const SOUNDS: Record<SoundId, Builder> = {
   langkah_jauh(env, out, t, rate) {
     let at = 0;
@@ -394,6 +453,47 @@ const SOUNDS: Record<SoundId, Builder> = {
 
   suara_telepon_putus(env, out, t, rate) {
     return phoneVoice(env, out, t, rate, TELEPON_ANAK_PUTUS);
+  },
+
+  kaset_pria(env, out, t, rate) {
+    return tapeVoice(env, out, t, rate, { f0: 112, formant: 0.9, syllables: [9, 14], peak: 0.5 });
+  },
+
+  kaset_wanita(env, out, t, rate) {
+    return tapeVoice(env, out, t, rate, { f0: 205, formant: 1.1, syllables: [8, 13], peak: 0.45 });
+  },
+
+  kaset_anak(env, out, t, rate) {
+    return tapeVoice(env, out, t, rate, { f0: 285, formant: 1.25, syllables: [6, 10], peak: 0.4 });
+  },
+
+  kaset_putar(env, out, t, rate) {
+    burst(env, out, t, { dur: 0.03, type: 'highpass', freq: 2400, q: 0.7, peak: 0.4, attack: 0.002 });
+    tone(env, out, t + 0.04, { type: 'sawtooth', f0: 48 * rate, f1: 64 * rate, dur: 0.6 / rate, peak: 0.18, attack: 0.15, filterHz: 260 });
+    burst(env, out, t + 0.04, { dur: 0.7 / rate, type: 'highpass', freq: 3600, q: 0.5, peak: 0.1, attack: 0.25 });
+    return 0.8 / rate;
+  },
+
+  kaset_berhenti(env, out, t, rate) {
+    tone(env, out, t, { type: 'sawtooth', f0: 62 * rate, f1: 28 * rate, dur: 0.4 / rate, peak: 0.16, attack: 0.01, filterHz: 260 });
+    burst(env, out, t, { dur: 0.3 / rate, type: 'highpass', freq: 3600, q: 0.5, peak: 0.08, attack: 0.01 });
+    burst(env, out, t + 0.42 / rate, { dur: 0.03, type: 'highpass', freq: 2400, q: 0.7, peak: 0.35, attack: 0.002 });
+    return 0.5 / rate;
+  },
+
+  kunci_putar(env, out, t, rate) {
+    for (const [at, f] of [[0, 3400], [0.23, 2700]] as const) {
+      burst(env, out, t + at / rate, { dur: 0.05, type: 'bandpass', freq: f * rate, q: 6, peak: 0.5, attack: 0.002 });
+      tone(env, out, t + at / rate, { type: 'triangle', f0: 1800 * rate, f1: 1300 * rate, dur: 0.05, peak: 0.18, attack: 0.002 });
+    }
+    burst(env, out, t + 0.1 / rate, { dur: 0.12 / rate, type: 'bandpass', freq: 900 * rate, q: 2, peak: 0.1, attack: 0.03 });
+    return 0.4 / rate;
+  },
+
+  jam_tik(env, out, t, rate) {
+    burst(env, out, t, { dur: 0.04, type: 'bandpass', freq: 2200 * rate, q: 8, peak: 0.55, attack: 0.002 });
+    tone(env, out, t, { type: 'sine', f0: 900 * rate, f1: 500 * rate, dur: 0.07, peak: 0.3, attack: 0.002 });
+    return 0.2 / rate;
   },
 };
 

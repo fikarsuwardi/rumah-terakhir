@@ -15,6 +15,8 @@ export interface HotspotView {
 /** Gambaran satu ruangan pada satu saat, sudah disaring sesuai progres cerita. */
 export interface RoomView {
   room: RoomDef;
+  /** Kunci latar yang berlaku saat ini (bisa berbeda dari room.art, mis. saat lampu padam). */
+  art: string;
   hotspots: HotspotView[];
   lights: RoomLight[];
 }

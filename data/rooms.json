@@ -156,6 +156,17 @@
             {
               "when": {
                 "evidence": [
+                  "foto_asli_keluarga"
+                ],
+                "notFlags": [
+                  "kunci_nadia_ditemukan"
+                ]
+              },
+              "dialogue": "jam_kunci"
+            },
+            {
+              "when": {
+                "evidence": [
                   "ingatan_jam"
                 ]
               },
@@ -175,6 +186,15 @@
           "w": 150,
           "h": 130,
           "interactions": [
+            {
+              "when": {
+                "chapterMin": 2,
+                "notEvidence": [
+                  "foto_asli_keluarga"
+                ]
+              },
+              "dialogue": "foto_asli_1"
+            },
             {
               "when": {
                 "evidence": [
@@ -224,6 +244,16 @@
             ]
           },
           "profile": "padam"
+        }
+      ],
+      "artVariants": [
+        {
+          "when": {
+            "flags": [
+              "lampu_mati"
+            ]
+          },
+          "art": "ruang_tamu_padam"
         }
       ]
     },
@@ -385,6 +415,27 @@
             {
               "when": {
                 "flags": [
+                  "ruang_rahasia_dibuka"
+                ]
+              },
+              "effects": [
+                {
+                  "type": "room",
+                  "id": "ruang_rahasia"
+                }
+              ]
+            },
+            {
+              "when": {
+                "evidence": [
+                  "buku_harian_nadia"
+                ]
+              },
+              "dialogue": "panel_buka"
+            },
+            {
+              "when": {
+                "flags": [
                   "hotspot:panel_bawah_tangga"
                 ]
               },
@@ -394,6 +445,46 @@
               "dialogue": "panel_bawah_tangga_1"
             }
           ]
+        },
+        {
+          "id": "tangga_naik",
+          "label": "Naik ke lantai atas",
+          "kind": "pintu",
+          "x": 500,
+          "y": 250,
+          "w": 400,
+          "h": 215,
+          "when": {
+            "chapterMin": 2
+          },
+          "interactions": [
+            {
+              "when": {
+                "flags": [
+                  "atas_dikunjungi"
+                ]
+              },
+              "effects": [
+                {
+                  "type": "room",
+                  "id": "lantai_atas"
+                }
+              ]
+            },
+            {
+              "dialogue": "atas_masuk"
+            }
+          ]
+        }
+      ],
+      "artVariants": [
+        {
+          "when": {
+            "flags": [
+              "lampu_mati"
+            ]
+          },
+          "art": "tangga_padam"
         }
       ]
     },
@@ -477,13 +568,43 @@
         },
         {
           "id": "pintu_kamar_nadia",
-          "label": "Pintu kamar",
+          "label": "Pintu kamar Nadia",
           "kind": "periksa",
           "x": 230,
           "y": 213,
           "w": 170,
           "h": 576,
           "interactions": [
+            {
+              "when": {
+                "flags": [
+                  "kamar_nadia_dibuka"
+                ]
+              },
+              "effects": [
+                {
+                  "type": "room",
+                  "id": "kamar_nadia"
+                }
+              ]
+            },
+            {
+              "when": {
+                "flags": [
+                  "kunci_nadia_ditemukan"
+                ]
+              },
+              "dialogue": "nadia_kunci_pintu"
+            },
+            {
+              "when": {
+                "chapterMin": 2,
+                "notFlags": [
+                  "kunci_nadia_ditemukan"
+                ]
+              },
+              "dialogue": "kamar_nadia_3"
+            },
             {
               "when": {
                 "flags": [
@@ -545,6 +666,16 @@
               "dialogue": "telepon_lorong_1"
             }
           ]
+        }
+      ],
+      "artVariants": [
+        {
+          "when": {
+            "flags": [
+              "lampu_mati"
+            ]
+          },
+          "art": "lorong_padam"
         }
       ]
     },
@@ -625,6 +756,17 @@
             {
               "when": {
                 "evidence": [
+                  "foto_asli_keluarga"
+                ],
+                "notFlags": [
+                  "kunci_nadia_ditemukan"
+                ]
+              },
+              "dialogue": "kursi_bukan_kunci"
+            },
+            {
+              "when": {
+                "evidence": [
                   "foto_goresan_kursi"
                 ]
               },
@@ -676,6 +818,601 @@
             },
             {
               "dialogue": "pintu_belakang_1"
+            }
+          ]
+        }
+      ],
+      "artVariants": [
+        {
+          "when": {
+            "flags": [
+              "lampu_mati"
+            ]
+          },
+          "art": "dapur_padam"
+        }
+      ]
+    },
+    {
+      "id": "lantai_atas",
+      "name": "Lorong Lantai Atas",
+      "art": "lantai_atas",
+      "audioProfile": "atas",
+      "visual": {
+        "rain": 0,
+        "dust": 20,
+        "lights": [
+          {
+            "x": 1180,
+            "y": 270,
+            "radius": 500,
+            "color": "#7fa6c8",
+            "intensity": 0.3,
+            "flicker": 0.2
+          },
+          {
+            "x": 140,
+            "y": 470,
+            "radius": 380,
+            "color": "#8fb0d0",
+            "intensity": 0.2,
+            "flicker": 0.3
+          },
+          {
+            "x": 815,
+            "y": 560,
+            "radius": 280,
+            "color": "#e6c58a",
+            "intensity": 0.22,
+            "flicker": 0.35,
+            "when": {
+              "flags": [
+                "pintu_atas_terbuka"
+              ]
+            }
+          }
+        ]
+      },
+      "hotspots": [
+        {
+          "id": "atas_ke_tangga",
+          "label": "Turun ke kaki tangga",
+          "kind": "pintu",
+          "x": 30,
+          "y": 230,
+          "w": 230,
+          "h": 480,
+          "interactions": [
+            {
+              "effects": [
+                {
+                  "type": "room",
+                  "id": "tangga"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pintu_kamar_raka",
+          "label": "Pintu kamar Raka",
+          "kind": "pintu",
+          "x": 380,
+          "y": 230,
+          "w": 190,
+          "h": 430,
+          "interactions": [
+            {
+              "when": {
+                "flags": [
+                  "kamar_raka_dikunjungi"
+                ]
+              },
+              "effects": [
+                {
+                  "type": "room",
+                  "id": "kamar_raka"
+                }
+              ]
+            },
+            {
+              "dialogue": "kamar_raka_masuk"
+            }
+          ]
+        },
+        {
+          "id": "pintu_ruang_kerja",
+          "label": "Pintu ruang kerja",
+          "kind": "pintu",
+          "x": 700,
+          "y": 210,
+          "w": 230,
+          "h": 450,
+          "interactions": [
+            {
+              "when": {
+                "flags": [
+                  "kerja_dikunjungi"
+                ]
+              },
+              "effects": [
+                {
+                  "type": "room",
+                  "id": "ruang_kerja"
+                }
+              ]
+            },
+            {
+              "dialogue": "kerja_masuk"
+            }
+          ]
+        },
+        {
+          "id": "telepon_atas",
+          "label": "Telepon di meja",
+          "x": 1130,
+          "y": 470,
+          "w": 260,
+          "h": 220,
+          "interactions": [
+            {
+              "when": {
+                "flags": [
+                  "hotspot:telepon_atas"
+                ]
+              },
+              "dialogue": "telepon_atas_2"
+            },
+            {
+              "dialogue": "telepon_atas_1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kamar_raka",
+      "name": "Kamar Raka",
+      "art": "kamar_raka",
+      "audioProfile": "atas",
+      "visual": {
+        "rain": 0,
+        "dust": 16,
+        "lights": [
+          {
+            "x": 720,
+            "y": 260,
+            "radius": 470,
+            "color": "#6f8fb0",
+            "intensity": 0.28,
+            "flicker": 0.2
+          },
+          {
+            "x": 250,
+            "y": 540,
+            "radius": 300,
+            "color": "#4a6a88",
+            "intensity": 0.12,
+            "flicker": 0.1
+          }
+        ]
+      },
+      "hotspots": [
+        {
+          "id": "kamar_raka_ke_lorong",
+          "label": "Keluar ke lorong atas",
+          "kind": "pintu",
+          "x": 1300,
+          "y": 190,
+          "w": 220,
+          "h": 280,
+          "interactions": [
+            {
+              "effects": [
+                {
+                  "type": "room",
+                  "id": "lantai_atas"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pintu_dalam_raka",
+          "label": "Goresan di sisi dalam pintu",
+          "x": 1330,
+          "y": 470,
+          "w": 170,
+          "h": 190,
+          "interactions": [
+            {
+              "when": {
+                "flags": [
+                  "hotspot:pintu_dalam_raka"
+                ]
+              },
+              "dialogue": "pintu_dalam_raka_2"
+            },
+            {
+              "dialogue": "pintu_dalam_raka_1"
+            }
+          ]
+        },
+        {
+          "id": "laci_raka",
+          "label": "Lemari pakaian",
+          "x": 980,
+          "y": 380,
+          "w": 260,
+          "h": 320,
+          "interactions": [
+            {
+              "when": {
+                "evidence": [
+                  "laci_kamar_raka"
+                ]
+              },
+              "dialogue": "laci_raka_2"
+            },
+            {
+              "dialogue": "laci_raka_1"
+            }
+          ]
+        },
+        {
+          "id": "meja_belajar",
+          "label": "Meja belajar",
+          "x": 500,
+          "y": 440,
+          "w": 380,
+          "h": 260,
+          "interactions": [
+            {
+              "when": {
+                "flags": [
+                  "hotspot:meja_belajar"
+                ]
+              },
+              "dialogue": "meja_belajar_2"
+            },
+            {
+              "dialogue": "meja_belajar_1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ruang_kerja",
+      "name": "Ruang Kerja Pak Santosa",
+      "art": "ruang_kerja",
+      "audioProfile": "atas",
+      "visual": {
+        "rain": 0,
+        "dust": 22,
+        "lights": [
+          {
+            "x": 800,
+            "y": 270,
+            "radius": 520,
+            "color": "#7fa6c8",
+            "intensity": 0.3,
+            "flicker": 0.2
+          },
+          {
+            "x": 1300,
+            "y": 520,
+            "radius": 300,
+            "color": "#556b80",
+            "intensity": 0.1,
+            "flicker": 0.1
+          }
+        ]
+      },
+      "hotspots": [
+        {
+          "id": "ruang_kerja_ke_lorong",
+          "label": "Keluar ke lorong atas",
+          "kind": "pintu",
+          "x": 30,
+          "y": 200,
+          "w": 180,
+          "h": 460,
+          "interactions": [
+            {
+              "effects": [
+                {
+                  "type": "room",
+                  "id": "lantai_atas"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "piagam_dinding",
+          "label": "Piagam dan foto di dinding",
+          "x": 1160,
+          "y": 130,
+          "w": 300,
+          "h": 200,
+          "interactions": [
+            {
+              "when": {
+                "flags": [
+                  "hotspot:piagam_dinding"
+                ]
+              },
+              "dialogue": "piagam_2"
+            },
+            {
+              "dialogue": "piagam_1"
+            }
+          ]
+        },
+        {
+          "id": "lemari_arsip",
+          "label": "Lemari arsip",
+          "x": 1190,
+          "y": 350,
+          "w": 260,
+          "h": 360,
+          "interactions": [
+            {
+              "when": {
+                "flags": [
+                  "hotspot:lemari_arsip"
+                ]
+              },
+              "dialogue": "lemari_arsip_2"
+            },
+            {
+              "dialogue": "lemari_arsip_1"
+            }
+          ]
+        },
+        {
+          "id": "meja_kerja",
+          "label": "Meja kerja",
+          "x": 480,
+          "y": 480,
+          "w": 640,
+          "h": 230,
+          "interactions": [
+            {
+              "when": {
+                "evidence": [
+                  "rekaman_ayah"
+                ]
+              },
+              "dialogue": "meja_kerja_2"
+            },
+            {
+              "dialogue": "meja_kerja_1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kamar_nadia",
+      "name": "Kamar Nadia",
+      "art": "kamar_nadia",
+      "audioProfile": "atas",
+      "visual": {
+        "rain": 0,
+        "dust": 14,
+        "lights": [
+          {
+            "x": 970,
+            "y": 280,
+            "radius": 440,
+            "color": "#7fa6c8",
+            "intensity": 0.24,
+            "flicker": 0.2
+          },
+          {
+            "x": 690,
+            "y": 520,
+            "radius": 260,
+            "color": "#ffcf99",
+            "intensity": 0.12,
+            "flicker": 0.6
+          }
+        ]
+      },
+      "hotspots": [
+        {
+          "id": "kamar_nadia_ke_lorong",
+          "label": "Keluar ke lorong",
+          "kind": "pintu",
+          "x": 30,
+          "y": 210,
+          "w": 190,
+          "h": 450,
+          "interactions": [
+            {
+              "effects": [
+                {
+                  "type": "room",
+                  "id": "lorong"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rak_buku_nadia",
+          "label": "Rak buku",
+          "x": 1100,
+          "y": 200,
+          "w": 360,
+          "h": 450,
+          "interactions": [
+            {
+              "when": {
+                "evidence": [
+                  "buku_harian_nadia"
+                ]
+              },
+              "dialogue": "buku_harian_2"
+            },
+            {
+              "dialogue": "buku_harian_1"
+            }
+          ]
+        },
+        {
+          "id": "meja_rias_nadia",
+          "label": "Meja rias",
+          "x": 480,
+          "y": 200,
+          "w": 340,
+          "h": 380,
+          "interactions": [
+            {
+              "when": {
+                "flags": [
+                  "hotspot:meja_rias_nadia"
+                ]
+              },
+              "dialogue": "meja_rias_nadia_2"
+            },
+            {
+              "dialogue": "meja_rias_nadia_1"
+            }
+          ]
+        },
+        {
+          "id": "kotak_kaset_nadia",
+          "label": "Kotak di bawah meja rias",
+          "x": 540,
+          "y": 680,
+          "w": 260,
+          "h": 130,
+          "interactions": [
+            {
+              "when": {
+                "evidence": [
+                  "kaset_keluarga"
+                ]
+              },
+              "dialogue": "kaset_nadia_2"
+            },
+            {
+              "dialogue": "kaset_nadia_1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ruang_rahasia",
+      "name": "Ruang di Bawah Tangga",
+      "art": "ruang_rahasia",
+      "audioProfile": "rahasia",
+      "visual": {
+        "rain": 0,
+        "dust": 28,
+        "lights": [
+          {
+            "x": 800,
+            "y": 430,
+            "radius": 620,
+            "color": "#cfd8e0",
+            "intensity": 0.12,
+            "flicker": 0.08
+          },
+          {
+            "x": 800,
+            "y": 700,
+            "radius": 360,
+            "color": "#5a7088",
+            "intensity": 0.16,
+            "flicker": 0.1
+          }
+        ]
+      },
+      "hotspots": [
+        {
+          "id": "rahasia_ke_tangga",
+          "label": "Keluar ke kaki tangga",
+          "kind": "pintu",
+          "x": 1380,
+          "y": 260,
+          "w": 200,
+          "h": 520,
+          "interactions": [
+            {
+              "effects": [
+                {
+                  "type": "room",
+                  "id": "tangga"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "coretan_dinding",
+          "label": "Goresan di dinding",
+          "x": 460,
+          "y": 200,
+          "w": 460,
+          "h": 260,
+          "interactions": [
+            {
+              "when": {
+                "flags": [
+                  "hotspot:coretan_dinding"
+                ]
+              },
+              "dialogue": "coretan_dinding_2"
+            },
+            {
+              "dialogue": "coretan_dinding_1"
+            }
+          ]
+        },
+        {
+          "id": "kotak_dokumen",
+          "label": "Kotak kardus di rak",
+          "x": 150,
+          "y": 440,
+          "w": 300,
+          "h": 240,
+          "interactions": [
+            {
+              "when": {
+                "evidence": [
+                  "salinan_dokumen_yayasan"
+                ]
+              },
+              "dialogue": "kotak_dokumen_2"
+            },
+            {
+              "dialogue": "kotak_dokumen_1"
+            }
+          ]
+        },
+        {
+          "id": "selimut_lantai",
+          "label": "Selimut di lantai",
+          "x": 600,
+          "y": 690,
+          "w": 580,
+          "h": 140,
+          "interactions": [
+            {
+              "when": {
+                "evidence": [
+                  "ingatan_ruang_rahasia"
+                ]
+              },
+              "dialogue": "selimut_2"
+            },
+            {
+              "dialogue": "selimut_1"
             }
           ]
         }

@@ -44,6 +44,9 @@ export function checkEventId(id: string, ids: StoryIds): string | null {
   if ((m = new RegExp(`^evidence:(${NAME})$`).exec(id))) {
     return ids.evidence.includes(m[1]) ? null : `bukti tidak ada: ${m[1]}`;
   }
+  if ((m = new RegExp(`^recording:start:(${NAME})$`).exec(id))) {
+    return ids.evidence.includes(m[1]) ? null : `bukti tidak ada: ${m[1]}`;
+  }
   if ((m = new RegExp(`^dialogue:end:(${NAME})$`).exec(id))) {
     return ids.dialogues.includes(m[1]) ? null : `dialog tidak ada: ${m[1]}`;
   }

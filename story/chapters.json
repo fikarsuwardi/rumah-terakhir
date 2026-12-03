@@ -13,7 +13,9 @@
       "id": 2,
       "title": "Rumah yang Berbohong",
       "summary": "Buku harian, foto keluarga, rekaman lama, dan ruang tersembunyi di bawah tangga. Setiap benda menyimpan versi cerita yang berbeda.",
-      "status": "direncanakan"
+      "status": "tersedia",
+      "startRoom": "tangga",
+      "startTime": "03:13"
     },
     {
       "id": 3,

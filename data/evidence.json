@@ -77,6 +77,106 @@
       "text": "Ingatan yang bukan milik Arka, diperlihatkan rumah ketika ia mengangkat gagang telepon di lorong.\n\nSebuah tangan, gemetar, memutar nomor yang sama berulang kali. Tidak ada nada sambung. Kabelnya terpotong rapi di dekat dinding. Di atas kepalanya, langkah-langkah berat berjalan di lantai dua.\n\nTangan itu melepas gagang dan lari ke arah tangga. Bukan ke pintu keluar.",
       "chapter": 1,
       "truth": 4
+    },
+    {
+      "id": "foto_asli_keluarga",
+      "kind": "foto",
+      "title": "Foto asli di balik bingkai",
+      "summary": "Foto yang sama, belum dihaluskan. Pipi Raka bengkak. Bu Santosa tidak tersenyum, ia menatap pipi anak itu.",
+      "text": "Selembar foto cetak yang terselip di antara foto dan papan belakang bingkai di meja samping lampu, ruang tamu. Ukuran dan latarnya sama dengan foto yang dipajang: empat orang di depan rumah, Raka berumur sembilan tahun.\n\nBedanya ada di wajah. Pipi kiri Raka bengkak dan gelap, bibirnya pecah di satu sudut. Tangan Pak Santosa di bahunya bukan tangan yang merangkul. Bu Santosa tidak tersenyum: ia menatap pipi anak itu, bukan kamera. Di sisi lain, tangan Nadia menggenggam tangan Raka, dirapatkan ke tubuh supaya tidak terlihat.\n\nFoto yang dipajang adalah cetak ulang dari negatif yang sama: pipi dan bibir sudah dihaluskan, senyum Bu Santosa ditambahkan.\n\nTulisan tangan Nadia di balik foto asli: \"Yang di depan itu bohong. Yang ini benar. Kalau kamu bukan keluarga ini dan kamu membaca ini: cari kunci di tempat Raka menghitung, di belakang yang tidak pernah berhenti. N.\"\n\nCatatan Arka: seseorang memilih kebohongan yang lebih rapi dan memajangnya di tempat tamu akan melihatnya.",
+      "chapter": 2,
+      "truth": 3
+    },
+    {
+      "id": "ingatan_selot_kamar",
+      "kind": "ingatan",
+      "title": "Ingatan: pintu yang digeser dari luar",
+      "summary": "Seorang anak bersandar ke pintu dari dalam. Suara perempuan di luar menyuruhnya menghitung saja.",
+      "text": "Ingatan yang bukan milik Arka, diperlihatkan rumah ketika ia menyentuh goresan di sisi dalam pintu kamar Raka.\n\nPunggung kecil bersandar ke pintu dari dalam. Dari luar terdengar selot besi digeser, pelan dan terbiasa. Langkah-langkah menjauh di lorong. Sepasang langkah berhenti sejenak di depan pintu.\n\n\"Hitung saja,\" kata suara perempuan, hampir berbisik. \"Sampai Ayah tenang. Jangan bikin ribut.\"\n\nAnak itu mulai menghitung. Ia sudah tahu caranya.\n\nCatatan Arka: suara perempuan yang lebih tua, yang menyuruh dengan lembut dan tidak membuka pintu. Hanya ada satu perempuan yang lebih tua di rumah ini.",
+      "chapter": 2,
+      "truth": 3
+    },
+    {
+      "id": "laci_kamar_raka",
+      "kind": "bekas_darah",
+      "title": "Laci kamar Raka: bekas pisau",
+      "summary": "Cetakan pisau di dasar laci, dengan noda gelap. Sesuai berkas: di sinilah pisau daging ditemukan.",
+      "text": "Laci paling bawah lemari pakaian di kamar Raka. Di dasarnya terpasang kain flanel biru yang dirapikan, dan di tengahnya ada cetakan memanjang: bekas sebilah pisau besar. Noda cokelat kehitaman mengisi cetakan itu, hanya di dalamnya.\n\nBerkas 2014: pisau daging dari dapur ditemukan di laci ini, bernoda darah Pak Santosa, bersidik jari Raka. Penutupan kasus bertumpu pada laci ini.\n\nCatatan Arka: tepi flanelnya bersih. Tidak ada noda yang terseret, tidak ada kain yang kusut. Pisau itu diletakkan lurus di tengah, seperti barang di atas meja. Orang yang panik menyembunyikan. Orang yang tenang menata.",
+      "chapter": 2,
+      "truth": 2,
+      "leads": {
+        "raka": 4
+      }
+    },
+    {
+      "id": "rekaman_ayah",
+      "kind": "rekaman",
+      "title": "Kaset 21.10: suara di ruang kerja",
+      "summary": "Rekaman diam-diam di ruang kerja. Pak Santosa membahas dana yayasan, lalu mengancam anaknya.",
+      "text": "Kaset di dalam pemutar kecil di meja kerja Pak Santosa, berlabel tulisan tangan 21.10. Direkam diam-diam dari dalam laci meja, malam sebelum semuanya terjadi.\n\nIsinya: Pak Santosa di telepon, mengatakan laporan dana yayasan tidak akan sampai ke auditor karena angkanya sudah diatur. Lalu Raka dipanggil masuk, dan nada suara Pak Santosa berubah menjadi nada yang tidak pernah ia pakai di depan umum. Ia memperingatkan Raka agar tidak bicara pada siapa pun, dengan alasan bahwa tidak ada yang akan percaya anak angkat. Di akhir rekaman terdengar satu ketukan dari luar pintu, lalu pita habis.\n\nTekan Putar untuk mendengarkan sampai habis.",
+      "chapter": 2,
+      "truth": 5,
+      "recording": {
+        "dialogue": "rekaman_ayah_putar",
+        "heardFlag": "rekaman_ayah_didengar",
+        "requires": {
+          "flags": [
+            "pemutar_kaset"
+          ]
+        },
+        "lockedHint": "Butuh pemutar kaset. Kemungkinan ada di ruang kerja Pak Santosa."
+      }
+    },
+    {
+      "id": "kaset_keluarga",
+      "kind": "rekaman",
+      "title": "Kaset: syukuran yayasan, Juni 2009",
+      "summary": "Rekaman pesta yang disembunyikan Nadia. Suara ayah di depan tamu, lalu suara ayah ketika tamu pergi.",
+      "text": "Kaset tanpa sampul di dalam kotak sepatu di bawah meja rias kamar Nadia. Labelnya tulisan tangan: \"Syukuran yayasan, Juni 2009. Jangan diputar di depan Ayah. N.\"\n\nIsinya: pidato Pak Santosa di depan tamu, tawa sopan Bu Santosa, dan seorang anak sebelas tahun yang ingin membacakan puisi. Pita tidak dihentikan ketika tamu pulang. Tiga menit terakhir menangkap percakapan di ruang tamu yang sudah sepi.\n\nTekan Putar untuk mendengarkan sampai habis.",
+      "chapter": 2,
+      "truth": 3,
+      "recording": {
+        "dialogue": "kaset_keluarga_putar",
+        "heardFlag": "kaset_keluarga_didengar",
+        "requires": {
+          "flags": [
+            "pemutar_kaset"
+          ]
+        },
+        "lockedHint": "Butuh pemutar kaset. Kemungkinan ada di ruang kerja Pak Santosa."
+      }
+    },
+    {
+      "id": "buku_harian_nadia",
+      "kind": "catatan",
+      "title": "Buku harian Nadia",
+      "summary": "Catatan Nadia sepanjang 2014: pintu yang dikunci dari luar, salinan dokumen, dan rencana untuk pagi hari.",
+      "text": "Buku kain hijau dengan gembok kecil yang sudah dibuka seseorang bertahun-tahun lalu. Tulisan tangan Nadia, rapi di awal dan makin cepat di akhir. Kutipan:\n\n12 Maret 2014. Ayah memanggil Raka ke ruang kerja lagi dan menutup pintunya. Aku berdiri di tangga sampai Raka keluar. Ia tidak menangis. Ia tidak pernah menangis. Itu yang paling menakutkan. Ibu menaruh teh di mejaku dan bilang, \"Jangan ikut campur, Nadia. Rumah ini baik-baik saja.\" Aku bilang iya. Aku selalu bilang iya.\n\n3 Juni 2014. Raka dikurung lagi di kamarnya dari pagi sampai Ayah pulang. Selotnya Ayah pasang sendiri di luar pintu dan sejak itu tidak pernah dilepas. Bulan lalu ia disuruh duduk di kursi makan sampai mau minta maaf. Dua hari. Ia tidak minta maaf. Ia menggores bagian bawah dudukan dengan ujung sendok. Hari ini aku menyelipkan roti di bawah pintu. Kami punya cara bicara lewat ketukan: satu kali artinya aku di sini, dua kali artinya aku baik-baik saja, tiga kali artinya tolong. Hari ini ia mengetuk dua kali. Aku tahu itu bukan jawaban yang jujur.\n\n19 Juli 2014. Raka menemukan angka-angka yang tidak cocok di pembukuan yayasan. Tiga malam ia menghitungnya di kamar. Katanya uang beasiswa tidak sampai ke sekolah. Aku bilang jangan. Ia bilang, \"Kalau bukan aku yang menghitung, siapa lagi?\" Surat tanpa nama datang lagi untuknya, hanya satu huruf di amplop: B. Raka tidak mau cerita isinya. Tapi ia menyimpannya, dan malam itu ia tersenyum, untuk pertama kali dalam berminggu-minggu.\n\n2 September 2014. Aku memfotokopi semuanya di kantor yayasan, malam-malam, dengan tangan gemetar. Aku menyimpannya di tempat yang hanya aku dan Raka tahu: di bawah tangga. Papannya tidak punya gagang. Kunci kecilnya kuselipkan di sampul buku ini. Kalau suatu hari ada orang lain yang membaca ini: tekan paku yang kepalanya mengilap, lalu putar. Pak Hadi melihatku keluar dari kantor malam tadi. Ia hanya mengangguk. Ia selalu melihat semuanya dari pos jaga dan tidak pernah mengatakan apa-apa.\n\nTanpa tanggal, tulisan miring dan tergesa. Besok pagi, sebelum Ayah bangun, Raka akan membawa semuanya ke kantor polisi dan aku akan ikut. Aku tidak yakin aku berani. Kalau aku tidak berani, tolong ingat bahwa aku ingin berani. Raka bilang malam ini mungkin terakhir kalinya ia tidur di rumah ini. Aku tidak tahu itu harapan atau ancaman. Mungkin dua-duanya.",
+      "chapter": 2,
+      "truth": 4,
+      "leads": {
+        "raka": 2,
+        "bima": 2,
+        "pak_hadi": 1
+      }
+    },
+    {
+      "id": "salinan_dokumen_yayasan",
+      "kind": "catatan",
+      "title": "Salinan dokumen yayasan",
+      "summary": "Fotokopi pembukuan beasiswa yayasan, dengan angka yang dilingkari tinta biru. Dana tidak sampai ke sekolah.",
+      "text": "Kotak kardus di ruang tersembunyi di bawah tangga, berisi seratus lembar lebih fotokopi pembukuan Yayasan Kenanga Santosa, 2012 sampai 2014, ditumpuk dan diberi nomor. Di margin, angka-angka yang tidak cocok dilingkari tinta biru oleh tangan yang rapi dan tidak sabar.\n\nRingkasan dari lingkaran-lingkaran itu: dana beasiswa yang masuk selama tiga tahun sekitar 1,84 miliar rupiah. Yang tercatat sampai ke sekolah mitra: sekitar 0,61 miliar. Selisihnya mengalir ke satu rekening pribadi dan satu perusahaan konsultan yang alamatnya sebuah kios fotokopi. Halaman terakhir adalah daftar nama: delapan anak penerima beasiswa yang tidak pernah ada.\n\nCatatan Arka: tidak ada selembar pun yang hilang. Pak Santosa tidak takut pada Raka karena ia nakal. Ia takut karena Raka bisa berhitung.",
+      "chapter": 2,
+      "truth": 4
+    },
+    {
+      "id": "ingatan_ruang_rahasia",
+      "kind": "ingatan",
+      "title": "Ingatan: menunggu fajar",
+      "summary": "Seorang anak menahan napas di balik papan dan mendengar langkah yang tidak terburu-buru di atasnya.",
+      "text": "Ingatan yang bukan milik Arka, diperlihatkan rumah ketika ia menyentuh selimut yang terlipat di ruang tersembunyi di bawah tangga.\n\nGelap yang rapat dan berbau kayu basah. Satu napas ditahan sampai dada sakit, lalu dilepas pelan lewat mulut supaya tidak berbunyi. Seseorang menghitung dengan berbisik. Setiap kali sampai enam puluh, ia mulai dari satu lagi.\n\nDi atas kepalanya, di lantai kayu, langkah-langkah. Tidak berlari. Tidak ragu. Pintu-pintu dibuka dan ditutup satu per satu. Sebuah laci ditarik, sesuatu yang panjang dan dingin diletakkan ke dalamnya, lalu laci itu didorong tertutup dengan sabar. Langkah-langkah itu turun ke arah tangga, berhenti tepat di atas papan, dan tidak bergerak untuk waktu yang sangat lama.\n\nAnak itu menahan napas sampai fajar.\n\nCatatan Arka: bukan Raka yang berjalan di atas. Raka ada di bawah. Dan lantai di sekitar selimut itu bebas debu: seseorang masih menyapu tempat ini.",
+      "chapter": 2,
+      "truth": 4
     }
   ]
 }

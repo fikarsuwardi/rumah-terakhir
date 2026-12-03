@@ -8,6 +8,10 @@
     { "id": "bu_santosa", "name": "Bu Santosa", "role": "Ibu yang tahu dan memilih diam", "color": "#c7a0a8" },
     { "id": "nadia", "name": "Nadia", "role": "Kakak angkat Raka", "color": "#b6a5cf" },
     { "id": "bima", "name": "Bima", "role": "Saudara kandung Raka, pelaku sebenarnya", "color": "#b86a5f" },
-    { "id": "suara", "name": "???", "role": "Suara tanpa sumber", "color": "#7f8f9c" }
+    { "id": "suara", "name": "???", "role": "Suara tanpa sumber", "color": "#7f8f9c" },
+    { "id": "rek_pak_santosa", "name": "Pak Santosa (rekaman)", "role": "Suara Pak Santosa di kaset", "color": "#a88b69" },
+    { "id": "rek_bu_santosa", "name": "Bu Santosa (rekaman)", "role": "Suara Bu Santosa di kaset", "color": "#a58489" },
+    { "id": "rek_nadia", "name": "Nadia (rekaman)", "role": "Suara Nadia di kaset", "color": "#9a8bb3" },
+    { "id": "rek_raka", "name": "Raka (rekaman)", "role": "Suara Raka di kaset", "color": "#7894aa" }
   ]
 }

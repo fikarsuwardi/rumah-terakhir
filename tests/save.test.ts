@@ -20,6 +20,7 @@ import { CONTENT } from '../src/core/content';
 import { addEvidence } from '../src/core/evidence';
 import { formatClock, newGameState } from '../src/core/state';
 import { fakeStore, miniContent } from './helpers';
+import { SAVE_V2_BAB2_CARD } from './playthrough';
 
 function played() {
   const content = miniContent();
@@ -285,6 +286,29 @@ describe('migrasi simpanan 0.1.0 ke 0.2.0', () => {
     }
     expect(session.state.chapter).toBe(2);
     expect(formatClock(session.state.minute)).toBe('03.13');
+  });
+
+  it('simpanan asli 0.2.0 di kartu Bab 2 dimuat apa adanya: skema tetap versi 2, Bab 2 hanya menambah flag', () => {
+    expect(SAVE_VERSION).toBe(2);
+    const store = fakeStore();
+    store.setItem(SAVE_KEY, SAVE_V2_BAB2_CARD);
+    expect(hasSave(store, CONTENT)).toBe(true);
+    const loaded = loadGame(store, CONTENT);
+    expect(loaded?.ok).toBe(true);
+    if (!loaded?.ok) return;
+    const { state } = loaded;
+    expect(state.chapter).toBe(2);
+    expect(state.roomId).toBe('tangga');
+    expect(formatClock(state.minute)).toBe('03.13');
+    expect(state.evidence).toHaveLength(8);
+    expect(state.truth).toBe(23);
+    expect(state.suspicion).toEqual({ raka: 3, bima: 2, pak_hadi: 0 });
+    expect(state.flags.lampu_mati).toBe(true);
+    expect(state.flags['trigger:bab1_0313']).toBe(true);
+    expect(state.flags.bab1_selesai).toBe(true);
+    // Isi Bab 2 belum disentuh: tidak ada flag, bukti, atau ruangan Bab 2 di simpanan itu.
+    expect(state.visited).toEqual(['teras', 'ruang_tamu', 'tangga', 'lorong', 'dapur']);
+    expect(Object.keys(state.flags).filter((f) => f.startsWith('bab2_') || f.includes('kunci'))).toEqual([]);
   });
 
   it('simpanan Bab 2 dari 0.2.0 bisa dimuat ulang dan dilanjutkan', () => {

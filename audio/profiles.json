@@ -83,6 +83,30 @@
         12,
         28
       ]
+    },
+    "atas": {
+      "layers": {
+        "hujan": 0.22,
+        "angin": 0.2,
+        "dengung": 0.18
+      },
+      "pool": "atas_malam",
+      "interval": [
+        10,
+        24
+      ]
+    },
+    "rahasia": {
+      "layers": {
+        "hujan": 0.06,
+        "angin": 0.08,
+        "dengung": 0.1
+      },
+      "pool": "rahasia_malam",
+      "interval": [
+        14,
+        30
+      ]
     }
   },
   "pools": {
@@ -387,6 +411,105 @@
         "volume": [
           0.1,
           0.2
+        ]
+      }
+    ],
+    "atas_malam": [
+      {
+        "sound": "derit_kayu",
+        "weight": 4,
+        "direction": "acak",
+        "volume": [
+          0.1,
+          0.2
+        ]
+      },
+      {
+        "sound": "langkah_jauh",
+        "weight": 2,
+        "direction": "bawah",
+        "volume": [
+          0.08,
+          0.16
+        ]
+      },
+      {
+        "sound": "ketukan",
+        "weight": 1,
+        "direction": "ruang_sebelah",
+        "volume": [
+          0.06,
+          0.14
+        ]
+      },
+      {
+        "sound": "bisikan",
+        "weight": 0.8,
+        "direction": "belakang",
+        "volume": [
+          0.04,
+          0.08
+        ],
+        "truncate": 0.7
+      },
+      {
+        "sound": "napas_anak",
+        "weight": 0.6,
+        "direction": "belakang",
+        "volume": [
+          0.03,
+          0.07
+        ],
+        "truncate": 0.8
+      },
+      {
+        "sound": "tangis_anak",
+        "weight": 0.5,
+        "direction": "jauh",
+        "volume": [
+          0.04,
+          0.08
+        ],
+        "truncate": 0.6
+      },
+      {
+        "sound": "kursi_geser",
+        "weight": 0.8,
+        "direction": "ruang_sebelah",
+        "volume": [
+          0.08,
+          0.16
+        ]
+      }
+    ],
+    "rahasia_malam": [
+      {
+        "sound": "napas_anak",
+        "weight": 1,
+        "direction": "dekat",
+        "volume": [
+          0.03,
+          0.06
+        ],
+        "truncate": 0.7
+      },
+      {
+        "sound": "langkah_jauh",
+        "weight": 2,
+        "direction": "atas",
+        "volume": [
+          0.06,
+          0.12
+        ],
+        "truncate": 0.8
+      },
+      {
+        "sound": "tetes_air",
+        "weight": 3,
+        "direction": "kiri",
+        "volume": [
+          0.05,
+          0.1
         ]
       }
     ]

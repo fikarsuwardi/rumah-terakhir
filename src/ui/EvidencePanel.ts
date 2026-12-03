@@ -1,7 +1,15 @@
 /** Panel bukti: daftar per jenis, penyaring, dan tampilan detail. Hanya membaca, tidak mengubah state. */
 import { truthLabel } from '../core/balance';
+import type { RecordingStatus } from '../core/session';
 import { EVIDENCE_KINDS, EVIDENCE_KIND_LABEL, type EvidenceDef, type EvidenceKind } from '../core/types';
 import { button, h } from './dom';
+
+export interface EvidencePanelOptions {
+  onClose: () => void;
+  onPlay: (evidenceId: string) => void;
+  /** Status pemutaran bila bukti ini rekaman yang dimiliki pemain, kalau tidak null. */
+  status: (evidenceId: string) => RecordingStatus | null;
+}
 
 export class EvidencePanel {
   readonly el: HTMLElement;
@@ -14,7 +22,7 @@ export class EvidencePanel {
   private detail: EvidenceDef | null = null;
   private returnFocus: HTMLElement | null = null;
 
-  constructor(private readonly onClose: () => void) {
+  constructor(private readonly opts: EvidencePanelOptions) {
     this.el = h('div', 'overlay');
     this.el.hidden = true;
     this.el.setAttribute('role', 'dialog');
@@ -60,7 +68,7 @@ export class EvidencePanel {
     if (this.el.hidden) return;
     this.el.hidden = true;
     this.returnFocus?.focus({ preventScroll: true });
-    this.onClose();
+    this.opts.onClose();
   }
 
   private render(): void {
@@ -112,6 +120,16 @@ export class EvidencePanel {
     this.body.append(list);
   }
 
+  /** Tombol putar rekaman: aktif bila pemutarnya sudah ada, kalau tidak menampilkan petunjuk. */
+  private renderRecording(item: EvidenceDef, status: RecordingStatus): HTMLElement {
+    const box = h('div', 'recording');
+    const play = button(status.heard ? 'Putar lagi' : 'Putar rekaman', 'btn btn--primary', () => this.opts.onPlay(item.id));
+    play.disabled = !status.playable;
+    const note = status.hint ?? (status.heard ? 'Sudah kamu dengar.' : 'Belum didengar.');
+    box.append(play, h('p', 'recording__note', note));
+    return box;
+  }
+
   private renderDetail(item: EvidenceDef): void {
     this.title.textContent = item.title;
     const back = button('Kembali ke daftar', 'btn btn--small', () => {
@@ -122,7 +140,10 @@ export class EvidencePanel {
     meta.append(h('span', `kind kind--${item.kind}`, EVIDENCE_KIND_LABEL[item.kind]), ` Ditemukan di Bab ${item.chapter}`);
     const text = h('div', 'detail__text');
     for (const para of item.text.split('\n\n')) text.append(h('p', undefined, para));
-    this.body.append(back, meta, text);
+    this.body.append(back, meta);
+    const recording = item.recording ? this.opts.status(item.id) : null;
+    if (recording) this.body.append(this.renderRecording(item, recording));
+    this.body.append(text);
     back.focus({ preventScroll: true });
   }
 }

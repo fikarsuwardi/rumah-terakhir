@@ -1,103 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { AUDIO_MAP } from '../src/audio/data';
-import { AudioDirector } from '../src/audio/director';
-import type { AudioSink, ResolvedPlay } from '../src/audio/types';
 import { audioProfileFor } from '../src/core/audioProfile';
-import { CONTENT } from '../src/core/content';
 import { seededRng } from '../src/core/rng';
-import { GameSession } from '../src/core/session';
 import { formatClock } from '../src/core/state';
 import { finishDialogues } from './helpers';
-
-/** Alur penuh Bab 1: Panggilan Terakhir, dari Mulai sampai masuk Bab 2. */
-function newGame() {
-  const session = new GameSession(CONTENT);
-  const events: string[] = [];
-  const plays: ResolvedPlay[] = [];
-  const silences: number[] = [];
-  const profiles: string[] = [];
-  const sink: AudioSink = {
-    play: (p) => plays.push(p),
-    silence: (d) => silences.push(d),
-    setProfile: (n) => profiles.push(n),
-  };
-  const director = new AudioDirector(AUDIO_MAP, sink, seededRng(1));
-  session.onEvent((id) => {
-    events.push(id);
-    director.handle(id);
-  });
-  // Sama seperti GameController: profil ambience mengikuti ruangan dan progres setiap ada perubahan.
-  let profile = '';
-  session.onChange(() => {
-    const wanted = audioProfileFor(session.room, session.state);
-    if (wanted !== profile) {
-      profile = wanted;
-      director.setProfile(wanted);
-    }
-  });
-  return { session, events, plays, silences, profiles };
-}
-
-type Game = ReturnType<typeof newGame>;
-
-/** Pintu yang membawa dari satu ruangan ke ruangan di sebelahnya. */
-const DOORS: Record<string, Record<string, string>> = {
-  teras: { ruang_tamu: 'pintu_depan' },
-  ruang_tamu: { teras: 'pintu_teras', tangga: 'ke_tangga' },
-  tangga: { ruang_tamu: 'tangga_ke_ruang_tamu', lorong: 'tangga_ke_lorong' },
-  lorong: { tangga: 'lorong_ke_tangga', dapur: 'ke_dapur' },
-  dapur: { lorong: 'dapur_ke_lorong' },
-};
-
-/** Benda yang memberi bukti wajib, dan ruangan tempatnya. */
-const FINDS: { room: string; hotspot: string; evidence: string }[] = [
-  { room: 'teras', hotspot: 'kotak_surat', evidence: 'surat_untuk_raka' },
-  { room: 'ruang_tamu', hotspot: 'foto_keluarga', evidence: 'foto_keluarga' },
-  { room: 'ruang_tamu', hotspot: 'jam_besar', evidence: 'ingatan_jam' },
-  { room: 'tangga', hotspot: 'noda_tangga', evidence: 'noda_kaki_tangga' },
-  { room: 'lorong', hotspot: 'telepon_lorong', evidence: 'ingatan_telepon' },
-  { room: 'dapur', hotspot: 'kursi_makan', evidence: 'foto_goresan_kursi' },
-  { room: 'dapur', hotspot: 'rak_pisau', evidence: 'catatan_rak_pisau' },
-];
-
-function press(game: Game, hotspot: string): void {
-  expect(game.session.interact(hotspot), `hotspot ${hotspot} harus bisa dipakai di ${game.session.room.id}`).toBe(true);
-  finishDialogues(game.session);
-}
-
-/** Berjalan ke ruangan tujuan lewat pintu-pintu yang ada (pencarian jalur terpendek). */
-function travel(game: Game, target: string): void {
-  const from = game.session.room.id;
-  if (from === target) return;
-  const prev = new Map<string, { room: string; door: string }>();
-  const queue = [from];
-  const seen = new Set([from]);
-  while (queue.length) {
-    const here = queue.shift() as string;
-    for (const [next, door] of Object.entries(DOORS[here])) {
-      if (seen.has(next)) continue;
-      seen.add(next);
-      prev.set(next, { room: here, door });
-      queue.push(next);
-    }
-  }
-  const path: string[] = [];
-  for (let at = target; at !== from; ) {
-    const step = prev.get(at);
-    if (!step) throw new Error(`Tidak ada jalan dari ${from} ke ${target}`);
-    path.unshift(step.door);
-    at = step.room;
-  }
-  for (const door of path) press(game, door);
-  expect(game.session.room.id).toBe(target);
-}
-
-function start(): Game {
-  const game = newGame();
-  game.session.begin();
-  finishDialogues(game.session);
-  return game;
-}
+import { FINDS, newGame, press, start, travel } from './playthrough';
 
 describe('Bab 1: awal', () => {
   it('dimulai di teras pukul 02.41 dengan dialog pembuka dan satu bukti dari Pak Hadi', () => {
@@ -233,7 +139,7 @@ describe('Bab 1: peristiwa 03.13', () => {
     expect(session.state.flags.bab1_selesai).toBe(true);
     expect(session.state.flags.lampu_mati).toBe(true);
     expect(session.state.chapter).toBe(2);
-    expect(session.chapter.status).toBe('direncanakan');
+    expect(session.chapter.status).toBe('tersedia');
     expect(session.room.id).toBe('tangga');
     expect(formatClock(session.state.minute)).toBe('03.13');
     expect(session.locked).toBe(false);

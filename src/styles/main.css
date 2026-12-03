@@ -316,6 +316,7 @@ button { font: inherit; color: inherit; }
 }
 .dialog--narration .dialog__text { color: #c8c3b6; font-style: italic; }
 .dialog--voice .dialog__text { color: #8fa0ae; letter-spacing: 0.05em; }
+.dialog--tape .dialog__text { color: #aab0a2; font-style: italic; opacity: 0.88; }
 .dialog__hint {
   position: absolute;
   right: 16px;
@@ -445,6 +446,9 @@ button { font: inherit; color: inherit; }
 .kind--catatan { color: #a9c3a4; }
 .kind--ingatan { color: #8fa0ae; }
 .detail__meta { margin: 12px 0 10px; color: var(--muted); font-size: 0.82rem; }
+.recording { display: flex; align-items: center; gap: 14px; margin: 0 0 14px; flex-wrap: wrap; }
+.recording .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.recording__note { margin: 0; color: var(--ink-dim); font-size: 0.88rem; flex: 1 1 200px; }
 .detail__text { font-family: var(--font-story); font-size: 1.1rem; line-height: 1.65; }
 .detail__text p { margin: 0 0 0.9em; white-space: pre-line; }
 

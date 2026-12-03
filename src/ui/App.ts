@@ -9,6 +9,7 @@ import { Hud } from './Hud';
 import { MenuPanel, type MenuOptions } from './MenuPanel';
 import { TitleScreen, type TitleOptions } from './TitleScreen';
 import { Toast } from './Toast';
+import type { RecordingStatus } from '../core/session';
 import { h } from './dom';
 
 export interface AppOptions {
@@ -16,7 +17,11 @@ export interface AppOptions {
   menu: MenuOptions;
   hud: { onEvidence: () => void; onMenu: () => void; onPan: (direction: -1 | 1) => void };
   onDialogAdvance: () => void;
-  onEvidenceClose: () => void;
+  evidence: {
+    onClose: () => void;
+    onPlay: (evidenceId: string) => void;
+    status: (evidenceId: string) => RecordingStatus | null;
+  };
   chapterCard: { onExplore: () => void; onTitle: () => void };
 }
 
@@ -36,7 +41,7 @@ export class App {
     this.title = new TitleScreen(opts.title);
     this.hud = new Hud(opts.hud);
     this.dialog = new DialogBox(opts.onDialogAdvance);
-    this.evidence = new EvidencePanel(opts.onEvidenceClose);
+    this.evidence = new EvidencePanel(opts.evidence);
     this.menu = new MenuPanel(opts.menu);
     this.chapterCard = new ChapterCard(opts.chapterCard);
 

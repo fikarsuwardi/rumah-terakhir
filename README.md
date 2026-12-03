@@ -5,8 +5,9 @@ yang kosong selama dua belas tahun, setelah laporan warga: suara anak kecil terd
 pukul 03.13. Tanpa jumpscare, tanpa monster, tanpa combat. Ketakutan dibangun dari suasana,
 keheningan, dan suara yang datang dari arah yang salah.
 
-Status: **versi 0.2.0, Bab 1 (Panggilan Terakhir) bisa dimainkan penuh.** Bab 2 sampai 6, puzzle,
-dan keempat ending masih direncanakan (lihat `docs/roadmap.md`). Gunakan headphone.
+Status: **versi 0.3.0, Bab 1 (Panggilan Terakhir) dan Bab 2 (Rumah yang Berbohong) bisa dimainkan
+penuh.** Bab 3 sampai 6, puzzle, dan keempat ending masih direncanakan (lihat `docs/roadmap.md`).
+Gunakan headphone.
 
 Peringatan isi: kematian dan kekerasan dalam rumah tangga.
 
@@ -41,19 +42,25 @@ Hasil build berada di `dist/` dan bisa disajikan dari folder mana saja (`base: '
 ## Yang bisa dicoba sekarang
 
 - Layar judul dengan Mulai dan Lanjutkan (bila ada simpanan), tombol Suara.
-- Lima ruangan: Teras Depan, Ruang Tamu, Kaki Tangga, Lorong, Dapur dan Ruang Makan. Ketuk atau klik
-  benda yang berpendar samar, seret atau pakai tombol panah untuk melihat sekeliling.
-- Delapan bukti: catatan laporan, surat tanpa perangko, foto keluarga, ingatan dari jam besar, noda
-  tua di kaki tangga, foto goresan di bawah kursi makan, catatan pisau yang hilang, ingatan dari
-  telepon yang mati. Urutan menemukannya bebas.
-- Rumah berubah menurut progres: lampu dapur menyala setelah surat dibaca, dan pada pukul 03.13
-  semua lampu padam dan suasana suara berganti.
+- Sepuluh ruangan: Teras Depan, Ruang Tamu, Kaki Tangga, Lorong, Dapur dan Ruang Makan (Bab 1),
+  lalu Lorong Lantai Atas, Kamar Raka, Ruang Kerja Pak Santosa, Kamar Nadia, dan ruang tersembunyi
+  di bawah tangga (Bab 2). Ketuk atau klik benda yang berpendar samar, seret atau pakai tombol
+  panah untuk melihat sekeliling.
+- Enam belas bukti (delapan per bab): dari catatan laporan dan surat tanpa perangko sampai buku
+  harian Nadia, salinan dokumen yayasan, dan dua kaset rekaman. Urutan menemukannya bebas, kecuali
+  kamar Nadia (kuncinya ada di jam besar) dan ruang tersembunyi (terbuka setelah buku harian).
+- Rekaman bisa diputar dari panel Bukti (tombol Putar rekaman). Teksnya tampil sebagai subtitle,
+  suaranya sintetis, dan rumah menjawab sesudahnya.
+- Rumah berubah menurut progres: lampu dapur menyala setelah surat dibaca, pada pukul 03.13 semua
+  lampu padam (termasuk kap lampu yang dilukis) dan suasana suara berganti, dan pintu ruang kerja
+  terbuka sejengkal setelah kaset keluarga didengar.
 - Peristiwa 03.13: keheningan total, telepon berdering di lantai atas, suara anak yang terputus.
 - Panel Bukti, Menu (volume, bisu, simpan, kembali ke judul), simpan otomatis.
 - Audio sintetis: hujan, angin, dengung listrik, jam, suara acak, suara arah, keheningan 2 sampai
   3 detik sebelum momen penting, dan suara yang sengaja tidak selesai.
-- Kartu Bab 2 setelah peristiwa 03.13. Bab 2 belum bisa dimainkan, tetapi kemajuan sudah tersimpan
-  di Bab 2 (Lanjutkan membawa kembali ke kartu itu). Simpanan lama dari 0.1.0 tetap bisa dimuat.
+- Kartu bab di setiap pergantian bab. Kartu Bab 2 membuka Bab 2. Setelah Bab 2, kartu Bab 3 muncul:
+  Bab 3 belum bisa dimainkan, tetapi kemajuan sudah tersimpan di awal Bab 3 (Lanjutkan membawa
+  kembali ke kartu itu). Simpanan dari 0.1.0 dan 0.2.0 tetap bisa dimuat dan dilanjutkan.
 
 Kontrol: ketuk atau klik benda untuk memeriksa. Papan ketik: panah kiri dan kanan menggeser
 pandangan, panah atas dan bawah memilih benda, Enter memeriksa, Escape menutup panel.

@@ -197,10 +197,38 @@ describe('peta event bawaan game', () => {
     expect(sink.plays[0].direction).toBe('belakang');
   });
 
-  it('rekaman lama: suara dari rekaman, lalu pintu terbuka di dunia nyata', () => {
-    const sink = run('story:putar_rekaman_lama');
-    expect(sink.plays.map((p) => p.sound)).toEqual(['bisikan', 'pintu_terbuka']);
-    expect(sink.plays[1].delay).toBeGreaterThan(sink.plays[0].delay);
+  it('rekaman lama: pemutar berbunyi, suara keluarga dari pita pelan dan tipis, lalu pintu terbuka di dunia nyata', () => {
+    for (const id of ['rekaman_ayah', 'kaset_keluarga']) {
+      const start = run(`recording:start:${id}`);
+      expect(start.plays.map((p) => p.sound)).toEqual(['kaset_putar']);
+    }
+    const voice = run('story:kaset_pria');
+    expect(voice.plays[0].sound).toBe('kaset_pria');
+    expect(voice.plays[0].volume).toBeLessThanOrEqual(0.4);
+    const cut = run('story:kaset_pria_pendek');
+    expect(cut.plays[0].truncate).toBeLessThan(1);
+    expect(run('story:kaset_berhenti').plays[0].sound).toBe('kaset_berhenti');
+    const door = run('story:pintu_atas_terbuka');
+    expect(door.plays.map((p) => p.sound)).toEqual(['pintu_terbuka', 'langkah_jauh']);
+    expect(door.plays[0].direction).toBe('atas');
+    expect(door.plays[1].delay).toBeGreaterThan(door.plays[0].delay);
+  });
+
+  it('ketukan dari bawah lantai didahului keheningan 3 detik, dan suaranya tidak ditampilkan sumbernya', () => {
+    const sink = run('story:ketukan_dari_bawah');
+    expect(sink.silences).toHaveLength(1);
+    expect(sink.silences[0].duration).toBe(3);
+    expect(sink.plays).toHaveLength(1);
+    expect(sink.plays[0].direction).toBe('bawah');
+    expect(sink.plays[0].delay).toBeGreaterThan(sink.silences[0].duration);
+  });
+
+  it('akhir Bab 2: semua suara berhenti, jam besar berdetak sekali, lalu bisikan terpotong dari dekat', () => {
+    expect(run('story:hampir_kebenaran').plays).toHaveLength(0);
+    expect(run('story:jam_tik').plays.map((p) => p.sound)).toEqual(['jam_tik']);
+    const whisper = run('story:bisikan_hitung');
+    expect(whisper.plays[0].direction).toBe('dekat');
+    expect(whisper.plays[0].truncate).toBeLessThan(1);
   });
 
   it('ruang rahasia: napas anak makin dekat', () => {

@@ -58,6 +58,7 @@ export class DialogBox {
     this.name.hidden = narration;
     this.el.classList.toggle('dialog--narration', narration);
     this.el.classList.toggle('dialog--voice', speaker?.id === 'suara');
+    this.el.classList.toggle('dialog--tape', speaker?.id.startsWith('rek_') === true);
     this.full = line.text;
     this.shown = 0;
     this.stopTyping();

@@ -42,6 +42,8 @@ Pindah ruangan memanggil `setProfile`, dan lapisan beralih dengan pemudaran halu
 | `lorong` | Lorong | Dengung lebih keras, jam jauh, ketukan dari ruang sebelah |
 | `dapur` | Dapur dan ruang makan | Dengung paling keras, tetes air di kiri, tanpa jam |
 | `padam` | Semua ruangan dalam setelah lampu padam (03.13) | Hanya hujan dan angin tipis. Tanpa dengung dan tanpa jam: kesunyian listrik |
+| `atas` | Lorong lantai atas, kamar Raka, ruang kerja, kamar Nadia (Bab 2) | Hujan teredam, angin lebih kuat, dengung tipis. Derit, langkah dari bawah, ketukan, napas dan tangis anak yang jauh |
+| `rahasia` | Ruang di bawah tangga (Bab 2) | Hampir kedap: hujan dan angin sangat tipis. Napas anak dekat, langkah dari atas, tetes air |
 
 #### Suasana yang berubah menurut progres (`audioVariants`)
 
@@ -63,7 +65,9 @@ Tiap profil menunjuk satu kolam di `audio/profiles.json` (`pools`) dan rentang j
 - arah `acak` dipilih saat bunyi.
 
 Isi kolam: langkah jauh, gesekan kursi, ketukan, bisikan tidak jelas, tangis anak, napas anak,
-derit kayu.
+derit kayu. Kolam Bab 2: `atas_malam` (derit acak, langkah dari bawah, ketukan ruang sebelah,
+bisikan dari belakang, napas anak, tangis jauh, kursi geser) dan `rahasia_malam` (napas anak dekat
+sangat pelan, langkah dari atas, tetes air).
 
 ### Suara event (cerita)
 
@@ -75,6 +79,17 @@ Suara yang dipicu peristiwa cerita lewat `audio/event-map.json` (bagian 4).
 `derit_kayu`, `pintu_tutup`, `pintu_terbuka`, `telepon_diangkat`, `nada_telepon`, `telepon_sekali`,
 `tetes_air` (tiga tetes yang meredup, kolam dapur), `suara_telepon_anak` (kalimat panjang anak
 melalui saluran telepon), `suara_telepon_putus` (kalimat kedua yang pendek dan terputus).
+Bab 2 menambah tujuh: `kaset_pria`, `kaset_wanita`, `kaset_anak` (suara keluarga dari pita),
+`kaset_putar` dan `kaset_berhenti` (klik pemutar kaset dan desis pita), `kunci_putar` (kunci
+kuningan kecil dan engsel panel), `jam_tik` (satu detak jam besar).
+
+Suara kaset memakai pembantu `tapeVoice` di `synth.ts`, turunan `phoneVoice`: suku kata berforman
+acak (vokal a, i, u, e, o) tanpa kata yang bisa dikutip, penyaring pita 200 sampai 3600 Hz, desis
+pita, nada turun pelan seperti pita yang melar. Tiga suara membedakan pembicara lewat nada dasar dan
+forman: pria (112 Hz, 9 sampai 14 suku), wanita (205 Hz, 8 sampai 13 suku), anak (285 Hz, 6 sampai 10
+suku). Jumlah suku kata acak supaya pemutaran ulang tidak identik. Remaja (Raka umur 16) memakai
+suara anak dengan `rate` 0,8. Teks yang terbaca di subtitle adalah apa yang "ditangkap" Arka dari
+pita, seperti pada telepon 03.13.
 
 Kedua suara telepon adalah rangkaian suku kata sintetis berforman yang melewati penyaring telepon
 (320 sampai 3200 Hz) dengan desis tipis, dibangun oleh pembantu `phoneVoice` di `synth.ts`. Isinya
@@ -87,8 +102,10 @@ tajam), dan menerima `rate` untuk menggeser nada dan kecepatan. Suara anak (tawa
 sengaja dibuat samar dan tidak sepenuhnya manusiawi, karena tujuannya menimbulkan keraguan: itu
 benar-benar suara atau hanya angin.
 
-Pemeriksaan offline (OfflineAudioContext, 16 suara pada nada 0,9; 1,0; 1,12): tidak ada nilai NaN,
-tidak ada galat. Suara paling nyaring sebelum diberi volume: telepon sekali (puncak mendekati 1,0
+Pemeriksaan offline (OfflineAudioContext, 23 suara pada nada 0,9; 1,0; 1,12): tidak ada nilai NaN,
+tidak ada galat. Suara Bab 2 sebelum diberi volume: suara kaset puncak 0,13 sampai 0,21 (RMS 0,01 sampai
+0,015), `kaset_putar` dan `kaset_berhenti` sekitar 0,38, `kunci_putar` 0,26, `jam_tik` 0,33. Karena
+suara pita sengaja tipis, volume event-nya 0,26 sampai 0,34 (bukan 0,2 seperti suara telepon). Suara paling nyaring sebelum diberi volume: telepon sekali (puncak mendekati 1,0
 pada tingkat internal). Suara baru Tahap 1: `tetes_air` puncak sekitar 0,5, `suara_telepon_anak`
 dan `suara_telepon_putus` puncak sekitar 0,3. Level akhir selalu melalui volume langkah (maksimal 0,3 pada telepon),
 pembatas 0,5, master volume, dan pembatas keluaran.
@@ -112,6 +129,7 @@ GameSession memancarkan peristiwa cerita (string id)
 | `room:first:<ruangan>` | Pertama kali masuk ruangan |
 | `hotspot:<id>` | Hotspot diperiksa |
 | `evidence:<id>` | Bukti ditemukan |
+| `recording:start:<id bukti>` | Pemain menekan Putar pada rekaman di panel Bukti (Bab 2) |
 | `dialogue:end:<id>` | Dialog selesai |
 | `accuse:<tersangka>` | Arka menuduh |
 | `decision:<keputusan>` | Keputusan akhir |
@@ -168,11 +186,48 @@ sendiri lewat efek `event` pada baris itu, dan suara menyusul baris yang sama (j
 terbukti tidak sinkron pada kecepatan baca sedang: dering terdengar sebelum teks "telepon
 berdering" muncul. Pola ini dipakai untuk adegan bersuara berikutnya.
 
-Peta yang sudah disiapkan untuk bab berikutnya (belum dipicu cerita; `story:dekat_ruang_rahasia` sudah dipicu di Bab 1): `story:buka_kamar_raka`
-(pintu kamar menutup di belakang), `story:putar_rekaman_lama` (suara ayah dari rekaman, lalu pintu
-terbuka di dunia nyata), `story:bukti_bima` (telepon rumah berdering sekali), `story:hampir_kebenaran` (semua suara berhenti),
-dan `ending:*` (hening, lalu bisikan pelan "Kamu sudah dengar?"; Rumah Menang memakai pintu menutup,
-Rahasia memakai ketukan dari bawah).
+#### Peta event Bab 2
+
+| Peristiwa | Efek suara |
+|---|---|
+| `story:buka_kamar_raka` | Pintu menutup pelan di belakang pemain (sudah dipicu sejak Bab 2) |
+| `recording:start:rekaman_ayah`, `recording:start:kaset_keluarga` | Klik pemutar kaset dan pita mulai berputar, dari dekat |
+| `story:kaset_pria`, `story:kaset_pria_dingin`, `story:kaset_pria_pendek` | Suara ayah dari pita, dari depan. `_dingin` nada rendah (0,82), `_pendek` terpotong di 35 persen |
+| `story:kaset_wanita`, `story:kaset_wanita_pendek` | Suara ibu dari pita, penuh atau terpotong |
+| `story:kaset_anak`, `story:kaset_anak_pendek` | Suara Raka kecil, penuh atau terpotong |
+| `story:kaset_remaja`, `story:kaset_remaja_pendek` | Raka remaja: suara anak dengan nada diturunkan (0,8) |
+| `story:kaset_ketukan` | Satu ketukan tipis di pita (Nadia di luar pintu ruang kerja) |
+| `story:kaset_berhenti` | Pemutar berhenti, desis habis |
+| `story:ketukan_dari_bawah` | Keheningan 3 detik, lalu satu ketukan dari bawah lantai (setelah kaset 21.10 pertama kali) |
+| `story:pintu_atas_terbuka` | Pintu terbuka di lantai atas, lalu langkah jauh terpotong (setelah kaset syukuran pertama kali) |
+| `story:kunci_kamar_nadia` | Kunci diputar dekat, lalu pintu terbuka teredam |
+| `story:panel_terbuka` | Kunci kecil, lalu kayu berderit dekat |
+| `story:dekat_ruang_rahasia` | Tiga napas anak makin dekat (dipakai lagi saat panel terbuka) |
+| `story:hampir_kebenaran` | Hening 3 detik, tanpa suara lain (akhir Bab 2) |
+| `story:jam_tik` | Satu detak jam besar dari jauh, 1 detik setelah hening |
+| `story:bisikan_hitung` | Bisikan dekat terpotong, nada rendah (hitungan "satu") |
+| `room:first:lantai_atas` | Langkah jauh dari bawah terpotong (seolah ada yang mengikuti naik) |
+| `room:first:ruang_kerja` | Kursi bergeser di ruang sebelah, 5 detik setelah masuk |
+| `room:first:kamar_nadia` | Bisikan pelan dari kiri, terpotong |
+| `room:first:ruang_rahasia` | Hening 2,5 detik, lalu langkah dari atas terpotong |
+| `evidence:foto_asli_keluarga` | Hening 2 detik, lalu napas anak dari belakang |
+| `evidence:ingatan_selot_kamar` | Dua ketukan dekat (kode Raka: aku baik-baik saja) |
+| `evidence:laci_kamar_raka` | Langkah dari ruang sebelah, terpotong |
+| `evidence:buku_harian_nadia` | Kunci diputar dari bawah (panel di bawah tangga) |
+| `evidence:salinan_dokumen_yayasan` | Hening 2 detik, lalu bisikan dari belakang, nada rendah |
+| `evidence:ingatan_ruang_rahasia` | Hening 2,5 detik, lalu tangis anak dari bawah, terpotong |
+
+Rekaman hanya satu pola: **dunia nyata menjawab setelah rekaman, bukan selama.** Selama pita
+berputar, semua bunyi pada baris dialognya adalah suara pita (dari depan, tipis). Setelah baris
+"Pita habis", untuk pertama kali diputar saja, rumah menjawab: kaset ayah dijawab hening lalu
+ketukan dari bawah, kaset syukuran dijawab pintu atas terbuka dan langkah jauh. Mendengarkan ulang
+tidak mengulang jawaban rumah. Contoh dari kerangka awal ("suara ayah muncul dari rekaman, lalu
+pintu terbuka di dunia nyata") sekarang nyata, jadi event placeholder `story:putar_rekaman_lama`
+dihapus.
+
+Yang masih disiapkan untuk bab berikutnya (belum dipicu cerita): `story:bukti_bima` (telepon
+rumah berdering sekali) dan `ending:*` (hening, lalu bisikan pelan "Kamu sudah dengar?"; Rumah
+Menang memakai pintu menutup, Rahasia memakai ketukan dari bawah).
 
 ### Kata terakhir
 
@@ -181,7 +236,8 @@ bisikan sintetis. Rencana: rekam suara anak kecil sendiri (tanpa aset pihak keti
 sintesis agar tetap samar.
 
 Di Bab 1 kalimat itu hanya diisyaratkan: suara di telepon 03.13 berkata "Kamu su..." dan terputus
-(disetujui Fikar, 4 Des 2026). Kalimat utuh tidak diucapkan sebelum ending.
+(disetujui Fikar, 4 Des 2026). Di Bab 2 tidak ada rekaman yang mengucapkannya utuh. Kalimat utuh tidak
+diucapkan sebelum ending.
 
 ## 5. Audio spasial
 
@@ -240,6 +296,13 @@ yang meledak tidak mungkin lolos lewat data.
 **Event baru:** tambah id ke `audio/event-map.json` mengikuti pola bagian 4. Pastikan `volume`
 tidak lebih dari 0,5 dan `silence` 2 sampai 3 detik. Jalankan `npm test`. Untuk memicunya dari
 cerita bebas, beri efek `{ "type": "event", "id": "story:nama_baru" }`.
+
+**Rekaman baru:** beri bukti jenis `rekaman` field `recording` (dialog subtitle, `heardFlag`,
+opsional `requires` dan `lockedHint`) di `data/evidence.json`. Pada dialog rekaman, beri tiap baris
+suara pembicara karakter `rek_*` sebuah efek `event` sendiri (mis. `story:kaset_pria`) supaya
+suara menyusul teks, bukan jam tetap. `recording:start:<id>` otomatis dipancarkan sesi. Beri event
+`story:kaset_berhenti` pada baris "Pita habis". Jawaban dunia nyata cukup satu baris bersyarat
+`notFlags: [heardFlag]` supaya hanya terjadi pada pemutaran pertama.
 
 **Suara baru:** tambah id ke `SOUND_IDS` di `src/audio/types.ts`, tambah pembangun di
 `src/audio/synth.ts` (kembalikan durasi alami, hindari serangan tajam), lalu pakai di peta atau

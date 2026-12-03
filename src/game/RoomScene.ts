@@ -62,7 +62,9 @@ export class RoomScene extends Phaser.Scene {
   private bridge!: RoomBridge;
   private dpr = 1;
   private world: Phaser.GameObjects.Container | null = null;
+  private background: Phaser.GameObjects.Image | null = null;
   private roomId: string | null = null;
+  private artId: string | null = null;
   private pending: RoomView | null = null;
   private transitioning = false;
   private locked = false;
@@ -192,6 +194,13 @@ export class RoomScene extends Phaser.Scene {
     }
   }
 
+  /** Memastikan tekstur latar ada (dilukis sekali, lalu dipakai ulang). Mengembalikan kuncinya. */
+  private ensureArt(art: string): string {
+    const key = `art:${art}`;
+    if (!this.textures.exists(key)) this.paintArt(key, art);
+    return key;
+  }
+
   private paintArt(key: string, art: string): void {
     const tex = this.textures.createCanvas(key, W, H);
     if (!tex) return;
@@ -256,9 +265,9 @@ export class RoomScene extends Phaser.Scene {
 
     const world = this.add.container(0, 0);
     this.world = world;
-    const key = `art:${view.room.art}`;
-    if (!this.textures.exists(key)) this.paintArt(key, view.room.art);
-    world.add(this.add.image(0, 0, key).setOrigin(0));
+    this.background = this.add.image(0, 0, this.ensureArt(view.art)).setOrigin(0);
+    this.artId = view.art;
+    world.add(this.background);
 
     const rain = view.room.visual?.rain ?? 0;
     if (rain > 0) {
@@ -296,6 +305,7 @@ export class RoomScene extends Phaser.Scene {
 
   /** Perubahan di ruangan yang sama: lampu padam atau menyala, hotspot muncul atau hilang. */
   private syncRoom(view: RoomView): void {
+    this.syncArt(view.art);
     const wanted = new Map(view.lights.map((l) => [lightKey(l), l]));
     for (const [key, obj] of [...this.lamps]) {
       if (wanted.has(key)) continue;
@@ -317,6 +327,26 @@ export class RoomScene extends Phaser.Scene {
       else this.addHotspot(hv);
     }
     this.layout();
+  }
+
+  /** Latar berganti di ruangan yang sama (mis. kap lampu padam): lukisan baru memudar masuk di atas yang lama. */
+  private syncArt(art: string): void {
+    const bg = this.background;
+    if (!this.world || !bg || this.artId === art) return;
+    this.artId = art;
+    const key = this.ensureArt(art);
+    const overlay = this.add.image(0, 0, key).setOrigin(0).setAlpha(0);
+    this.world.addAt(overlay, 1);
+    this.tweens.add({
+      targets: overlay,
+      alpha: 1,
+      duration: this.bridge.reducedMotion ? 100 : 1600,
+      onComplete: () => {
+        if (!overlay.active) return;
+        if (this.background === bg && bg.active) bg.setTexture(key);
+        overlay.destroy();
+      },
+    });
   }
 
   private addLight(light: RoomLight, fadeIn: boolean): void {

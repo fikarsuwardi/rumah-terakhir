@@ -104,6 +104,20 @@ export interface EvidenceDef {
   truth?: number;
   /** Ke arah siapa bukti ini menunjuk di permukaan (menambah kecurigaan). */
   leads?: Partial<Record<SuspectId, number>>;
+  /** Hanya untuk bukti jenis rekaman: bisa diputar dari panel Bukti, tekstnya tampil sebagai subtitle. */
+  recording?: RecordingDef;
+}
+
+/** Cara memutar sebuah rekaman. Teks rekaman adalah dialog biasa dengan pembicara berawalan "rek_". */
+export interface RecordingDef {
+  /** Id dialog yang diputar sebagai subtitle. */
+  dialogue: string;
+  /** Rekaman hanya bisa diputar bila syarat ini terpenuhi (mis. pemutar kaset sudah ditemukan). */
+  requires?: Condition;
+  /** Petunjuk yang tampil di panel bila syarat belum terpenuhi. */
+  lockedHint?: string;
+  /** Flag yang diisi saat rekaman selesai didengar sampai habis (untuk syarat cerita). */
+  heardFlag: string;
 }
 
 export interface Interaction {
@@ -148,6 +162,13 @@ export interface AudioVariant {
   profile: string;
 }
 
+/** Latar pengganti yang berlaku di sebuah ruangan selama syaratnya terpenuhi (mis. lampu padam). */
+export interface ArtVariant {
+  when: Condition;
+  /** Kunci pelukis latar di src/game/roomArt.ts. */
+  art: string;
+}
+
 export interface RoomDef {
   id: string;
   name: string;
@@ -157,6 +178,8 @@ export interface RoomDef {
   audioProfile: string;
   /** Dievaluasi berurutan; yang pertama terpenuhi menggantikan audioProfile (suasana ikut berubah). */
   audioVariants?: AudioVariant[];
+  /** Dievaluasi berurutan; yang pertama terpenuhi menggantikan art. Dipilih saat masuk ruangan. */
+  artVariants?: ArtVariant[];
   visual?: {
     /** Kerapatan hujan 0 sampai 1. */
     rain?: number;
