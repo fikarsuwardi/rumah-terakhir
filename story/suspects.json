@@ -1,0 +1,50 @@
+{
+  "intro": "Menyebut sebuah nama adalah mencatatnya di berkas, dan rumah ini ikut mendengar. Pilih orangnya, lalu bukti yang menurutmu benar-benar menunjuknya.",
+  "evidenceHint": "Pilih bukti yang menurutmu menunjuk orang ini.",
+  "confirm": "Setelah diucapkan, tuduhan ini tercatat. Kalau keliru, rumah akan mengingatnya. Lanjutkan?",
+  "messages": {
+    "noEvidence": "Arka tidak pernah menyebut nama tanpa sesuatu di tangannya. Pilih minimal satu bukti.",
+    "unknown": "Arka belum tahu siapa orang ini. Ia tidak bisa menyebut nama yang belum ia punya.",
+    "notEnough": "Arka menahan diri. Yang kamu pegang belum cukup untuk membawa nama ini ke berkas. Cari lagi, atau pilih bukti yang lebih menunjuknya.",
+    "already": "Nama itu sudah kamu sebut, dan rumah ini masih mengingatnya."
+  },
+  "suspects": [
+    {
+      "id": "raka",
+      "name": "Raka Santosa",
+      "summary": "Anak angkat keluarga. Berkas 2014 menyebutnya pembunuh, lalu ia menghilang.",
+      "notes": [
+        { "when": { "evidence": ["catatan_rak_pisau"] }, "text": "Pisau daging dari dapur, dengan sidik jarinya di gagang. Di sinilah berkas 2014 berhenti membaca." },
+        { "when": { "evidence": ["laci_kamar_raka"] }, "text": "Pisau itu ditemukan di laci kamarnya, tetapi diletakkan lurus dan rapi, bukan disembunyikan." },
+        { "when": { "evidence": ["ingatan_ruang_rahasia"] }, "text": "Pada pukul 04.10 ia bersembunyi di bawah tangga. Orang yang melarikan diri tidak bersembunyi di dalam rumahnya sendiri." },
+        { "when": { "evidence": ["surat_b_lama"] }, "text": "Ia menyimpan surat dari seseorang di luar rumah, dan membalasnya. Apa yang ia tulis tidak ada di tangan Arka." }
+      ],
+      "wrongDialogue": "tuduh_raka_salah"
+    },
+    {
+      "id": "bima",
+      "name": "Bima",
+      "summary": "Kakak kandung Raka yang dipisahkan sejak kecil. Menandatangani suratnya dengan satu huruf: B.",
+      "known": { "flags": ["bima_diketahui"] },
+      "hiddenName": "Penulis surat B",
+      "hiddenSummary": "Satu huruf di ujung surat. Ia datang setiap tahun, di hari yang sama. Namanya belum diketahui, jadi belum bisa disebut.",
+      "notes": [
+        { "when": { "evidence": ["kesaksian_pak_hadi"] }, "text": "Memperkenalkan diri kepada Pak Hadi sebagai kakak Raka, dan menitipkan amplop setiap tahun." },
+        { "when": { "evidence": ["buku_jaga_tahunan"] }, "text": "Datang setiap 9 November pukul 10.40, merawat gagang, engsel, dan selot rumah yang katanya kosong." },
+        { "when": { "evidence": ["permohonan_bima"] }, "text": "Tulisan tangan dan huruf B yang berkait pada surat anak sebelas tahun itu sama dengan surat di kotak surat teras." },
+        { "when": { "evidence": ["ingatan_pintu_belakang"] }, "text": "Masuk lewat pintu belakang pukul 01.30, ke dalam rumah yang seseorang sudah membukakan untuknya." }
+      ],
+      "rightDialogue": "tuduh_bima_benar"
+    },
+    {
+      "id": "pak_hadi",
+      "name": "Pak Hadi",
+      "summary": "Tetangga nomor 5 dan mantan penjaga rumah. Dua belas tahun menyimpan apa yang ia lihat.",
+      "notes": [
+        { "when": { "evidence": ["catatan_ronda_hadi"] }, "text": "Melihat sosok berjaket gelap di pintu belakang pukul 01.30, mengira itu Raka, dan memilih diam." },
+        { "when": { "evidence": ["kesaksian_pak_hadi"] }, "text": "Menerima amplop setiap tahun dan tidak bertanya. Arka mengenal rasa takut seperti itu. Takut bukan persekongkolan." }
+      ],
+      "wrongDialogue": "tuduh_pak_hadi_salah"
+    }
+  ]
+}

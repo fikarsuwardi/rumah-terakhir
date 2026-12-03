@@ -9,7 +9,15 @@
  *   evidence:<id>       dialogue:end:<id> accuse:<suspect>  decision:<id>   story:<nama>
  *   recording:start:<id bukti>
  *   board:open  board:place  board:wrong:<fase>  board:lie:<fase>  board:solved:<fase>
+ *   accuse:<suspect> (dari panel Tersangka dan efek accuse)
  */
+import {
+  accuseAvailable,
+  accuseView,
+  resolveAccusation,
+  type AccusationOutcome,
+  type AccuseView,
+} from './accusation';
 import { boardView, clearPhase, liftCard, placeCard, resolvePhase, type BoardOutcome, type BoardView } from './board';
 import { checkCondition } from './condition';
 import type { Content } from './content';
@@ -325,6 +333,34 @@ export class GameSession {
   }
 
   // ------------------------------------------------------------ tuduhan dan ending
+
+  /** Panel Tersangka tersedia setelah cerita membukanya (dialog pembuka Bab 4). */
+  get accuseAvailable(): boolean {
+    return accuseAvailable(this.state);
+  }
+
+  accuseView(): AccuseView {
+    return accuseView(this.state, this.content);
+  }
+
+  /**
+   * Pemain menuduh seseorang dari panel Tersangka dengan bukti pendukung pilihannya. Tuduhan salah
+   * dan benar memancarkan accuse:<tersangka> dan memutar dialog tanggapan; hasil lain (belum cukup,
+   * tanpa bukti, sudah disebut) tidak mengubah apa pun. Lihat src/core/accusation.ts.
+   */
+  accuseWith(suspect: SuspectId, evidenceIds: readonly string[]): AccusationOutcome {
+    if (this.locked || !this.accuseAvailable) return { kind: 'tidak_bisa', suspect, truthDelta: 0 };
+    const outcome = resolveAccusation(this.state, this.content, suspect, evidenceIds);
+    if (outcome.kind === 'salah' || outcome.kind === 'benar') {
+      this.emit(`accuse:${suspect}`);
+      const def = this.content.suspects.suspects.find((s) => s.id === suspect);
+      const dialogue = outcome.kind === 'benar' ? def?.rightDialogue : def?.wrongDialogue;
+      if (dialogue) this.startDialogue(dialogue);
+      if (!this.dialogue) this.runTriggers();
+    }
+    this.notify();
+    return outcome;
+  }
 
   accuse(suspect: SuspectId): AccuseResult {
     const result = accuse(this.state, suspect);

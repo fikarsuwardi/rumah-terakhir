@@ -15,13 +15,17 @@ export interface AccuseResult {
   truthDelta: number;
 }
 
+/** Flag yang menandai hadiah tuduhan benar sudah diambil. */
+export const BONUS_FLAG = 'tuduhan_benar_dihitung';
+
 export function adjustTruth(state: GameState, delta: number): void {
   state.truth = Math.min(BALANCE.truthMax, Math.max(0, state.truth + delta));
 }
 
 /**
  * Menuduh seseorang. Aturan:
- * - tuduhan ke pelaku dan didukung bukti: kebenaran naik;
+ * - tuduhan ke pelaku dan didukung bukti: kebenaran naik (hanya sekali, supaya mengulang tidak
+ *   menggandakan hadiah);
  * - tuduhan ke pelaku tanpa bukti cukup: tidak ada perubahan (tebakan yang tak bisa dibuktikan);
  * - tuduhan ke orang lain: kebenaran turun.
  * Tuduhan boleh diganti, tetapi hukuman yang sudah terjadi tidak dikembalikan.
@@ -29,7 +33,9 @@ export function adjustTruth(state: GameState, delta: number): void {
 export function accuse(state: GameState, suspect: SuspectId): AccuseResult {
   const correct = suspect === CULPRIT;
   const supported = correct && state.suspicion[suspect] >= BALANCE.bimaProofThreshold;
-  const truthDelta = supported ? BALANCE.rightAccuseBonus : correct ? 0 : -BALANCE.wrongAccusePenalty;
+  const bonusTaken = state.flags[BONUS_FLAG] === true;
+  const truthDelta = supported ? (bonusTaken ? 0 : BALANCE.rightAccuseBonus) : correct ? 0 : -BALANCE.wrongAccusePenalty;
+  if (supported) state.flags[BONUS_FLAG] = true;
   const before = state.truth;
   adjustTruth(state, truthDelta);
   state.accusation = suspect;

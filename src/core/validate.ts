@@ -207,6 +207,35 @@ export function validateContent(raw: RawContent, options: ValidateOptions): stri
 
   validateBoard();
 
+  /** Panel Tersangka: tiap tersangka tepat satu, teks terisi, rujukan bukti dan dialog ada. */
+  function validateSuspects(): void {
+    const spec = raw.suspects;
+    const texts = [spec.intro, spec.evidenceHint, spec.confirm, ...Object.values(spec.messages)];
+    if (texts.some((t) => !t || !t.trim())) say('Tersangka: teks pengantar, petunjuk, konfirmasi, atau pesan kosong');
+    for (const id of duplicates(spec.suspects.map((x) => x.id))) say(`Id ganda di tersangka: ${id}`);
+    for (const id of SUSPECTS) {
+      if (!spec.suspects.some((x) => x.id === id)) say(`Tersangka belum ada: ${id}`);
+    }
+    for (const sus of spec.suspects) {
+      const where = `Tersangka ${sus.id}`;
+      if (!SUSPECTS.includes(sus.id)) say(`${where}: id tidak dikenal`);
+      if (!sus.name.trim() || !sus.summary.trim()) say(`${where}: nama atau ringkasan kosong`);
+      if (sus.known && (!sus.hiddenName?.trim() || !sus.hiddenSummary?.trim())) {
+        say(`${where}: syarat dikenal butuh nama dan ringkasan samaran`);
+      }
+      checkCondition(sus.known, where);
+      for (const note of sus.notes) {
+        if (!note.text.trim()) say(`${where}: catatan kosong`);
+        checkCondition(note.when, `${where} catatan`);
+      }
+      for (const key of ['wrongDialogue', 'rightDialogue'] as const) {
+        const ref = sus[key];
+        if (ref !== undefined && !dialogueIds.has(ref)) say(`${where}: dialog tidak ada: ${ref}`);
+      }
+    }
+  }
+  validateSuspects();
+
   for (const t of raw.triggers) {
     checkCondition(t.when, `Pemicu ${t.id}`);
     checkEffects(t.effects, `Pemicu ${t.id}`);

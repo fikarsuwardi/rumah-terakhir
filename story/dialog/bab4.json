@@ -1,0 +1,899 @@
+{
+  "dialogues": [
+    {
+      "id": "bab4_mulai",
+      "lines": [
+        {
+          "speaker": "narator",
+          "text": "Pukul lima kurang sedikit. Di ujung lorong atas, jendela mulai berwarna abu-abu, bukan lagi hitam. Hujan masih turun, tetapi sudah malas."
+        },
+        {
+          "speaker": "arka",
+          "text": "Raka. Seseorang memanggil nama itu seperti memanggil anak yang bersembunyi di balik pintu: sabar, yakin ia akan keluar."
+        },
+        {
+          "speaker": "arka",
+          "text": "Suara itu tidak asing dengan rumah ini. Tidak asing dengan pintu-pintunya. Dan setiap tahun, di hari yang sama, ada yang masih datang."
+        },
+        {
+          "speaker": "narator",
+          "text": "Arka membuka buku catatannya. Di halaman paling baru ia menuliskan satu huruf, lalu menatapnya. B."
+        },
+        {
+          "speaker": "arka",
+          "text": "Semua orang di rumah ini punya nama di berkas. Ayah, ibu, kakak, anak angkat. Orang ini tidak punya nama di berkas mana pun."
+        },
+        {
+          "speaker": "arka",
+          "text": "Hanya satu orang yang pernah melihatnya berdiri di ambang pintu belakang itu. Dan ia tidak menyebutnya selama dua belas tahun."
+        },
+        {
+          "speaker": "narator",
+          "text": "Arka menuruni tangga. Pintu depan terbuka sebelum ia menyentuhnya, atau ia lupa menyentuhnya. Rumah itu membiarkannya keluar.",
+          "effects": [
+            {
+              "type": "room",
+              "id": "teras"
+            }
+          ]
+        },
+        {
+          "speaker": "narator",
+          "text": "Di teras, hujan tinggal gerimis. Langit di atas atap tetangga berwarna susu kotor. Di ujung gang, jendela rumah nomor 5 sudah menyala."
+        },
+        {
+          "speaker": "arka",
+          "text": "Orang tua tidur larut, atau bangun lebih awal. Pak Hadi tampaknya tidak tidur sama sekali."
+        },
+        {
+          "speaker": "arka",
+          "text": "Sebelum itu, satu hal. Di pojok layar sekarang ada tombol Tersangka. Aku bisa menyebut sebuah nama di sana, dengan bukti yang kupilih sendiri.",
+          "effects": [
+            {
+              "type": "flag",
+              "flag": "tuduhan_dibuka"
+            }
+          ]
+        },
+        {
+          "speaker": "arka",
+          "text": "Dua belas tahun lalu aku menandatangani satu nama tanpa cukup bertanya. Rumah ini mengingat kebohongan, termasuk milikku. Aku tidak akan menandatangani nama siapa pun lagi sebelum aku yakin."
+        }
+      ],
+      "onEnd": [
+        {
+          "type": "time",
+          "add": 2
+        }
+      ]
+    },
+    {
+      "id": "ke_rumah_hadi_1",
+      "lines": [
+        {
+          "speaker": "narator",
+          "text": "Jalan Kenanga basah dan lengang. Pagar nomor 5 tidak dikunci. Dari dalam terdengar radio kecil yang dimatikan sebelum Arka sempat mengetuk."
+        },
+        {
+          "speaker": "arka",
+          "text": "Orang yang takut mematikan radio sebelum tamunya masuk."
+        },
+        {
+          "speaker": "narator",
+          "text": "Pintu terbuka sebelum ketukan kedua."
+        }
+      ],
+      "onEnd": [
+        {
+          "type": "flag",
+          "flag": "hadi_dikunjungi"
+        },
+        {
+          "type": "time",
+          "add": 3
+        },
+        {
+          "type": "room",
+          "id": "rumah_hadi"
+        },
+        {
+          "type": "dialogue",
+          "id": "hadi_masuk"
+        }
+      ]
+    },
+    {
+      "id": "hadi_masuk",
+      "lines": [
+        {
+          "speaker": "narator",
+          "text": "Ruang tamu yang sempit dan hangat, berbau kopi, minyak angin, dan kayu kering. Setelah rumah di sebelahnya, kehangatan itu hampir menyakitkan."
+        },
+        {
+          "speaker": "narator",
+          "text": "Pak Hadi duduk di kursi rotan, payungnya masih bersandar di dekat pintu. Ia berpakaian seperti orang yang tidak pernah berniat tidur."
+        },
+        {
+          "speaker": "pak_hadi",
+          "text": "Saya tahu Bapak akan keluar. Rumah itu membiarkan Bapak keluar, ya? Tidak semua orang diizinkan."
+        },
+        {
+          "speaker": "arka",
+          "text": "Saya perlu bicara, Pak. Tentang buku yang tergantung di pintu belakang."
+        },
+        {
+          "speaker": "pak_hadi",
+          "text": "Duduklah dulu. Tehnya masih panas. Saya sudah menunggu dua belas tahun, tehnya baru dua puluh menit."
+        }
+      ],
+      "onEnd": [
+        {
+          "type": "time",
+          "add": 1
+        }
+      ]
+    },
+    {
+      "id": "hadi_bicara",
+      "lines": [
+        {
+          "speaker": "narator",
+          "text": "Arka meletakkan buku saku bersampul plastik itu di atas meja, di antara dua cangkir. Pak Hadi menatapnya lama sebelum menyentuhnya, seperti benda yang ia kira sudah tidak ada."
+        },
+        {
+          "speaker": "arka",
+          "text": "Pukul 01.30, seseorang berjaket gelap di ambang pintu dapur. Bapak mengira itu Raka. Mengapa tidak pernah Bapak sebut? Di berkas, di laporan, dua belas tahun."
+        },
+        {
+          "speaker": "pak_hadi",
+          "text": "Karena saya kira itu Raka, Pak. Paginya polisi datang dan menyebut namanya. Saya pikir: kalau saya bilang saya melihatnya di pintu pukul setengah dua, saya yang menyerahkan anak itu. Jadi saya diam. Saya kira diam itu menolong."
+        },
+        {
+          "speaker": "arka",
+          "text": "Diam tidak menolong siapa pun, Pak. Saya tahu. Saya yang menandatangani berkasnya."
+        },
+        {
+          "speaker": "pak_hadi",
+          "text": "Kalau begitu kita sama-sama diam."
+        },
+        {
+          "speaker": "arka",
+          "text": "Buku itu muncul di paku pintu belakang setelah saya menyusun jam-jam malam itu. Sebelumnya paku itu kosong."
+        },
+        {
+          "speaker": "pak_hadi",
+          "text": "Saya menggantungnya di sana malam itu, seperti biasa. Tahun lalu masih ada. Rumah itu menyimpan apa yang ditaruh di dalamnya, Pak. Ia mengembalikannya kepada orang yang mau membaca sampai habis."
+        },
+        {
+          "speaker": "arka",
+          "text": "Gagang pintu depan bersih. Selot pintu belakang mengilap. Ada yang merawat rumah itu."
+        },
+        {
+          "speaker": "pak_hadi",
+          "text": "Saya tahu siapa yang merawatnya. Yang tidak saya tahu, siapa dia sebenarnya."
+        },
+        {
+          "speaker": "arka",
+          "text": "Ceritakan."
+        },
+        {
+          "speaker": "pak_hadi",
+          "text": "Setahun setelah malam itu, tanggal sembilan November, ada anak muda berdiri di pagar saya. Tinggi. Jaket gelap. Sama dengan yang saya lihat di pintu dapur. Sopan sekali, Pak. Ia memanggil saya Pak Hadi sebelum saya sempat menyebut nama."
+        },
+        {
+          "speaker": "pak_hadi",
+          "text": "Ia bilang: terima kasih sudah menjaga rumah itu. Saya kakaknya Raka."
+        },
+        {
+          "speaker": "arka",
+          "text": "Raka tidak punya kakak. Berkas saya menulis: anak yatim, tanpa kerabat."
+        },
+        {
+          "speaker": "pak_hadi",
+          "text": "Itu juga yang saya pikir. Tapi mukanya bukan muka orang berbohong. Muka orang yang sudah lama menunggu giliran untuk bicara."
+        },
+        {
+          "speaker": "pak_hadi",
+          "text": "Ia menitipkan amplop untuk saya. Untuk menjaga rumah itu, katanya. Setiap tahun, dua belas kali. Waktu itu istri saya sakit. Saya terima. Sesudahnya pun saya tetap menerima."
+        },
+        {
+          "speaker": "pak_hadi",
+          "text": "Saya tahu itu bukan upah. Itu cara halus supaya saya tidak bertanya. Dan saya tidak bertanya. Dua kali saya diam di tempat yang sama."
+        },
+        {
+          "speaker": "arka",
+          "text": "Ia pernah menyebut namanya?"
+        },
+        {
+          "speaker": "pak_hadi",
+          "text": "Hanya satu huruf. Panggil saja B, Pak, katanya. Seperti orang yang malu pada namanya sendiri.",
+          "effects": [
+            {
+              "type": "evidence",
+              "id": "kesaksian_pak_hadi"
+            }
+          ]
+        },
+        {
+          "speaker": "arka",
+          "text": "Dan Raka?"
+        },
+        {
+          "speaker": "pak_hadi",
+          "text": "Tidak pernah. Sekali pun tidak. Tapi suratnya, Pak. Surat yang ia taruh di kotak setiap tahun selalu hilang dalam seminggu. Bukan dari jalan, saya mengawasi. Seseorang mengambilnya dari dalam pagar, di jam saya tidur."
+        },
+        {
+          "speaker": "narator",
+          "text": "Pak Hadi menatap cangkirnya. Radio kecil di rak sudah mati, tetapi ia melirik ke sana seolah masih ada suara yang harus ia pastikan tidak terdengar.",
+          "effects": [
+            {
+              "type": "event",
+              "id": "story:hadi_hening"
+            }
+          ]
+        },
+        {
+          "speaker": "arka",
+          "text": "Dari dalam pagar. Orang itu sendiri yang mengambilnya kembali, atau seseorang yang menunggu surat itu."
+        },
+        {
+          "speaker": "pak_hadi",
+          "text": "Saya tidak tahu, Pak. Saya tidak mau tahu. Itu yang paling saya takutkan: kalau saya tahu."
+        },
+        {
+          "speaker": "arka",
+          "text": "Mengapa Bapak takut padanya? Ia tidak pernah mengancam."
+        },
+        {
+          "speaker": "pak_hadi",
+          "text": "Justru itu. Dua belas tahun ia tidak pernah marah pada saya. Sekali pun. Orang yang tidak pernah marah, saya tidak tahu isinya apa."
+        },
+        {
+          "speaker": "pak_hadi",
+          "text": "Ada satu lagi. Waktu Pak Santosa masih hidup, ia pernah menitipkan kunci kecil di gantungan kunci saya. Untuk kotak besi di ruang kerjanya. Jangan pernah kamu buka, Hadi, katanya."
+        },
+        {
+          "speaker": "pak_hadi",
+          "text": "Dua belas tahun saya menurut. Sekarang saya tidak tahu apakah menurut itu kebaikan atau dosa."
+        },
+        {
+          "speaker": "narator",
+          "text": "Pak Hadi melepas sebuah kunci kuningan kecil dari gantungan di pinggangnya dan meletakkannya di tangan Arka. Dingin, dan ringan.",
+          "effects": [
+            {
+              "type": "flag",
+              "flag": "kunci_brankas"
+            }
+          ]
+        },
+        {
+          "speaker": "arka",
+          "text": "Kotak besi di ruang kerja. Lemari arsip sudah kosong, meja kerja hanya berisi pemutar kaset. Tinggal dinding kanan yang penuh bingkai."
+        },
+        {
+          "speaker": "arka",
+          "text": "Terima kasih, Pak. Kalau dugaan saya benar, Bapak sudah menolong lebih dari yang Bapak kira."
+        },
+        {
+          "speaker": "pak_hadi",
+          "text": "Satu permintaan, Pak. Jangan sebut nama siapa pun sebelum Bapak yakin. Dua belas tahun saya belajar bagaimana sebuah nama dibiarkan salah."
+        }
+      ],
+      "onEnd": [
+        {
+          "type": "flag",
+          "flag": "hadi_bicara"
+        },
+        {
+          "type": "time",
+          "add": 12
+        }
+      ]
+    },
+    {
+      "id": "hadi_ulang",
+      "lines": [
+        {
+          "speaker": "pak_hadi",
+          "text": "Kuncinya sudah di tangan Bapak. Saya tidak tahu kotaknya di mana, Pak, dan saya tidak mau tahu."
+        },
+        {
+          "speaker": "arka",
+          "text": "Saya mulai punya dugaan, Pak."
+        },
+        {
+          "speaker": "pak_hadi",
+          "text": "Kalau begitu pergilah sebelum hujannya berhenti. Hujan membuat orang tidak kelihatan."
+        }
+      ]
+    },
+    {
+      "id": "hadi_belum",
+      "lines": [
+        {
+          "speaker": "arka",
+          "text": "Pak Hadi menatap ke arah buku jaga yang tidak ada di tanganku. Aku seharusnya membawa buku itu dulu."
+        }
+      ]
+    },
+    {
+      "id": "rak_buku_jaga_1",
+      "lines": [
+        {
+          "speaker": "narator",
+          "text": "Rak kayu setinggi dada penuh buku saku bersampul plastik. Dua belas jilid, tahunnya ditulis di punggung: 2015, 2016, sampai 2026. Setiap punggung sejajar, setiap jilid rapat."
+        },
+        {
+          "speaker": "arka",
+          "text": "Ini bukan buku jaga biasa. Rak ini memelihara sesuatu."
+        },
+        {
+          "speaker": "arka",
+          "text": "Sebaiknya aku bicara dulu dengan pemiliknya."
+        }
+      ]
+    },
+    {
+      "id": "rak_buku_jaga_2",
+      "lines": [
+        {
+          "speaker": "narator",
+          "text": "Pak Hadi mengangguk dari kursinya, tanpa menoleh. Arka menarik jilid 2015 dan membuka halaman yang diselipi kertas."
+        },
+        {
+          "speaker": "narator",
+          "text": "9 November 2015. Hujan ringan. Pukul 10.40 anak muda itu datang. Jaket gelap. Membersihkan gagang pintu depan, engsel, dua selot pintu belakang. Menaruh surat di kotak. Menitip amplop. Pulang pukul 11.50.",
+          "effects": [
+            {
+              "type": "evidence",
+              "id": "buku_jaga_tahunan"
+            }
+          ]
+        },
+        {
+          "speaker": "narator",
+          "text": "Jilid 2016: 9 November. Pukul 10.40. Jilid 2017: 9 November. Pukul 10.40. Kata demi kata sama, tahun demi tahun, seperti doa yang dihafal."
+        },
+        {
+          "speaker": "narator",
+          "text": "Pada jilid 2019 ada satu baris tambahan dengan tulisan yang lebih goyah: Surat di kotak hilang sebelum hari Minggu. Tidak kelihatan siapa yang ambil."
+        },
+        {
+          "speaker": "arka",
+          "text": "Dua belas tahun, tanggal yang sama, jam yang nyaris sama. Orang yang berduka tidak setepat ini. Orang yang merawat sesuatu, ya."
+        },
+        {
+          "speaker": "arka",
+          "text": "Tanggal sembilan November. Malam itu juga tanggal sembilan, lewat tengah malam. Ia kembali setiap tahun pada hari ia mengubah keluarga ini."
+        }
+      ],
+      "onEnd": [
+        {
+          "type": "time",
+          "add": 4
+        }
+      ]
+    },
+    {
+      "id": "rak_buku_jaga_3",
+      "lines": [
+        {
+          "speaker": "arka",
+          "text": "Dua belas jilid. Aku sudah membaca yang perlu. Sisanya sama persis, dan itu bagian yang paling mengganggu."
+        }
+      ]
+    },
+    {
+      "id": "kalender_hadi_1",
+      "lines": [
+        {
+          "speaker": "narator",
+          "text": "Kalender kertas dari toko bangunan, tahun ini. Hari-hari yang sudah lewat dicoret dengan pensil, satu per satu, rapi. Angka sembilan di bulan November dilingkari, dan tidak dicoret."
+        },
+        {
+          "speaker": "arka",
+          "text": "Semua hari dicoret setelah lewat. Hari itu tidak. Ia memperlakukannya seperti sesuatu yang belum selesai."
+        }
+      ],
+      "onEnd": [
+        {
+          "type": "time",
+          "add": 1
+        }
+      ]
+    },
+    {
+      "id": "kalender_hadi_2",
+      "lines": [
+        {
+          "speaker": "arka",
+          "text": "Satu hari yang tidak dicoret. Dua belas tahun."
+        }
+      ]
+    },
+    {
+      "id": "jendela_hadi_1",
+      "lines": [
+        {
+          "speaker": "narator",
+          "text": "Dari jendela ruang tamu Pak Hadi, rumah nomor 7 terlihat dari samping: dinding dapur yang basah, pintu belakang di bawah kanopi seng, dan tepat di atasnya jendela kamar Raka."
+        },
+        {
+          "speaker": "arka",
+          "text": "Jarak dari jendela itu ke atap kanopi tidak sampai dua meter."
+        },
+        {
+          "speaker": "arka",
+          "text": "Anak enam belas tahun bisa melompatinya. Kalau ia mau."
+        },
+        {
+          "speaker": "narator",
+          "text": "Kursi rotan Pak Hadi menghadap tepat ke jendela ini. Setiap malam, dua belas tahun."
+        }
+      ],
+      "onEnd": [
+        {
+          "type": "time",
+          "add": 1
+        }
+      ]
+    },
+    {
+      "id": "jendela_hadi_2",
+      "lines": [
+        {
+          "speaker": "arka",
+          "text": "Dua meter. Aku tidak tahu apakah Raka pernah melompatinya."
+        }
+      ]
+    },
+    {
+      "id": "piagam_brankas",
+      "lines": [
+        {
+          "speaker": "narator",
+          "text": "Kunci kuningan kecil itu dingin di telapak. Arka berdiri di depan dinding kanan ruang kerja dan menatap deretan bingkai satu per satu: wali kota, pita yang digunting, tangan di bahu."
+        },
+        {
+          "speaker": "arka",
+          "text": "Satu bingkai tergantung lebih rendah dari yang lain. Foto peresmian gedung yayasan. Tangan di bahu itu sama dengan semua yang lain, tetapi bingkainya tidak menempel ke dinding."
+        },
+        {
+          "speaker": "narator",
+          "text": "Bingkai itu berengsel. Di baliknya ada pintu besi sebesar buku telepon, dengan lubang kunci yang tidak pernah diminyaki. Kunci Pak Hadi masuk tanpa tersendat, seperti sudah lama ditunggu."
+        },
+        {
+          "speaker": "narator",
+          "text": "Di dalamnya satu map cokelat berlabel tulisan tangan: Penempatan Anak, 2002. Dan di bawahnya, setumpuk surat berklip, tidak ada satu pun yang pernah dibalas."
+        },
+        {
+          "speaker": "narator",
+          "text": "Berita acara penempatan anak asuh. Panti Asuhan Kasih Ibu kepada Yayasan Kenanga Santosa, Maret 2002. Dua bersaudara kandung: Bima, sembilan tahun, dan Raka, empat tahun. Yayasan hanya mengambil satu.",
+          "effects": [
+            {
+              "type": "evidence",
+              "id": "dokumen_adopsi"
+            },
+            {
+              "type": "flag",
+              "flag": "bima_diketahui"
+            }
+          ]
+        },
+        {
+          "speaker": "arka",
+          "text": "Bima."
+        },
+        {
+          "speaker": "arka",
+          "text": "Raka punya kakak. Berkas 2014 yang kutandatangani menulis anak yatim tanpa kerabat. Aku tidak pernah memeriksa lebih jauh dari tahun 2002."
+        },
+        {
+          "speaker": "narator",
+          "text": "Di margin, tulisan Pak Santosa yang tegas: Anak yang lebih kecil lebih mudah menyesuaikan diri. Yang besar tidak termasuk program. Dan di bawahnya, dengan tinta yang sama: Sumbangan untuk panti, dua puluh lima juta, dicatat hari ini."
+        },
+        {
+          "speaker": "arka",
+          "text": "Ia tidak hanya mengadopsi. Ia memilih, lalu membayar."
+        },
+        {
+          "speaker": "narator",
+          "text": "Lembar berikutnya catatan pengasuh panti, tulisan bulat dan lelah: Bima, 9 tahun. Tertib, rapi, tidak banyak bicara. Setiap malam menata sandal dan baju adiknya sejajar dalam satu garis lurus. Tiga hari tidak mau makan setelah adiknya dibawa pergi. Minta berpamitan, tidak diizinkan."
+        },
+        {
+          "speaker": "arka",
+          "text": "Sandal sejajar. Satu garis lurus."
+        },
+        {
+          "speaker": "arka",
+          "text": "Pisau di laci itu diletakkan lurus, seperti barang di atas meja. Buku-buku di meja Raka tersusun terlalu rapi. Aku mengira itu rapinya orang yang tenang. Itu rapinya orang yang terbiasa menata untuk adiknya."
+        },
+        {
+          "speaker": "narator",
+          "text": "Lalu surat-surat berklip. Tidak satu pun diberi cap diterima. Yang paling atas kertas bergaris dari buku tulis anak, lipatannya nyaris terpisah.",
+          "effects": [
+            {
+              "type": "evidence",
+              "id": "permohonan_bima"
+            }
+          ]
+        },
+        {
+          "speaker": "narator",
+          "text": "Kepada Yth. Pengurus Yayasan. Nama saya Bima. Adik saya bernama Raka, di rumah Bapak Santosa. Saya tidak minta dibawa pulang. Saya cuma minta boleh melihat dia sekali. Saya akan duduk di luar pagar. Terima kasih. B."
+        },
+        {
+          "speaker": "narator",
+          "text": "Huruf B di ujung surat punya kait kecil di kaki bawahnya, seperti ujung pena yang berhenti sebentar sebelum ditarik."
+        },
+        {
+          "speaker": "arka",
+          "text": "Aku pernah melihat huruf itu. Di ujung surat dari kotak surat teras. Dua puluh dua tahun jaraknya, dan pena itu tidak berubah kebiasaannya."
+        },
+        {
+          "speaker": "narator",
+          "text": "Di ruang sebelah, sebuah telepon berdering. Sekali. Lalu diam.",
+          "effects": [
+            {
+              "type": "event",
+              "id": "story:bukti_bima"
+            }
+          ]
+        },
+        {
+          "speaker": "arka",
+          "text": "Tidak ada telepon yang menyala di lantai ini. Telepon lorong kabelnya dipotong dua belas tahun lalu."
+        },
+        {
+          "speaker": "arka",
+          "text": "Pak Santosa tidak membuang surat-surat ini. Orang yang menyimpan surat yang tidak ingin ia jawab tahu persis siapa yang suatu hari akan datang menagih."
+        },
+        {
+          "speaker": "arka",
+          "text": "Ada tempat di rumah ini yang belum kuperiksa dengan pertanyaan yang benar. Laci Raka, dan pintu belakang. Aku tahu sekarang apa yang kucari di sana."
+        }
+      ],
+      "onEnd": [
+        {
+          "type": "time",
+          "add": 10
+        }
+      ]
+    },
+    {
+      "id": "piagam_brankas_2",
+      "lines": [
+        {
+          "speaker": "narator",
+          "text": "Bingkai peresmian itu masih terbuka sedikit dari dinding. Brankas di belakangnya sudah kosong."
+        },
+        {
+          "speaker": "arka",
+          "text": "Pak Santosa menyimpan surat-surat itu di balik foto dirinya sendiri sedang menggunting pita. Ia tahu persis apa yang ia sembunyikan."
+        }
+      ]
+    },
+    {
+      "id": "laci_raka_dasar",
+      "lines": [
+        {
+          "speaker": "narator",
+          "text": "Laci paling bawah. Flanel biru yang rapi, cetakan pisau yang rapi. Dulu Arka menatapnya sebagai tempat pisau. Sekarang ia menatapnya sebagai tempat sesuatu yang lain."
+        },
+        {
+          "speaker": "arka",
+          "text": "Bima menata. Tetapi kain ini bukan penataan orang lain. Tepinya dijahit tangan, kecil-kecil, dengan benang yang sama dengan kancing kemeja di gantungan. Raka yang memasangnya."
+        },
+        {
+          "speaker": "narator",
+          "text": "Ujung flanel itu tidak menempel di satu sudut. Arka mengangkatnya. Di bawahnya papan tipis yang bisa diangkat, dan di bawah papan itu, selapis ruang kosong yang cukup untuk sebuah buku saku."
+        },
+        {
+          "speaker": "narator",
+          "text": "Tiga amplop kecil diikat karet gelang, dan satu foto. Pisau itu diletakkan di atas tempat persembunyian ini, dan dua belas tahun tidak ada yang mengangkat flanelnya.",
+          "effects": [
+            {
+              "type": "evidence",
+              "id": "surat_b_lama"
+            }
+          ]
+        },
+        {
+          "speaker": "narator",
+          "text": "Maret 2014: Raka, namaku Bima. Kamu mungkin lupa. Waktu itu kamu kecil sekali dan tidak mau melepas tanganku. Aku menemukan fotomu di buletin yayasan. Kamu tidak tersenyum. Aku tahu kamu tidak tersenyum kalau terpaksa."
+        },
+        {
+          "speaker": "narator",
+          "text": "Juli 2014: Kalau mereka menyakitimu, kamu cukup bilang satu kata dan aku akan datang. Kalau kamu bilang tidak ada apa-apa, aku akan percaya. Sampai aku tidak bisa lagi."
+        },
+        {
+          "speaker": "narator",
+          "text": "Oktober 2014: Terima kasih sudah membalas. Aku tidak akan menulis apa yang kamu minta, kalau-kalau ada yang membaca. Hari yang kamu sebut sudah kutandai. Aku akan menunggu di belakang pagar. Pintunya tidak perlu kamu kunci."
+        },
+        {
+          "speaker": "arka",
+          "text": "Terima kasih sudah membalas. Raka membalas. Raka memilih hari."
+        },
+        {
+          "speaker": "arka",
+          "text": "Atau ia memilih hari untuk pergi. Anak yang dikurung tidak selalu bermimpi tentang pembalasan. Kadang ia hanya bermimpi tentang pintu."
+        },
+        {
+          "speaker": "arka",
+          "text": "Dan di luar pagar, seseorang menulis: sampai aku tidak bisa lagi."
+        },
+        {
+          "speaker": "narator",
+          "text": "Foto kecil bertepi putih, warnanya sudah berpindah ke kuning. Dua anak laki-laki di depan gerbang besi. Yang lebih tinggi menggenggam tangan yang lebih kecil dengan terlalu erat, buku-buku jarinya putih. Yang kecil menatap kamera. Yang besar menatap anak kecil itu.",
+          "effects": [
+            {
+              "type": "evidence",
+              "id": "foto_dua_anak"
+            }
+          ]
+        },
+        {
+          "speaker": "narator",
+          "text": "Di balik foto, tulisan anak yang berhati-hati: Bima dan Raka. Kasih Ibu, Maret 2002. Jangan dipisah. Di bawahnya, dengan tinta yang lebih baru, huruf B yang berkait: Satu kukirim untukmu. Satu kusimpan."
+        },
+        {
+          "speaker": "arka",
+          "text": "Di foto keluarga, tangan Pak Santosa di bahu Raka mencengkeram. Di foto ini, tangan anak sembilan tahun menggenggam. Aku butuh waktu untuk mengerti bahwa dari luar keduanya bisa tampak sama."
+        },
+        {
+          "speaker": "arka",
+          "text": "Seorang kakak yang kehilangan adiknya pada usia sembilan tahun dan tidak pernah berhenti mencari. Itu tidak membuatnya lebih ringan. Itu membuatnya lebih menakutkan."
+        }
+      ],
+      "onEnd": [
+        {
+          "type": "time",
+          "add": 8
+        }
+      ]
+    },
+    {
+      "id": "pintu_belakang_ingatan",
+      "lines": [
+        {
+          "speaker": "narator",
+          "text": "Selot atas, selot bawah. Kuningan yang mengilap oleh minyak tangan. Arka menyentuh yang atas, dan sentuhan itu tidak berhenti di logam."
+        },
+        {
+          "speaker": "narator",
+          "text": "Ia berdiri di dapur yang gelap. Hujan di luar pintu. Dari sisi dalam, tanpa ia melihat tangannya, selot atas bergeser. Lalu yang bawah. Pelan, seperti membuka pintu untuk tamu yang ditunggu.",
+          "effects": [
+            {
+              "type": "evidence",
+              "id": "ingatan_pintu_belakang"
+            }
+          ]
+        },
+        {
+          "speaker": "narator",
+          "text": "Pintu terbuka ke dalam. Di ambangnya, siluet tinggi berjaket gelap, basah sampai bahu. Ia tidak langsung masuk. Ia menunggu, seperti orang yang tahu bahwa ia diizinkan."
+        },
+        {
+          "speaker": "suara",
+          "text": "Terima kasih.",
+          "effects": [
+            {
+              "type": "event",
+              "id": "story:ingatan_tamu"
+            }
+          ]
+        },
+        {
+          "speaker": "narator",
+          "text": "Tidak ada jawaban. Pintu ditutup pelan dari dalam. Dua selot, satu per satu. Lalu langkah-langkah yang sama panjang, naik, menjauh.",
+          "effects": [
+            {
+              "type": "event",
+              "id": "story:selot_geser"
+            }
+          ]
+        },
+        {
+          "speaker": "arka",
+          "text": "Seseorang di dalam membukakan. Raka sudah dikunci di kamarnya sejak 22.45. Nadia belum berani. Ayah dan ibunya tidak akan membukakan pintu belakang untuk orang yang bukan tamu."
+        },
+        {
+          "speaker": "arka",
+          "text": "Berarti ada yang menunggunya. Aku tidak tahu siapa."
+        },
+        {
+          "speaker": "arka",
+          "text": "Dan yang berdiri di ambang itu tidak terkejut disambut."
+        }
+      ],
+      "onEnd": [
+        {
+          "type": "time",
+          "add": 3
+        }
+      ]
+    },
+    {
+      "id": "bab4_akhir",
+      "lines": [
+        {
+          "speaker": "narator",
+          "text": "Arka menggelar semuanya di lantai ruang tamu, di bawah jam besar yang jarumnya masih diam pada 03.13: berita acara penempatan, surat anak sebelas tahun, tiga amplop kecil, dua foto, dan buku saku yang dibawa dari dua rumah.",
+          "effects": [
+            {
+              "type": "room",
+              "id": "ruang_tamu"
+            }
+          ]
+        },
+        {
+          "speaker": "arka",
+          "text": "Dua anak bersaudara. Satu dibawa masuk ke rumah ini. Satu ditinggal di luar pagar."
+        },
+        {
+          "speaker": "arka",
+          "text": "Yang di dalam belajar diam. Yang di luar belajar menunggu."
+        },
+        {
+          "speaker": "arka",
+          "text": "Bima mencari Raka sampai menemukannya. Dan ia menemukan Raka di rumah yang mengunci pintu anak itu dari luar."
+        },
+        {
+          "speaker": "arka",
+          "text": "Aku tidak tahu apa yang ia rasakan malam itu. Berkas tidak mencatat isi hati. Aku hanya tahu apa yang ia tinggalkan: pisau yang ditata lurus, kabel yang dipotong rapi, dan surat yang tidak pernah berhenti datang."
+        },
+        {
+          "speaker": "arka",
+          "text": "Yang masuk pukul 01.30 lewat pintu yang dibukakan seseorang. Yang memanggil Raka dengan lembut di lorong pukul 03.13. Yang menyusun malam itu supaya polisi hanya mencari satu anak."
+        },
+        {
+          "speaker": "arka",
+          "text": "Raka tidak lari karena membunuh. Ia lari karena tahu siapa yang akan dipercaya orang, dan itu bukan dia."
+        },
+        {
+          "speaker": "arka",
+          "text": "Dan Raka sendiri. Surat Oktober itu bilang ia membalas, memilih sebuah hari, dan seseorang menunggu di belakang pagar. Aku tidak tahu apa yang ia minta, atau apa yang ia kira akan terjadi."
+        },
+        {
+          "speaker": "arka",
+          "text": "Sebelum aku mendengarnya dari Raka sendiri, aku tidak akan menyebut apa pun tentang dia."
+        },
+        {
+          "speaker": "narator",
+          "text": "Hujan berhenti. Bukan reda. Berhenti, seperti seseorang yang menahan napas. Jam besar, kayu tua, dengung yang seharusnya tidak ada, semuanya diam.",
+          "effects": [
+            {
+              "type": "event",
+              "id": "story:bab4_akhir"
+            }
+          ]
+        },
+        {
+          "speaker": "arka",
+          "text": "Aku sudah punya nama. Aku bisa menyebutnya di tombol Tersangka, dengan bukti yang kupilih sendiri. Kalau kuucapkan, rumah ini mendengar."
+        },
+        {
+          "speaker": "arka",
+          "text": "Atau aku menunggu sampai aku yakin, seperti yang diminta Pak Hadi."
+        },
+        {
+          "speaker": "narator",
+          "text": "Di dapur, jauh di belakang, sebuah kursi bergeser pelan. Seperti seseorang menarik kursi untuk tamu yang ditunggu.",
+          "effects": [
+            {
+              "type": "event",
+              "id": "story:kursi_menunggu"
+            }
+          ]
+        },
+        {
+          "speaker": "arka",
+          "text": "Rumah ini sedang mendengarkan. Aku mulai bertanya ia memihak siapa."
+        }
+      ],
+      "onEnd": [
+        {
+          "type": "flag",
+          "flag": "bab4_selesai"
+        },
+        {
+          "type": "time",
+          "add": 4
+        },
+        {
+          "type": "chapter",
+          "chapter": 5
+        }
+      ]
+    },
+    {
+      "id": "tuduh_raka_salah",
+      "lines": [
+        {
+          "speaker": "arka",
+          "text": "Raka Santosa. Aku menyebut nama itu dengan bukti yang kupilih sendiri, dan kata-katanya keluar lebih mudah daripada yang kukira."
+        },
+        {
+          "speaker": "narator",
+          "text": "Rumah tidak menjawab dengan suara. Ia menjawab dengan suhu. Udara di sekitar Arka mendingin sekali, seperti pintu lemari es dibuka di ruangan yang jauh."
+        },
+        {
+          "speaker": "narator",
+          "text": "Di belakangnya, sebuah pintu menutup pelan."
+        },
+        {
+          "speaker": "arka",
+          "text": "Itu bukan jawaban. Itu penolakan. Rumah ini tidak menyukai nama yang salah."
+        },
+        {
+          "speaker": "arka",
+          "text": "Aku menandatangani nama ini sekali, dua belas tahun lalu. Aku baru saja menandatanganinya dua kali."
+        }
+      ],
+      "onEnd": [
+        {
+          "type": "time",
+          "add": 1
+        }
+      ]
+    },
+    {
+      "id": "tuduh_pak_hadi_salah",
+      "lines": [
+        {
+          "speaker": "arka",
+          "text": "Pak Hadi. Aku mengucapkannya seperti mengucapkan sesuatu yang tidak ingin kupercaya."
+        },
+        {
+          "speaker": "narator",
+          "text": "Jauh di belakang, sebuah pintu menutup. Seperti seseorang yang tidak ingin mendengar sisa kalimatnya."
+        },
+        {
+          "speaker": "arka",
+          "text": "Dua belas tahun ia diam, dan aku mengira diam selalu berarti bersalah. Ia diam karena takut. Aku mengenal rasa itu."
+        },
+        {
+          "speaker": "arka",
+          "text": "Aku baru menambahkan satu kebohongan ke rumah yang sudah terlalu penuh kebohongan."
+        }
+      ],
+      "onEnd": [
+        {
+          "type": "time",
+          "add": 1
+        }
+      ]
+    },
+    {
+      "id": "tuduh_bima_benar",
+      "lines": [
+        {
+          "speaker": "arka",
+          "text": "Bima. Aku menyebut namanya, dan untuk pertama kalinya sejak tiba di Jalan Kenanga, rumah ini tidak bergerak. Tidak berderit. Tidak berbisik."
+        },
+        {
+          "speaker": "narator",
+          "text": "Semua suara berhenti. Hujan, kayu, dengung, jam. Tiga detik, dan tidak satu pun bernapas."
+        },
+        {
+          "speaker": "narator",
+          "text": "Lalu, jauh, dari arah pintu depan, sebuah kunci berputar. Satu kali. Pelan, seperti orang yang akhirnya menjawab."
+        },
+        {
+          "speaker": "arka",
+          "text": "Ia mendengar. Ia mengingat. Dan sekarang ia tahu ke mana harus memandang."
+        },
+        {
+          "speaker": "arka",
+          "text": "Aku baru saja memberi rumah ini sebuah pilihan."
+        }
+      ],
+      "onEnd": [
+        {
+          "type": "time",
+          "add": 1
+        }
+      ]
+    }
+  ]
+}

@@ -578,11 +578,48 @@ button { font: inherit; color: inherit; }
 .board__actions .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 .board__note { flex: 1 1 100%; margin: 0; font-size: 0.82rem; color: var(--muted); }
 
+/* ------------------------------------------------------------ panel tersangka */
+.suspects { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.suspect {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  min-height: 64px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  text-align: left;
+  cursor: pointer;
+}
+.suspect:hover { border-color: var(--line); }
+.suspect--on { border-color: var(--lamp); background: rgba(230, 184, 102, 0.1); }
+.suspect--unknown { border-style: dashed; }
+.suspect--accused .suspect__name { color: var(--ink-dim); }
+.suspect__head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.suspect__name { font-family: var(--font-story); font-size: 1.1rem; }
+.suspect__tag { margin: 0; }
+.suspect__summary { font-size: 0.9rem; color: var(--ink-dim); }
+.suspect__level { font-size: 0.8rem; letter-spacing: 0.06em; color: var(--lamp); }
+.suspect__notes {
+  margin: 6px 0 0;
+  padding: 8px 0 0 1.1em;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--font-story);
+  font-size: 0.98rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.suspect__notes li { margin: 0 0 0.45em; }
+.bcard:disabled { opacity: 0.45; cursor: not-allowed; }
+
 /* ------------------------------------------------------------ layar kecil dan tegak */
 @media (max-width: 520px) {
   .dialog__text { font-size: 1.08rem; }
   .hud__btn { padding: 0 10px; font-size: 0.9rem; }
   .hud__right { gap: 6px; }
+  /* Empat tombol (Papan, Bukti, Tersangka, Menu) tidak muat satu baris di 375 px: dua baris. */
+  .hud__right--many { flex-wrap: wrap; justify-content: flex-end; max-width: 188px; }
   .hud__room { font-size: 0.98rem; }
   .slot { grid-template-columns: 3.4rem 1fr; gap: 10px; }
   .slot__time { font-size: 1.15rem; letter-spacing: 0.08em; }

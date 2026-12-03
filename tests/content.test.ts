@@ -3,6 +3,7 @@ import { AUDIO_MAP, AUDIO_PROFILES } from '../src/audio/data';
 import { validateAudio, type StoryIds } from '../src/audio/validate';
 import dialogBab2 from '../story/dialog/bab2.json';
 import dialogBab3 from '../story/dialog/bab3.json';
+import dialogBab4 from '../story/dialog/bab4.json';
 import { CONTENT, RAW_CONTENT, buildContent, firstPlayableChapter, type RawContent } from '../src/core/content';
 import { validateContent } from '../src/core/validate';
 import { ENDING_IDS, EVIDENCE_KINDS, STAGE_HEIGHT, STAGE_WIDTH } from '../src/core/types';
@@ -37,9 +38,9 @@ describe('validasi data cerita (isi game yang sebenarnya)', () => {
     expect(firstPlayableChapter(CONTENT).id).toBe(1);
   });
 
-  it('keenam bab ada berurutan dan hanya Bab 1, 2, dan 3 yang tersedia untuk saat ini', () => {
+  it('keenam bab ada berurutan dan hanya Bab 1 sampai 4 yang tersedia untuk saat ini', () => {
     expect(CONTENT.chapters.map((c) => c.id)).toEqual([1, 2, 3, 4, 5, 6]);
-    expect(CONTENT.chapters.filter((c) => c.status === 'tersedia').map((c) => c.id)).toEqual([1, 2, 3]);
+    expect(CONTENT.chapters.filter((c) => c.status === 'tersedia').map((c) => c.id)).toEqual([1, 2, 3, 4]);
     expect(CONTENT.chapters[0].title).toBe('Panggilan Terakhir');
   });
 
@@ -199,12 +200,12 @@ describe('isi Bab 1 yang lengkap', () => {
 
   it('jam tambahan dari efek time di seluruh Bab 1 tidak melewati 03.11, sebelum jam diatur ke 03.12', () => {
     let total = 0;
-    const later = new Set([...dialogBab2.dialogues, ...dialogBab3.dialogues].map((d) => d.id));
+    const later = new Set([...dialogBab2.dialogues, ...dialogBab3.dialogues, ...dialogBab4.dialogues].map((d) => d.id));
     for (const d of RAW_CONTENT.dialogues.filter((x) => !later.has(x.id))) {
       const effects = [...(d.onEnd ?? []), ...d.lines.flatMap((l) => l.effects ?? [])];
       for (const e of effects) if (e.type === 'time') total += e.add;
     }
-    for (const t of RAW_CONTENT.triggers.filter((x) => !x.id.startsWith('bab2_') && !x.id.startsWith('bab3_'))) {
+    for (const t of RAW_CONTENT.triggers.filter((x) => !x.id.startsWith('bab2_') && !x.id.startsWith('bab3_') && !x.id.startsWith('bab4_'))) {
       for (const e of t.effects) if (e.type === 'time') total += e.add;
     }
     // 02.41 + total harus tetap di bawah 03.12.
@@ -272,7 +273,7 @@ describe('isi Bab 2 yang lengkap', () => {
   const chapter2 = RAW_CONTENT.evidence.filter((e) => e.chapter === 2);
   const roomIds = ['lantai_atas', 'kamar_raka', 'ruang_kerja', 'kamar_nadia', 'ruang_rahasia'];
 
-  it('sepuluh ruangan: lima dari Bab 1 ditambah lantai atas, kamar Raka, ruang kerja, kamar Nadia, ruang rahasia', () => {
+  it('sebelas ruangan: lima dari Bab 1, lima dari Bab 2, dan rumah Pak Hadi dari Bab 4', () => {
     expect(RAW_CONTENT.rooms.map((r) => r.id)).toEqual([
       'teras',
       'ruang_tamu',
@@ -280,6 +281,7 @@ describe('isi Bab 2 yang lengkap', () => {
       'lorong',
       'dapur',
       ...roomIds,
+      'rumah_hadi',
     ]);
     for (const id of roomIds) {
       const room = RAW_CONTENT.rooms.find((r) => r.id === id);
@@ -333,7 +335,7 @@ describe('isi Bab 2 yang lengkap', () => {
     const finale = RAW_CONTENT.dialogues.find((d) => d.id === 'bab2_akhir');
     expect(finale?.onEnd).toContainEqual({ type: 'chapter', chapter: 3 });
     expect(CONTENT.chapters.find((c) => c.id === 3)?.status).toBe('tersedia');
-    expect(CONTENT.chapters.find((c) => c.id === 4)?.status).toBe('direncanakan');
+    expect(CONTENT.chapters.find((c) => c.id === 4)?.status).toBe('tersedia');
   });
 
   it('akhir Bab 2 memakai keheningan total, jam berdetak sekali, dan bisikan terpotong', () => {
@@ -387,12 +389,12 @@ describe('validasi rekaman dan variasi latar', () => {
 describe('isi Bab 3 yang lengkap', () => {
   const chapter3 = RAW_CONTENT.evidence.filter((e) => e.chapter === 3);
 
-  it('Bab 3 tersedia: dimulai di ruang rahasia pukul 04.03, lalu Bab 4 sampai 6 masih direncanakan', () => {
+  it('Bab 3 tersedia: dimulai di ruang rahasia pukul 04.03, lalu Bab 5 dan 6 masih direncanakan', () => {
     const c3 = CONTENT.chapters.find((c) => c.id === 3);
     expect(c3).toMatchObject({ status: 'tersedia', startRoom: 'ruang_rahasia', startTime: '04:03' });
     // Titik awal Bab 3 sama dengan titik akhir Bab 2: simpanan di kartu Bab 3 langsung cocok.
     expect(c3?.startDialogue).toBeUndefined();
-    expect(CONTENT.chapters.filter((c) => c.id > 3).every((c) => c.status === 'direncanakan')).toBe(true);
+    expect(CONTENT.chapters.filter((c) => c.id > 4).every((c) => c.status === 'direncanakan')).toBe(true);
   });
 
   it('tujuh bukti baru dari lima jenis, menambah kebenaran 19', () => {
@@ -507,5 +509,32 @@ describe('validasi papan kronologi mendeteksi data yang salah', () => {
     const raw = clone();
     raw.rooms[0].hotspots[0].when = { flags: ['papan_fase9_selesai'] };
     expect(validateContent(raw, options).join('\n')).toContain('flag papan tidak dikenal');
+  });
+});
+
+describe('validasi tersangka', () => {
+  it('menangkap tersangka yang hilang, dialog yang tidak ada, bukti hantu pada catatan, dan nama samaran yang kosong', () => {
+    const raw = clone();
+    raw.suspects.suspects = raw.suspects.suspects.filter((s) => s.id !== 'pak_hadi');
+    const bima = raw.suspects.suspects.find((s) => s.id === 'bima');
+    const raka = raw.suspects.suspects.find((s) => s.id === 'raka');
+    if (!bima || !raka) throw new Error('butuh Raka dan Bima');
+    bima.rightDialogue = 'dialog_hantu';
+    bima.hiddenName = '';
+    raka.notes.push({ when: { evidence: ['bukti_hantu'] }, text: 'Catatan hantu.' });
+    raw.suspects.messages.notEnough = ' ';
+    const text = validateContent(raw, options).join('\n');
+    expect(text).toContain('Tersangka belum ada: pak_hadi');
+    expect(text).toContain('dialog_hantu');
+    expect(text).toContain('nama dan ringkasan samaran');
+    expect(text).toContain('bukti_hantu');
+    expect(text).toContain('pesan kosong');
+  });
+
+  it('data tersangka bawaan valid: setiap tersangka punya dialog tanggapan yang ada dan catatan berbukti nyata', () => {
+    for (const s of RAW_CONTENT.suspects.suspects) {
+      expect(s.notes.length, s.id).toBeGreaterThanOrEqual(2);
+      for (const n of s.notes) for (const id of n.when?.evidence ?? []) expect(CONTENT.evidence[id], `${s.id}: ${id}`).toBeTruthy();
+    }
   });
 });

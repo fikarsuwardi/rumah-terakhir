@@ -50,7 +50,7 @@ Ruangan didefinisikan di `data/rooms.json`:
   tampak menyala. `artFor(room, state)` di `src/core/artVariant.ts` memilih latar (murni dan teruji),
   dan RoomScene memudarkan lukisan baru di atas yang lama bila berganti di ruangan yang sama.
 - `audioProfile`: profil ambience di `audio/profiles.json` (`luar`, `dalam`, `tangga`, `lorong`,
-  `dapur`, `padam`, `atas`, `rahasia`, `judul`). `audioVariants` (opsional) mengganti profil
+  `dapur`, `padam`, `atas`, `rahasia`, `ingatan`, `hadi`, `judul`). `audioVariants` (opsional) mengganti profil
   menurut progres, misalnya profil `padam` setelah lampu padam.
 - `visual`: kerapatan hujan, jumlah debu, daftar lampu (posisi, warna, kedip, syarat nyala).
 - `hotspots`: kotak di panggung 1600x900 (x, y adalah pojok kiri atas), label, jenis (`periksa`
@@ -60,7 +60,7 @@ Ruangan didefinisikan di `data/rooms.json`:
 benda bisa punya beberapa keadaan (pertama kali, kedua kali, setelah bukti tertentu), dan rumah
 "berubah sesuai progres" cukup dengan menambah syarat, tanpa kode.
 
-Ruangan sekarang (Bab 1 dan 2, sepuluh ruangan), semua pintu dua arah:
+Ruangan sekarang (Bab 1, 2, dan 4, sebelas ruangan), semua pintu dua arah:
 
 ```
 Teras Depan <-> Ruang Tamu <-> Kaki Tangga <-> Lorong <-> Dapur dan Ruang Makan
@@ -69,6 +69,7 @@ Teras Depan <-> Ruang Tamu <-> Kaki Tangga <-> Lorong <-> Dapur dan Ruang Makan
                                   |    +-> Ruang di Bawah Tangga (panel, setelah buku harian)
                                   +-> Lorong Lantai Atas <-> Kamar Raka
                                                          <-> Ruang Kerja Pak Santosa
+Teras Depan <-> Rumah Pak Hadi (nomor 5, sejak Bab 4)
 ```
 
 Hotspot pintu baru Bab 2: `tangga_naik` (kaki tangga, hanya sejak Bab 2), `pintu_kamar_raka`,
@@ -82,7 +83,11 @@ Ruang Tamu ke Kaki Tangga lewat hotspot `ke_tangga`; kaki tangga ke lorong lewat
 lorong ke dapur lewat `ke_dapur`. Pintu yang dibuka pertama kali memunculkan dialog masuk, setelah
 itu langsung memindahkan pemain. Cahaya ruangan berubah menurut progres lewat syarat `when` pada
 lampu (misalnya lampu gantung dapur baru menyala setelah surat dibaca, dan cahaya dingin muncul
-setelah `lampu_mati`). Ruangan Bab 3 dan seterusnya direncanakan (lihat roadmap).
+setelah `lampu_mati`). Bab 3 tidak punya ruangan baru. Bab 4 menambah satu ruangan di luar rumah:
+`rumah_hadi` (hotspot `ke_rumah_hadi` di teras, hanya sejak Bab 4, kunjungan pertama memicu dialog
+lalu pindah ruangan; pintu pulang `hadi_ke_teras`). Teras memakai `artVariants` ke `teras_fajar` sejak
+Bab 4 dan lampunya berubah lewat syarat `chapterMax: 3` (lampu jalan malam) dan `chapterMin: 4`
+(jendela rumah nomor 5 dan cahaya pucat). Ruangan Bab 5 dan seterusnya direncanakan (lihat roadmap).
 
 ## 5. Dialog
 
@@ -215,16 +220,43 @@ State di `GameState`: `truth` (0 sampai 100), `suspicion` per tersangka (`raka`,
 `pak_hadi`), `accusation` terakhir, riwayat `accusations`, dan `decision`.
 
 - Bukti asli menambah `truth` sesuai nilainya dan menambah `suspicion` sesuai `leads`.
-- Tuduhan salah (misalnya ke Raka) mengurangi `truth` sebesar 20 dan dicatat. Rumah bereaksi
-  (lihat audio dan Bab 5).
-- Tuduhan benar ke Bima menambah `truth` 15 bila `suspicion` Bima minimal 8 (artinya ada bukti).
-  Tuduhan benar tanpa bukti tidak dihitung sebagai tuduhan yang berdasar.
+- Tuduhan salah (Raka atau Pak Hadi) mengurangi `truth` sebesar 20 dan dicatat. Rumah bereaksi
+  (suhu dingin dan pintu menutup, lihat audio). Bab 5 bisa membaca `accusations` untuk membuat
+  rumah memihak.
+- Tuduhan benar ke Bima menambah `truth` 5 bila `suspicion` Bima minimal 8 (artinya ada bukti),
+  hanya sekali (flag `tuduhan_benar_dihitung`). Hadiah 15 di 0.4.0 diturunkan ke 5 di 0.5.0 supaya
+  Bab 4 tidak menghabiskan anggaran kebenaran.
 - Teks keyakinan Arka di panel Bukti bersifat kualitatif ("Belum ada pegangan" sampai "Arka tahu
   apa yang sebenarnya terjadi"). Skor angka tidak ditampilkan.
 - Semua angka ada di `src/core/balance.ts` dan masih sementara.
 
-UI untuk menuduh dan memutuskan baru dibuat di Bab 6 (lihat roadmap). Logikanya sudah ada dan
-teruji.
+### Panel Tersangka (0.5.0)
+
+Tombol Tersangka di HUD (terbuka oleh dialog pembuka Bab 4 lewat flag `tuduhan_dibuka`). Logika
+murni di `src/core/accusation.ts`, isi di `story/suspects.json`, tampilan di `src/ui/AccusePanel.ts`
+(ketuk saja, tanpa seret). Alur: pilih tersangka (catatan Arka tentangnya tampil), pilih sampai empat
+bukti yang menunjuknya, Sebut nama, konfirmasi. `GameSession.accuseWith(suspect, evidenceIds)`
+mengembalikan salah satu hasil:
+
+| Hasil | Kapan | Akibat |
+|---|---|---|
+| `tidak_bisa` | dialog berjalan atau panel belum dibuka cerita | tidak ada |
+| `tidak_dikenal` | nama belum diketahui Arka (Bima sebelum dokumen adopsi) | tidak ada |
+| `tanpa_bukti` | tidak ada bukti yang dimiliki dan dipilih | tidak ada, pesan lembut |
+| `sudah` | nama itu sudah pernah disebut | tidak ada (tidak bisa dihukum atau dihadiahi dua kali) |
+| `belum_cukup` | Bima disebut tetapi kecurigaannya di bawah 8 atau bukti terpilih menunjuknya kurang dari 4 poin | tidak ada, tidak dicatat, Arka menahan diri |
+| `salah` | Raka atau Pak Hadi disebut | `truth` turun 20, tercatat (`accusations`, flag `accused:<id>`), dialog `wrongDialogue`, peristiwa `accuse:<id>` |
+| `benar` | Bima disebut dengan dasar cukup | `truth` naik 5 sekali, tercatat, flag `tuduhan_bima_berdasar`, dialog `rightDialogue`, peristiwa `accuse:bima` |
+
+`SuspectDef` (`story/suspects.json`): `known` (syarat nama dikenal), `hiddenName` dan `hiddenSummary`
+(samaran selama belum dikenal), `notes` (catatan bersyarat bukti), `wrongDialogue` atau
+`rightDialogue`. Teks kecurigaan memakai `suspicionLabel` di `balance.ts`, sehingga angkanya tidak
+pernah tampil. Tombol Tersangka bertitik bila Bima sudah dikenal, kecurigaannya melewati 8, dan ia
+belum disebut (`AccuseView.attention`). Di layar sempit (maks 520 px) empat tombol HUD disusun dua
+baris (kelas `hud__right--many`).
+
+Keputusan akhir dan layar ending dibuat di Bab 6. Panel ini sengaja hanya mencatat tuduhan di state,
+supaya Bab 6 bisa membaca `accusation` dan `accusations` tanpa mengubah panel.
 
 ## 9. Ending
 
@@ -235,7 +267,8 @@ ending: "Kamu sudah dengar?".
 ## 10. Waktu dalam game
 
 Jam game dihitung dalam menit sejak tengah malam (`state.minute`) dan ditampilkan di HUD. Bab 1
-mulai 02.41 dan berakhir 03.13, Bab 2 berakhir sekitar 04.03, dan Bab 3 berakhir sekitar 05.00. Efek `time`
+mulai 02.41 dan berakhir 03.13, Bab 2 berakhir sekitar 04.03, Bab 3 berakhir sekitar 05.00, dan Bab 4 berakhir
+sekitar 05.50. Efek `time`
 menggeser jam, efek `clock` memajukannya ke jam tertentu. Jam melambangkan tekanan, bukan batas
 waktu: tidak ada game over karena waktu. Jam di papan kronologi (19.30 sampai 04.10) adalah jam malam
 kejadian 2014, bukan jam game.
@@ -267,6 +300,12 @@ Riwayat versi simpanan:
   bab yang `tersedia`, jadi Lanjutkan di kartu Bab 3 langsung masuk ke isi Bab 3 (dialog pembuka
   jalan, tombol Papan muncul) tanpa kartu "sedang dibuat". Simpanan di bab yang belum tersedia
   (Bab 4 dan seterusnya) tetap menampilkan kartu "sedang dibuat".
+- v3 tetap berlaku di 0.5.0. Bab 4 hanya menambah flag, bukti, ruangan, dan tuduhan yang memakai
+  field `accusation` dan `accusations` yang sudah ada, jadi tidak ada migrasi. Simpanan asli 0.4.0 di
+  kartu Bab 4 (chapter 4, Lorong Lantai Atas, 04.59, 23 bukti, kebenaran 70) dibekukan sebagai
+  fixture `SAVE_V3_BAB4_CARD` di `tests/playthrough.ts` dan langsung Lanjutkan ke isi Bab 4 (pemicu
+  `bab4_mulai` menunggu flag `kartu_bab4_ditutup`). Simpanan di awal Bab 5 menampilkan kartu "sedang
+  dibuat".
 - `sanitizeState` menerima bab yang berstatus `direncanakan` (simpanan di Bab 2 tetap dimuat), dan
   menolak bab yang tidak ada di katalog.
 
@@ -275,12 +314,12 @@ Riwayat versi simpanan:
 ```
 story/*.json  data/*.json  audio/*.json   isi game (tanpa kode)
         |
-src/core      logika murni: state, sesi, kondisi, dialog, bukti, papan, kebenaran, ending, simpanan
+src/core      logika murni: state, sesi, kondisi, dialog, bukti, papan, tuduhan, kebenaran, ending, simpanan
         |  peristiwa cerita (string id)
 src/audio     peta event ke suara, penjadwal acak (murni) + engine Web Audio dan synth
         |
 src/game      GameController (penyambung), adegan Phaser (hanya render ruangan), jembatan
-src/ui        HTML/CSS: judul, HUD, dialog, panel Bukti, papan kronologi, menu, kartu bab
+src/ui        HTML/CSS: judul, HUD, dialog, panel Bukti, papan kronologi, panel Tersangka, menu, kartu bab
 ```
 
 Aturan arsitektur:
@@ -296,6 +335,8 @@ Aturan arsitektur:
 ## 13. Tata letak layar
 
 - Landscape: panggung memenuhi layar (zoom penutup), dialog di bawah, HUD di atas.
+- HUD sejak Bab 4 punya empat tombol (Papan, Bukti, Tersangka, Menu). Di lebar 520 px atau kurang
+  keempatnya disusun dua baris supaya nama ruangan tidak terjepit.
 - Portrait (HP): panggung menjadi pita sekitar 60 persen tinggi layar, sisanya ruang gelap untuk
   dialog dan jempol. Kamera bisa digeser ke kiri dan kanan.
 - Hotspot yang belum diperiksa memiliki cahaya penanda yang berdenyut halus; yang sudah diperiksa
@@ -325,6 +366,9 @@ yang bisa diputar, isi `recording` (lihat Bagian 7).
 dan `artVariants` pada ruangan.
 
 **Peristiwa audio baru:** tambah id ke `audio/event-map.json` (lihat `docs/audio-design.md`).
+
+**Tersangka atau tuduhan baru:** tambah ke `story/suspects.json` (catatan bersyarat bukti, dialog
+tanggapan), dan bukti baru yang menunjuknya lewat `leads` di `data/evidence.json`.
 
 **Fase papan baru:** lihat bagian "Papan kronologi". Isi `story/board.json`, tulis dialog ingatannya,
 dan tambah event `board:*:<fase>`.

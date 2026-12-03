@@ -267,7 +267,8 @@ describe('Bab 3: alur penuh', () => {
     runSteps(game, BAB3_STEPS);
 
     expect(session.state.chapter).toBe(4);
-    expect(session.chapter.status).toBe('direncanakan');
+    // Sejak 0.5.0 Bab 4 sudah bisa dimainkan: kartu Bab 4 tampil sebagai pembuka.
+    expect(session.chapter.status).toBe('tersedia');
     expect(session.state.flags.bab3_selesai).toBe(true);
     expect(session.locked).toBe(false);
     for (const phase of ['fase1', 'fase2', 'fase3']) expect(session.state.flags[`papan_${phase}_selesai`], phase).toBe(true);
@@ -422,7 +423,7 @@ describe('Bab 3: alur penuh', () => {
     }
   });
 
-  it('akhir Bab 3 memicu kartu Bab 4 yang belum bisa dimainkan, dan simpanan tercatat di awal Bab 4', () => {
+  it('akhir Bab 3 memicu kartu Bab 4, dan simpanan di kartu itu langsung Lanjutkan ke isi Bab 4', () => {
     const game = startBab3();
     runSteps(game, BAB3_STEPS);
     const serialized = serialize(game.session.state, 1);
@@ -434,8 +435,8 @@ describe('Bab 3: alur penuh', () => {
     expect(Object.keys(parsed.state.board)).toEqual(['fase1', 'fase2', 'fase3']);
     const resumed = new GameSession(CONTENT, parsed.state);
     resumed.resume();
-    expect(resumed.chapter.status).toBe('direncanakan');
-    expect(resumed.dialogue).toBeNull();
+    expect(resumed.chapter.status).toBe('tersedia');
+    expect(resumed.dialogue?.def.id).toBe('bab4_mulai');
     // Papan tetap bisa dibuka dan semuanya tersusun.
     expect(resumed.boardAvailable).toBe(true);
     expect(resumed.boardView().phases.map((p) => p.status)).toEqual(['selesai', 'selesai', 'selesai']);

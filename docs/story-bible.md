@@ -151,7 +151,7 @@ anak kecil. Tidak pernah ditampilkan sebagai sosok.
 | 1 | Panggilan Terakhir | Arka tiba, laporan suara anak pukul 03.13, teras, kotak surat, ruang tamu, kaki tangga, lorong, dapur, telepon 03.13 | Dapat dimainkan penuh (0.2.0) |
 | 2 | Rumah yang Berbohong | Buku harian, foto keluarga, rekaman lama, ruang tersembunyi di bawah tangga | Dapat dimainkan penuh (0.3.0) |
 | 3 | Malam Pembunuhan | Arka menyusun ulang malam tragedi dari rekaman dan petunjuk, lewat papan kronologi | Dapat dimainkan penuh (0.4.0) |
-| 4 | Raka Bukan Satu-satunya | Arka menemukan Bima, memahami Raka dijadikan kambing hitam | Direncanakan |
+| 4 | Raka Bukan Satu-satunya | Arka menemukan Bima lewat dokumen adopsi, surat B, buku jaga Pak Hadi, dan memahami Raka dijadikan kambing hitam. Mulai bisa menyebut nama (panel Tersangka) | Dapat dimainkan penuh (0.5.0) |
 | 5 | Rumah Memilih Sisi | Rumah "menyerang" secara psikologis: suara, ruangan berubah, ingatan keluarga | Direncanakan |
 | 6 | Kebenaran Terakhir | Rekaman terakhir Raka, keputusan membuka kasus kembali | Direncanakan |
 
@@ -342,6 +342,80 @@ Garis yang sengaja tidak dilewati di Bab 3:
 
 Timeline (jam game): Bab 3 menambah sekitar 55 menit, dari 04.03 sampai sekitar 05.00 (fajar).
 
+### Isi Bab 4: Raka Bukan Satu-satunya (dapat dimainkan, 0.5.0)
+
+Bab 4 dimulai di lantai atas pukul 04.59 (titik akhir Bab 3) dan segera memindahkan Arka ke Teras
+Depan saat fajar (04.59 sampai sekitar 05.50). Satu ruangan baru di luar rumah: **rumah Pak Hadi
+(nomor 5)**, hangat dan tenang, satu-satunya ruangan yang tidak dingin. Mekanik baru: **panel
+Tersangka** (tombol Tersangka di HUD, terbuka oleh dialog pembuka Bab 4). Teras berganti latar
+`teras_fajar` (langit pucat, lampu jalan padam, jendela rumah nomor 5 menyala di ujung gang).
+
+Alur penemuan, tujuh bukti (kebenaran 14, tidak ada jalan buntu):
+
+| Langkah | Tempat | Syarat | Hasil |
+|---|---|---|---|
+| 1. Keterangan Pak Hadi | Rumah Pak Hadi, Pak Hadi | `catatan_ronda_hadi` (dari Bab 3) | `kesaksian_pak_hadi`, menyerahkan kunci kuningan (flag `kunci_brankas`) |
+| 2. Buku jaga tahunan | Rumah Pak Hadi, rak buku jaga | Pak Hadi sudah bicara | `buku_jaga_tahunan` |
+| 3. Brankas | Ruang kerja, bingkai foto peresmian (`piagam_dinding`) | `kunci_brankas` | `dokumen_adopsi` dan `permohonan_bima`, flag `bima_diketahui`, telepon berdering sekali |
+| 4. Laci Raka | Kamar Raka, `laci_raka` | `bima_diketahui` | `surat_b_lama` dan `foto_dua_anak` |
+| 5. Pintu belakang | Dapur, `pintu_belakang` | `bima_diketahui` | `ingatan_pintu_belakang` (bab berakhir bila ketujuhnya sudah ada) |
+
+Langkah 2 sampai 5 bebas urutannya asal syaratnya terpenuhi (langkah 2 dan 3 sama-sama menunggu
+langkah 1, langkah 4 dan 5 menunggu langkah 3). Benda yang syaratnya belum terpenuhi tetap memberi
+dialog kecil yang mengarahkan (rak buku jaga menunjuk Pak Hadi, piagam dinding hanya piagam).
+Kalender dan jendela di rumah Pak Hadi memberi suasana dan petunjuk (angka sembilan dilingkari dan
+tidak dicoret, jendela kamar Raka dua meter dari kanopi), tanpa bukti.
+
+Apa yang terungkap, semuanya lewat dokumen dan saksi, bukan pengakuan:
+- **Bima ada.** Kakak kandung Raka, sembilan tahun pada 2002, ditinggal di panti sementara yayasan
+  hanya mengambil yang empat tahun dan mencatat sumbangan dua puluh lima juta di hari yang sama.
+  Surat anak sebelas tahun tahun 2004 ("Saya cuma minta boleh melihat dia sekali") tidak pernah
+  dibalas, huruf B-nya berkait sama dengan surat di kotak surat teras. Tiga surat B 2014
+  disembunyikan di dasar laci Raka, dan surat terakhir (Oktober) mengucap "Terima kasih sudah
+  membalas".
+- **Bima datang setiap 9 November pukul 10.40**, merawat gagang, engsel, dan selot (buku jaga dua
+  belas jilid), menitip amplop untuk Pak Hadi, dan menaruh surat di kotak surat yang selalu hilang
+  dari dalam pagar.
+- **Pukul 01.30 selot pintu belakang digeser dari dalam**, untuk seorang tamu yang ditunggu
+  (`ingatan_pintu_belakang`). Arka tidak melihat tangan yang menggesernya.
+- **Pak Hadi bukan sekutu, ia ketakutan.** Dua belas tahun ia menerima amplop dan tidak bertanya.
+  "Orang yang tidak pernah marah, saya tidak tahu isinya apa."
+
+Akhir bab (`bab4_akhir`): Arka menggelar semuanya di lantai ruang tamu dan menyusun apa yang ia
+punya tentang Bima, tanpa menyebut apa yang Bima lakukan malam itu. Tentang Raka: "Sebelum aku
+mendengarnya dari Raka sendiri, aku tidak akan menyebut apa pun tentang dia." Semua suara rumah
+berhenti tiga detik, lalu sebuah kursi bergeser di dapur seperti ditarik untuk tamu yang ditunggu.
+Arka bertanya rumah itu memihak siapa (pintu ke Bab 5).
+
+Panel Tersangka dan tuduhan (kualitatif, angka tidak pernah tampil):
+- Tiga tersangka: Raka, Bima, Pak Hadi. Masing-masing punya catatan Arka yang tumbuh seiring bukti
+  dan teks kecurigaan: Tidak ada alasan menaruh curiga, Sedikit janggal, Ada yang tidak cocok,
+  Mencurigakan, Kuat dugaannya, Hampir pasti.
+- Nama Bima tersembunyi sebagai "Penulis surat B" sampai Arka tahu namanya (flag `bima_diketahui`
+  dari dokumen adopsi). Nama yang belum diketahui tidak bisa disebut.
+- Menyebut nama: pilih tersangka, pilih sampai empat bukti, konfirmasi. Tuduhan salah (Raka atau
+  Pak Hadi, ditolak rumah dengan suhu dingin dan pintu yang menutup): kebenaran turun 20, dicatat,
+  tidak bisa diulang untuk nama yang sama. Tuduhan ke Bima tanpa dasar (kecurigaan Bima di bawah 8
+  atau bukti terpilih menunjuk Bima kurang dari 4 poin) ditolak Arka dengan lembut: tidak dihukum,
+  tidak dicatat. Tuduhan benar: kebenaran naik 5 sekali, keheningan 3 detik, satu kunci berputar
+  jauh dari arah pintu depan.
+- Titik perhatian di tombol Tersangka menyala bila Bima sudah dikenal, kecurigaannya melewati 8, dan
+  belum disebut.
+- Tuduhan tersimpan di `GameState` (`accusation`, `accusations`, flag `accused:<id>` dan
+  `tuduhan_bima_berdasar`). Keputusan akhir dan ending (Bab 6) membaca itu, bukan panel ini.
+
+Garis yang sengaja tidak dilewati di Bab 4:
+- Motif Bima tidak diucapkan. Pemain menyimpulkannya dari berita acara, surat anak, dan foto
+  "Jangan dipisah" (keputusan 3 dan 29).
+- Tidak ada bukti bahwa Raka terlibat, dan tidak ada bukti bahwa ia tidak terlibat. Raka membalas
+  surat Bima dan memilih sebuah hari, tetapi isi balasannya tidak ada di tangan Arka, dan selot
+  dibuka oleh seseorang di dalam yang tidak disebut (keputusan 32 dan 33).
+- Tidak ada konfrontasi dengan Bima, tidak ada sosok yang terlihat, tidak ada monster. Rumah
+  menjawab lewat suara dan suhu, dan tidak menyerang (itu mulai Bab 5).
+- "Kamu sudah dengar?" tetap tidak diucapkan (dijaga tes).
+
+Timeline (jam game): Bab 4 menambah sekitar 50 menit, dari 04.59 sampai sekitar 05.50 (fajar).
+
 ## 7. Ending
 
 Penilai ada di `src/core/ending.ts` dengan angka di `src/core/balance.ts`. Urutan: Rahasia,
@@ -420,8 +494,25 @@ Kebenaran Terbuka, tetapi ending itu juga butuh keputusan, tuduhan, dan bukti Bi
 Bab 4 sampai Bab 6, jadi 60 bukan satu-satunya gerbang. Ambang tidak diubah di 0.4.0 (usulan setel
 ulang ada di `docs/roadmap.md`, Tahap 4).
 
-Direncanakan (judul kerja): buku besar yayasan versi asli (catatan), surat Bima yang lain (surat),
-foto adopsi dua anak (foto), bekas darah di kamar Raka versi sebenarnya, rekaman terakhir Raka
+Sudah ada (Bab 4), tujuh bukti dengan total kebenaran 14:
+
+| Id | Jenis | Kebenaran | Menunjuk | Di mana |
+|---|---|---|---|---|
+| `kesaksian_pak_hadi` | catatan | 2 | Bima 2, Pak Hadi 1 | Pak Hadi, rumah nomor 5 (setelah `catatan_ronda_hadi`) |
+| `buku_jaga_tahunan` | catatan | 2 | Bima 2 | Rak buku jaga, rumah nomor 5 (setelah Pak Hadi bicara) |
+| `dokumen_adopsi` | catatan | 2 | Bima 1 | Brankas di balik foto peresmian, ruang kerja |
+| `permohonan_bima` | surat | 2 | Bima 3 | Brankas yang sama (surat anak sebelas tahun, 2004) |
+| `surat_b_lama` | surat | 2 | Bima 1 | Dasar laci Raka (setelah nama Bima diketahui) |
+| `foto_dua_anak` | foto | 2 | Bima 1 | Dasar laci Raka yang sama |
+| `ingatan_pintu_belakang` | ingatan | 2 | - | Pintu belakang, dapur (setelah nama Bima diketahui) |
+
+Total setelah Bab 4: 30 bukti, kebenaran 84 (70 + 14), kecurigaan Raka 11, Bima 14 (4 + 10), Pak Hadi 3
+(2 + 1). Bima kini jelas paling tinggi dan jauh melewati ambang 8, sedangkan Raka tidak turun:
+Arka belum bisa membersihkannya sebelum mendengar dari Raka sendiri. Menuduh Bima dengan benar
+menambah 5 (total 89), menuduh Raka atau Pak Hadi mengurangi 20 per orang. Ambang ending tidak
+diubah di 0.5.0 (lihat `docs/roadmap.md`, Tahap 4).
+
+Direncanakan (judul kerja): bekas darah di kamar Raka versi sebenarnya, rekaman terakhir Raka
 (rekaman), dan ingatan Bab 5.
 
 Setiap bukti punya "truth" (menambah skor kebenaran) dan "leads" (menunjuk kecurigaan ke
@@ -564,3 +655,50 @@ diubah**, dan jangan dianggap pasti sebelum Fikar membacanya:
 28. Skor setelah Bab 3: kebenaran 70 (dari 51, tambah 19), kecurigaan Raka 11, Bima 4, Pak Hadi 2.
     Ambang ending (60 dan 85) tidak diubah. Alasan dan usulan setel ulang ada di `docs/roadmap.md`
     (Tahap 4).
+
+Usulan baru dari Bab 4 (0.5.0). Semuanya **Diambil tanpa konfirmasi Fikar (4 Des 2026), bisa
+diubah**, dan jangan dianggap pasti sebelum Fikar membacanya:
+
+29. Motif Bima lewat dokumen, bukan pengakuan: berita acara panti 2002 (yayasan hanya mengambil
+    Raka, sumbangan dua puluh lima juta dicatat di hari yang sama), surat anak sebelas tahun 2004
+    yang tidak pernah dibalas, foto dua anak dengan tulisan "Jangan dipisah", dan sandal yang
+    ditata satu garis lurus (yang juga menjelaskan pisau yang diletakkan rapi di laci Raka). Motif
+    "rasa memiliki" (keputusan 3) dibaca dari situ dan tidak pernah diucapkan. Alternatif: balas
+    dendam atas pemisahan. Terpengaruh: `dokumen_adopsi`, `permohonan_bima`, `foto_dua_anak`, dialog
+    `piagam_brankas`.
+30. Pak Hadi menerima amplop dari "B" dua belas kali dan menyimpan kunci kuningan brankas dari
+    Pak Santosa ("jangan pernah kamu buka, Hadi") selama dua belas tahun. Ia diam karena takut
+    pada orang yang tidak pernah marah, bukan karena bersekongkol. Kecurigaannya hanya naik 1,
+    dan menuduhnya salah (dialog `tuduh_pak_hadi_salah`). Ia meminta Arka: "Jangan sebut nama
+    siapa pun sebelum Bapak yakin."
+31. Brankas ada di balik foto peresmian gedung yayasan di dinding ruang kerja (hotspot lama
+    `piagam_dinding` mendapat interaksi baru). Menyimpan berita acara 2002 dan surat-surat yang tidak
+    dibalas. Pak Santosa menyimpan surat yang tidak ingin ia jawab karena tahu siapa yang suatu
+    hari akan datang menagih.
+32. Raka membalas surat Bima. Surat Oktober 2014 berbunyi "Terima kasih sudah membalas ... Pintunya
+    tidak perlu kamu kunci", dan Raka sendiri yang membuat dasar palsu di laci untuk menyimpan surat.
+    Isi balasan Raka tidak ada. Ini menjaga jalur Keadilan Pahit (keputusan 6, 7, 25) tetap terbuka:
+    Raka tahu kakaknya akan datang, memilih hari, dan tidak jelas apa yang ia kira akan terjadi.
+    Bila Fikar ingin Raka jelas tidak terlibat, ubah surat `surat_b_lama` dan dialog
+    `laci_raka_dasar`.
+33. Pukul 01.30 selot pintu belakang digeser dari dalam (`ingatan_pintu_belakang`). Raka dikunci sejak
+    22.45 dan Nadia belum berani, jadi Arka tidak tahu siapa. Jendela kamar Raka dua meter dari
+    kanopi dapur ("anak enam belas tahun bisa melompatinya, kalau ia mau"). Pertanyaan ini
+    menunggu Bab 5 sampai 6.
+34. Panel Tersangka bernama "Tersangka" (bukan "Tuduh") dan memakai bahasa kualitatif. Nama Bima
+    tersembunyi sebagai "Penulis surat B" sampai dokumen adopsi. Tuduhan salah menurunkan
+    kebenaran 20 dan tidak bisa diulang untuk nama yang sama. Tuduhan ke Bima tanpa dasar
+    ditolak Arka tanpa hukuman supaya pemain tidak takut mencoba. Tuduhan benar menaikkan
+    kebenaran 5 sekali. Jawaban rumah: suhu dingin dan pintu menutup (salah), semua suara berhenti
+    tiga detik lalu satu kunci berputar jauh (benar).
+35. Hadiah tuduhan benar diturunkan dari 15 menjadi 5 (`BALANCE.rightAccuseBonus`) supaya Bab 4
+    tidak menghabiskan anggaran kebenaran sendirian. Skor setelah Bab 4: kebenaran 84 (89 bila
+    Bima disebut dengan benar), kecurigaan Raka 11, Bima 14, Pak Hadi 3.
+36. Arka menahan nama Raka di akhir Bab 4: "Sebelum aku mendengarnya dari Raka sendiri, aku tidak
+    akan menyebut apa pun tentang dia." Menjadi pintu ke rekaman terakhir Raka di Bab 6.
+37. Rumah Pak Hadi dibuat hangat dan tenang: bohlam kuning, kursi rotan menghadap jendela,
+    radio mati, dua belas buku jaga, kalender dengan tanggal sembilan dilingkari. Profil audio
+    `hadi` nyaris tanpa dengung. Menandai satu tempat yang tidak "mengingat", dan memberi pemain
+    napas sebelum Bab 5.
+38. Teras saat fajar (`teras_fajar`): langit pucat, lampu jalan padam, jendela rumah nomor 5
+    menyala. Pergantian dipicu bab (`artVariants`), bukan kode di scene.

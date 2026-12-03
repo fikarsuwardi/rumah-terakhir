@@ -44,6 +44,7 @@ Pindah ruangan memanggil `setProfile`, dan lapisan beralih dengan pemudaran halu
 | `padam` | Semua ruangan dalam setelah lampu padam (03.13) | Hanya hujan dan angin tipis. Tanpa dengung dan tanpa jam: kesunyian listrik |
 | `atas` | Lorong lantai atas, kamar Raka, ruang kerja, kamar Nadia (Bab 2) | Hujan teredam, angin lebih kuat, dengung tipis. Derit, langkah dari bawah, ketukan, napas dan tangis anak yang jauh |
 | `rahasia` | Ruang di bawah tangga (Bab 2) | Hampir kedap: hujan dan angin sangat tipis. Napas anak dekat, langkah dari atas, tetes air |
+| `hadi` | Rumah Pak Hadi, nomor 5 (Bab 4) | Satu-satunya ruangan yang hangat: hujan teredam, dengung nyaris tidak ada, jam dinding yang jelas. Suara acak jarang dan jauh: derit, kursi, jam di ruang sebelah, ketukan jauh, tangis anak yang sangat pelan dan terpotong. Rumah ini tidak "mengingat", jadi tidak ada napas dan bisikan |
 | `ingatan` | Lorong lantai atas, kamar Raka, ruang kerja setelah papan fase 2 selesai (Bab 3) | Hujan, angin, dan dengung tipis. Suara acak jarang: ketukan di ruang sebelah, langkah di atas, bisikan, suara perempuan terpotong, napas anak di belakang. Seperti rumah yang masih menyimpan malam itu |
 
 #### Suasana yang berubah menurut progres (`audioVariants`)
@@ -72,7 +73,9 @@ derit kayu. Kolam Bab 2: `atas_malam` (derit acak, langkah dari bawah, ketukan r
 bisikan dari belakang, napas anak, tangis jauh, kursi geser) dan `rahasia_malam` (napas anak dekat
 sangat pelan, langkah dari atas, tetes air). Kolam Bab 3: `ingatan_malam` (ketuk di ruang sebelah,
 langkah dari atas, bisikan, suara perempuan terpotong, napas anak dari belakang; volume 0,04 sampai
-0,12).
+0,12). Kolam Bab 4: `hadi_pagi` (derit, kursi geser, jam di ruang sebelah, ketukan jauh, tangis anak
+jauh dan terpotong; volume 0,02 sampai 0,10, jeda 12 sampai 28 detik): paling jarang dan paling
+pelan dari semua kolam, karena rumah Pak Hadi bukan rumah yang mengingat.
 
 ### Suara event (cerita)
 
@@ -280,6 +283,31 @@ Variasi audio di papan: reaksi susunan salah dibuat berbeda per fase supaya tida
 (kursi, langkah, jam), dan bergantung pada arah yang berbeda (ruang sebelah, atas, jauh).
 Pemeriksaan pola id `board:*` ada di `src/audio/validate.ts`: fase harus ada di `story/board.json`.
 
+#### Peta event Bab 4
+
+Pola yang sama (keheningan 2 sampai 3 detik sebelum momen penting, suara yang tidak selesai). Satu
+perubahan rasa: rumah Pak Hadi nyaris tidak bersuara, jadi bukti dari sana lebih sunyi daripada di
+dalam rumah Santosa.
+
+| Peristiwa | Efek suara |
+|---|---|
+| `room:first:rumah_hadi` | Satu detak jam dari ruang sebelah, 2,5 detik kemudian, sangat pelan |
+| `evidence:kesaksian_pak_hadi` | Derit kayu dari belakang, 2,2 detik kemudian, terpotong |
+| `story:hadi_hening` | Hening 2,5 detik (Pak Hadi menyebut nomor 7), lalu tangis anak sangat pelan dan jauh, terpotong |
+| `evidence:buku_jaga_tahunan`, `evidence:dokumen_adopsi`, `evidence:permohonan_bima`, `evidence:surat_b_lama` | Gesekan kertas dekat, sangat pelan (tiap bukti sedikit berbeda nada) |
+| `story:bukti_bima` | Telepon rumah berdering **satu kali** dari ruang sebelah, saat brankas terbuka (volume 0,3, paling keras di bab ini) |
+| `evidence:foto_dua_anak` | Hening 2 detik, lalu dua tawa anak terpotong dari kiri dan kanan, sangat pelan |
+| `evidence:ingatan_pintu_belakang` | Hening 2,5 detik, lalu dua selot besi digeser dari dekat dengan nada rendah |
+| `story:ingatan_tamu` | Suara pria tenang dari depan, terpotong 20 persen, tidak terbaca ("terima kasih") |
+| `story:bab4_akhir` | Hening total 3 detik (semua suara rumah berhenti) |
+| `story:kursi_menunggu` | Kursi bergeser di dapur, seperti ditarik untuk tamu yang ditunggu |
+| `accuse:raka` | Pintu menutup di belakang, lalu derit dari atas terpotong (jeda 20 detik antar tuduhan) |
+| `accuse:pak_hadi` | Pintu menutup jauh, lalu bisikan di belakang terpotong (jeda 20 detik) |
+| `accuse:bima` | Hening 3 detik, lalu satu kunci berputar jauh dari arah pintu depan (rumah menjawab, bukan menyerang) |
+
+Tuduhan sengaja tidak memakai suara keras: salah tuduh dijawab dingin dan pintu, tuduhan benar
+dijawab keheningan dan satu kunci. Rumah memilih sisi baru di Bab 5.
+
 Rekaman hanya satu pola: **dunia nyata menjawab setelah rekaman, bukan selama.** Selama pita
 berputar, semua bunyi pada baris dialognya adalah suara pita (dari depan, tipis). Setelah baris
 "Pita habis", untuk pertama kali diputar saja, rumah menjawab: kaset ayah dijawab hening lalu
@@ -288,8 +316,7 @@ tidak mengulang jawaban rumah. Contoh dari kerangka awal ("suara ayah muncul dar
 pintu terbuka di dunia nyata") sekarang nyata, jadi event placeholder `story:putar_rekaman_lama`
 dihapus.
 
-Yang masih disiapkan untuk bab berikutnya (belum dipicu cerita): `story:bukti_bima` (telepon
-rumah berdering sekali) dan `ending:*` (hening, lalu bisikan pelan "Kamu sudah dengar?"; Rumah
+Yang masih disiapkan untuk bab berikutnya (belum dipicu cerita): `ending:*` (hening, lalu bisikan pelan "Kamu sudah dengar?"; Rumah
 Menang memakai pintu menutup, Rahasia memakai ketukan dari bawah).
 
 ### Kata terakhir

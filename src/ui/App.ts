@@ -2,6 +2,7 @@
  * Akar UI: menyusun lapisan (panggung Phaser, vinyet, HUD, dialog, panel, judul) dan memberi
  * akses ke komponennya. Tidak berisi logika permainan; GameController yang menyambungkannya.
  */
+import { AccusePanel, type AccusePanelOptions } from './AccusePanel';
 import { BoardPanel, type BoardPanelOptions } from './BoardPanel';
 import { DialogBox } from './DialogBox';
 import { ChapterCard } from './ChapterCard';
@@ -16,7 +17,7 @@ import { h } from './dom';
 export interface AppOptions {
   title: TitleOptions;
   menu: MenuOptions;
-  hud: { onBoard: () => void; onEvidence: () => void; onMenu: () => void; onPan: (direction: -1 | 1) => void };
+  hud: { onBoard: () => void; onAccuse: () => void; onEvidence: () => void; onMenu: () => void; onPan: (direction: -1 | 1) => void };
   onDialogAdvance: () => void;
   evidence: {
     onClose: () => void;
@@ -24,6 +25,7 @@ export interface AppOptions {
     status: (evidenceId: string) => RecordingStatus | null;
   };
   board: BoardPanelOptions;
+  accuse: AccusePanelOptions;
   chapterCard: { onExplore: (chapter: number) => void; onTitle: () => void };
 }
 
@@ -35,6 +37,7 @@ export class App {
   readonly dialog: DialogBox;
   readonly evidence: EvidencePanel;
   readonly board: BoardPanel;
+  readonly accuse: AccusePanel;
   readonly menu: MenuPanel;
   readonly toast = new Toast();
   readonly chapterCard: ChapterCard;
@@ -46,6 +49,7 @@ export class App {
     this.dialog = new DialogBox(opts.onDialogAdvance);
     this.evidence = new EvidencePanel(opts.evidence);
     this.board = new BoardPanel(opts.board);
+    this.accuse = new AccusePanel(opts.accuse);
     this.menu = new MenuPanel(opts.menu);
     this.chapterCard = new ChapterCard(opts.chapterCard);
 
@@ -56,7 +60,7 @@ export class App {
     game.append(this.stage, vignette, this.hud.el, this.toast.el, this.dialog.el);
     this.game = game;
 
-    root.replaceChildren(game, this.title.el, this.evidence.el, this.board.el, this.menu.el, this.chapterCard.el);
+    root.replaceChildren(game, this.title.el, this.evidence.el, this.board.el, this.accuse.el, this.menu.el, this.chapterCard.el);
   }
 
   showGame(): void {
@@ -70,6 +74,7 @@ export class App {
     this.hud.setCaption(null);
     this.evidence.close();
     this.board.close();
+    this.accuse.close();
     this.menu.close();
     this.chapterCard.hide();
     this.game.hidden = true;

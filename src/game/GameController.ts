@@ -10,6 +10,7 @@ import pkg from '../../package.json';
 import { AUDIO_MAP, AUDIO_PROFILES } from '../audio/data';
 import { AudioDirector } from '../audio/director';
 import { AudioEngine } from '../audio/engine';
+import type { AccuseView } from '../core/accusation';
 import { artFor } from '../core/artVariant';
 import { audioProfileFor } from '../core/audioProfile';
 import { CONTENT } from '../core/content';
@@ -35,6 +36,17 @@ import { RoomBridge, type RoomView } from './bridge';
 const CHAPTER_CARD_DELAY_MS = 5200;
 /** Jeda kartu bab saat melanjutkan simpanan di bab yang belum selesai dibuat. */
 const RESUME_CARD_DELAY_MS = 1800;
+
+/** Tampilan panel Tersangka bila belum ada sesi (tidak pernah terlihat pemain). */
+const EMPTY_ACCUSE: AccuseView = {
+  intro: '',
+  evidenceHint: '',
+  confirm: '',
+  messages: { noEvidence: '', unknown: '', notEnough: '', already: '' },
+  suspects: [],
+  maxEvidence: 0,
+  attention: false,
+};
 
 /** localStorage bila bisa dipakai, kalau tidak (mode privat, diblokir) simpanan di memori saja. */
 function safeStorage(): KeyValueStore {
@@ -88,6 +100,7 @@ export class GameController {
       },
       hud: {
         onBoard: () => this.openBoard(),
+        onAccuse: () => this.openAccuse(),
         onEvidence: () => this.openEvidence(),
         onMenu: () => this.openMenu(),
         onPan: (direction) => this.bridge.panBy(direction),
@@ -104,6 +117,12 @@ export class GameController {
         onLift: (phaseId, slotIndex) => this.session?.liftCard(phaseId, slotIndex) ?? false,
         onClear: (phaseId) => this.session?.clearBoardPhase(phaseId) ?? false,
         onCheck: (phaseId) => this.session?.checkBoard(phaseId) ?? { kind: 'tidak_bisa', messages: [], tries: 0 },
+        onClose: () => this.syncLocks(),
+      },
+      accuse: {
+        view: () => this.session?.accuseView() ?? EMPTY_ACCUSE,
+        evidence: () => (this.session ? listEvidence(this.session.state, CONTENT.evidence) : []),
+        onAccuse: (suspect, ids) => this.session?.accuseWith(suspect, ids) ?? { kind: 'tidak_bisa', suspect, truthDelta: 0 },
         onClose: () => this.syncLocks(),
       },
       chapterCard: {
@@ -258,6 +277,7 @@ export class GameController {
     this.app.hud.setRoom(s.room.name, formatClock(s.state.minute));
     this.app.hud.setEvidenceCount(s.state.evidence.length);
     this.app.hud.setBoard(s.boardAvailable, s.boardAvailable && s.boardView().attention);
+    this.app.hud.setAccuse(s.accuseAvailable, s.accuseAvailable && s.accuseView().attention);
     this.app.evidence.update(listEvidence(s.state, CONTENT.evidence), s.state.truth);
   }
 
@@ -296,7 +316,7 @@ export class GameController {
   /** Dialog dan panel yang terbuka mengunci hotspot dan papan ketik adegan. */
   private syncLocks(): void {
     const panelOpen =
-      this.app.evidence.visible || this.app.board.visible || this.app.menu.visible || this.app.chapterCard.visible;
+      this.app.evidence.visible || this.app.board.visible || this.app.accuse.visible || this.app.menu.visible || this.app.chapterCard.visible;
     this.app.dialog.setEnabled(!panelOpen);
     this.bridge.setLocked(panelOpen || Boolean(this.session?.locked));
   }
@@ -315,6 +335,13 @@ export class GameController {
     if (!s || !s.boardAvailable || s.locked) return;
     s.openBoard();
     this.app.board.open(this.app.hud.boardBtn);
+    this.syncLocks();
+  }
+
+  private openAccuse(): void {
+    const s = this.session;
+    if (!s || !s.accuseAvailable || s.locked) return;
+    this.app.accuse.open(this.app.hud.accuseBtn);
     this.syncLocks();
   }
 

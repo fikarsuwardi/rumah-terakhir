@@ -57,6 +57,28 @@
       "id": "bab3_mulai",
       "when": { "chapterMin": 3, "chapterMax": 3, "flags": ["kartu_bab3_ditutup"] },
       "effects": [{ "type": "dialogue", "id": "bab3_mulai" }]
+    },
+    {
+      "id": "bab4_mulai",
+      "when": { "chapterMin": 4, "chapterMax": 4, "flags": ["kartu_bab4_ditutup"] },
+      "effects": [{ "type": "dialogue", "id": "bab4_mulai" }]
+    },
+    {
+      "id": "bab4_akhir",
+      "when": {
+        "chapterMin": 4,
+        "chapterMax": 4,
+        "evidence": [
+          "kesaksian_pak_hadi",
+          "buku_jaga_tahunan",
+          "dokumen_adopsi",
+          "permohonan_bima",
+          "surat_b_lama",
+          "foto_dua_anak",
+          "ingatan_pintu_belakang"
+        ]
+      },
+      "effects": [{ "type": "dialogue", "id": "bab4_akhir" }]
     }
   ]
 }

@@ -78,6 +78,21 @@ docs/            game-design, story-bible, audio-design, roadmap
   (buram), bukan `--panel` (tembus 4 persen), supaya isi tidak tampak di baliknya.
 - Setelah panel ditutup, fokus kembali ke tombol HUD dan adegan mengabaikan tombol panah. Skrip uji
   HP yang menggeser kamera dengan panah harus melepas fokus dulu (`document.activeElement.blur()`).
+- Panel Tersangka (mulai Bab 4) memakai `story/suspects.json`, `src/core/accusation.ts` (murni),
+  `GameSession.accuseWith`, dan `src/ui/AccusePanel.ts`. UI tidak memanggil `accuse` di `truth.ts`
+  langsung. Aturan yang jangan dilanggar: tuduhan `belum_cukup` ke Bima tidak pernah menghukum atau
+  mencatat apa pun, nama Bima disembunyikan (`known`, `hiddenName`) sampai flag `bima_diketahui`,
+  angka kecurigaan tidak pernah tampil (pakai `suspicionLabel`), hadiah tuduhan benar hanya sekali
+  (`BONUS_FLAG`), dan tuduhan ke nama yang sama tidak bisa diulang (`sudah`). Menambah field ke
+  `GameState` untuk tuduhan berarti menaikkan `SAVE_VERSION`. Keputusan akhir dan ending (Bab 6)
+  membaca `state.accusation` dan `accusations`, bukan panel.
+- Empat tombol HUD (Papan, Bukti, Tersangka, Menu) tidak muat satu baris di 375 px: `Hud.setAccuse`
+  dan `setBoard` memberi kelas `hud__right--many`, dan CSS menyusunnya dua baris di lebar 520 px
+  atau kurang. Jangan dihapus bila menambah tombol.
+- Rumah Pak Hadi (`rumah_hadi`) dan latar `teras_fajar` memakai pola yang sama dengan ruangan lain
+  (`artVariants`, `audioProfile: hadi`). Hotspot `ke_rumah_hadi` hanya ada sejak Bab 4
+  (`when.chapterMin`), jadi `DOORS` di `tests/playthrough.ts` memuatnya tetapi `travel` tidak
+  melewatinya kecuali tujuannya.
 - Suara `ketukan` adalah tiga dentuman. Satu ketukan memakai `ketuk`. Jangan mengganti `ketukan`
   pada event Bab 2 tanpa memperbarui `tests/bab2.test.ts`.
 
@@ -90,14 +105,15 @@ docs/            game-design, story-bible, audio-design, roadmap
    --strictPort`, lalu Chrome headless (`--headless=new`) dikendalikan lewat CDP (WebSocket bawaan
    Node 22). Pakai port debug dan profil sementara sendiri, jangan menyentuh Chrome milik pengguna.
    Matikan server dan Chrome headless setelahnya.
-   Skrip main penuh (Bab 1 sampai kartu Bab 4, juga dari simpanan 0.2.0 di kartu Bab 2 dan
-   simpanan 0.3.0 di kartu Bab 3) bukan bagian repo:
-   `node main-penuh.mjs <desktop|hp> [url] [semua|baru|lanjut]` di scratchpad sesi, dengan
+   Skrip main penuh (Bab 1 sampai kartu Bab 5, juga dari simpanan 0.2.0 di kartu Bab 2,
+   simpanan 0.3.0 di kartu Bab 3, dan simpanan 0.4.0 di kartu Bab 4) bukan bagian repo:
+   `node main-penuh.mjs <desktop|hp> [url] [semua|baru|lanjut|lanjut040]` di scratchpad sesi, dengan
    klik/ketuk nyata lewat CDP. Bila tidak ada, tulis ulang dengan pola yang sama: hitung koordinat
    klik dari `data/rooms.json`, geser kamera dengan panah di HP, tunggu sekitar 1,4 detik setelah
    pindah ruangan (klik saat transisi diabaikan), dan gulirkan item panel Bukti ke tengah sebelum
    mengetuknya. Untuk papan, ketuk kepingan lalu ketuk jam; tombol di dalam panel digulirkan ke
-   tengah dulu seperti item Bukti.
+   tengah dulu seperti item Bukti. Untuk panel Tersangka, ketuk nama, ketuk bukti, lalu Sebut nama dan
+   Ya, sebut (konfirmasi); digulirkan ke tengah dulu juga.
 3. Pindai em dash dan en dash di seluruh proyek hingga nol (tes `no-dash` sudah melakukannya).
 4. Perbarui `docs/roadmap.md` (yang selesai, langkah berikutnya). Simpan progres di dokumen supaya
    sesi berikutnya bisa lanjut.
@@ -112,10 +128,11 @@ docs/            game-design, story-bible, audio-design, roadmap
 
 ## Tahap berikutnya
 
-Lihat `docs/roadmap.md`. Tahap 0 (fondasi), Tahap 1 (Bab 1 penuh, 0.2.0), Bab 2 (0.3.0), dan Bab 3
-(papan kronologi, 0.4.0) selesai. Urutan yang disarankan berikutnya: Bab 4 sampai 6, puzzle, UI
-tuduhan dan keputusan akhir, ending, polish audio (kalibrasi dengan telinga), uji HP sungguhan.
-Keputusan kreatif yang diambil tanpa konfirmasi (nomor 3, 6, 7, 10, 11 sampai 19, dan 20 sampai 28)
-bertanda "bisa diubah" di `docs/story-bible.md` bagian 10; minta pemilik membacanya, terutama motif
-Bima dan keterlibatan Raka (3, 6, 7, 25). Skor setelah Bab 3: kebenaran 70, kecurigaan Raka 11,
-Bima 4, Pak Hadi 2. Ambang ending belum disetel ulang (lihat roadmap Tahap 4).
+Lihat `docs/roadmap.md`. Tahap 0 (fondasi), Tahap 1 (Bab 1 penuh, 0.2.0), Bab 2 (0.3.0), Bab 3
+(papan kronologi, 0.4.0), dan Bab 4 (panel Tersangka, rumah Pak Hadi, 0.5.0) selesai. Urutan yang
+disarankan berikutnya: Bab 5 dan 6, puzzle, keputusan akhir dan ending, polish audio (kalibrasi
+dengan telinga), uji HP sungguhan. Keputusan kreatif yang diambil tanpa konfirmasi (nomor 3, 6, 7, 10,
+11 sampai 19, 20 sampai 28, dan 29 sampai 38) bertanda "bisa diubah" di `docs/story-bible.md` bagian
+10; minta pemilik membacanya, terutama motif Bima dan keterlibatan Raka (3, 6, 7, 25, 29, 32, 33).
+Skor setelah Bab 4: kebenaran 84 (89 bila Bima disebut dengan benar, turun 20 per tuduhan salah),
+kecurigaan Raka 11, Bima 14, Pak Hadi 3. Ambang ending belum disetel ulang (lihat roadmap Tahap 4).

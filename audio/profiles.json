@@ -119,6 +119,19 @@
         8,
         20
       ]
+    },
+    "hadi": {
+      "layers": {
+        "hujan": 0.3,
+        "angin": 0.05,
+        "dengung": 0.12,
+        "jam": 0.5
+      },
+      "pool": "hadi_pagi",
+      "interval": [
+        12,
+        28
+      ]
     }
   },
   "pools": {
@@ -574,6 +587,55 @@
           0.09
         ],
         "truncate": 0.6
+      }
+    ],
+    "hadi_pagi": [
+      {
+        "sound": "derit_kayu",
+        "weight": 2,
+        "direction": "ruang_sebelah",
+        "volume": [
+          0.04,
+          0.09
+        ]
+      },
+      {
+        "sound": "kursi_geser",
+        "weight": 1,
+        "direction": "ruang_sebelah",
+        "volume": [
+          0.04,
+          0.08
+        ],
+        "truncate": 0.7
+      },
+      {
+        "sound": "jam_tik",
+        "weight": 1,
+        "direction": "ruang_sebelah",
+        "volume": [
+          0.05,
+          0.1
+        ]
+      },
+      {
+        "sound": "ketuk",
+        "weight": 1,
+        "direction": "jauh",
+        "volume": [
+          0.03,
+          0.07
+        ]
+      },
+      {
+        "sound": "tangis_anak",
+        "weight": 1,
+        "direction": "jauh",
+        "volume": [
+          0.02,
+          0.045
+        ],
+        "truncate": 0.4
       }
     ]
   }

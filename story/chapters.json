@@ -28,8 +28,10 @@
     {
       "id": 4,
       "title": "Raka Bukan Satu-satunya",
-      "summary": "Arka menemukan keberadaan Bima dan mulai memahami bahwa Raka dijadikan kambing hitam.",
-      "status": "direncanakan"
+      "summary": "Arka menemukan keberadaan Bima, kakak kandung Raka yang dipisahkan sejak kecil, dan mulai memahami bahwa Raka dijadikan kambing hitam. Mulai bab ini Arka boleh menyebut sebuah nama.",
+      "status": "tersedia",
+      "startRoom": "lantai_atas",
+      "startTime": "04:59"
     },
     {
       "id": 5,

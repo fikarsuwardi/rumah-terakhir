@@ -86,6 +86,17 @@ export function miniContent(): Content {
     endings: ENDINGS,
     triggers: [],
     board: { phases: [] },
+    suspects: {
+      intro: 'i',
+      evidenceHint: 'h',
+      confirm: 'c',
+      messages: { noEvidence: 'a', unknown: 'b', notEnough: 'c', already: 'd' },
+      suspects: [
+        { id: 'raka', name: 'Raka', summary: 's', notes: [] },
+        { id: 'bima', name: 'Bima', summary: 's', notes: [] },
+        { id: 'pak_hadi', name: 'Pak Hadi', summary: 's', notes: [] },
+      ],
+    },
   });
 }
 

@@ -15,7 +15,10 @@
             "radius": 420,
             "color": "#9fb8c8",
             "intensity": 0.32,
-            "flicker": 0.15
+            "flicker": 0.15,
+            "when": {
+              "chapterMax": 3
+            }
           },
           {
             "x": 780,
@@ -24,6 +27,28 @@
             "color": "#d8cfb8",
             "intensity": 0.2,
             "flicker": 0.05
+          },
+          {
+            "x": 1530,
+            "y": 500,
+            "radius": 320,
+            "color": "#ffcf8a",
+            "intensity": 0.42,
+            "flicker": 0.12,
+            "when": {
+              "chapterMin": 4
+            }
+          },
+          {
+            "x": 760,
+            "y": 300,
+            "radius": 900,
+            "color": "#aebccb",
+            "intensity": 0.13,
+            "flicker": 0.03,
+            "when": {
+              "chapterMin": 4
+            }
           }
         ]
       },
@@ -76,6 +101,44 @@
               "dialogue": "teras_pintu_pertama"
             }
           ]
+        },
+        {
+          "id": "ke_rumah_hadi",
+          "label": "Jalan ke rumah Pak Hadi",
+          "kind": "pintu",
+          "x": 1450,
+          "y": 330,
+          "w": 140,
+          "h": 330,
+          "when": {
+            "chapterMin": 4
+          },
+          "interactions": [
+            {
+              "when": {
+                "flags": [
+                  "hadi_dikunjungi"
+                ]
+              },
+              "effects": [
+                {
+                  "type": "room",
+                  "id": "rumah_hadi"
+                }
+              ]
+            },
+            {
+              "dialogue": "ke_rumah_hadi_1"
+            }
+          ]
+        }
+      ],
+      "artVariants": [
+        {
+          "when": {
+            "chapterMin": 4
+          },
+          "art": "teras_fajar"
         }
       ]
     },
@@ -811,6 +874,17 @@
             {
               "when": {
                 "flags": [
+                  "bima_diketahui"
+                ],
+                "notEvidence": [
+                  "ingatan_pintu_belakang"
+                ]
+              },
+              "dialogue": "pintu_belakang_ingatan"
+            },
+            {
+              "when": {
+                "flags": [
                   "papan_fase1_selesai"
                 ],
                 "notEvidence": [
@@ -1137,6 +1211,17 @@
           "interactions": [
             {
               "when": {
+                "flags": [
+                  "bima_diketahui"
+                ],
+                "notEvidence": [
+                  "surat_b_lama"
+                ]
+              },
+              "dialogue": "laci_raka_dasar"
+            },
+            {
+              "when": {
                 "evidence": [
                   "laci_kamar_raka"
                 ]
@@ -1249,6 +1334,22 @@
           "w": 300,
           "h": 200,
           "interactions": [
+            {
+              "when": {
+                "evidence": [
+                  "dokumen_adopsi"
+                ]
+              },
+              "dialogue": "piagam_brankas_2"
+            },
+            {
+              "when": {
+                "flags": [
+                  "kunci_brankas"
+                ]
+              },
+              "dialogue": "piagam_brankas"
+            },
             {
               "when": {
                 "flags": [
@@ -1559,6 +1660,163 @@
             },
             {
               "dialogue": "selimut_1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rumah_hadi",
+      "name": "Rumah Pak Hadi (nomor 5)",
+      "art": "rumah_hadi",
+      "audioProfile": "hadi",
+      "visual": {
+        "rain": 0,
+        "dust": 10,
+        "lights": [
+          {
+            "x": 650,
+            "y": 170,
+            "radius": 560,
+            "color": "#ffcf8a",
+            "intensity": 0.46,
+            "flicker": 0.1
+          },
+          {
+            "x": 950,
+            "y": 300,
+            "radius": 420,
+            "color": "#9db4c6",
+            "intensity": 0.26,
+            "flicker": 0.05
+          },
+          {
+            "x": 250,
+            "y": 470,
+            "radius": 300,
+            "color": "#e6b676",
+            "intensity": 0.16,
+            "flicker": 0.2
+          }
+        ]
+      },
+      "hotspots": [
+        {
+          "id": "rak_buku_jaga",
+          "label": "Rak buku jaga",
+          "x": 110,
+          "y": 180,
+          "w": 340,
+          "h": 520,
+          "interactions": [
+            {
+              "when": {
+                "evidence": [
+                  "buku_jaga_tahunan"
+                ]
+              },
+              "dialogue": "rak_buku_jaga_3"
+            },
+            {
+              "when": {
+                "flags": [
+                  "hadi_bicara"
+                ]
+              },
+              "dialogue": "rak_buku_jaga_2"
+            },
+            {
+              "dialogue": "rak_buku_jaga_1"
+            }
+          ]
+        },
+        {
+          "id": "pak_hadi",
+          "label": "Pak Hadi",
+          "x": 520,
+          "y": 330,
+          "w": 240,
+          "h": 380,
+          "interactions": [
+            {
+              "when": {
+                "flags": [
+                  "hadi_bicara"
+                ]
+              },
+              "dialogue": "hadi_ulang"
+            },
+            {
+              "when": {
+                "evidence": [
+                  "catatan_ronda_hadi"
+                ]
+              },
+              "dialogue": "hadi_bicara"
+            },
+            {
+              "dialogue": "hadi_belum"
+            }
+          ]
+        },
+        {
+          "id": "jendela_hadi",
+          "label": "Jendela menghadap nomor 7",
+          "x": 820,
+          "y": 170,
+          "w": 260,
+          "h": 270,
+          "interactions": [
+            {
+              "when": {
+                "flags": [
+                  "hotspot:jendela_hadi"
+                ]
+              },
+              "dialogue": "jendela_hadi_2"
+            },
+            {
+              "dialogue": "jendela_hadi_1"
+            }
+          ]
+        },
+        {
+          "id": "kalender_hadi",
+          "label": "Kalender di dinding",
+          "x": 1140,
+          "y": 200,
+          "w": 170,
+          "h": 260,
+          "interactions": [
+            {
+              "when": {
+                "flags": [
+                  "hotspot:kalender_hadi"
+                ]
+              },
+              "dialogue": "kalender_hadi_2"
+            },
+            {
+              "dialogue": "kalender_hadi_1"
+            }
+          ]
+        },
+        {
+          "id": "hadi_ke_teras",
+          "label": "Pintu ke jalan",
+          "kind": "pintu",
+          "x": 1380,
+          "y": 220,
+          "w": 200,
+          "h": 470,
+          "interactions": [
+            {
+              "effects": [
+                {
+                  "type": "room",
+                  "id": "teras"
+                }
+              ]
             }
           ]
         }

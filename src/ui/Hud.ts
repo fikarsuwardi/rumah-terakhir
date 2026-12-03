@@ -1,8 +1,9 @@
-/** Bilah atas (nama ruangan, jam, tombol Bukti dan Menu), keterangan hotspot, dan tombol geser tepi layar. */
+/** Bilah atas (nama ruangan, jam, tombol Papan, Bukti, Tersangka, dan Menu), keterangan hotspot, dan tombol geser tepi layar. */
 import { button, h } from './dom';
 
 export interface HudOptions {
   onBoard: () => void;
+  onAccuse: () => void;
   onEvidence: () => void;
   onMenu: () => void;
   onPan: (direction: -1 | 1) => void;
@@ -16,6 +17,9 @@ export class Hud {
   readonly boardBtn: HTMLButtonElement;
   private readonly boardDot = h('span', 'hud__dot');
   readonly evidenceBtn: HTMLButtonElement;
+  readonly accuseBtn: HTMLButtonElement;
+  private readonly accuseDot = h('span', 'hud__dot');
+  private readonly right = h('div', 'hud__right');
   readonly menuBtn: HTMLButtonElement;
   private readonly caption = h('div', 'caption');
   private readonly panLeft: HTMLButtonElement;
@@ -27,14 +31,17 @@ export class Hud {
     const bar = h('header', 'hud');
     const left = h('div', 'hud__left');
     left.append(this.room, this.clock);
-    const right = h('div', 'hud__right');
+    const right = this.right;
     this.boardBtn = button('Papan', 'hud__btn', () => opts.onBoard());
     this.boardBtn.append(this.boardDot);
     this.boardBtn.hidden = true;
     this.evidenceBtn = button('Bukti', 'hud__btn', () => opts.onEvidence());
     this.evidenceBtn.append(' ', this.badge);
+    this.accuseBtn = button('Tersangka', 'hud__btn', () => opts.onAccuse());
+    this.accuseBtn.append(this.accuseDot);
+    this.accuseBtn.hidden = true;
     this.menuBtn = button('Menu', 'hud__btn', () => opts.onMenu());
-    right.append(this.boardBtn, this.evidenceBtn, this.menuBtn);
+    right.append(this.boardBtn, this.evidenceBtn, this.accuseBtn, this.menuBtn);
     bar.append(left, right);
 
     this.caption.setAttribute('aria-live', 'polite');
@@ -62,6 +69,18 @@ export class Hud {
     this.boardBtn.hidden = !available;
     this.boardDot.hidden = !attention;
     this.boardBtn.setAttribute('aria-label', attention ? 'Papan kronologi, ada bagian yang siap disusun' : 'Papan kronologi');
+    this.right.classList.toggle('hud__right--many', !this.accuseBtn.hidden && available);
+  }
+
+  /**
+   * Tombol Tersangka hanya ada setelah cerita membuka panel tuduhan (Bab 4). `attention` menyalakan
+   * titik bahwa ada tuduhan yang sudah punya dasar. Di layar sempit empat tombol disusun dua baris.
+   */
+  setAccuse(available: boolean, attention: boolean): void {
+    this.accuseBtn.hidden = !available;
+    this.accuseDot.hidden = !attention;
+    this.accuseBtn.setAttribute('aria-label', attention ? 'Tersangka, ada nama yang sudah bisa disebut' : 'Tersangka');
+    this.right.classList.toggle('hud__right--many', available && !this.boardBtn.hidden);
   }
 
   setCaption(text: string | null): void {

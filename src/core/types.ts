@@ -211,6 +211,44 @@ export interface EndingDef {
   finalWhisper: string;
 }
 
+/** Satu catatan tentang tersangka yang tampil di panel Tersangka begitu syaratnya terpenuhi. */
+export interface SuspectNoteDef {
+  when?: Condition;
+  text: string;
+}
+
+/** Tersangka di panel Tersangka. Teksnya di story/suspects.json, bukan di komponen UI. */
+export interface SuspectDef {
+  id: SuspectId;
+  /** Nama yang tampil. Bila `known` belum terpenuhi, yang tampil `hiddenName`. */
+  name: string;
+  summary: string;
+  /** Syarat nama orang ini diketahui Arka. Selama belum, ia tidak bisa dituduh. */
+  known?: Condition;
+  hiddenName?: string;
+  hiddenSummary?: string;
+  /** Catatan Arka yang bertambah bersama bukti (semua yang syaratnya terpenuhi tampil berurutan). */
+  notes: SuspectNoteDef[];
+  /** Dialog yang diputar setelah tuduhan salah ke orang ini. */
+  wrongDialogue?: string;
+  /** Dialog yang diputar setelah tuduhan benar dan berdasar. */
+  rightDialogue?: string;
+}
+
+/** Teks panel Tersangka (pengantar, konfirmasi, penolakan) dan daftar tersangkanya. */
+export interface SuspectsDef {
+  intro: string;
+  evidenceHint: string;
+  confirm: string;
+  messages: {
+    noEvidence: string;
+    unknown: string;
+    notEnough: string;
+    already: string;
+  };
+  suspects: SuspectDef[];
+}
+
 /**
  * Pemicu cerita: begitu syarat terpenuhi (dan tidak ada dialog yang sedang berjalan), efeknya
  * dijalankan satu kali. Dipakai untuk kemajuan cerita yang tidak terikat satu hotspot.

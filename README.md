@@ -5,9 +5,9 @@ yang kosong selama dua belas tahun, setelah laporan warga: suara anak kecil terd
 pukul 03.13. Tanpa jumpscare, tanpa monster, tanpa combat. Ketakutan dibangun dari suasana,
 keheningan, dan suara yang datang dari arah yang salah.
 
-Status: **versi 0.4.0, Bab 1 (Panggilan Terakhir), Bab 2 (Rumah yang Berbohong), dan Bab 3 (Malam
-Pembunuhan) bisa dimainkan penuh.** Bab 4 sampai 6, UI tuduhan, dan keempat ending masih direncanakan
-(lihat `docs/roadmap.md`). Gunakan headphone.
+Status: **versi 0.5.0, Bab 1 (Panggilan Terakhir), Bab 2 (Rumah yang Berbohong), Bab 3 (Malam
+Pembunuhan), dan Bab 4 (Raka Bukan Satu-satunya) bisa dimainkan penuh.** Bab 5 dan 6, keputusan
+akhir, dan keempat ending masih direncanakan (lihat `docs/roadmap.md`). Gunakan headphone.
 
 Peringatan isi: kematian dan kekerasan dalam rumah tangga.
 
@@ -42,15 +42,25 @@ Hasil build berada di `dist/` dan bisa disajikan dari folder mana saja (`base: '
 ## Yang bisa dicoba sekarang
 
 - Layar judul dengan Mulai dan Lanjutkan (bila ada simpanan), tombol Suara.
-- Sepuluh ruangan (dipakai ulang di Bab 3 dengan lapisan ingatan): Teras Depan, Ruang Tamu, Kaki
+- Sebelas ruangan (dipakai ulang di Bab 3 dan 4 dengan lapisan baru): Teras Depan, Ruang Tamu, Kaki
   Tangga, Lorong, Dapur dan Ruang Makan (Bab 1), lalu Lorong Lantai Atas, Kamar Raka, Ruang Kerja
-  Pak Santosa, Kamar Nadia, dan ruang tersembunyi di bawah tangga (Bab 2). Ketuk atau klik benda
-  yang berpendar samar, seret atau pakai tombol panah untuk melihat sekeliling.
-- Dua puluh tiga bukti (delapan di Bab 1 dan Bab 2, tujuh di Bab 3): dari catatan laporan dan surat
-  tanpa perangko sampai buku harian Nadia, salinan dokumen yayasan, kaset rekaman (dua sisi), dan
-  buku jaga Pak Hadi. Urutan menemukannya bebas, kecuali kamar Nadia (kuncinya ada di jam besar),
-  ruang tersembunyi (terbuka setelah buku harian), dan bukti Bab 3 yang membuka satu sama lain
-  lewat papan kronologi.
+  Pak Santosa, Kamar Nadia, dan ruang tersembunyi di bawah tangga (Bab 2), dan rumah Pak Hadi di
+  nomor 5 (Bab 4, hangat dan tenang, satu-satunya ruangan yang tidak dingin). Ketuk atau klik
+  benda yang berpendar samar, seret atau pakai tombol panah untuk melihat sekeliling. Di Bab 4
+  teras sudah fajar: langit pucat, lampu jalan padam, satu jendela menyala di ujung gang.
+- Tiga puluh bukti (delapan di Bab 1, delapan di Bab 2, tujuh di Bab 3, tujuh di Bab 4): dari
+  catatan laporan dan surat tanpa perangko sampai buku harian Nadia, salinan dokumen yayasan, kaset
+  rekaman (dua sisi), buku jaga Pak Hadi, berita acara adopsi, dan surat seorang anak sebelas
+  tahun. Urutan menemukannya bebas, kecuali kamar Nadia (kuncinya ada di jam besar), ruang
+  tersembunyi (terbuka setelah buku harian), bukti Bab 3 yang membuka satu sama lain lewat papan
+  kronologi, dan bukti Bab 4 yang menunggu Pak Hadi bicara, lalu brankas di balik piagam, lalu laci
+  Raka dan pintu belakang. Tidak ada jalan buntu.
+- **Panel Tersangka (mulai Bab 4):** tombol Tersangka di pojok layar. Pilih seseorang, baca
+  catatan Arka tentangnya (kualitatif, tanpa angka), pilih sampai empat bukti yang menunjuknya,
+  lalu Sebut nama. Nama Bima baru bisa disebut setelah Arka tahu siapa penulis surat B.
+  Tuduhan yang salah menurunkan kebenaran, dicatat, dan rumah menjawab dengan suara. Tuduhan ke
+  Bima tanpa dasar cukup ditolak Arka dengan lembut (tidak dihukum, tidak dicatat). Keputusan
+  akhir dan ending membaca tuduhan ini di Bab 6.
 - **Papan kronologi (Bab 3):** tombol Papan di pojok layar. Ketuk satu kepingan, lalu ketuk jam
   tempatnya (tanpa seret, nyaman di HP). Sembilan jam dalam tiga fase. Susunan salah tidak
   dihukum: rumah hanya bereaksi, dan makin sering salah makin jelas petunjuknya. Susunan benar
@@ -68,10 +78,10 @@ Hasil build berada di `dist/` dan bisa disajikan dari folder mana saja (`base: '
 - Panel Bukti, Menu (volume, bisu, simpan, kembali ke judul), simpan otomatis.
 - Audio sintetis: hujan, angin, dengung listrik, jam, suara acak, suara arah, keheningan 2 sampai
   3 detik sebelum momen penting, dan suara yang sengaja tidak selesai.
-- Kartu bab di setiap pergantian bab. Kartu Bab 2 dan Bab 3 membuka bab itu. Setelah Bab 3, kartu
-  Bab 4 muncul: Bab 4 belum bisa dimainkan, tetapi kemajuan sudah tersimpan di awal Bab 4
-  (Lanjutkan membawa kembali ke kartu itu). Simpanan dari 0.1.0, 0.2.0, dan 0.3.0 (termasuk yang
-  berhenti di kartu Bab 3) tetap bisa dimuat dan dilanjutkan.
+- Kartu bab di setiap pergantian bab. Kartu Bab 2, 3, dan 4 membuka bab itu. Setelah Bab 4, kartu
+  Bab 5 muncul: Bab 5 belum bisa dimainkan, tetapi kemajuan sudah tersimpan di awal Bab 5
+  (Lanjutkan membawa kembali ke kartu itu). Simpanan dari 0.1.0, 0.2.0, 0.3.0, dan 0.4.0 (termasuk
+  yang berhenti di kartu Bab 3 atau kartu Bab 4) tetap bisa dimuat dan dilanjutkan.
 
 Kontrol: ketuk atau klik benda untuk memeriksa. Papan ketik: panah kiri dan kanan menggeser
 pandangan, panah atas dan bawah memilih benda, Enter memeriksa, Escape menutup panel.
@@ -98,12 +108,12 @@ rumah-terakhir/
   index.html            titik masuk Vite
   public/               favicon (buatan sendiri)
   src/
-    core/               logika murni (state, sesi, dialog, bukti, papan, kebenaran, ending, simpanan)
+    core/               logika murni (state, sesi, dialog, bukti, papan, tuduhan, kebenaran, ending, simpanan)
     audio/              peta event ke suara, penjadwal, engine Web Audio, sintesis
     game/               penyambung (GameController), adegan Phaser, pelukis latar
-    ui/                 HTML/CSS: judul, HUD, dialog, panel bukti, papan kronologi, menu, kartu bab
+    ui/                 HTML/CSS: judul, HUD, dialog, panel bukti, papan kronologi, panel tersangka, menu, kartu bab
     styles/             main.css
-  story/                teks cerita (bab, karakter, ending, dialog, pemicu) sebagai JSON
+  story/                teks cerita (bab, karakter, ending, dialog, pemicu, tersangka) sebagai JSON
   data/                 ruangan, hotspot, bukti sebagai JSON
   audio/                profil ambience, kolam suara acak, peta event ke suara (JSON)
   assets/               cadangan untuk aset buatan sendiri (kosong, lihat README di dalamnya)
