@@ -1,0 +1,43 @@
+{
+  "chapters": [
+    {
+      "id": 1,
+      "title": "Panggilan Terakhir",
+      "summary": "Arka datang ke rumah Santosa setelah laporan warga: suara anak kecil terdengar setiap pukul 03.13, selama dua belas tahun.",
+      "status": "tersedia",
+      "startRoom": "teras",
+      "startTime": "02:41",
+      "startDialogue": "bab1_tiba"
+    },
+    {
+      "id": 2,
+      "title": "Rumah yang Berbohong",
+      "summary": "Buku harian, foto keluarga, rekaman lama, dan ruang tersembunyi di bawah tangga. Setiap benda menyimpan versi cerita yang berbeda.",
+      "status": "direncanakan"
+    },
+    {
+      "id": 3,
+      "title": "Malam Pembunuhan",
+      "summary": "Arka menyusun ulang malam tragedi menit demi menit dari rekaman dan petunjuk yang tersebar di rumah.",
+      "status": "direncanakan"
+    },
+    {
+      "id": 4,
+      "title": "Raka Bukan Satu-satunya",
+      "summary": "Arka menemukan keberadaan Bima dan mulai memahami bahwa Raka dijadikan kambing hitam.",
+      "status": "direncanakan"
+    },
+    {
+      "id": 5,
+      "title": "Rumah Memilih Sisi",
+      "summary": "Rumah mulai menyerang secara psikologis lewat suara, perubahan ruangan, dan ingatan keluarga.",
+      "status": "direncanakan"
+    },
+    {
+      "id": 6,
+      "title": "Kebenaran Terakhir",
+      "summary": "Arka menemukan rekaman terakhir Raka dan harus memutuskan apakah kasus ini dibuka kembali.",
+      "status": "direncanakan"
+    }
+  ]
+}

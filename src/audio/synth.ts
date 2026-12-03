@@ -1,0 +1,321 @@
+/**
+ * Sintesis semua suara sekali-bunyi dengan Web Audio, tanpa berkas audio dan tanpa aset berlisensi.
+ * Tiap pembangun menjadwalkan simpul pada waktu mulai `t`, menyambungkannya ke `out`, dan
+ * mengembalikan durasi alaminya (detik). `rate` menggeser nada dan mempercepat atau memperlambat
+ * suara. Memakai BaseAudioContext supaya bisa dirender ke OfflineAudioContext untuk diperiksa.
+ *
+ * Semua suara sengaja lembut: serangan tidak tajam, tidak ada ledakan, dan puncak amplitudo
+ * dibatasi lagi oleh volume langkah di peta event dan pembatas di engine.
+ */
+import type { SoundId } from './types';
+
+export interface SynthEnv {
+  ctx: BaseAudioContext;
+  noise: AudioBuffer;
+}
+
+type Builder = (env: SynthEnv, out: AudioNode, t: number, rate: number) => number;
+
+const EPS = 0.0001;
+
+/** Buffer derau putih yang dipakai bersama oleh semua suara dan ambience. */
+export function createNoiseBuffer(ctx: BaseAudioContext, seconds = 3): AudioBuffer {
+  const length = Math.floor(ctx.sampleRate * seconds);
+  const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+  const data = buffer.getChannelData(0);
+  for (let i = 0; i < length; i++) data[i] = Math.random() * 2 - 1;
+  return buffer;
+}
+
+/** Selubung amplitudo: naik, tahan, turun (eksponensial, tanpa klik). */
+function envelope(param: AudioParam, t: number, peak: number, attack: number, hold: number, release: number): void {
+  const top = Math.max(peak, EPS);
+  param.setValueAtTime(EPS, t);
+  param.exponentialRampToValueAtTime(top, t + attack);
+  param.setValueAtTime(top, t + attack + hold);
+  param.exponentialRampToValueAtTime(EPS, t + attack + hold + release);
+}
+
+function noiseSource(env: SynthEnv, t: number, dur: number): AudioBufferSourceNode {
+  const src = env.ctx.createBufferSource();
+  src.buffer = env.noise;
+  src.loop = true;
+  src.start(t, Math.random() * Math.max(0.1, env.noise.duration - 0.2));
+  src.stop(t + dur);
+  return src;
+}
+
+interface BurstOptions {
+  dur: number;
+  type: BiquadFilterType;
+  freq: number;
+  freqEnd?: number;
+  q?: number;
+  peak: number;
+  attack?: number;
+}
+
+/** Hembusan derau yang disaring (gesekan, klik, napas, bisikan). */
+function burst(env: SynthEnv, out: AudioNode, t: number, o: BurstOptions): void {
+  const { ctx } = env;
+  const src = noiseSource(env, t, o.dur + 0.05);
+  const filter = ctx.createBiquadFilter();
+  filter.type = o.type;
+  filter.Q.value = o.q ?? 1;
+  filter.frequency.setValueAtTime(o.freq, t);
+  if (o.freqEnd) filter.frequency.exponentialRampToValueAtTime(o.freqEnd, t + o.dur);
+  const gain = ctx.createGain();
+  const attack = Math.min(o.attack ?? 0.01, o.dur * 0.6);
+  envelope(gain.gain, t, o.peak, attack, 0, o.dur - attack);
+  src.connect(filter).connect(gain).connect(out);
+}
+
+interface ToneOptions {
+  type: OscillatorType;
+  f0: number;
+  f1?: number;
+  dur: number;
+  peak: number;
+  attack?: number;
+  filterHz?: number;
+}
+
+/** Nada tunggal dengan luncuran frekuensi (dentum, derit, dengung). */
+function tone(env: SynthEnv, out: AudioNode, t: number, o: ToneOptions): OscillatorNode {
+  const { ctx } = env;
+  const osc = ctx.createOscillator();
+  osc.type = o.type;
+  osc.frequency.setValueAtTime(o.f0, t);
+  if (o.f1) osc.frequency.exponentialRampToValueAtTime(o.f1, t + o.dur);
+  const gain = ctx.createGain();
+  const attack = Math.min(o.attack ?? 0.005, o.dur * 0.6);
+  envelope(gain.gain, t, o.peak, attack, 0, o.dur - attack);
+  let tail: AudioNode = osc;
+  if (o.filterHz) {
+    const lp = ctx.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.value = o.filterHz;
+    osc.connect(lp);
+    tail = lp;
+  }
+  tail.connect(gain).connect(out);
+  osc.start(t);
+  osc.stop(t + o.dur + 0.05);
+  return osc;
+}
+
+/** Dentum rendah (langkah, ketukan, pintu menutup). */
+function thump(env: SynthEnv, out: AudioNode, t: number, f0: number, f1: number, dur: number, peak: number): void {
+  tone(env, out, t, { type: 'sine', f0, f1, dur, peak, attack: 0.006 });
+  burst(env, out, t, { dur: dur * 0.55, type: 'lowpass', freq: f0 * 5, q: 0.7, peak: peak * 0.55, attack: 0.004 });
+}
+
+/** Derit kayu atau engsel: gigi gergaji lambat melewati penyaring beresonansi. */
+function creak(env: SynthEnv, out: AudioNode, t: number, rate: number, dur: number, pitch: number, peak: number): void {
+  const { ctx } = env;
+  const osc = ctx.createOscillator();
+  osc.type = 'sawtooth';
+  osc.frequency.setValueAtTime(pitch * rate, t);
+  osc.frequency.exponentialRampToValueAtTime(pitch * 0.62 * rate, t + dur);
+  const wobble = ctx.createOscillator();
+  wobble.frequency.value = 6.5;
+  const wobbleDepth = ctx.createGain();
+  wobbleDepth.gain.value = pitch * 0.04 * rate;
+  wobble.connect(wobbleDepth).connect(osc.frequency);
+  const band = ctx.createBiquadFilter();
+  band.type = 'bandpass';
+  band.Q.value = 9;
+  band.frequency.setValueAtTime(520 * rate, t);
+  band.frequency.exponentialRampToValueAtTime(330 * rate, t + dur);
+  const gain = ctx.createGain();
+  envelope(gain.gain, t, peak, dur * 0.12, dur * 0.45, dur * 0.4);
+  osc.connect(band).connect(gain).connect(out);
+  osc.start(t);
+  wobble.start(t);
+  osc.stop(t + dur + 0.05);
+  wobble.stop(t + dur + 0.05);
+  burst(env, out, t + dur * 0.1, { dur: dur * 0.4, type: 'bandpass', freq: 1800 * rate, q: 3, peak: peak * 0.18, attack: 0.1 });
+}
+
+interface VoiceOptions {
+  f0: number;
+  f0End: number;
+  dur: number;
+  peak: number;
+  f1: number;
+  f2: number;
+  vibrato?: number;
+  attack?: number;
+  hold?: number;
+}
+
+/** Suara anak: sumber bergigi gergaji melewati dua forman, ditambah napas. Sengaja tidak jelas. */
+function voice(env: SynthEnv, out: AudioNode, t: number, o: VoiceOptions): void {
+  const { ctx } = env;
+  const osc = ctx.createOscillator();
+  osc.type = 'sawtooth';
+  osc.frequency.setValueAtTime(o.f0, t);
+  osc.frequency.linearRampToValueAtTime(o.f0End, t + o.dur);
+  if (o.vibrato) {
+    const lfo = ctx.createOscillator();
+    lfo.frequency.value = o.vibrato;
+    const depth = ctx.createGain();
+    depth.gain.value = o.f0 * 0.035;
+    lfo.connect(depth).connect(osc.frequency);
+    lfo.start(t);
+    lfo.stop(t + o.dur + 0.05);
+  }
+  const mix = ctx.createGain();
+  const attack = o.attack ?? Math.min(0.03, o.dur * 0.3);
+  envelope(mix.gain, t, o.peak, attack, o.hold ?? o.dur * 0.3, Math.max(0.02, o.dur - attack - (o.hold ?? o.dur * 0.3)));
+  for (const [freq, q, level] of [[o.f1, 6, 1], [o.f2, 8, 0.55]] as const) {
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.value = freq;
+    filter.Q.value = q;
+    const lv = ctx.createGain();
+    lv.gain.value = level;
+    osc.connect(filter).connect(lv).connect(mix);
+  }
+  mix.connect(out);
+  osc.start(t);
+  osc.stop(t + o.dur + 0.05);
+  burst(env, out, t, { dur: o.dur, type: 'bandpass', freq: o.f2, q: 1.2, peak: o.peak * 0.18, attack: attack });
+}
+
+const SOUNDS: Record<SoundId, Builder> = {
+  langkah_jauh(env, out, t, rate) {
+    let at = 0;
+    for (let i = 0; i < 4; i++) {
+      if (i > 0) at += (0.58 + Math.random() * 0.14) / rate;
+      thump(env, out, t + at, 85 * rate, 45 * rate, 0.14 / rate, 0.8 * (1 - i * 0.1));
+    }
+    return at + 0.25 / rate;
+  },
+
+  kursi_geser(env, out, t, rate) {
+    burst(env, out, t, { dur: 0.6 / rate, type: 'bandpass', freq: 900 * rate, freqEnd: 380 * rate, q: 2.5, peak: 0.7, attack: 0.08 });
+    tone(env, out, t, { type: 'sawtooth', f0: 62 * rate, f1: 48 * rate, dur: 0.6 / rate, peak: 0.25, attack: 0.1, filterHz: 260 });
+    thump(env, out, t + 0.66 / rate, 110 * rate, 70 * rate, 0.12 / rate, 0.45);
+    return 0.9 / rate;
+  },
+
+  ketukan(env, out, t, rate) {
+    let at = 0;
+    for (const gap of [0, 0.3, 0.32]) {
+      at += gap / rate;
+      thump(env, out, t + at, 150 * rate, 80 * rate, 0.1 / rate, 0.85);
+    }
+    return at + 0.2 / rate;
+  },
+
+  bisikan(env, out, t, rate) {
+    const syllables = 6 + Math.floor(Math.random() * 3);
+    let at = 0;
+    for (let i = 0; i < syllables; i++) {
+      const dur = (0.07 + Math.random() * 0.14) / rate;
+      burst(env, out, t + at, { dur, type: 'bandpass', freq: (1800 + Math.random() * 2200) * rate, q: 2.4, peak: 0.3 + Math.random() * 0.25, attack: 0.02 });
+      burst(env, out, t + at, { dur, type: 'bandpass', freq: (700 + Math.random() * 500) * rate, q: 3, peak: 0.18, attack: 0.02 });
+      at += dur + (0.04 + Math.random() * 0.1) / rate;
+    }
+    return at + 0.2 / rate;
+  },
+
+  tangis_anak(env, out, t, rate) {
+    voice(env, out, t, { f0: 430 * rate, f0End: 520 * rate, dur: 1.0 / rate, peak: 0.45, f1: 380, f2: 2300, vibrato: 5.5, attack: 0.18, hold: 0.45 / rate });
+    voice(env, out, t + 1.45 / rate, { f0: 470 * rate, f0End: 360 * rate, dur: 0.8 / rate, peak: 0.35, f1: 380, f2: 2200, vibrato: 6, attack: 0.12, hold: 0.25 / rate });
+    return 2.4 / rate;
+  },
+
+  tawa_anak(env, out, t, rate) {
+    let at = 0;
+    for (let i = 0; i < 5; i++) {
+      voice(env, out, t + at, { f0: (480 - i * 14) * rate, f0End: (430 - i * 14) * rate, dur: 0.11 / rate, peak: 0.5 - i * 0.07, f1: 850, f2: 1500, attack: 0.02, hold: 0.03 / rate });
+      at += 0.15 / rate;
+    }
+    return at + 0.1 / rate;
+  },
+
+  napas_anak(env, out, t, rate) {
+    burst(env, out, t, { dur: 0.6 / rate, type: 'bandpass', freq: 1300 * rate, freqEnd: 2000 * rate, q: 0.9, peak: 0.5, attack: 0.45 / rate });
+    burst(env, out, t + 0.95 / rate, { dur: 0.9 / rate, type: 'bandpass', freq: 1700 * rate, freqEnd: 900 * rate, q: 0.9, peak: 0.45, attack: 0.1 / rate });
+    return 1.9 / rate;
+  },
+
+  derit_kayu(env, out, t, rate) {
+    creak(env, out, t, rate, 1.2 / rate, 95, 0.5);
+    return 1.3 / rate;
+  },
+
+  pintu_tutup(env, out, t, rate) {
+    creak(env, out, t, rate, 1.4 / rate, 88, 0.38);
+    thump(env, out, t + 1.45 / rate, 58 * rate, 38 * rate, 0.32 / rate, 0.9);
+    burst(env, out, t + 1.62 / rate, { dur: 0.03, type: 'highpass', freq: 2200, q: 0.7, peak: 0.4, attack: 0.002 });
+    return 1.9 / rate;
+  },
+
+  pintu_terbuka(env, out, t, rate) {
+    burst(env, out, t, { dur: 0.03, type: 'highpass', freq: 2200, q: 0.7, peak: 0.4, attack: 0.002 });
+    creak(env, out, t + 0.08 / rate, rate, 1.3 / rate, 100, 0.4);
+    return 1.5 / rate;
+  },
+
+  telepon_diangkat(env, out, t, rate) {
+    burst(env, out, t, { dur: 0.025, type: 'highpass', freq: 2500, q: 0.7, peak: 0.45, attack: 0.002 });
+    tone(env, out, t + 0.01, { type: 'sine', f0: 200 * rate, f1: 110 * rate, dur: 0.08, peak: 0.45, attack: 0.004 });
+    burst(env, out, t + 0.08, { dur: 0.02, type: 'highpass', freq: 2500, q: 0.7, peak: 0.25, attack: 0.002 });
+    return 0.3;
+  },
+
+  nada_telepon(env, out, t, rate) {
+    const { ctx } = env;
+    const lp = ctx.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.value = 3200;
+    const gain = ctx.createGain();
+    envelope(gain.gain, t, 0.22, 0.08, 1.9 / rate, 0.3);
+    lp.connect(gain).connect(out);
+    for (const f of [350, 440]) {
+      const osc = ctx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.value = f * rate;
+      osc.connect(lp);
+      osc.start(t);
+      osc.stop(t + 2.5 / rate);
+    }
+    return 2.4 / rate;
+  },
+
+  telepon_sekali(env, out, t, rate) {
+    const { ctx } = env;
+    const gain = ctx.createGain();
+    envelope(gain.gain, t, 0.5, 0.02, 1.0 / rate, 0.2);
+    const am = ctx.createGain();
+    am.gain.value = 0.5;
+    const lfo = ctx.createOscillator();
+    lfo.frequency.value = 22;
+    const lfoDepth = ctx.createGain();
+    lfoDepth.gain.value = 0.5;
+    lfo.connect(lfoDepth).connect(am.gain);
+    for (const f of [1300, 1580]) {
+      const osc = ctx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.value = f * rate;
+      osc.connect(am);
+      osc.start(t);
+      osc.stop(t + 1.4 / rate);
+    }
+    am.connect(gain).connect(out);
+    lfo.start(t);
+    lfo.stop(t + 1.4 / rate);
+    burst(env, out, t, { dur: 0.04, type: 'highpass', freq: 3000, q: 0.7, peak: 0.3, attack: 0.003 });
+    return 1.5 / rate;
+  },
+};
+
+/** Membangun satu suara. Mengembalikan durasi alaminya dalam detik. */
+export function buildSound(sound: SoundId, env: SynthEnv, out: AudioNode, t: number, rate = 1): number {
+  return SOUNDS[sound](env, out, t, rate);
+}
+
+export const SYNTH_SOUND_IDS = Object.keys(SOUNDS) as SoundId[];

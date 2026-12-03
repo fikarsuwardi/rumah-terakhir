@@ -1,0 +1,210 @@
+/**
+ * Tipe bersama untuk logika game. Berkas di src/core/ adalah TypeScript murni:
+ * tanpa DOM, tanpa Phaser, tanpa Web Audio, supaya semuanya bisa dites di Node.
+ */
+
+/** Ukuran panggung ruangan (koordinat hotspot dan lampu memakai satuan ini). */
+export const STAGE_WIDTH = 1600;
+export const STAGE_HEIGHT = 900;
+
+export const EVIDENCE_KINDS = ['foto', 'rekaman', 'surat', 'bekas_darah', 'catatan', 'ingatan'] as const;
+export type EvidenceKind = (typeof EVIDENCE_KINDS)[number];
+
+export const EVIDENCE_KIND_LABEL: Record<EvidenceKind, string> = {
+  foto: 'Foto',
+  rekaman: 'Rekaman',
+  surat: 'Surat',
+  bekas_darah: 'Bekas darah',
+  catatan: 'Catatan',
+  ingatan: 'Ingatan',
+};
+
+/** Tersangka yang bisa dituduh Arka. Pelaku sebenarnya: lihat CULPRIT di balance.ts. */
+export const SUSPECTS = ['raka', 'bima', 'pak_hadi'] as const;
+export type SuspectId = (typeof SUSPECTS)[number];
+
+/** Keputusan akhir di Bab 6. */
+export const DECISIONS = ['buka_kasus', 'tutup_kasus', 'lindungi_raka'] as const;
+export type DecisionId = (typeof DECISIONS)[number];
+
+export const ENDING_IDS = ['kebenaran_terbuka', 'keadilan_pahit', 'rumah_menang', 'rahasia'] as const;
+export type EndingId = (typeof ENDING_IDS)[number];
+
+/** Syarat sederhana. Semua bagian yang diisi harus terpenuhi (logika DAN). */
+export interface Condition {
+  /** Semua flag ini harus bernilai true. */
+  flags?: string[];
+  /** Semua flag ini harus tidak true. */
+  notFlags?: string[];
+  /** Semua bukti ini harus sudah dimiliki. */
+  evidence?: string[];
+  /** Semua bukti ini belum boleh dimiliki. */
+  notEvidence?: string[];
+  chapterMin?: number;
+  chapterMax?: number;
+  truthMin?: number;
+  truthMax?: number;
+}
+
+/** Perubahan yang dijalankan oleh hotspot, baris dialog, atau akhir dialog. */
+export type Effect =
+  | { type: 'evidence'; id: string }
+  | { type: 'flag'; flag: string; value?: boolean }
+  | { type: 'room'; id: string }
+  | { type: 'truth'; delta: number }
+  | { type: 'chapter'; chapter: number }
+  /** Memicu peristiwa cerita bebas (id mengikuti pola di docs/audio-design.md). */
+  | { type: 'event'; id: string }
+  /** Antre dialog lain, dimulai setelah dialog yang berjalan selesai. */
+  | { type: 'dialogue'; id: string }
+  /** Menambah waktu dalam game (menit). */
+  | { type: 'time'; add: number }
+  | { type: 'accuse'; suspect: SuspectId }
+  | { type: 'decision'; id: DecisionId };
+
+export interface DialogueLine {
+  /** Id karakter di story/characters.json, termasuk "narator" dan "suara". */
+  speaker: string;
+  text: string;
+  /** Baris dilewati bila syarat tidak terpenuhi. */
+  when?: Condition;
+  /** Dijalankan saat baris ini mulai tampil. */
+  effects?: Effect[];
+}
+
+export interface DialogueDef {
+  id: string;
+  lines: DialogueLine[];
+  /** Dijalankan setelah baris terakhir ditutup. */
+  onEnd?: Effect[];
+}
+
+export interface CharacterDef {
+  id: string;
+  /** Nama yang tampil di dialog. Kosong berarti narasi tanpa papan nama. */
+  name: string;
+  role: string;
+  /** Warna papan nama (CSS). */
+  color: string;
+}
+
+export interface EvidenceDef {
+  id: string;
+  kind: EvidenceKind;
+  title: string;
+  /** Satu kalimat untuk daftar. */
+  summary: string;
+  /** Isi lengkap (isi surat, deskripsi foto, transkrip). Boleh berisi baris baru. */
+  text: string;
+  /** Bab tempat bukti ini ditemukan. */
+  chapter: number;
+  /** Perubahan skor kebenaran saat ditemukan (default 0). */
+  truth?: number;
+  /** Ke arah siapa bukti ini menunjuk di permukaan (menambah kecurigaan). */
+  leads?: Partial<Record<SuspectId, number>>;
+}
+
+export interface Interaction {
+  when?: Condition;
+  dialogue?: string;
+  effects?: Effect[];
+}
+
+export interface HotspotDef {
+  id: string;
+  label: string;
+  kind?: 'periksa' | 'pintu';
+  /** Kotak di panggung: x, y adalah pojok kiri atas. */
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  /** Hotspot hanya tampil bila syarat ini terpenuhi. */
+  when?: Condition;
+  /** Dievaluasi berurutan, yang pertama terpenuhi dijalankan. */
+  interactions: Interaction[];
+}
+
+export interface RoomLight {
+  x: number;
+  y: number;
+  radius: number;
+  /** Warna CSS. */
+  color: string;
+  /** Kekuatan cahaya 0 sampai 1. */
+  intensity: number;
+  /** Seberapa sering cahaya berkedip 0 sampai 1. */
+  flicker: number;
+  /** Cahaya hanya menyala bila syarat ini terpenuhi (rumah berubah mengikuti cerita). */
+  when?: Condition;
+}
+
+export interface RoomDef {
+  id: string;
+  name: string;
+  /** Kunci pelukis latar di src/game/roomArt.ts. */
+  art: string;
+  /** Kunci profil ambience di audio/profiles.json. */
+  audioProfile: string;
+  visual?: {
+    /** Kerapatan hujan 0 sampai 1. */
+    rain?: number;
+    /** Jumlah debu melayang. */
+    dust?: number;
+    lights?: RoomLight[];
+  };
+  hotspots: HotspotDef[];
+}
+
+export interface ChapterDef {
+  id: number;
+  title: string;
+  summary: string;
+  status: 'tersedia' | 'direncanakan';
+  /** Hanya untuk bab yang tersedia. */
+  startRoom?: string;
+  /** Jam awal "HH:MM". */
+  startTime?: string;
+  startDialogue?: string;
+}
+
+export interface EndingDef {
+  id: EndingId;
+  title: string;
+  /** Epilog singkat (paragraf). */
+  epilogue: string[];
+  /** Kalimat terakhir suara anak kecil di akhir game. */
+  finalWhisper: string;
+}
+
+/**
+ * Pemicu cerita: begitu syarat terpenuhi (dan tidak ada dialog yang sedang berjalan), efeknya
+ * dijalankan satu kali. Dipakai untuk kemajuan cerita yang tidak terikat satu hotspot.
+ */
+export interface TriggerDef {
+  id: string;
+  when: Condition;
+  effects: Effect[];
+}
+
+export interface GameState {
+  chapter: number;
+  roomId: string;
+  /** Menit sejak tengah malam. */
+  minute: number;
+  visited: string[];
+  flags: Record<string, boolean>;
+  /** Id bukti menurut urutan ditemukan, tanpa duplikat. */
+  evidence: string[];
+  /** Skor kebenaran 0 sampai 100: seberapa dekat pemahaman Arka dengan kejadian sebenarnya. */
+  truth: number;
+  /** Kecurigaan Arka per tersangka (dari bukti dan tuduhan). */
+  suspicion: Record<SuspectId, number>;
+  /** Tuduhan terakhir yang masih berlaku. */
+  accusation: SuspectId | null;
+  accusations: SuspectId[];
+  decision: DecisionId | null;
+}
+
+/** Id peristiwa cerita, mis. "evidence:foto_keluarga". Pola lengkap ada di docs/audio-design.md. */
+export type StoryEventId = string;

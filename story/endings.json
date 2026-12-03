@@ -1,0 +1,48 @@
+{
+  "endings": [
+    {
+      "id": "kebenaran_terbuka",
+      "title": "Kebenaran Terbuka",
+      "epilogue": [
+        "Berkas tahun 2014 dibuka kembali, dan kali ini ada orang yang membacanya sampai halaman terakhir.",
+        "Nama Bima tertulis di kolom tersangka. Nama Raka Santosa dicoret dari daftar buronan, dua belas tahun terlambat bagi satu-satunya orang yang mungkin ingin membacanya.",
+        "Arka menandatangani pengakuan atas laporan yang dulu ia tutup tanpa mendengar sampai habis. Dua tanda tangan di halaman yang sama, tinta yang berbeda umurnya.",
+        "Malam itu, di rumah di Jalan Kenanga, tidak ada suara anak kecil pukul 03.13. Orang-orang bilang rumah itu akhirnya tenang. Arka tahu beda tenang dan diam."
+      ],
+      "finalWhisper": "Kamu sudah dengar?"
+    },
+    {
+      "id": "keadilan_pahit",
+      "title": "Keadilan Pahit",
+      "epilogue": [
+        "Bima tertangkap. Sidangnya ramai, namanya ada di semua surat kabar.",
+        "Rekaman terakhir Raka diputar penuh di ruang sidang, termasuk bagian yang tidak ingin didengar siapa pun: suaranya sendiri mengaku menahan pintu malam itu, membiarkan kakaknya masuk, membiarkan ayah angkatnya tidak keluar.",
+        "Raka tidak membunuh. Raka juga tidak menyelamatkan. Hukum tidak punya satu kata untuk itu.",
+        "Arka pulang membawa kebenaran yang utuh, dan tidak ada yang merasa menang. Di rumah itu, jam besar akhirnya berdetak melewati 03.13. Tidak ada yang tahu itu kabar baik atau bukan."
+      ],
+      "finalWhisper": "Kamu sudah dengar?"
+    },
+    {
+      "id": "rumah_menang",
+      "title": "Rumah Menang",
+      "epilogue": [
+        "Pintu depan yang tidak pernah dikunci itu sekarang tidak bisa dibuka dari dalam.",
+        "Hujan masih turun. Seseorang berdiri di ruang tamu, dan lampu meja menyala untuknya, bukan untuk Arka.",
+        "Besok pagi berkas kasus Santosa hanya akan bertambah satu nama: seorang detektif yang datang sendirian, sedikit sebelum pukul tiga, dan tidak pernah menulis laporannya.",
+        "Di lantai atas anak kecil itu tidak tertawa lagi. Rumah itu sudah punya satu rahasia lagi untuk disimpan."
+      ],
+      "finalWhisper": "Kamu sudah dengar?"
+    },
+    {
+      "id": "rahasia",
+      "title": "Yang Menjaga Rumah",
+      "epilogue": [
+        "Berkas Bima lengkap, rapi, dan tidak menyebut satu pun tempat untuk mencari Raka.",
+        "Di bawah tangga, di ruang yang tidak ada di denah mana pun, seseorang menyalakan lampu kecil dan duduk menunggu pagi. Ia sudah dewasa. Ia masih bicara pelan, seperti anak yang takut terdengar.",
+        "Raka menjaga rumah itu supaya tidak ada keluarga lain yang tinggal di dalamnya dengan rahasia sebesar itu, dan supaya tidak ada anak lain yang berdiri sendirian di bawah jam besar menghitung detik.",
+        "Pukul 03.13, suara anak kecil bertanya pelan. Kali ini, jauh di bawah tangga, ada yang menjawab."
+      ],
+      "finalWhisper": "Kamu sudah dengar?"
+    }
+  ]
+}

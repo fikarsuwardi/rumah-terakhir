@@ -1,0 +1,145 @@
+{
+  "dialogues": [
+    {
+      "id": "bab1_tiba",
+      "lines": [
+        { "speaker": "narator", "text": "Pukul 02.41. Jalan Kenanga nomor 7. Hujan sudah turun sejak sore dan belum berniat berhenti." },
+        { "speaker": "narator", "text": "Rumah itu berdiri di ujung gang, lebih gelap daripada bayangannya sendiri. Dua belas tahun tidak ada yang tinggal di dalamnya. Dua belas tahun, ada yang mendengarnya." },
+        { "speaker": "pak_hadi", "text": "Pak Detektif. Syukurlah datang sendiri, tidak ramai-ramai. Ini kuncinya. Saya yang pegang sejak malam itu." },
+        { "speaker": "arka", "text": "Laporan Bapak bilang suara anak kecil. Setiap malam, pukul tiga lewat tiga belas." },
+        {
+          "speaker": "pak_hadi",
+          "text": "Dua belas tahun, Pak. Anak itu bicara seperti sedang menelepon. Kalimatnya tidak pernah selesai.",
+          "effects": [{ "type": "evidence", "id": "catatan_laporan" }]
+        },
+        { "speaker": "arka", "text": "Anak kecil? Raka enam belas tahun waktu itu." },
+        { "speaker": "pak_hadi", "text": "Saya tidak bilang itu Raka, Pak. Saya cuma bilang itu suara anak kecil." },
+        { "speaker": "arka", "text": "Kenapa baru melapor sekarang? Setelah dua belas tahun?" },
+        { "speaker": "pak_hadi", "text": "Karena minggu ini suaranya makin dekat ke pintu." },
+        { "speaker": "narator", "text": "Pak Hadi pergi tanpa menoleh. Payungnya hilang ditelan gelap sebelum Arka sempat bertanya lagi." },
+        { "speaker": "narator", "text": "Arka masih ingat tanda tangannya sendiri di halaman terakhir berkas itu. Dua belas tahun lalu. Tersangka: Raka Santosa, enam belas tahun. Buron. Kasus ditutup." },
+        { "speaker": "narator", "text": "Ia tidak pernah merasa kasus itu benar-benar selesai." }
+      ],
+      "onEnd": [
+        { "type": "time", "add": 4 },
+        { "type": "flag", "flag": "bab1_tiba_selesai" }
+      ]
+    },
+    {
+      "id": "teras_kotak_surat_1",
+      "lines": [
+        { "speaker": "narator", "text": "Kotak surat di tiang gerbang sudah berkarat. Pintunya terbuka separuh, seperti mulut yang lupa ditutup." },
+        { "speaker": "arka", "text": "Rumah kosong dua belas tahun, tapi kotak suratnya tidak penuh sampah." },
+        {
+          "speaker": "narator",
+          "text": "Hanya satu amplop. Tanpa perangko, tanpa nama pengirim. Tulisan tangan di depannya: Untuk Raka.",
+          "effects": [{ "type": "evidence", "id": "surat_untuk_raka" }]
+        },
+        { "speaker": "narator", "text": "Arka membuka amplopnya dan membaca, nyaris tanpa suara." },
+        { "speaker": "arka", "text": "Aku masih datang tiap tahun, di hari yang sama. Aku tidak marah. Aku cuma ingin tahu kamu baik-baik saja." },
+        { "speaker": "arka", "text": "Kalau kamu baca ini, pulanglah. Pintunya tidak akan kukunci. B." },
+        {
+          "speaker": "narator",
+          "text": "Tintanya belum memudar. Surat ini ditulis tahun ini. Mungkin bulan ini.",
+          "effects": [{ "type": "event", "id": "story:kursi_bergeser" }]
+        },
+        { "speaker": "narator", "text": "Di dalam rumah, sesuatu bergeser. Seperti kursi. Hanya satu kali." },
+        { "speaker": "arka", "text": "Rumah kosong tidak menggeser kursi." }
+      ],
+      "onEnd": [{ "type": "time", "add": 3 }]
+    },
+    {
+      "id": "teras_kotak_surat_2",
+      "lines": [{ "speaker": "arka", "text": "Kotak suratnya sudah kosong. Amplop tadi sudah kusimpan." }]
+    },
+    {
+      "id": "teras_pintu_pertama",
+      "lines": [
+        { "speaker": "narator", "text": "Kunci itu masuk tanpa tersendat. Engselnya tidak berderit." },
+        { "speaker": "arka", "text": "Rumah yang dibiarkan dua belas tahun seharusnya berkarat. Gagang pintu ini bersih." },
+        { "speaker": "narator", "text": "Seseorang merawatnya. Atau seseorang masih memakainya." }
+      ],
+      "onEnd": [
+        { "type": "flag", "flag": "pintu_depan_dibuka" },
+        { "type": "time", "add": 1 },
+        { "type": "room", "id": "ruang_tamu" },
+        { "type": "dialogue", "id": "ruang_tamu_masuk" }
+      ]
+    },
+    {
+      "id": "ruang_tamu_masuk",
+      "lines": [
+        { "speaker": "narator", "text": "Bau kayu lembap dan kertas tua. Di luar, hujan terdengar seperti seseorang berbicara di balik dinding." },
+        { "speaker": "narator", "text": "Sofa-sofa berselubung kain putih. Jam besar berdetak di sudut. Di meja samping, sebuah lampu menyala." },
+        { "speaker": "arka", "text": "Meteran listrik rumah ini dicabut tahun 2015. Itu ada di berkas." },
+        { "speaker": "arka", "text": "Jadi siapa yang menyalakan lampu itu?" },
+        { "speaker": "narator", "text": "Rumah ini tidak menjawab. Rumah ini hanya mengingat." }
+      ],
+      "onEnd": [{ "type": "time", "add": 2 }]
+    },
+    {
+      "id": "foto_keluarga_1",
+      "lines": [
+        { "speaker": "narator", "text": "Di meja samping lampu, sebuah foto berbingkai. Kacanya retak di satu sudut, tapi bersih dari debu." },
+        { "speaker": "narator", "text": "Empat orang berdiri rapi di depan rumah ini. Pak Santosa dengan tangan di bahu seorang anak laki-laki. Bu Santosa tersenyum tanpa menatap kamera. Seorang gadis di ujung barisan. Dan anak itu." },
+        { "speaker": "arka", "text": "Itu Raka. Kira-kira sembilan tahun. Semua orang menghadap kamera. Dia tidak." },
+        { "speaker": "narator", "text": "Mata anak itu menatap ke arah tangga." },
+        { "speaker": "arka", "text": "Jari-jari Pak Santosa di bahunya. Itu bukan merangkul. Itu mencengkeram." },
+        {
+          "speaker": "narator",
+          "text": "Di balik bingkai ada tulisan tangan: Ulang tahun Raka ke-9. Semua tersenyum. Semua harus tersenyum. N.",
+          "effects": [{ "type": "evidence", "id": "foto_keluarga" }]
+        },
+        { "speaker": "arka", "text": "Kenapa kamu menatap tangga, Nak?" }
+      ],
+      "onEnd": [{ "type": "time", "add": 5 }]
+    },
+    {
+      "id": "foto_keluarga_2",
+      "lines": [{ "speaker": "arka", "text": "Sudah kucatat. Bingkainya kubiarkan di tempatnya." }]
+    },
+    {
+      "id": "jam_besar_1",
+      "lines": [
+        { "speaker": "narator", "text": "Jam berdiri setinggi pintu, kayunya hitam dan licin. Pendulumnya berayun. Kedua jarumnya diam di angka 03.13." },
+        { "speaker": "arka", "text": "Jam tanganku belum sampai pukul tiga. Jam ini diam di 03.13, tapi pendulumnya terus berayun." },
+        { "speaker": "narator", "text": "Arka menyentuh kaca jam itu. Dingin. Terlalu dingin untuk ruangan sehangat ini." },
+        {
+          "speaker": "narator",
+          "text": "Sebuah ingatan, bukan miliknya. Seorang anak laki-laki berdiri di depan jam ini, bertelanjang kaki, terlalu dekat sampai napasnya mengembunkan kaca. Ia berbisik, menghitung bunyi detiknya.",
+          "effects": [{ "type": "evidence", "id": "ingatan_jam" }]
+        },
+        { "speaker": "narator", "text": "Di lantai atas, sesuatu jatuh. Anak itu berhenti menghitung. Jam itu berhenti bersamanya." },
+        { "speaker": "narator", "text": "Pukul 03.13." },
+        { "speaker": "arka", "text": "Jam ini tidak rusak. Jam ini sedang menunggu." }
+      ],
+      "onEnd": [{ "type": "time", "add": 6 }]
+    },
+    {
+      "id": "jam_besar_2",
+      "lines": [{ "speaker": "arka", "text": "Jam itu terus berdetak. Atau sedang menghitung sesuatu." }]
+    },
+    {
+      "id": "bab1_menit_terakhir",
+      "lines": [
+        { "speaker": "narator", "text": "Jam tangan Arka menunjukkan 03.12." },
+        { "speaker": "arka", "text": "Satu menit lagi." },
+        {
+          "speaker": "narator",
+          "text": "Hujan masih turun, tapi Arka tidak lagi mendengarnya.",
+          "effects": [{ "type": "event", "id": "story:menit_terakhir" }]
+        },
+        {
+          "speaker": "narator",
+          "text": "Lampu meja itu padam. Tanpa suara. Tanpa ada yang menyentuhnya.",
+          "effects": [{ "type": "flag", "flag": "lampu_mati" }]
+        },
+        { "speaker": "narator", "text": "Di lantai atas, seseorang mengangkat gagang telepon." }
+      ],
+      "onEnd": [
+        { "type": "flag", "flag": "irisan_bab1_selesai" },
+        { "type": "event", "id": "story:irisan_selesai" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "characters": [
+    { "id": "narator", "name": "", "role": "Narasi", "color": "#b9b2a3" },
+    { "id": "arka", "name": "Arka", "role": "Detektif yang memimpin investigasi ulang", "color": "#e0c98f" },
+    { "id": "pak_hadi", "name": "Pak Hadi", "role": "Tetangga tua dan mantan penjaga rumah", "color": "#a7bba8" },
+    { "id": "raka", "name": "Raka", "role": "Anak angkat keluarga Santosa, dituduh membunuh keluarganya", "color": "#8fb1c9" },
+    { "id": "pak_santosa", "name": "Pak Santosa", "role": "Ayah, filantropis dengan rahasia gelap", "color": "#c9a27a" },
+    { "id": "bu_santosa", "name": "Bu Santosa", "role": "Ibu yang tahu dan memilih diam", "color": "#c7a0a8" },
+    { "id": "nadia", "name": "Nadia", "role": "Kakak angkat Raka", "color": "#b6a5cf" },
+    { "id": "bima", "name": "Bima", "role": "Saudara kandung Raka, pelaku sebenarnya", "color": "#b86a5f" },
+    { "id": "suara", "name": "???", "role": "Suara tanpa sumber", "color": "#7f8f9c" }
+  ]
+}

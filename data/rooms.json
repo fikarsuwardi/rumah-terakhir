@@ -1,0 +1,98 @@
+{
+  "rooms": [
+    {
+      "id": "teras",
+      "name": "Teras Depan",
+      "art": "teras",
+      "audioProfile": "luar",
+      "visual": {
+        "rain": 0.9,
+        "dust": 0,
+        "lights": [
+          { "x": 1450, "y": 300, "radius": 420, "color": "#9fb8c8", "intensity": 0.32, "flicker": 0.15 },
+          { "x": 780, "y": 560, "radius": 640, "color": "#d8cfb8", "intensity": 0.2, "flicker": 0.05 }
+        ]
+      },
+      "hotspots": [
+        {
+          "id": "kotak_surat",
+          "label": "Kotak surat",
+          "kind": "periksa",
+          "x": 1290,
+          "y": 400,
+          "w": 150,
+          "h": 200,
+          "interactions": [
+            { "when": { "evidence": ["surat_untuk_raka"] }, "dialogue": "teras_kotak_surat_2" },
+            { "dialogue": "teras_kotak_surat_1" }
+          ]
+        },
+        {
+          "id": "pintu_depan",
+          "label": "Pintu depan",
+          "kind": "pintu",
+          "x": 690,
+          "y": 230,
+          "w": 220,
+          "h": 420,
+          "interactions": [
+            { "when": { "flags": ["pintu_depan_dibuka"] }, "effects": [{ "type": "room", "id": "ruang_tamu" }] },
+            { "dialogue": "teras_pintu_pertama" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ruang_tamu",
+      "name": "Ruang Tamu",
+      "art": "ruang_tamu",
+      "audioProfile": "dalam",
+      "visual": {
+        "rain": 0,
+        "dust": 26,
+        "lights": [
+          { "x": 1085, "y": 440, "radius": 470, "color": "#ffb866", "intensity": 0.62, "flicker": 0.4, "when": { "notFlags": ["lampu_mati"] } },
+          { "x": 680, "y": 300, "radius": 520, "color": "#6f8fb0", "intensity": 0.18, "flicker": 0.05 }
+        ]
+      },
+      "hotspots": [
+        {
+          "id": "pintu_teras",
+          "label": "Pintu ke teras",
+          "kind": "pintu",
+          "x": 60,
+          "y": 220,
+          "w": 200,
+          "h": 420,
+          "interactions": [{ "effects": [{ "type": "room", "id": "teras" }] }]
+        },
+        {
+          "id": "jam_besar",
+          "label": "Jam besar",
+          "kind": "periksa",
+          "x": 330,
+          "y": 150,
+          "w": 150,
+          "h": 490,
+          "interactions": [
+            { "when": { "evidence": ["ingatan_jam"] }, "dialogue": "jam_besar_2" },
+            { "dialogue": "jam_besar_1" }
+          ]
+        },
+        {
+          "id": "foto_keluarga",
+          "label": "Foto berbingkai",
+          "kind": "periksa",
+          "x": 1020,
+          "y": 430,
+          "w": 150,
+          "h": 130,
+          "interactions": [
+            { "when": { "evidence": ["foto_keluarga"] }, "dialogue": "foto_keluarga_2" },
+            { "dialogue": "foto_keluarga_1" }
+          ]
+        }
+      ]
+    }
+  ]
+}

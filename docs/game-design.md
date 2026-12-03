@@ -1,0 +1,193 @@
+# Rumah Terakhir: Game Design
+
+Dokumen desain mekanik dan arsitektur. Cerita ada di `docs/story-bible.md`, audio di
+`docs/audio-design.md`, rencana kerja di `docs/roadmap.md`.
+
+## 1. Pilar desain
+
+1. **Waspada, bukan teror.** Pemain selalu merasa sesuatu mungkin muncul, tetapi tidak selalu
+   muncul. Tidak ada jumpscare visual, tidak ada monster yang menyerang, tidak ada combat.
+2. **Mendengar adalah bermain.** Suara arah, keheningan, dan suara yang tidak selesai membawa
+   ketegangan. Game dimainkan dengan headphone.
+3. **Bukti adalah cerita.** Pemain menyusun kebenaran dari foto, rekaman, surat, bekas darah,
+   catatan, dan ingatan. Rumah berubah mengikuti apa yang sudah diketahui.
+4. **Kebenaran bisa salah.** Pemain boleh menuduh Raka. Rumah mengingat kebohongan, dan salah
+   tuduh membuat jalan menuju ending baik makin sempit.
+5. **Mobile dulu.** Target ketuk besar, layar tegak 375x812 nyaman dimainkan satu tangan, desktop
+   tetap penuh.
+
+## 2. Loop permainan
+
+1. Masuk ruangan: rumah memperlihatkan latar, cahaya, dan hotspot yang bisa diperiksa.
+2. Periksa hotspot: ketuk atau klik. Muncul dialog (narasi atau percakapan), kadang bukti baru,
+   perubahan waktu, atau perubahan ruangan.
+3. Bukti masuk ke inventory. Skor kebenaran dan kecurigaan bergeser.
+4. Peristiwa cerita memicu audio (peta event ke suara), pencahayaan, atau hotspot baru.
+5. Pemain berpindah ruangan dan mengulang. Pada Bab 6 pemain menuduh dan memutuskan.
+
+Tidak ada kegagalan keras. Pemain tidak "mati" oleh rumah; akibat paling buruk adalah ending
+Rumah Menang.
+
+## 3. Kontrol
+
+| Perangkat | Periksa | Geser pandangan | Dialog |
+|---|---|---|---|
+| HP, tablet | Ketuk benda | Seret, atau tombol panah di tepi layar | Ketuk kotak dialog |
+| Mouse | Klik benda | Seret, atau tombol panah di tepi layar | Klik kotak dialog |
+| Papan ketik | Panah atas dan bawah memilih, Enter memeriksa | Panah kiri dan kanan (atau A dan D) | Enter atau spasi |
+
+Zona ketuk hotspot minimal 64 piksel CSS. Tombol HUD minimal 44 piksel. Efek gerak mengikuti
+`prefers-reduced-motion`.
+
+## 4. Ruangan dan hotspot
+
+Ruangan didefinisikan di `data/rooms.json`:
+
+- `art`: kunci pelukis latar di `src/game/roomArt.ts` (grafis dilukis dengan kode, tanpa berkas gambar).
+- `audioProfile`: profil ambience di `audio/profiles.json` (`luar`, `dalam`, `judul`).
+- `visual`: kerapatan hujan, jumlah debu, daftar lampu (posisi, warna, kedip, syarat nyala).
+- `hotspots`: kotak di panggung 1600x900 (x, y adalah pojok kiri atas), label, jenis (`periksa`
+  atau `pintu`), syarat `when`, dan daftar `interactions`.
+
+`interactions` dievaluasi berurutan; yang pertama memenuhi syarat dijalankan. Karena itu satu
+benda bisa punya beberapa keadaan (pertama kali, kedua kali, setelah bukti tertentu), dan rumah
+"berubah sesuai progres" cukup dengan menambah syarat, tanpa kode.
+
+Ruangan sekarang: Teras Depan, Ruang Tamu. Ruangan lain direncanakan per bab (lihat roadmap).
+
+## 5. Dialog
+
+Dialog ada di `story/dialog/*.json`. Setiap baris punya `speaker` (id di
+`story/characters.json`, termasuk `narator` dan `suara`), `text`, dan opsional `when` serta
+`effects`. Dialog punya `onEnd` yang dijalankan setelah baris terakhir. Dialog baru yang dipicu
+saat dialog lain berjalan masuk antrean dan dimulai setelah yang berjalan selesai.
+
+Ketuk pertama pada kotak dialog menampilkan seluruh baris (melewati efek ketik), ketuk kedua
+memajukan baris. Ketukan sesaat (220 ms) setelah baris baru muncul diabaikan supaya ketukan
+sebelumnya tidak menembus. Efek ketik dilewati bila `prefers-reduced-motion`.
+
+## 6. Efek dan syarat
+
+Semua perubahan cerita memakai satu daftar efek terbatas (`Effect` di `src/core/types.ts`):
+
+| Efek | Fungsi |
+|---|---|
+| `evidence` | Menambah bukti ke inventory (sekali) |
+| `flag` | Mengubah flag cerita |
+| `room` | Pindah ruangan |
+| `truth` | Mengubah skor kebenaran |
+| `chapter` | Maju ke bab tertentu |
+| `event` | Memicu peristiwa cerita bebas (mis. untuk audio) |
+| `dialogue` | Antre dialog lain |
+| `time` | Menambah menit jam game |
+| `accuse` | Arka menuduh seorang tersangka |
+| `decision` | Keputusan akhir Bab 6 |
+
+Syarat (`Condition`) memakai logika DAN dari: `flags`, `notFlags`, `evidence`, `notEvidence`,
+`chapterMin/Max`, `truthMin/Max`.
+
+Pemicu (`story/triggers.json`) menjalankan efek satu kali begitu syarat terpenuhi dan tidak ada dialog
+berjalan. Dipakai untuk kemajuan cerita yang tidak terikat satu benda (contoh: setelah foto, surat,
+dan ingatan jam ditemukan, jam melompat ke 03.12 dan Bab 1 berakhir).
+
+## 7. Bukti
+
+Enam jenis: foto, rekaman, surat, bekas darah, catatan, ingatan. Setiap bukti ada di
+`data/evidence.json` dengan `kind`, `title`, `summary`, `text`, `chapter`, `truth`, dan `leads`.
+Panel Bukti memuat daftar, penyaring per jenis, dan teks lengkap. Bukti yang sudah dimiliki tidak
+bisa dobel dan tidak bisa hilang.
+
+## 8. Sistem kebenaran dan tuduhan
+
+State di `GameState`: `truth` (0 sampai 100), `suspicion` per tersangka (`raka`, `bima`,
+`pak_hadi`), `accusation` terakhir, riwayat `accusations`, dan `decision`.
+
+- Bukti asli menambah `truth` sesuai nilainya dan menambah `suspicion` sesuai `leads`.
+- Tuduhan salah (misalnya ke Raka) mengurangi `truth` sebesar 20 dan dicatat. Rumah bereaksi
+  (lihat audio dan Bab 5).
+- Tuduhan benar ke Bima menambah `truth` 15 bila `suspicion` Bima minimal 8 (artinya ada bukti).
+  Tuduhan benar tanpa bukti tidak dihitung sebagai tuduhan yang berdasar.
+- Teks keyakinan Arka di panel Bukti bersifat kualitatif ("Belum ada pegangan" sampai "Arka tahu
+  apa yang sebenarnya terjadi"). Skor angka tidak ditampilkan.
+- Semua angka ada di `src/core/balance.ts` dan masih sementara.
+
+UI untuk menuduh dan memutuskan baru dibuat di Bab 6 (lihat roadmap). Logikanya sudah ada dan
+teruji.
+
+## 9. Ending
+
+Penilai murni di `src/core/ending.ts` (tidak mengubah state). Urutan: Rahasia, Keadilan Pahit,
+Kebenaran Terbuka, Rumah Menang (lihat tabel di `docs/story-bible.md`). Kalimat penutup semua
+ending: "Kamu sudah dengar?".
+
+## 10. Waktu dalam game
+
+Jam game dihitung dalam menit sejak tengah malam (`state.minute`) dan ditampilkan di HUD. Bab 1
+mulai 02.41 dan berakhir 03.12. Efek `time` menggeser jam. Jam melambangkan tekanan, bukan batas
+waktu: tidak ada game over karena waktu.
+
+## 11. Penyimpanan
+
+`localStorage`, kunci `rt:save` (progres) dan `rt:settings` (volume, bisu). Simpanan berversi
+(`SAVE_VERSION`), dengan rantai migrasi berurutan dan `sanitizeState` yang membuang id yang sudah
+tidak ada di katalog. Simpan otomatis setiap perubahan, hanya saat tidak ada dialog berjalan.
+Bila `localStorage` diblokir, game tetap jalan dengan penyimpanan di memori.
+
+Saat menambah field baru ke `GameState`: naikkan `SAVE_VERSION`, tambahkan migrasi, dan tambahkan
+tes di `tests/save.test.ts`.
+
+## 12. Arsitektur
+
+```
+story/*.json  data/*.json  audio/*.json   isi game (tanpa kode)
+        |
+src/core      logika murni: state, sesi, kondisi, dialog, bukti, kebenaran, ending, simpanan
+        |  peristiwa cerita (string id)
+src/audio     peta event ke suara, penjadwal acak (murni) + engine Web Audio dan synth
+        |
+src/game      GameController (penyambung), adegan Phaser (hanya render ruangan), jembatan
+src/ui        HTML/CSS: judul, HUD, dialog, panel Bukti, menu, kartu akhir
+```
+
+Aturan arsitektur:
+
+- `src/core` tidak menyentuh DOM, Phaser, atau Web Audio, supaya dites di Node.
+- `GameSession` adalah satu-satunya pintu mengubah `GameState`.
+- Adegan Phaser hanya menggambar ruangan dan meneruskan ketukan hotspot lewat `RoomBridge`. Ia tidak
+  menyimpan logika cerita dan tidak memanggil suara.
+- Audio hanya dipanggil lewat peristiwa cerita yang dipetakan di `audio/event-map.json`.
+- Teks cerita tidak pernah ditulis di komponen UI.
+- Phaser dimuat malas (`import('./phaserGame')`) selagi pemain membaca layar judul.
+
+## 13. Tata letak layar
+
+- Landscape: panggung memenuhi layar (zoom penutup), dialog di bawah, HUD di atas.
+- Portrait (HP): panggung menjadi pita sekitar 60 persen tinggi layar, sisanya ruang gelap untuk
+  dialog dan jempol. Kamera bisa digeser ke kiri dan kanan.
+- Hotspot yang belum diperiksa memiliki cahaya penanda yang berdenyut halus; yang sudah diperiksa
+  lebih redup. Penanda tidak berupa ikon, supaya suasana tetap terjaga.
+
+## 14. Aksesibilitas
+
+- Volume dan bisu di Menu dan tombol Suara di layar judul.
+- Semua teks cerita tampil sebagai teks. Tidak ada cerita yang hanya disampaikan lewat suara
+  (suara memperkuat, tidak menggantikan).
+- Fokus papan ketik terlihat, panel menutup dengan Escape, label ARIA pada tombol geser.
+- `prefers-reduced-motion` mematikan efek ketik, kedip lampu kuat, dan debu bergerak.
+- Peringatan isi di layar judul: kematian dan kekerasan dalam rumah tangga.
+
+## 15. Menambah konten (panduan cepat)
+
+**Ruangan baru:** tambah objek di `data/rooms.json`, tambah pelukis latar di
+`src/game/roomArt.ts` dengan kunci yang sama di `art`, tambah profil audio bila perlu.
+
+**Hotspot baru:** tambah ke `hotspots` ruangan, tulis dialognya di `story/dialog/`, daftarkan berkas
+dialog baru di `src/core/content.ts` bila berkasnya baru.
+
+**Bukti baru:** tambah ke `data/evidence.json`, beri efek `evidence` pada interaksi.
+
+**Peristiwa audio baru:** tambah id ke `audio/event-map.json` (lihat `docs/audio-design.md`).
+
+Setelah menambah konten: jalankan `npm test`. `tests/content.test.ts` memeriksa id ganda, rujukan
+yang putus (dialog, ruangan, bukti, pembicara, bab, ending), syarat yang merujuk bukti yang tidak ada,
+hotspot di luar panggung atau tanpa interaksi, ruangan yang tidak terjangkau, dan format id peristiwa.

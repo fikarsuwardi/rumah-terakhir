@@ -1,0 +1,41 @@
+{
+  "evidence": [
+    {
+      "id": "catatan_laporan",
+      "kind": "catatan",
+      "title": "Catatan laporan Pak Hadi",
+      "summary": "Suara anak kecil dari rumah kosong, setiap pukul 03.13, selama dua belas tahun.",
+      "text": "Laporan warga, diterima pukul 21.15.\n\nPelapor: Hadi, 68 tahun, tetangga Jalan Kenanga nomor 5, mantan penjaga rumah keluarga Santosa.\n\nIsi: setiap malam pukul 03.13 terdengar suara anak kecil dari rumah kosong nomor 7. Bukan tangisan. Seperti orang yang sedang bicara di telepon. Kalimatnya tidak pernah selesai.\n\nCatatan Arka: rumah itu kosong sejak 2014. Listriknya dicabut tahun 2015.",
+      "chapter": 1,
+      "truth": 2
+    },
+    {
+      "id": "surat_untuk_raka",
+      "kind": "surat",
+      "title": "Surat tanpa perangko untuk Raka",
+      "summary": "Ditulis tahun ini oleh seseorang yang hanya menandatangani dengan satu huruf: B.",
+      "text": "Amplop kusam, tanpa perangko dan tanpa alamat pengirim. Tulisan tangan di depannya: Untuk Raka.\n\n\"Aku masih datang tiap tahun, di hari yang sama. Aku tidak marah. Aku cuma ingin tahu kamu baik-baik saja.\n\nKalau kamu baca ini, pulanglah. Pintunya tidak akan kukunci.\n\nB.\"\n\nCatatan Arka: tintanya belum memudar. Surat ini ditulis tahun ini.",
+      "chapter": 1,
+      "truth": 3,
+      "leads": { "bima": 2 }
+    },
+    {
+      "id": "foto_keluarga",
+      "kind": "foto",
+      "title": "Foto keluarga Santosa",
+      "summary": "Semua menghadap kamera. Hanya Raka yang menatap ke arah tangga.",
+      "text": "Foto berbingkai di meja samping lampu, ruang tamu. Kaca retak di satu sudut, tidak berdebu.\n\nEmpat orang berdiri di depan rumah: Pak Santosa, Bu Santosa, seorang gadis muda, dan seorang anak laki-laki sekitar sembilan tahun. Tangan Pak Santosa mencengkeram bahu si anak. Bu Santosa tersenyum tanpa menatap kamera.\n\nSemua orang menghadap kamera, kecuali anak itu. Matanya tertuju ke tangga.\n\nTulisan tangan di balik bingkai: \"Ulang tahun Raka ke-9. Semua tersenyum. Semua harus tersenyum. N.\"",
+      "chapter": 1,
+      "truth": 3
+    },
+    {
+      "id": "ingatan_jam",
+      "kind": "ingatan",
+      "title": "Ingatan: anak di bawah jam",
+      "summary": "Seorang anak menghitung detik di depan jam besar, sampai sesuatu jatuh di lantai atas.",
+      "text": "Sebuah ingatan yang tidak dimiliki Arka, diperlihatkan rumah ini ketika ia menyentuh kaca jam besar.\n\nSeorang anak laki-laki bertelanjang kaki berdiri terlalu dekat dengan jam, napasnya mengembunkan kaca. Ia menghitung bunyi detiknya dengan berbisik. Di lantai atas, sesuatu jatuh. Anak itu berhenti menghitung. Jam itu berhenti bersamanya.\n\nPukul 03.13.",
+      "chapter": 1,
+      "truth": 4
+    }
+  ]
+}

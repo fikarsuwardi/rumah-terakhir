@@ -1,0 +1,12 @@
+{
+  "triggers": [
+    {
+      "id": "bab1_menit_terakhir",
+      "when": { "evidence": ["foto_keluarga", "surat_untuk_raka", "ingatan_jam"] },
+      "effects": [
+        { "type": "time", "add": 10 },
+        { "type": "dialogue", "id": "bab1_menit_terakhir" }
+      ]
+    }
+  ]
+}

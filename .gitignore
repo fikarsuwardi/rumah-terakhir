@@ -1,0 +1,11 @@
+node_modules
+dist
+.DS_Store
+*.log
+.vite
+coverage
+.env
+.env.*
+
+# Konfigurasi pratinjau lokal (path scratchpad per mesin)
+.claude/launch.json

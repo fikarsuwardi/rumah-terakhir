@@ -1,0 +1,88 @@
+{
+  "events": {
+    "story:kursi_bergeser": {
+      "steps": [
+        { "type": "play", "sound": "kursi_geser", "direction": "ruang_sebelah", "volume": 0.32, "delay": 2.2 }
+      ]
+    },
+    "room:first:ruang_tamu": {
+      "steps": [
+        { "type": "play", "sound": "derit_kayu", "direction": "atas", "volume": 0.2, "delay": 4.5 }
+      ]
+    },
+    "evidence:foto_keluarga": {
+      "steps": [
+        { "type": "silence", "duration": 2.5, "delay": 0.6 },
+        { "type": "play", "sound": "tawa_anak", "direction": "atas", "volume": 0.16, "delay": 3.1, "truncate": 0.6 }
+      ]
+    },
+    "evidence:ingatan_jam": {
+      "steps": [
+        { "type": "silence", "duration": 2.5, "delay": 0 },
+        { "type": "play", "sound": "bisikan", "direction": "kiri", "volume": 0.14, "delay": 0.9, "truncate": 0.8, "rate": 0.9 }
+      ]
+    },
+    "story:menit_terakhir": {
+      "steps": [
+        { "type": "silence", "duration": 3, "delay": 0 },
+        { "type": "play", "sound": "telepon_diangkat", "direction": "atas", "volume": 0.22, "delay": 4.2 },
+        { "type": "play", "sound": "nada_telepon", "direction": "atas", "volume": 0.1, "delay": 4.6, "truncate": 0.55 }
+      ]
+    },
+
+    "story:buka_kamar_raka": {
+      "steps": [
+        { "type": "play", "sound": "pintu_tutup", "direction": "belakang", "volume": 0.3, "delay": 1.4 }
+      ]
+    },
+    "story:putar_rekaman_lama": {
+      "steps": [
+        { "type": "play", "sound": "bisikan", "direction": "depan", "volume": 0.22, "delay": 0.4, "rate": 0.72 },
+        { "type": "play", "sound": "pintu_terbuka", "direction": "belakang", "volume": 0.28, "delay": 4.2 }
+      ]
+    },
+    "story:dekat_ruang_rahasia": {
+      "cooldown": 20,
+      "steps": [
+        { "type": "play", "sound": "napas_anak", "direction": "jauh", "volume": 0.08, "delay": 0 },
+        { "type": "play", "sound": "napas_anak", "direction": "ruang_sebelah", "volume": 0.12, "delay": 3 },
+        { "type": "play", "sound": "napas_anak", "direction": "dekat", "volume": 0.14, "delay": 6, "truncate": 0.7 }
+      ]
+    },
+    "story:bukti_bima": {
+      "steps": [
+        { "type": "play", "sound": "telepon_sekali", "direction": "ruang_sebelah", "volume": 0.3, "delay": 1.2 }
+      ]
+    },
+    "story:hampir_kebenaran": {
+      "steps": [{ "type": "silence", "duration": 3, "delay": 0 }]
+    },
+
+    "ending:kebenaran_terbuka": {
+      "steps": [
+        { "type": "silence", "duration": 3, "delay": 0 },
+        { "type": "play", "sound": "bisikan", "direction": "dekat", "volume": 0.16, "delay": 3.4, "rate": 1.1 }
+      ]
+    },
+    "ending:keadilan_pahit": {
+      "steps": [
+        { "type": "silence", "duration": 3, "delay": 0 },
+        { "type": "play", "sound": "bisikan", "direction": "dekat", "volume": 0.16, "delay": 3.4, "rate": 1.1 }
+      ]
+    },
+    "ending:rumah_menang": {
+      "steps": [
+        { "type": "silence", "duration": 3, "delay": 0 },
+        { "type": "play", "sound": "pintu_tutup", "direction": "belakang", "volume": 0.3, "delay": 1.5 },
+        { "type": "play", "sound": "bisikan", "direction": "dekat", "volume": 0.16, "delay": 4.2, "rate": 1.1 }
+      ]
+    },
+    "ending:rahasia": {
+      "steps": [
+        { "type": "silence", "duration": 3, "delay": 0 },
+        { "type": "play", "sound": "bisikan", "direction": "dekat", "volume": 0.16, "delay": 3.4, "rate": 1.1 },
+        { "type": "play", "sound": "ketukan", "direction": "bawah", "volume": 0.1, "delay": 6.2 }
+      ]
+    }
+  }
+}
