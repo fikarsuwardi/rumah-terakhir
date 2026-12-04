@@ -638,7 +638,10 @@ butuh persetujuan pemilik sebelum dikerjakan.
       100, tidak pernah turun, tidak pernah menampilkan angka pasti (`src/jumlahPemain.ts`).
 - [ ] **Deploy ke Cloudflare Pages** dan **itch.io:** tanya pemilik dulu. Rujuk `itch/` dan
       `tools/` di `../tanah-sunyi`. Build ini memakai `base: './'` sehingga bisa disajikan dari
-      subfolder, tetapi belum diuji di iframe itch.
+      subfolder.
+- [x] **itch.io** (1.2.1, 4 Des 2026, permintaan pemilik): https://fikarsuwardi.itch.io/rumah-terakhir,
+      embed 960 x 540, jalan di iframe `html-classic.itch.zone` (`HOST_ITCH`); kunjungan masuk
+      laporan sebagai "1.2.1 itch". Catatan halaman di `itch/page.md`.
 - [x] **Dua bahasa (Indonesia dan Inggris)** (1.1.0): hanya bila pemilik meminta. Tanah Sunyi sudah punya
       lapisan terjemahan sebagai contoh.
 

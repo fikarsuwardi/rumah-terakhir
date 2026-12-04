@@ -157,6 +157,11 @@ docs/            game-design, story-bible, audio-design, roadmap
   100, `rt:pemain`, tidak pernah turun). Kalimat pemberitahuan statistik ada di `MenuPanel`.
   Tanpa IP, tanpa GPS. Alamat live baru: ubah `HOST_LIVE`, daftarkan di laporan-game, deploy
   laporan-game dulu.
+- itch.io (permintaan pemilik 4 Des 2026): build yang sama juga terbit di
+  https://fikarsuwardi.itch.io/rumah-terakhir. itch menjalankannya dalam iframe di
+  `html-classic.itch.zone` (`HOST_ITCH` di `src/kunjungan.ts`); laporan-game menerima kunjungan dan
+  review dari sana dan menandai versinya " itch". Setiap rilis baru: unggah ulang zip `dist/` tanpa
+  `_headers`, dibangun dari `git archive HEAD`, di halaman sunting itch (catatan di `itch/page.md`).
 
 ## Verifikasi sebelum menyatakan selesai
 
@@ -196,7 +201,7 @@ docs/            game-design, story-bible, audio-design, roadmap
 Lihat `docs/roadmap.md`. Versi **1.0.0**: Tahap 0 (fondasi), Tahap 1 (Bab 1 penuh), Bab 2 sampai 6,
 keputusan akhir, layar ending, dan keempat ending selesai; game bisa ditamatkan. Yang belum:
 kalibrasi level audio dengan telinga (Tahap 5), puzzle tambahan (Tahap 3), polish visual (Tahap 6),
-uji HP sungguhan (Tahap 7), dan itch.io (butuh persetujuan pemilik). Versi 1.2.0 menambah
+dan uji HP sungguhan (Tahap 7). itch.io terbit 4 Des 2026. Versi 1.2.0 menambah
 Pengaturan, review, Trakteer, dua bahasa, catatan kunjungan, dan jumlah pemain. Keputusan kreatif
 yang diambil tanpa konfirmasi (nomor 3, 6, 7, 10, 11 sampai 19, 20 sampai 28, 29 sampai 38, 39 sampai
 51, dan 52 sampai 65) bertanda "bisa diubah" di `docs/story-bible.md` bagian 10; minta pemilik
