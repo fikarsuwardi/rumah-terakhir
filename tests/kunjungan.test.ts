@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import pkg from '../package.json';
 import { ALAMAT_PEMAIN, KUNCI_PEMAIN, MULAI, bacaTonggak, teksPemain } from '../src/jumlahPemain';
-import { ALAMAT_KUNJUNGAN, HOST_LIVE, bolehKirim, isiKunjungan, type Lingkungan } from '../src/kunjungan';
+import { ALAMAT_KUNJUNGAN, HOST_ITCH, HOST_LIVE, bolehKirim, isiKunjungan, type Lingkungan } from '../src/kunjungan';
 
 const env: Lingkungan = {
   navigator: { userAgent: 'UA', platform: 'MacIntel', language: 'id-ID', hardwareConcurrency: 8, deviceMemory: 8, maxTouchPoints: 0 },
@@ -48,6 +48,13 @@ describe('catatan kunjungan', () => {
     expect(bolehKirim(HOST_LIVE, false, false, false)).toBe(false);
     expect(bolehKirim(HOST_LIVE, true, true, false)).toBe(false);
     expect(bolehKirim(HOST_LIVE, true, false, true)).toBe(false);
+  });
+
+  it('juga mengirim dari salinan itch.io, tidak dari host itch lain', () => {
+    expect(HOST_ITCH).toBe('html-classic.itch.zone');
+    expect(bolehKirim(HOST_ITCH, true, false, false)).toBe(true);
+    expect(bolehKirim(HOST_ITCH, true, true, false)).toBe(false);
+    expect(bolehKirim('img.itch.zone', true, false, false)).toBe(false);
   });
 });
 

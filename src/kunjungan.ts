@@ -13,6 +13,12 @@ import { ID_GAME, idPerangkat } from './review';
 
 export const ALAMAT_KUNJUNGAN = 'https://laporan-game.pages.dev/api/visit';
 export const HOST_LIVE = 'rumah-terakhir-47r.pages.dev';
+/**
+ * itch.io (permintaan pemilik 4 Des 2026): build yang sama juga jalan di
+ * https://fikarsuwardi.itch.io/rumah-terakhir, di dalam iframe host ini. Laporan menerimanya dan
+ * menandai kunjungannya " itch".
+ */
+export const HOST_ITCH = 'html-classic.itch.zone';
 
 /** Client Hints berentropi tinggi (hanya browser Chromium). */
 export interface Petunjuk {
@@ -60,7 +66,7 @@ export function isiKunjungan(env: Lingkungan, perangkat: string, petunjuk: Petun
 
 /** Hanya situs live yang mengirim, dan hanya bila bisa. */
 export function bolehKirim(host: string, online: boolean, debug: boolean, dev: boolean): boolean {
-  return host === HOST_LIVE && online && !debug && !dev;
+  return (host === HOST_LIVE || host === HOST_ITCH) && online && !debug && !dev;
 }
 
 function penyimpanan(): Storage | null {
