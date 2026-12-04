@@ -106,7 +106,7 @@ export class BoardPanel {
     const tabs = h('div', 'chips');
     tabs.setAttribute('role', 'tablist');
     view.phases.forEach((phase, i) => {
-      const suffix = phase.status === 'selesai' ? ', selesai' : phase.status === 'terkunci' ? ', terkunci' : '';
+      const suffix = phase.status === 'selesai' ? L(', selesai', ', done') : phase.status === 'terkunci' ? L(', terkunci', ', locked') : '';
       const tab = button(`${i + 1}. ${phase.title}`, `chip${phase.id === current.id ? ' chip--on' : ''}${phase.status === 'selesai' ? ' chip--done' : ''}`, () => {
         this.phaseId = phase.id;
         this.selected = null;

@@ -118,7 +118,7 @@ export class EvidencePanel {
   }
 
   private renderList(): void {
-    this.title.textContent = `Bukti (${this.items.length})`;
+    this.title.textContent = `${L('Bukti', 'Evidence')} (${this.items.length})`;
     this.body.append(h('p', 'panel__belief', `${L('Keyakinan Arka', 'What Arka believes')}: ${truthLabel(this.truth)}`));
     if (this.fresh.size > 0) {
       this.body.append(h('p', 'panel__new', L(`${this.fresh.size} bukti baru sejak terakhir kamu membuka panel ini. Ditandai Baru.`, `${this.fresh.size} new since you last opened this panel. Marked New.`)));

@@ -66,7 +66,7 @@ export class Hud {
 
   setEvidenceCount(count: number): void {
     this.badge.textContent = String(count);
-    this.evidenceBtn.setAttribute('aria-label', `Bukti, ${count} terkumpul`);
+    this.evidenceBtn.setAttribute('aria-label', L(`Bukti, ${count} terkumpul`, `Evidence, ${count} collected`));
   }
 
   /** Tombol Papan hanya ada setelah papan kronologi dibuka di cerita. `attention` menyalakan titik bahwa ada bagian yang siap disusun. */
