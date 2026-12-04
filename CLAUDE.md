@@ -147,7 +147,8 @@ docs/            game-design, story-bible, audio-design, roadmap
   membaca). Bagian Review hanya muncul setelah pernah main, tidak pernah sebagai pop-up atau di
   layar ending. Satu review per perangkat (`rt:perangkat`), review terkirim di `rt:review`.
   Alamat live baru harus didaftarkan di `lib/games.ts` laporan-game dan laporan-game di-deploy dulu.
-- Tautan donasi: `TRAKTEER_URL` di `src/ui/MenuPanel.ts`, tautan biasa ke tab baru. Tanpa SDK,
+- Tautan donasi: `KOFI_URL` dan `TRAKTEER_URL` di `src/ui/MenuPanel.ts`, dua tautan biasa ke tab
+  baru yang selalu tampil berdua di bahasa apa pun (permintaan pemilik 4 Des 2026). Tanpa SDK,
   kode pembayaran, atau pelacakan.
 - Catatan kunjungan dan jumlah pemain (permintaan pemilik 4 Des 2026, pola TANAH SUNYI):
   `src/kunjungan.ts` mengirim sekali per halaman ke `laporan-game.pages.dev/api/visit`, hanya dari

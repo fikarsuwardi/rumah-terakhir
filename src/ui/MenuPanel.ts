@@ -5,7 +5,11 @@
 import { L, LANG_NAMES, LANGS, lang, type Lang } from '../i18n/lang';
 import { button, h } from './dom';
 
-/** Halaman Trakteer pemilik (permintaan pemilik 30 Nov 2026): tautan biasa, tanpa SDK atau kode pembayaran. */
+/**
+ * Halaman Ko-fi dan Trakteer pemilik (permintaan pemilik 30 Nov dan 4 Des 2026): keduanya selalu
+ * tampil di bahasa apa pun. Tautan biasa, tanpa SDK atau kode pembayaran.
+ */
+export const KOFI_URL = 'https://ko-fi.com/freebenchtools';
 export const TRAKTEER_URL = 'https://trakteer.id/fikarsuwardi/tip';
 
 export interface MenuOptions {
@@ -97,14 +101,18 @@ export class MenuPanel {
     );
 
     const support = h('div', 'menu__part');
-    const trakteer = h('a', 'btn btn--link', L('Traktir di Trakteer', 'Treat on Trakteer'));
-    trakteer.href = TRAKTEER_URL;
-    trakteer.target = '_blank';
-    trakteer.rel = 'noopener';
+    const supportLinks = h('div', 'menu__row');
+    for (const [label, url] of [['Ko-fi', KOFI_URL], ['Trakteer', TRAKTEER_URL]]) {
+      const link = h('a', 'btn btn--link', label);
+      link.href = url;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      supportLinks.append(link);
+    }
     support.append(
       h('h3', 'menu__title', L('Dukung pembuat game', 'Support the game maker')),
-      h('p', 'menu__note', L('Game ini gratis. Kalau kamu suka, kamu bisa mentraktir pembuatnya lewat Trakteer.', 'This game is free. If you enjoy it, you can treat its maker on Trakteer.')),
-      trakteer,
+      h('p', 'menu__note', L('Game ini gratis. Kalau kamu suka, kamu bisa mendukung pembuatnya lewat Ko-fi atau Trakteer.', 'This game is free. If you enjoy it, you can support its maker on Ko-fi or Trakteer.')),
+      supportLinks,
     );
 
     const help = h('div', 'help');
