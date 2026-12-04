@@ -22,6 +22,7 @@ import { boardView, clearPhase, liftCard, placeCard, resolvePhase, type BoardOut
 import { checkCondition } from './condition';
 import type { Content } from './content';
 import { firstPlayableChapter } from './content';
+import { decisionAvailable, decisionView, ENDING_ARRIVED_FLAG, type DecisionView } from './decision';
 import { DialogueRunner } from './dialogue';
 import { evaluateEnding, type EndingResult } from './ending';
 import { addEvidence } from './evidence';
@@ -369,10 +370,46 @@ export class GameSession {
     return result;
   }
 
-  decide(decision: DecisionId): void {
+  /** Tombol Keputusan tersedia setelah cerita membukanya (Bab 6) dan sebelum keputusan diambil. */
+  get decisionAvailable(): boolean {
+    return decisionAvailable(this.state);
+  }
+
+  decisionView(): DecisionView {
+    return decisionView(this.state, this.content);
+  }
+
+  /**
+   * Mengambil keputusan akhir. Hanya sekali dan tidak bisa dibatalkan: setelah ini `state.decision`
+   * terisi dan panel tidak tersedia lagi. Ending dinilai saat itu juga (src/core/ending.ts), lalu
+   * adegan penutupnya diputar sebagai dialog. Layar ending baru boleh tampil setelah adegan itu
+   * selesai (flag `ending_tiba`). Mengembalikan null bila keputusan belum bisa diambil.
+   */
+  decide(decision: DecisionId): EndingResult | null {
+    if (this.locked || !this.decisionAvailable) return null;
     this.state.decision = decision;
+    this.state.flags[`keputusan:${decision}`] = true;
     this.emit(`decision:${decision}`);
+    const result = evaluateEnding(this.state, this.content.evidence);
+    this.state.flags[`ending:${result.id}`] = true;
+    this.startDialogue(this.content.endings[result.id].scene);
     this.notify();
+    return result;
+  }
+
+  /** Ending yang sudah tiba (keputusan diambil dan adegan penutup selesai), atau null. */
+  get arrivedEnding(): EndingResult | null {
+    if (this.locked || this.state.decision === null || this.state.flags[ENDING_ARRIVED_FLAG] !== true) return null;
+    return this.ending();
+  }
+
+  /**
+   * Layar ending meminta suara penutup (keheningan lalu bisikan anak kecil): memancarkan
+   * ending:<id> satu kali per panggilan. Hanya berlaku setelah ending tiba.
+   */
+  revealFinalWhisper(): void {
+    const arrived = this.arrivedEnding;
+    if (arrived) this.emit(`ending:${arrived.id}`);
   }
 
   ending(): EndingResult {

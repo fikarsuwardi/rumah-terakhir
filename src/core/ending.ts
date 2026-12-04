@@ -2,13 +2,13 @@
  * Penilai ending. Murni: hanya membaca state dan katalog bukti, tidak mengubah apa pun.
  *
  * Urutan penilaian (yang pertama terpenuhi menang):
- * 1. rahasia            : Arka melindungi Raka yang ternyata masih hidup, dengan kebenaran hampir utuh.
+ * 1. rahasia            : Arka melindungi Raka yang ternyata masih hidup, dengan kebenaran hampir utuh
+ *                         dan penanda opsional (SECRET_MARKER) sudah ditemukan.
  * 2. keadilan_pahit     : kasus dibuka penuh, dan rekaman Raka mengungkap keterlibatannya.
  * 3. kebenaran_terbuka  : kasus dibuka penuh, Bima terbukti sebagai pelaku.
  * 4. rumah_menang       : selain itu (salah tuduh, bukti kurang, atau kasus ditutup).
  */
-import { BALANCE, CULPRIT } from './balance';
-import { countByKind } from './evidence';
+import { BALANCE, CULPRIT, SECRET_MARKER } from './balance';
 import type { EndingId, EvidenceDef, GameState } from './types';
 
 export interface EndingResult {
@@ -17,10 +17,11 @@ export interface EndingResult {
   reasons: string[];
 }
 
-export function evaluateEnding(state: GameState, catalog: Readonly<Record<string, EvidenceDef>>): EndingResult {
+/** `_catalog` dipertahankan supaya pemanggil lama tetap cocok; penanda opsional dibaca langsung dari daftar bukti. */
+export function evaluateEnding(state: GameState, _catalog: Readonly<Record<string, EvidenceDef>>): EndingResult {
   const accusedCulprit = state.accusation === CULPRIT;
   const proof = state.suspicion[CULPRIT] >= BALANCE.bimaProofThreshold;
-  const ingatan = countByKind(state, catalog).ingatan;
+  const marker = state.evidence.includes(SECRET_MARKER);
   const decision = state.decision;
 
   const failures: string[] = [];
@@ -42,13 +43,13 @@ export function evaluateEnding(state: GameState, catalog: Readonly<Record<string
     proof &&
     state.flags['raka_hidup'] === true &&
     state.truth >= BALANCE.truthSecretMin &&
-    ingatan >= BALANCE.ingatanSecretMin
+    marker
   ) {
     return {
       id: 'rahasia',
       reasons: [
         'Arka mengetahui Raka masih hidup dan memilih melindunginya.',
-        'Seluruh ingatan rumah sudah didengar.',
+        'Arka sudah melihat bahwa seseorang masih menjaga rumah ini.',
       ],
     };
   }

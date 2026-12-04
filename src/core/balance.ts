@@ -14,13 +14,28 @@
  * (total 16), Raka dan Pak Hadi tidak berubah. Bab 5 tidak menghukum dan tidak menghadiahi apa pun
  * dari tuduhan: rumah hanya memihak lewat suara dan dialog, jadi jalur tuduhan tetap menghasilkan
  * 91 (tanpa tuduhan), 96 (Bima disebut benar), 71 (Raka disebut salah), atau 76 (Raka lalu Bima).
- * Sisa anggaran Bab 6 sekitar 5 poin supaya jalur sempurna berakhir tepat di 100. Ambang masih
- * belum diubah (usulan angka dan alasannya di docs/roadmap.md, Tahap 4).
+ * Sisa anggaran Bab 6 sekitar 5 poin supaya jalur sempurna berakhir tepat di 100.
+ *
+ * Penyetelan akhir (1.0.0, setelah Bab 6): bukti Bab 6 menambah kebenaran 2 sampai 5 (kaset sisi A 2,
+ * ingatan ketukan 1, tanda penghuni 1, kaset sisi B 1). Skor akhir menurut jalur (sebelum keputusan):
+ *   sempurna (Bima disebut benar, tidak ada tuduhan salah): 91 + 5 + 4 sampai 5 = 100 (dijepit)
+ *   Raka salah sekali lalu Bima benar: 76 + 4 sampai 5 = 80 sampai 81
+ *   dua tuduhan salah lalu Bima benar: 56 + 4 sampai 5 = 60 sampai 61
+ *   tanpa tuduhan sama sekali: 91 + 4 sampai 5 = 95 sampai 96 (tetapi tuduhan wajib untuk membuka kasus)
+ * Karena itu: Terbuka dan Pahit 75 (satu tuduhan salah masih boleh, dua tidak), Rahasia 85 (hanya
+ * jalur tanpa tuduhan salah, 80 sampai 81 tidak cukup). Jalur Rahasia juga butuh penanda opsional
+ * (SECRET_MARKER), menggantikan hitungan ingatan yang sudah tidak membedakan siapa pun.
  */
 import type { SuspectId } from './types';
 
 /** Pelaku sebenarnya. Satu-satunya tuduhan yang benar. */
 export const CULPRIT: SuspectId = 'bima';
+
+/**
+ * Bukti opsional di Ruang di Bawah Papan (gelas seng yang masih basah). Hanya pemain yang
+ * memeriksanya yang tahu bahwa seseorang masih memakai ruang itu: syarat tambahan Ending Rahasia.
+ */
+export const SECRET_MARKER = 'tanda_penghuni';
 
 export const BALANCE = {
   truthMax: 100,
@@ -40,12 +55,10 @@ export const BALANCE = {
   /** Tuduhan salah (mis. menuduh Raka) mengurangi kebenaran. */
   wrongAccusePenalty: 20,
 
-  /** Kebenaran minimal untuk ending Kebenaran Terbuka dan Keadilan Pahit. */
-  truthOpenMin: 60,
-  /** Kebenaran minimal untuk Ending Rahasia. */
+  /** Kebenaran minimal untuk ending Kebenaran Terbuka dan Keadilan Pahit (satu tuduhan salah masih lolos, dua tidak). */
+  truthOpenMin: 75,
+  /** Kebenaran minimal untuk Ending Rahasia (hanya jalur tanpa tuduhan salah). */
   truthSecretMin: 85,
-  /** Jumlah bukti jenis "ingatan" minimal untuk Ending Rahasia. */
-  ingatanSecretMin: 3,
 } as const;
 
 /** Teks kualitatif keyakinan Arka untuk ditampilkan di panel bukti (skor aslinya tidak ditampilkan). */

@@ -24,7 +24,8 @@ Dokumen desain mekanik dan arsitektur. Cerita ada di `docs/story-bible.md`, audi
 3. Bukti masuk ke inventory. Skor kebenaran dan kecurigaan bergeser.
 4. Peristiwa cerita memicu audio (peta event ke suara), pencahayaan, atau hotspot baru.
 5. Pemain berpindah ruangan dan mengulang. Mulai Bab 3, bukti yang cukup disusun di papan
-   kronologi dan rumah menjawabnya dengan ingatan. Pada Bab 6 pemain menuduh dan memutuskan.
+   kronologi dan rumah menjawabnya dengan ingatan. Mulai Bab 4 pemain bisa menuduh, dan pada Bab 6 pemain
+   menjawab kode ketukan, mendengar rekaman terakhir, lalu memutuskan (satu kali, tanpa jalan kembali).
 
 Tidak ada kegagalan keras. Pemain tidak "mati" oleh rumah; akibat paling buruk adalah ending
 Rumah Menang.
@@ -96,7 +97,13 @@ lima piring, kursi kelima ditarik). Profil audio delapan ruangan dalam berganti 
 (ditahan selama Bab 5, bab 5 saja), `ke_dapur` (tiga interaksi berurutan: lorong memanjang sekali,
 `lorong_ditempuh`), `meja_makan`, `telepon_lorong`, `meja_rias_nadia`, `rak_buku_nadia`, dan
 `coretan_dinding` (masing-masing mendapat satu interaksi Bab 5 di depan yang lama, dengan syarat
-bukti sebelumnya). Ruangan Bab 6 direncanakan (lihat roadmap).
+bukti sebelumnya).
+
+Bab 6 (1.0.0) menambah satu ruangan, `ruang_bawah` (Ruang di Bawah Papan): ruang sempit tanpa
+debu, satu-satunya jalan lewat `papan_terbuka_pintu` di ruang di bawah tangga (tiga bidang ketuk
+`ketuk_satu`, `ketuk_dua`, `ketuk_tiga` yang hilang saat papan terbuka). Isinya `pemutar_raka`,
+`gelas_seng`, dan `dinding_bawah`. Latar baru lewat `artVariants` (`ruang_rahasia_terbuka`) dan
+`ruang_bawah`, profil audio `bawah`.
 
 ## 5. Dialog
 
@@ -125,7 +132,7 @@ Semua perubahan cerita memakai satu daftar efek terbatas (`Effect` di `src/core/
 | `time` | Menambah menit jam game |
 | `clock` | Memajukan jam ke waktu tertentu (`"at": "03:12"`). Tidak pernah memundurkan. Dipakai bila adegan harus jatuh di jam yang pasti tanpa bergantung total efek `time` |
 | `accuse` | Arka menuduh seorang tersangka |
-| `decision` | Keputusan akhir Bab 6 |
+| `decision` | Keputusan akhir Bab 6 (`buka_kasus`, `tutup_kasus`, `lindungi_raka`), dipakai `applyEffects` untuk efek dialog dan tes; pemain mengambilnya lewat `GameSession.decide` |
 
 Syarat (`Condition`) memakai logika DAN dari: `flags`, `notFlags`, `anyFlags` (0.6.0: paling sedikit
 satu flag menyala, logika ATAU di dalam satu syarat, dipakai bagi dialog yang memihak "Raka atau Pak
@@ -282,27 +289,54 @@ pernah tampil. Tombol Tersangka bertitik bila Bima sudah dikenal, kecurigaannya 
 belum disebut (`AccuseView.attention`). Di layar sempit (maks 520 px) empat tombol HUD disusun dua
 baris (kelas `hud__right--many`).
 
-Keputusan akhir dan layar ending dibuat di Bab 6. Panel ini sengaja hanya mencatat tuduhan di state,
-supaya Bab 6 bisa membaca `accusation` dan `accusations` tanpa mengubah panel.
+Keputusan akhir dan layar ending dibuat di Bab 6 (lihat bagian berikutnya). Panel ini hanya mencatat
+tuduhan di state, dan Bab 6 membaca `accusation` tanpa mengubah panel. Panel Keputusan memakai
+kembali gaya panel ini (`board accuse`).
+
+### Keputusan akhir (1.0.0, Bab 6)
+
+Setelah rekaman terakhir Raka (sisi A) selesai, cerita menyalakan flag `keputusan_dibuka` dan tombol
+**Keputusan** muncul di HUD. Panel Keputusan (`src/ui/DecisionPanel.ts`, aturan di
+`src/core/decision.ts`) menampilkan nama yang sekarang tercatat di berkas (tuduhan terakhir) dan
+tiga pilihan: Buka kasus kembali, Tutup kasus, Lindungi Raka. Nama diubah lewat tombol di dalam
+panel yang membuka panel Tersangka. Memilih satu opsi menampilkan catatannya (mis. bahwa Raka masih
+hidup atau bahwa sisi B ikut masuk berkas), tombol Putuskan, lalu langkah konfirmasi yang
+menyebut bahwa keputusan tidak bisa dibatalkan. `GameSession.decide(id)` mengisi `GameState.decision`
+sekali saja, menyalakan flag `keputusan:<id>` dan `ending:<id>`, memicu peristiwa
+`decision:<id>`, dan memutar adegan penutup (`story/dialog/ending.json`). Keputusan ditolak
+bila dialog berjalan, belum dibuka, atau sudah diambil. Sebut ulang Bima dibolehkan bila tuduhan
+terakhir telah berpindah ke orang lain (tanpa hadiah kedua).
 
 ## 9. Ending
 
 Penilai murni di `src/core/ending.ts` (tidak mengubah state). Urutan: Rahasia, Keadilan Pahit,
-Kebenaran Terbuka, Rumah Menang (lihat tabel di `docs/story-bible.md`). Kalimat penutup semua
-ending: "Kamu sudah dengar?".
+Kebenaran Terbuka, Rumah Menang (lihat tabel dan skor jalur di `docs/story-bible.md` bagian 7 dan
+`docs/roadmap.md`). Ambang: 75 untuk Kebenaran Terbuka dan Keadilan Pahit, 85 untuk Rahasia ditambah
+penanda opsional `tanda_penghuni` (gelas seng).
+
+Layar ending (`src/ui/EndingScreen.ts`) tampil setelah adegan penutup selesai (flag `ending_tiba`):
+judul ending, epilog paragraf demi paragraf (jeda 1,6 detik lalu 2,8 detik antar paragraf, ketuk
+untuk melihat semua), keheningan 3 detik, bisikan penutup "Kamu sudah dengar?", lalu dua tombol:
+Main lagi dan Kembali ke layar judul. Bisikan itu **hanya** ada di sini (`finalWhisper` di
+`story/endings.json`; dijaga `tests/bab6.test.ts`). Peristiwa audio `ending:<id>` hanya dipicu
+`GameSession.revealFinalWhisper()` yang dipanggil layar ini. Ending yang pernah dicapai disimpan di
+kunci `rt:endings`, tampil di layar judul ("Akhir yang dicapai: N dari 4", "???" untuk yang belum)
+dan di layar ending, serta mengganti label Lanjutkan menjadi "Lihat akhir lagi" pada simpanan yang
+sudah tamat. Tidak ada game over: hasil terburuk adalah Rumah Menang, yang tetap ending.
 
 ## 10. Waktu dalam game
 
 Jam game dihitung dalam menit sejak tengah malam (`state.minute`) dan ditampilkan di HUD. Bab 1
 mulai 02.41 dan berakhir 03.13, Bab 2 berakhir sekitar 04.03, Bab 3 berakhir sekitar 05.00, Bab 4 berakhir
-sekitar 05.50, dan Bab 5 berakhir sekitar 06.17 (hari belum pagi di dalam rumah). Efek `time`
+sekitar 05.50, Bab 5 berakhir sekitar 06.17 (hari belum pagi di dalam rumah), dan Bab 6 berakhir
+sekitar 07.05 (pagi baru tiba di ending Kebenaran Terbuka). Efek `time`
 menggeser jam, efek `clock` memajukannya ke jam tertentu. Jam melambangkan tekanan, bukan batas
 waktu: tidak ada game over karena waktu. Jam di papan kronologi (19.30 sampai 04.10) adalah jam malam
 kejadian 2014, bukan jam game.
 
 ## 11. Penyimpanan
 
-`localStorage`, kunci `rt:save` (progres) dan `rt:settings` (volume, bisu). Simpanan berversi
+`localStorage`, kunci `rt:save` (progres), `rt:settings` (volume, bisu), dan `rt:endings` (ending yang pernah dicapai, daftar id, terpisah dari simpanan agar tidak ikut terhapus saat Mulai baru). Simpanan berversi
 (`SAVE_VERSION`), dengan rantai migrasi berurutan dan `sanitizeState` yang membuang id yang sudah
 tidak ada di katalog. Simpan otomatis setiap perubahan, hanya saat tidak ada dialog berjalan.
 Bila `localStorage` diblokir, game tetap jalan dengan penyimpanan di memori.
@@ -340,6 +374,12 @@ Riwayat versi simpanan:
   `tests/playthrough.ts`. Keduanya langsung Lanjutkan ke isi Bab 5 (pemicu `bab5_mulai` menunggu
   flag `kartu_bab5_ditutup`) dengan sikap rumah yang sesuai tuduhan. Simpanan di awal Bab 6
   menampilkan kartu "sedang dibuat".
+- v3 tetap berlaku di 1.0.0. Bab 6 hanya menambah flag, bukti, ruangan, dan memakai field `decision`
+  yang sudah ada sejak awal, jadi tidak ada migrasi. Simpanan asli 0.6.0 di kartu Bab 6 (chapter 6,
+  Ruang di Bawah Tangga, 06.17, 35 bukti, kebenaran 91, tanpa tuduhan) dibekukan sebagai fixture
+  `SAVE_V3_BAB6_CARD` di `tests/playthrough.ts` dan langsung Lanjutkan ke isi Bab 6 (pemicu
+  `bab6_mulai` menunggu flag `kartu_bab6_ditutup`). Simpanan yang sudah menjalani ending
+  (`decision` terisi dan flag `ending_tiba`) dimuat dan langsung menampilkan layar ending lagi.
 - `sanitizeState` menerima bab yang berstatus `direncanakan` (simpanan di Bab 2 tetap dimuat), dan
   menolak bab yang tidak ada di katalog.
 
@@ -369,8 +409,9 @@ Aturan arsitektur:
 ## 13. Tata letak layar
 
 - Landscape: panggung memenuhi layar (zoom penutup), dialog di bawah, HUD di atas.
-- HUD sejak Bab 4 punya empat tombol (Papan, Bukti, Tersangka, Menu). Di lebar 520 px atau kurang
-  keempatnya disusun dua baris supaya nama ruangan tidak terjepit.
+- HUD sejak Bab 4 punya empat tombol (Papan, Bukti, Tersangka, Menu), dan lima sejak tombol
+  Keputusan muncul di Bab 6. Di lebar 520 px atau kurang tombolnya disusun dua baris supaya nama
+  ruangan tidak terjepit.
 - Portrait (HP): panggung menjadi pita sekitar 60 persen tinggi layar, sisanya ruang gelap untuk
   dialog dan jempol. Kamera bisa digeser ke kiri dan kanan.
 - Hotspot yang belum diperiksa memiliki cahaya penanda yang berdenyut halus; yang sudah diperiksa

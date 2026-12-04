@@ -328,8 +328,8 @@ describe('Bab 3: alur penuh', () => {
     expect(silences.length).toBeGreaterThanOrEqual(3);
   });
 
-  it('skor kebenaran dan ambang ending tercatat: setelah Bab 3 kebenaran 70 sudah di atas ambang 60', () => {
-    expect(BALANCE.truthOpenMin).toBe(60);
+  it('skor kebenaran dan ambang ending tercatat: setelah Bab 3 kebenaran 70, ambang akhir disetel di Bab 6 (75 dan 85)', () => {
+    expect(BALANCE.truthOpenMin).toBe(75);
     expect(BALANCE.truthSecretMin).toBe(85);
     const chapters = [1, 2, 3].map((c) => RAW_CONTENT.evidence.filter((e) => e.chapter === c).reduce((n, e) => n + (e.truth ?? 0), 0));
     expect(chapters).toEqual([23, 28, 19]);

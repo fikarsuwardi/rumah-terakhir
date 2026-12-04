@@ -1,0 +1,259 @@
+{
+  "dialogues": [
+    {
+      "id": "ending_kebenaran_terbuka",
+      "lines": [
+        {
+          "speaker": "narator",
+          "text": "Arka naik dari ruang di bawah tangga dengan satu kaset di saku dan satu keputusan yang tidak bisa ia tarik kembali.",
+          "effects": [
+            {
+              "type": "clock",
+              "at": "07:05"
+            }
+          ]
+        },
+        {
+          "speaker": "arka",
+          "text": "Berkas 2014 akan dibuka. Namaku ada di halaman penutupnya, dan di bawahnya aku akan menulis bahwa aku keliru."
+        },
+        {
+          "speaker": "narator",
+          "text": "Di ruang tamu, jam besar yang berhenti sejak 03.13 berdetak sekali. Lalu sekali lagi. Pelan, seperti orang yang belajar berjalan lagi setelah lama duduk.",
+          "effects": [
+            {
+              "type": "event",
+              "id": "story:jam_tik"
+            }
+          ]
+        },
+        {
+          "speaker": "narator",
+          "text": "Jendela ruang tamu tidak lagi hitam. Di ujung Jalan Kenanga, abu-abu yang tipis itu akhirnya pagi."
+        },
+        {
+          "speaker": "arka",
+          "text": "Aku sudah dengar."
+        },
+        {
+          "speaker": "narator",
+          "text": "Pintu depan terbuka sebelum tangannya sampai di gagang. Tidak ada yang menahannya kali ini.",
+          "effects": [
+            {
+              "type": "event",
+              "id": "story:pintu_depan_lepas"
+            }
+          ]
+        }
+      ],
+      "onEnd": [
+        {
+          "type": "flag",
+          "flag": "ending_tiba"
+        }
+      ]
+    },
+    {
+      "id": "ending_keadilan_pahit",
+      "lines": [
+        {
+          "speaker": "narator",
+          "text": "Arka naik dari ruang di bawah tangga dengan dua sisi sebuah kaset dan tidak ada yang terasa ringan.",
+          "effects": [
+            {
+              "type": "clock",
+              "at": "07:05"
+            }
+          ]
+        },
+        {
+          "speaker": "arka",
+          "text": "Sisi B ikut masuk berkas. Ia menyuruhku begitu, dan aku akan melakukannya."
+        },
+        {
+          "speaker": "arka",
+          "text": "Hukum akan menyebut apa yang ia lakukan dengan kata yang tidak ia pilih. Aku akan duduk di ruang sidang dan mendengarkan sampai habis, sekali ini."
+        },
+        {
+          "speaker": "narator",
+          "text": "Di ruang tamu, jam besar berdetak melewati 03.13 untuk pertama kalinya dalam dua belas tahun. Satu, dua, tiga, dan tidak berhenti lagi. Bunyi yang seharusnya membuat orang lega.",
+          "effects": [
+            {
+              "type": "event",
+              "id": "story:jam_tik"
+            }
+          ]
+        },
+        {
+          "speaker": "arka",
+          "text": "Aku sudah dengar. Semuanya."
+        },
+        {
+          "speaker": "narator",
+          "text": "Tidak ada yang menjawab. Bukan karena rumah itu kosong. Karena tidak ada lagi yang perlu ia ulang.",
+          "effects": [
+            {
+              "type": "event",
+              "id": "story:pintu_depan_lepas"
+            }
+          ]
+        }
+      ],
+      "onEnd": [
+        {
+          "type": "flag",
+          "flag": "ending_tiba"
+        }
+      ]
+    },
+    {
+      "id": "ending_rumah_menang",
+      "lines": [
+        {
+          "speaker": "narator",
+          "text": "Arka naik dari ruang di bawah tangga dan menutup papan lantai di belakangnya. Ia tidak tahu mengapa ia melakukannya dengan begitu pelan.",
+          "effects": [
+            {
+              "type": "clock",
+              "at": "07:05"
+            }
+          ]
+        },
+        {
+          "speaker": "arka",
+          "text": "Berkas ini sudah kutandatangani sekali. Dua belas tahun tidak ada yang bertanya. Kali ini juga tidak akan ada yang bertanya.",
+          "when": {
+            "flags": [
+              "keputusan:tutup_kasus"
+            ]
+          }
+        },
+        {
+          "speaker": "arka",
+          "text": "Aku akan melindunginya dengan satu-satunya cara yang kuketahui: tidak ada yang kutulis. Tidak ada tempat untuk dicari.",
+          "when": {
+            "flags": [
+              "keputusan:lindungi_raka"
+            ]
+          }
+        },
+        {
+          "speaker": "arka",
+          "text": "Aku akan membuka berkas ini dan menaruh nama yang kuyakini di halaman pertamanya.",
+          "when": {
+            "flags": [
+              "keputusan:buka_kasus"
+            ]
+          }
+        },
+        {
+          "speaker": "narator",
+          "text": "Di ruang tamu, lampu meja menyala. Bukan untuk Arka. Kursi di sebelahnya ditarik sedikit, seperti untuk tamu yang sudah lama dinantikan.",
+          "effects": [
+            {
+              "type": "event",
+              "id": "story:lampu_meja_nyala"
+            }
+          ]
+        },
+        {
+          "speaker": "narator",
+          "text": "Hujan masih turun di Jalan Kenanga. Pintu depan yang tidak pernah dikunci itu kini tidak bisa dibuka dari dalam, dan gagangnya dingin seperti kunci yang tidak pernah ada.",
+          "effects": [
+            {
+              "type": "event",
+              "id": "story:pintu_depan_tahan"
+            }
+          ]
+        },
+        {
+          "speaker": "narator",
+          "text": "Dari dapur, dua selot besi digeser satu per satu. Pelan, tertib, seperti orang yang sudah hafal rumah ini.",
+          "effects": [
+            {
+              "type": "event",
+              "id": "story:selot_dari_dapur"
+            }
+          ]
+        },
+        {
+          "speaker": "bima",
+          "text": "Duduklah, Detektif. Sudah lama rumah ini tidak punya tamu yang mau mendengar. Aku akan menceritakannya dengan benar.",
+          "effects": [
+            {
+              "type": "event",
+              "id": "story:suara_bima"
+            }
+          ]
+        },
+        {
+          "speaker": "narator",
+          "text": "Arka tidak berlari. Tidak ada tempat untuk dituju, dan ia tahu itu sebelum tangannya menyentuh gagang. Lampu meja berkedip satu kali. Rumah menyimpan apa yang tidak pernah dituliskan."
+        }
+      ],
+      "onEnd": [
+        {
+          "type": "flag",
+          "flag": "ending_tiba"
+        }
+      ]
+    },
+    {
+      "id": "ending_rahasia",
+      "lines": [
+        {
+          "speaker": "narator",
+          "text": "Arka naik dari ruang di bawah tangga dan menutup papan lantai dengan paku yang sama. Dari atas, kali ini.",
+          "effects": [
+            {
+              "type": "clock",
+              "at": "07:05"
+            }
+          ]
+        },
+        {
+          "speaker": "arka",
+          "text": "Berkas Bima akan lengkap. Rapi. Tidak ada satu halaman pun yang menunjuk tempat untuk mencari Raka."
+        },
+        {
+          "speaker": "arka",
+          "text": "Ia tidak meminta diselamatkan. Ia meminta waktu untuk menjaga satu-satunya tempat yang mengingat dengan benar."
+        },
+        {
+          "speaker": "narator",
+          "text": "Di rak kecil di dekat papan, Arka meninggalkan sebungkus baterai besar yang masih bersegel dan selembar kertas dengan tulisan tangan yang rapat: Untuk yang di bawah. Dua ketukan, kalau kamu baik-baik saja."
+        },
+        {
+          "speaker": "narator",
+          "text": "Ia mengetuk papan satu kali. Menunggu. Tiga detik yang panjang, tanpa jawaban. Lalu, dari bawah lantai, dua ketukan, sangat pelan.",
+          "effects": [
+            {
+              "type": "event",
+              "id": "story:ketuk_bawah_dua"
+            }
+          ]
+        },
+        {
+          "speaker": "arka",
+          "text": "Aku di sini. Aku pergi dulu. Aku sudah dengar."
+        },
+        {
+          "speaker": "narator",
+          "text": "Di ruang tamu, jam besar berdetak sekali. Di luar, pagi di Jalan Kenanga hanya berupa garis tipis, dan jendela rumah itu berkedip, seperti mata yang baru saja dipejamkan lagi.",
+          "effects": [
+            {
+              "type": "event",
+              "id": "story:jam_tik"
+            }
+          ]
+        }
+      ],
+      "onEnd": [
+        {
+          "type": "flag",
+          "flag": "ending_tiba"
+        }
+      ]
+    }
+  ]
+}

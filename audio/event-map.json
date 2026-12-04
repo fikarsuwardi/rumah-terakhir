@@ -190,10 +190,17 @@
         },
         {
           "type": "play",
-          "sound": "ketukan",
+          "sound": "ketuk",
           "direction": "bawah",
           "volume": 0.1,
           "delay": 6.2
+        },
+        {
+          "type": "play",
+          "sound": "ketuk",
+          "direction": "bawah",
+          "volume": 0.1,
+          "delay": 6.9
         }
       ]
     },
@@ -1757,6 +1764,287 @@
           "direction": "bawah",
           "volume": 0.14,
           "delay": 0.5
+        }
+      ]
+    },
+    "story:ketuk_jawab_1": {
+      "steps": [
+        {
+          "type": "play",
+          "sound": "ketuk",
+          "direction": "dekat",
+          "volume": 0.2,
+          "delay": 0.3
+        }
+      ]
+    },
+    "story:ketuk_bawah_dua": {
+      "steps": [
+        {
+          "type": "silence",
+          "duration": 2.5,
+          "delay": 0
+        },
+        {
+          "type": "play",
+          "sound": "ketuk",
+          "direction": "bawah",
+          "volume": 0.13,
+          "delay": 2.9
+        },
+        {
+          "type": "play",
+          "sound": "ketuk",
+          "direction": "bawah",
+          "volume": 0.13,
+          "delay": 3.6
+        }
+      ]
+    },
+    "story:ketuk_diam": {
+      "steps": [
+        {
+          "type": "silence",
+          "duration": 3,
+          "delay": 0
+        }
+      ]
+    },
+    "story:papan_longgar": {
+      "steps": [
+        {
+          "type": "silence",
+          "duration": 2.5,
+          "delay": 0.2
+        },
+        {
+          "type": "play",
+          "sound": "kunci_putar",
+          "direction": "dekat",
+          "volume": 0.16,
+          "delay": 3.0,
+          "rate": 0.7
+        },
+        {
+          "type": "play",
+          "sound": "derit_kayu",
+          "direction": "bawah",
+          "volume": 0.26,
+          "delay": 3.8
+        }
+      ]
+    },
+    "story:ambil_kaset": {
+      "steps": [
+        {
+          "type": "play",
+          "sound": "kertas",
+          "direction": "dekat",
+          "volume": 0.14,
+          "delay": 0.3
+        }
+      ]
+    },
+    "story:balik_kaset": {
+      "steps": [
+        {
+          "type": "play",
+          "sound": "kaset_putar",
+          "direction": "dekat",
+          "volume": 0.14,
+          "delay": 0.2,
+          "truncate": 0.35
+        }
+      ]
+    },
+    "story:gelas_air": {
+      "steps": [
+        {
+          "type": "play",
+          "sound": "tetes_air",
+          "direction": "dekat",
+          "volume": 0.1,
+          "delay": 0.5
+        }
+      ]
+    },
+    "story:enam_puluh": {
+      "steps": [
+        {
+          "type": "silence",
+          "duration": 3,
+          "delay": 0
+        },
+        {
+          "type": "play",
+          "sound": "kaset_anak",
+          "direction": "depan",
+          "volume": 0.22,
+          "delay": 3.2,
+          "rate": 0.8,
+          "truncate": 0.35
+        }
+      ]
+    },
+    "story:kaset_dewasa": {
+      "steps": [
+        {
+          "type": "play",
+          "sound": "kaset_pria",
+          "direction": "depan",
+          "volume": 0.24,
+          "delay": 0.3,
+          "rate": 1.2
+        }
+      ]
+    },
+    "story:keputusan_buka": {
+      "steps": [
+        {
+          "type": "play",
+          "sound": "kertas",
+          "direction": "dekat",
+          "volume": 0.14,
+          "delay": 0.8
+        }
+      ]
+    },
+    "story:pintu_depan_lepas": {
+      "steps": [
+        {
+          "type": "play",
+          "sound": "pintu_terbuka",
+          "direction": "depan",
+          "volume": 0.22,
+          "delay": 0.6
+        }
+      ]
+    },
+    "story:lampu_meja_nyala": {
+      "steps": [
+        {
+          "type": "play",
+          "sound": "hembus_rumah",
+          "direction": "dekat",
+          "volume": 0.14,
+          "delay": 0.3
+        }
+      ]
+    },
+    "story:pintu_depan_tahan": {
+      "steps": [
+        {
+          "type": "play",
+          "sound": "kunci_putar",
+          "direction": "depan",
+          "volume": 0.16,
+          "delay": 0.6,
+          "rate": 0.6
+        },
+        {
+          "type": "play",
+          "sound": "pintu_tutup",
+          "direction": "belakang",
+          "volume": 0.2,
+          "delay": 1.8
+        }
+      ]
+    },
+    "story:suara_bima": {
+      "steps": [
+        {
+          "type": "play",
+          "sound": "suara_ingatan_pria",
+          "direction": "dekat",
+          "volume": 0.22,
+          "delay": 0.3,
+          "rate": 0.9
+        }
+      ]
+    },
+    "room:first:ruang_bawah": {
+      "steps": [
+        {
+          "type": "silence",
+          "duration": 2.5,
+          "delay": 0.4
+        },
+        {
+          "type": "play",
+          "sound": "tetes_air",
+          "direction": "kiri",
+          "volume": 0.08,
+          "delay": 3.8
+        }
+      ]
+    },
+    "recording:start:kaset_terakhir_raka": {
+      "steps": [
+        {
+          "type": "play",
+          "sound": "kaset_putar",
+          "direction": "dekat",
+          "volume": 0.26,
+          "delay": 0.2
+        }
+      ]
+    },
+    "recording:start:kaset_raka_sisi_b": {
+      "steps": [
+        {
+          "type": "play",
+          "sound": "kaset_putar",
+          "direction": "dekat",
+          "volume": 0.26,
+          "delay": 0.2
+        }
+      ]
+    },
+    "decision:buka_kasus": {
+      "steps": [
+        {
+          "type": "silence",
+          "duration": 2.5,
+          "delay": 0
+        },
+        {
+          "type": "play",
+          "sound": "kertas",
+          "direction": "dekat",
+          "volume": 0.14,
+          "delay": 2.9
+        }
+      ]
+    },
+    "decision:tutup_kasus": {
+      "steps": [
+        {
+          "type": "silence",
+          "duration": 2.5,
+          "delay": 0
+        },
+        {
+          "type": "play",
+          "sound": "kertas",
+          "direction": "dekat",
+          "volume": 0.14,
+          "delay": 2.9
+        }
+      ]
+    },
+    "decision:lindungi_raka": {
+      "steps": [
+        {
+          "type": "silence",
+          "duration": 2.5,
+          "delay": 0
+        },
+        {
+          "type": "play",
+          "sound": "kertas",
+          "direction": "dekat",
+          "volume": 0.14,
+          "delay": 2.9
         }
       ]
     }

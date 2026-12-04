@@ -1655,6 +1655,101 @@ function paintDapurTamu(ctx: CanvasRenderingContext2D): void {
   ctx.restore();
 }
 
+// ------------------------------------------------------------ Bab 6: papan terbuka dan ruang di bawahnya
+
+/** Bab 6: papan lantai di bawah selimut sudah longgar. Selimut tergeser, dan di bawahnya ada lubang gelap bertangga. */
+function paintRuangRahasiaTerbuka(ctx: CanvasRenderingContext2D): void {
+  paintRuangRahasia(ctx);
+  // Selimut terdorong ke kiri, lipatannya masih rapi.
+  poly(ctx, [[540, 742], [650, 742], [640, 792], [520, 792]], '#2c3a46');
+  poly(ctx, [[540, 742], [650, 742], [646, 756], [544, 756]], '#38495a');
+  // Lubang di lantai dan papan yang terangkat sejengkal di sisi belakang.
+  poly(ctx, [[670, 742], [1110, 742], [1150, 806], [630, 806]], '#010203');
+  poly(ctx, [[690, 722], [1090, 722], [1110, 742], [670, 742]], '#2a2018');
+  line(ctx, 690, 722, 1090, 722, 'rgba(255,255,255,0.08)', 2);
+  poly(ctx, [[640, 806], [1140, 806], [1160, 840], [620, 840]], 'rgba(120,150,180,0.06)');
+  for (let i = 0; i < 4; i++) line(ctx, 740 + i * 90, 746, 730 + i * 96, 802, 'rgba(120,150,180,0.12)', 2);
+}
+
+/** Ruang di bawah papan lantai: sempit, langit-langit rendah, tanpa debu. Di sinilah Raka dulu menghitung. */
+function paintRuangBawah(ctx: CanvasRenderingContext2D): void {
+  const rng = seededRng(6006);
+  ctx.fillStyle = vertical(ctx, 0, H, [
+    [0, '#040506'],
+    [0.5, '#0d1013'],
+    [1, '#07090b'],
+  ]);
+  ctx.fillRect(0, 0, W, H);
+  for (let x = 0; x < W; x += 46) {
+    ctx.fillStyle = 'rgba(190,210,240,0.022)';
+    ctx.fillRect(x, 0, 18, 780);
+  }
+  grain(ctx, rng, 0, 0, W, H, 1200, 'rgba(255,255,255,0.018)');
+  // Langit-langit rendah: papan lantai di atas, dengan balok melintang.
+  poly(ctx, [[0, 0], [W, 0], [W, 120], [0, 160]], '#030405');
+  for (let i = 0; i < 8; i++) {
+    ctx.fillStyle = '#120d09';
+    ctx.fillRect(i * 210 + 20, 128 + (i % 2) * 5, 170, 16);
+  }
+  // Lantai bersih.
+  ctx.fillStyle = vertical(ctx, 770, H, [
+    [0, '#17120e'],
+    [1, '#0a0706'],
+  ]);
+  ctx.fillRect(0, 770, W, 130);
+  for (let x = 0; x <= W; x += 130) line(ctx, x, 770, x - 50, H, 'rgba(0,0,0,0.4)', 3);
+  line(ctx, 0, 770, W, 770, 'rgba(255,255,255,0.05)', 2);
+
+  // Dinding kiri: nama-nama yang digores dengan paku, dan satu huruf yang dicoret sampai kayunya cekung.
+  ctx.fillStyle = 'rgba(0,0,0,0.25)';
+  ctx.fillRect(160, 200, 350, 400);
+  for (let i = 0; i < 12; i++) {
+    const y = 240 + i * 26;
+    line(ctx, 190, y, 190 + 60 + rng() * 120, y + (rng() - 0.5) * 6, 'rgba(215,195,160,0.16)', 2);
+  }
+  ellipse(ctx, 330, 520, 46, 30, 'rgba(0,0,0,0.35)');
+  line(ctx, 306, 500, 306, 542, 'rgba(215,195,160,0.34)', 3);
+  line(ctx, 306, 500, 342, 512, 'rgba(215,195,160,0.34)', 3);
+  line(ctx, 306, 520, 346, 530, 'rgba(215,195,160,0.34)', 3);
+
+  // Peti kayu dengan pemutar kaset kecil.
+  ctx.fillStyle = '#2a1f16';
+  ctx.fillRect(500, 690, 360, 90);
+  ctx.fillStyle = '#3a2c20';
+  ctx.fillRect(490, 676, 380, 18);
+  ctx.fillStyle = '#1d2024';
+  ctx.fillRect(590, 616, 190, 62);
+  ctx.fillStyle = '#0c0d0f';
+  ctx.fillRect(610, 628, 150, 30);
+  ellipse(ctx, 650, 643, 11, 11, '#2a2c2f');
+  ellipse(ctx, 720, 643, 11, 11, '#2a2c2f');
+  ctx.fillStyle = '#3a3126';
+  ctx.fillRect(534, 646, 28, 30);
+  line(ctx, 548, 646, 548, 636, '#14100c', 3);
+
+  // Rak rendah dengan gelas seng dan dua baterai.
+  ctx.fillStyle = '#2b2118';
+  ctx.fillRect(950, 650, 290, 16);
+  ctx.fillRect(970, 666, 14, 110);
+  ctx.fillRect(1200, 666, 14, 110);
+  ctx.fillStyle = '#7a8088';
+  ctx.fillRect(1010, 598, 48, 52);
+  ellipse(ctx, 1034, 598, 24, 7, '#9aa0a8');
+  ctx.fillStyle = '#3a4a3a';
+  ctx.fillRect(1100, 610, 24, 40);
+  ctx.fillRect(1134, 610, 24, 40);
+
+  // Tangga miring ke papan di atas, dan celah cahaya dingin.
+  poly(ctx, [[1290, 170], [1560, 170], [1560, 780], [1290, 780]], '#07090b');
+  ctx.fillStyle = 'rgba(150,175,200,0.22)';
+  ctx.fillRect(1360, 150, 170, 26);
+  for (let i = 0; i < 7; i++) {
+    const y = 700 - i * 78;
+    ctx.fillStyle = '#1b130d';
+    ctx.fillRect(1330 + i * 14, y, 190 - i * 14, 14);
+  }
+}
+
 export const ROOM_ART: Record<string, Painter> = {
   teras: (ctx) => paintTeras(ctx, false),
   teras_fajar: (ctx) => paintTeras(ctx, true),
@@ -1675,6 +1770,8 @@ export const ROOM_ART: Record<string, Painter> = {
   ruang_kerja_malam: (ctx) => paintRuangKerja(ctx, true),
   kamar_nadia: paintKamarNadia,
   ruang_rahasia: paintRuangRahasia,
+  ruang_rahasia_terbuka: paintRuangRahasiaTerbuka,
+  ruang_bawah: paintRuangBawah,
   rumah_hadi: paintRumahHadi,
 };
 

@@ -153,7 +153,7 @@ anak kecil. Tidak pernah ditampilkan sebagai sosok.
 | 3 | Malam Pembunuhan | Arka menyusun ulang malam tragedi dari rekaman dan petunjuk, lewat papan kronologi | Dapat dimainkan penuh (0.4.0) |
 | 4 | Raka Bukan Satu-satunya | Arka menemukan Bima lewat dokumen adopsi, surat B, buku jaga Pak Hadi, dan memahami Raka dijadikan kambing hitam. Mulai bisa menyebut nama (panel Tersangka) | Dapat dimainkan penuh (0.5.0) |
 | 5 | Rumah Memilih Sisi | Rumah "menyerang" secara psikologis: suara, ruangan berubah, ingatan keluarga. Rumah memihak ingatan, bukan Arka, dan menjawab tuduhan yang pernah Arka sebut | Dapat dimainkan penuh (0.6.0) |
-| 6 | Kebenaran Terakhir | Rekaman terakhir Raka, keputusan membuka kasus kembali | Direncanakan |
+| 6 | Kebenaran Terakhir | Kode ketukan di papan lantai, ruang di bawah papan, rekaman terakhir Raka (dua sisi), keputusan akhir dan empat ending | Dapat dimainkan penuh (1.0.0) |
 
 ### Isi Bab 1: Panggilan Terakhir (dapat dimainkan, 0.2.0)
 
@@ -491,19 +491,75 @@ Garis yang sengaja tidak dilewati di Bab 5:
 
 Timeline (jam game): Bab 5 menambah sekitar 30 menit, dari sekitar 05.50 (pembuka sampai 05.52) sampai sekitar 06.17 (tergantung jalur, antara 06.09 dan 06.20). Hari belum pagi di dalam rumah.
 
+### Isi Bab 6: Kebenaran Terakhir (dapat dimainkan, 1.0.0)
+
+Bab 6 dimulai di ruang di bawah tangga sekitar 06.17, tepat di papan lantai yang tiga ketukannya
+menutup Bab 5. Tidak ada ruangan yang berubah selain satu yang baru: **Ruang di Bawah Papan**
+(`ruang_bawah`), tempat Raka bersembunyi dan merekam. Rumah tidak menyerang apa pun di bab ini.
+Ia diam, dan diam itu yang paling keras.
+
+Alur, tiga langkah wajib dan tiga opsional (tidak ada jalan buntu, semua urutan teruji):
+
+| Langkah | Tempat | Syarat | Hasil |
+|---|---|---|---|
+| 1. Kode ketukan | Ruang di bawah tangga, tiga bidang ketuk di atas papan | Pembuka Bab 6 selesai | Satu ketukan dijawab dua ketukan dari bawah, satu ketukan lagi membuka papan: `ingatan_ketukan_dijawab`, jam 06.25. Dua atau tiga ketukan yang salah hanya membuat rumah diam, tanpa hukuman |
+| 2. Turun | Papan terbuka, ruang di bawah papan | Papan terbuka | Ruangan sempit tanpa debu, satu pemutar kaset, gelas seng, hitungan di dinding |
+| 3. Kaset terakhir | Pemutar | - | `kaset_terakhir_raka` (sisi A) bisa diputar dari panel Bukti |
+| 4. Sisi A | Panel Bukti, Putar | Kaset diambil | Raka menceritakan malam itu: nama Bima, Nadia yang terlambat satu detik, pisau yang diletakkan orang lain di lacinya, hitungan sampai enam puluh. Pita ditutup suara orang dewasa. Membuka tombol Keputusan |
+| 5. Gelas seng (opsional) | Meja kecil di ruang bawah | Kapan saja | `tanda_penghuni`: gelas masih basah, baterai baru, lampu dengan sumbu yang belum terbakar. Dengan sisi A, Arka tahu Raka masih hidup (`raka_hidup`) |
+| 6. Sisi B (opsional) | Pemutar, kaset dibalik | Sisi A didengar | `kaset_raka_sisi_b`: pengakuan Raka. Menyalakan `raka_terlibat` |
+
+Apa yang terungkap, semuanya dari mulut Raka sendiri:
+- **Sisi A** menyebut Bima dan menyusun ulang malam itu dari sudut anak enam belas tahun: ayahnya
+  menyimpan uang beasiswa anak lain, ibunya tahu dan menyuruh semua tersenyum, Nadia membuka
+  selotnya dan menyuruhnya menghitung. Raka lari ke telepon lantai atas, lalu dari bawah papan
+  mendengar seseorang menaruh pisau di lacinya dengan rapi. Ia tahu ia akan menjadi nama di
+  halaman pertama berkas, dan memilih menghilang. Di ujung pita ada suara lain, lebih rendah dan
+  lebih tua: pita ini masih punya ruang, setiap tahun ia datang menambah satu kalimat, dan kalau
+  rumah ini dijual atau dibongkar, jangan biarkan ada anak lain tinggal di dalamnya.
+- **Sisi B** adalah bagian yang tidak enak. Raka membalas surat Bima, memilih tanggalnya, dan
+  menggeser sendiri kedua selot pintu belakang. Ia tidak membunuh siapa pun. Ia juga tidak
+  menyelamatkan siapa pun: ia membukakan pintu, dan ia diam. "Aku tidak mau diselamatkan dengan
+  separuh cerita." Bagian ini hanya ada bagi pemain yang membalik kaset.
+- **Gelas seng** adalah petunjuk yang tidak dijelaskan: tidak ada kalimat yang berkata "Raka hidup".
+  Pemain yang memperhatikan detail ruangan dan pita tahu sendiri.
+
+Akhir bab (`bab6_keputusan`): hening di ruang kecil, Arka menyadari berkas itu miliknya (ia yang
+menutupnya dua belas tahun lalu), tombol Keputusan muncul, jam 06.58. Setelah itu pemain boleh
+masih berkeliling, menyebut atau mengganti nama di panel Tersangka, lalu memutuskan.
+
+Garis yang sengaja tidak dilewati di Bab 6:
+- Raka tidak pernah tampil sebagai sosok. Hanya suaranya (pita) dan, di ending Rahasia, sebuah
+  jawaban dua ketukan dari bawah lantai.
+- Tidak ada konfrontasi, kekerasan, atau tubuh. Rumah Menang hanya sampai ke selot yang digeser
+  dan sebuah undangan duduk.
+- "Kamu sudah dengar?" tetap tidak diucapkan di mana pun kecuali layar ending (dijaga tes).
+
+Timeline (jam game): Bab 6 menambah sekitar 45 menit, dari 06.17 sampai sekitar 07.05. Pagi
+masih belum tiba di dalam rumah, sampai ending Kebenaran Terbuka.
+
 ## 7. Ending
 
 Penilai ada di `src/core/ending.ts` dengan angka di `src/core/balance.ts`. Urutan: Rahasia,
-Keadilan Pahit, Kebenaran Terbuka, Rumah Menang.
+Keadilan Pahit, Kebenaran Terbuka, Rumah Menang. Semuanya hanya dinilai setelah pemain mengambil
+keputusan di panel Keputusan (`GameState.decision`).
 
 | Ending | Inti | Syarat |
 |---|---|---|
-| Kebenaran Terbuka | Arka membuktikan Bima sebagai pelaku | Keputusan membuka kasus, tuduhan ke Bima, bukti Bima cukup, kebenaran minimal 60 |
-| Keadilan Pahit | Raka ternyata ikut terlibat sebagai pembalasan | Sama seperti Kebenaran Terbuka, ditambah rekaman Raka mengungkap keterlibatannya |
-| Rumah Menang | Bima membunuh Arka dan menghapus bukti | Semua kondisi lain: salah tuduh, bukti kurang, kasus ditutup |
-| Rahasia (Yang Menjaga Rumah) | Raka masih hidup dan menjaga rumah supaya tidak ada keluarga lain bernasib sama | Keputusan melindungi Raka, tuduhan ke Bima dengan bukti, Raka diketahui hidup, kebenaran minimal 85, minimal 3 ingatan |
+| Kebenaran Terbuka | Arka membuktikan Bima sebagai pelaku | Keputusan Buka kasus, tuduhan terakhir ke Bima, kecurigaan Bima 8 atau lebih, kebenaran 75 atau lebih |
+| Keadilan Pahit | Raka ternyata ikut terlibat (membukakan pintu, diam) | Sama seperti Kebenaran Terbuka, ditambah sisi B kaset didengar (`raka_terlibat`) |
+| Rumah Menang | Bima membunuh Arka dan menghapus bukti | Semua kondisi lain: salah tuduh sampai kebenaran di bawah 75, tidak menyebut nama, kasus ditutup, atau melindungi Raka tanpa dasar |
+| Rahasia (Yang Menjaga Rumah) | Raka masih hidup dan menjaga rumah supaya tidak ada keluarga lain bernasib sama | Keputusan Lindungi Raka, tuduhan terakhir ke Bima dengan bukti, `raka_hidup`, gelas seng (`tanda_penghuni`), kebenaran 85 atau lebih |
 
-Setiap ending ditutup dengan suara anak kecil yang pelan: "Kamu sudah dengar?"
+Skor tiap jalur (dari 91 setelah Bab 5 tanpa tuduhan, Bab 6 menambah paling banyak 5, tuduhan
+benar +5, salah -20, dibatasi 100):
+- Sempurna (Bima disebut benar, gelas, sisi B): 100.
+- Kebenaran Terbuka tanpa gelas dan sisi B: 99. Jalur dengan satu salah tuduh lebih dulu: 79 sampai 82.
+- Rahasia: 100 dengan gelas; satu salah tuduh menjatuhkannya di bawah 85 dan menutup jalur ini.
+- Dua salah tuduh lalu Bima: sekitar 60, Rumah Menang. Tanpa nama: 94 (Rumah Menang).
+
+Setiap ending ditutup dengan suara anak kecil yang pelan: "Kamu sudah dengar?" Kalimat itu hanya ada
+di `finalWhisper` tiap ending di `story/endings.json` dan hanya diperdengarkan layar ending.
 
 ## 8. Daftar bukti
 
@@ -602,8 +658,18 @@ Total setelah Bab 5: 35 bukti (13 ingatan), kebenaran 91 (84 + 7), kecurigaan Ra
 menghasilkan 91 (tanpa tuduhan), 96 (Bima disebut benar), 71 (Raka disebut salah), atau 76 (Raka
 salah lalu Bima benar). Ambang ending tidak diubah di 0.6.0 (lihat `docs/roadmap.md`, Tahap 4).
 
-Direncanakan (judul kerja): bekas darah di kamar Raka versi sebenarnya dan rekaman terakhir Raka
-(rekaman, Bab 6).
+Sudah ada (Bab 6), empat bukti dengan total kebenaran 5:
+
+| Id | Jenis | Kebenaran | Menunjuk | Di mana |
+|---|---|---|---|---|
+| `ingatan_ketukan_dijawab` | ingatan | 1 | - | Kode ketukan di papan, ruang di bawah tangga |
+| `kaset_terakhir_raka` | rekaman | 2 | Bima 2 | Pemutar, ruang di bawah papan (sisi A, wajib) |
+| `tanda_penghuni` | catatan | 1 | - | Gelas seng, ruang di bawah papan (opsional, penanda jalur Rahasia) |
+| `kaset_raka_sisi_b` | rekaman | 1 | - | Pemutar setelah sisi A didengar dan kaset dibalik (opsional, memicu `raka_terlibat`) |
+
+Total setelah Bab 6: 39 bukti bila semuanya diambil (35 + 4), kebenaran 91 + 5 = 96 sebelum tuduhan,
+hingga 100 dengan tuduhan Bima yang benar. Total sampai ending, empat bukti Bab 6 menghasilkan
+kebenaran maksimal 100 (dibatasi).
 
 Setiap bukti punya "truth" (menambah skor kebenaran) dan "leads" (menunjuk kecurigaan ke
 tersangka di permukaan). Bukti yang tampak menunjuk Raka tetap harus ada, supaya salah tuduh adalah
@@ -856,3 +922,64 @@ diubah**, dan jangan dianggap pasti sebelum Fikar membacanya:
     `sisi`, `sisi_dingin`, `sisi_tenang` dengan kolam sendiri, dan 24 event baru (total 124). Semua
     pelan (volume maksimal 0,2 untuk suara keluarga, sisanya 0,09 sampai 0,2), keheningan 2,5 dan 3
     detik. Level belum disetel dengan telinga.
+52. Bab 6 dibuka dengan kode ketukan di papan lantai: satu ketukan, jeda, satu ketukan lagi (dari
+    keputusan 9 dan 11 dan jawaban Nadia di keputusan 45: "aku di sini"). Tiga bidang ketuk di atas
+    papan (satu, dua, tiga). Jawaban yang salah (dua atau tiga ketukan) hanya membuat rumah diam,
+    tanpa hukuman dan tanpa menutup apa pun. Alternatif: papan terbuka otomatis, atau teka-teki
+    yang lebih sulit (ditolak: pemain menjawab dengan telinga, bukan dengan coba-coba).
+53. Ruang baru **Ruang di Bawah Papan** (`ruang_bawah`): ruang sempit tempat Raka bersembunyi dan
+    merekam. Satu-satunya jalan lewat papan, tanpa debu (ruang yang dirawat), profil audio `bawah`
+    (hujan dan angin sangat jauh, jam, kolam pendek). Berisi pemutar kaset, gelas seng, dan
+    hitungan anak di dinding. Latar baru lewat `ruang_bawah` dan `ruang_rahasia_terbuka`.
+54. Rekaman terakhir Raka punya dua sisi. Sisi A (wajib) mengungkap malam itu dari sudut Raka dan
+    ditutup suara dewasa tanpa sumber: ia datang setiap tahun, menambah satu kalimat pada pita,
+    dan berpesan supaya tidak ada anak lain tinggal di rumah itu. Suara dewasa itu memakai suara
+    sintetis `kaset_dewasa` yang tipis, bukan sampel orang sungguhan.
+55. Sisi B (opsional, hanya bagi pemain yang membalik kaset) adalah pengakuan yang membuat ending
+    **Keadilan Pahit**: Raka membalas surat Bima, memilih malamnya, menggeser sendiri selot pintu
+    belakang, dan tidak keluar kamar. Ia tidak membunuh. "Pembalasan" dari brief ditafsirkan
+    sebagai ikut terlibat (membukakan pintu dan diam), bukan pembunuhan. Raka tidak pernah melukai
+    siapa pun di layar. Menafsirkan ulang butir 6 dan 7. Alternatif: Raka ikut membunuh ayahnya
+    (ditolak: menutup kemungkinan Raka sebagai korban yang sah).
+56. Penanda halus jalur Rahasia: **gelas seng yang masih basah** (`tanda_penghuni`, `SECRET_MARKER`
+    di `balance.ts`), tidak dijelaskan terang. Bersama sisi A, Arka menyimpulkan Raka masih hidup
+    (`raka_hidup`). Ending Rahasia butuh bukti ini, jadi pemain yang hanya menekan cepat tidak
+    sampai ke sana, dan pemain yang teliti bisa. Urutan sisi A dan gelas bebas, dua-duanya sah.
+    Menggantikan syarat "minimal 3 ingatan" (`ingatanSecretMin` dihapus).
+57. Ambang ending disetel: Kebenaran Terbuka dan Keadilan Pahit butuh kebenaran 75, Rahasia 85
+    (usulan di roadmap Tahap 4). Satu salah tuduh (-20) masih menyisakan Kebenaran Terbuka (79
+    sampai 82) tetapi menutup jalur Rahasia, dua salah tuduh menjatuhkan semuanya ke Rumah Menang.
+    Hanya `src/core/balance.ts` yang berisi angkanya.
+58. Keputusan akhir ada di panel Keputusan sendiri (HUD, tombol "Keputusan", muncul setelah sisi A
+    selesai), bukan di panel Tersangka. Panel menampilkan nama di berkas (tuduhan terakhir) dan tiga
+    pilihan: Buka kasus kembali, Tutup kasus, Lindungi Raka. Ada langkah konfirmasi, dan setelah
+    dikonfirmasi tidak ada jalan kembali (`GameSession.decide`). Pemain mengubah nama lewat tombol
+    di dalam panel yang membuka panel Tersangka. Alternatif: keputusan sebagai dialog pilihan
+    (ditolak: kurang jelas di HP).
+59. Tutup kasus selalu berujung Rumah Menang, sama seperti melindungi Raka tanpa tahu ada yang
+    dilindungi atau tanpa menyebut Bima. Alasan: "melindungi orang yang mungkin sudah tidak ada
+    hanya berarti diam" (catatan di panel Keputusan).
+60. Bima yang sudah disebut benar boleh ditegaskan ulang bila tuduhan terakhir berpindah ke orang
+    lain (tanpa hadiah kedua). Tanpa ini pemain yang mencoba tuduhan lain di Bab 6 tidak bisa
+    kembali ke Bima dan buntu. Keputusan terakhir selalu mengikuti nama terakhir.
+61. Rumah Menang: tidak ada kekerasan di layar. Arka naik dari bawah papan dan menutupnya, lampu
+    meja menyala bukan untuknya, pintu depan tidak bisa dibuka dari dalam, dua selot dapur digeser,
+    dan satu-satunya kali Bima bersuara: "Duduklah, Detektif ... Aku akan menceritakannya dengan
+    benar." Epilog hanya mengatakan berkas bertambah satu nama. Menafsirkan "Bima membunuh Arka dan
+    menghapus bukti" tanpa tubuh dan tanpa darah.
+62. Ending Rahasia: Raka dewasa tidak pernah tampil. Arka mengetuk papan satu kali (jeda tiga
+    detik) dan dari bawah lantai ada dua ketukan, kebalikan dari tiga ketukan "tolong" di Bab 5.
+    Arka meninggalkan baterai dan catatan untuk "yang di bawah". Judul ending: "Yang Menjaga Rumah".
+63. "Kamu sudah dengar?" hanya muncul di layar ending (`finalWhisper`), di akhir epilog setelah
+    keheningan 3 detik. Layar ending menampilkan epilog paragraf demi paragraf (ketuk untuk
+    melihat semua), lalu bisikan, lalu tombol Main lagi dan Kembali ke layar judul. Acara audio
+    `ending:<id>` hanya dipicu `revealFinalWhisper`, tidak oleh keputusan atau adegan penutup.
+    Tes penjaga memastikan frasa itu tidak ada di dialog, bukti, saran, papan, ruangan, atau epilog.
+64. Ending yang sudah dicapai dicatat di kunci `rt:endings` (terpisah dari simpanan permainan, dan
+    tidak menambah field `GameState`, jadi `SAVE_VERSION` tetap 3). Layar judul menampilkan "Akhir
+    yang dicapai: N dari 4" dengan judul yang sudah dicapai dan "???" untuk yang belum. Simpanan
+    yang sudah tamat berlabel "Lihat akhir lagi".
+65. Simpanan tidak dibuat saat dialog berjalan (aturan lama), sehingga keputusan baru tersimpan
+    setelah adegan penutup selesai. Bila tab ditutup di tengah adegan itu, pemain kembali ke
+    keputusan yang belum diambil. Disengaja: tidak pernah ada simpanan dengan keputusan setengah
+    jadi.

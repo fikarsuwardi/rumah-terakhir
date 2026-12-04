@@ -99,6 +99,16 @@
         ]
       },
       "effects": [{ "type": "dialogue", "id": "bab5_akhir" }]
+    },
+    {
+      "id": "bab6_mulai",
+      "when": { "chapterMin": 6, "chapterMax": 6, "flags": ["kartu_bab6_ditutup"] },
+      "effects": [{ "type": "dialogue", "id": "bab6_mulai" }]
+    },
+    {
+      "id": "bab6_keputusan",
+      "when": { "chapterMin": 6, "chapterMax": 6, "flags": ["kaset_raka_a_didengar"] },
+      "effects": [{ "type": "dialogue", "id": "bab6_keputusan" }]
     }
   ]
 }

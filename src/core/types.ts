@@ -207,10 +207,29 @@ export interface ChapterDef {
 export interface EndingDef {
   id: EndingId;
   title: string;
+  /** Id dialog adegan penutup: diputar di dunia permainan sebelum layar ending. Akhirnya memancarkan ending:<id>. */
+  scene: string;
   /** Epilog singkat (paragraf). */
   epilogue: string[];
-  /** Kalimat terakhir suara anak kecil di akhir game. */
+  /** Kalimat terakhir suara anak kecil di akhir game. Hanya boleh muncul di layar ending. */
   finalWhisper: string;
+}
+
+/** Satu pilihan di panel Keputusan (Bab 6). Catatan tambahan tampil bila syaratnya terpenuhi. */
+export interface DecisionOptionDef {
+  id: DecisionId;
+  title: string;
+  summary: string;
+  notes: SuspectNoteDef[];
+}
+
+/** Teks panel Keputusan. `filed` adalah nama yang tercatat di berkas menurut tuduhan terakhir. */
+export interface DecisionDef {
+  intro: string;
+  filed: Record<SuspectId | 'none', string>;
+  /** Peringatan di langkah konfirmasi: keputusan tidak bisa dibatalkan. */
+  confirm: string;
+  options: DecisionOptionDef[];
 }
 
 /** Satu catatan tentang tersangka yang tampil di panel Tersangka begitu syaratnya terpenuhi. */

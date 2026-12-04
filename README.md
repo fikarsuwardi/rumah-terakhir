@@ -5,10 +5,11 @@ yang kosong selama dua belas tahun, setelah laporan warga: suara anak kecil terd
 pukul 03.13. Tanpa jumpscare, tanpa monster, tanpa combat. Ketakutan dibangun dari suasana,
 keheningan, dan suara yang datang dari arah yang salah.
 
-Status: **versi 0.6.0, Bab 1 (Panggilan Terakhir), Bab 2 (Rumah yang Berbohong), Bab 3 (Malam
-Pembunuhan), Bab 4 (Raka Bukan Satu-satunya), dan Bab 5 (Rumah Memilih Sisi) bisa dimainkan
-penuh.** Bab 6, keputusan akhir, dan keempat ending masih direncanakan (lihat
-`docs/roadmap.md`). Gunakan headphone.
+Status: **versi 1.0.0, game bisa ditamatkan.** Bab 1 (Panggilan Terakhir), Bab 2 (Rumah yang
+Berbohong), Bab 3 (Malam Pembunuhan), Bab 4 (Raka Bukan Satu-satunya), Bab 5 (Rumah Memilih Sisi),
+dan Bab 6 (Kebenaran Terakhir) bisa dimainkan penuh, dengan keempat ending (Kebenaran Terbuka,
+Keadilan Pahit, Rumah Menang, Yang Menjaga Rumah). Yang belum: kalibrasi level audio dengan telinga,
+polish visual, dan uji HP sungguhan (lihat `docs/roadmap.md`). Gunakan headphone.
 
 Peringatan isi: kematian dan kekerasan dalam rumah tangga.
 
@@ -43,33 +44,46 @@ Hasil build berada di `dist/` dan bisa disajikan dari folder mana saja (`base: '
 ## Yang bisa dicoba sekarang
 
 - Layar judul dengan Mulai dan Lanjutkan (bila ada simpanan), tombol Suara.
-- Sebelas ruangan (dipakai ulang di Bab 3, 4, dan 5 dengan lapisan baru): Teras Depan, Ruang Tamu, Kaki
+- Dua belas ruangan (dipakai ulang di Bab 3, 4, 5, dan 6 dengan lapisan baru): Teras Depan, Ruang Tamu, Kaki
   Tangga, Lorong, Dapur dan Ruang Makan (Bab 1), lalu Lorong Lantai Atas, Kamar Raka, Ruang Kerja
   Pak Santosa, Kamar Nadia, dan ruang tersembunyi di bawah tangga (Bab 2), dan rumah Pak Hadi di
-  nomor 5 (Bab 4, hangat dan tenang, satu-satunya ruangan yang tidak dingin). Ketuk atau klik
+  nomor 5 (Bab 4, hangat dan tenang, satu-satunya ruangan yang tidak dingin), dan Ruang di Bawah Papan
+  (Bab 6, sempit, dirawat, nyaris tanpa suara). Ketuk atau klik
   benda yang berpendar samar, seret atau pakai tombol panah untuk melihat sekeliling. Di Bab 4
   teras sudah fajar: langit pucat, lampu jalan padam, satu jendela menyala di ujung gang.
-- Tiga puluh lima bukti (delapan di Bab 1, delapan di Bab 2, tujuh di Bab 3, tujuh di Bab 4, lima
-  di Bab 5): dari
+- Tiga puluh sembilan bukti (delapan di Bab 1, delapan di Bab 2, tujuh di Bab 3, tujuh di Bab 4,
+  lima di Bab 5, empat di Bab 6, dua di antaranya opsional): dari
   catatan laporan dan surat tanpa perangko sampai buku harian Nadia, salinan dokumen yayasan, kaset
   rekaman (dua sisi), buku jaga Pak Hadi, berita acara adopsi, dan surat seorang anak sebelas
   tahun. Urutan menemukannya bebas, kecuali kamar Nadia (kuncinya ada di jam besar), ruang
   tersembunyi (terbuka setelah buku harian), bukti Bab 3 yang membuka satu sama lain lewat papan
   kronologi, dan bukti Bab 4 yang menunggu Pak Hadi bicara, lalu brankas di balik piagam, lalu laci
   Raka dan pintu belakang, dan bukti Bab 5 yang berurutan lewat ingatan rumah (kursi kelima, telepon
-  Bu Santosa, kamar Nadia, dinding hitungan). Tidak ada jalan buntu.
+  Bu Santosa, kamar Nadia, dinding hitungan). Bab 6 punya dua bukti opsional: gelas seng di ruang
+  bawah dan sisi B kaset terakhir Raka. Tidak ada jalan buntu.
 - **Panel Tersangka (mulai Bab 4):** tombol Tersangka di pojok layar. Pilih seseorang, baca
   catatan Arka tentangnya (kualitatif, tanpa angka), pilih sampai empat bukti yang menunjuknya,
   lalu Sebut nama. Nama Bima baru bisa disebut setelah Arka tahu siapa penulis surat B.
   Tuduhan yang salah menurunkan kebenaran, dicatat, dan rumah menjawab dengan suara. Tuduhan ke
   Bima tanpa dasar cukup ditolak Arka dengan lembut (tidak dihukum, tidak dicatat). Keputusan
-  akhir dan ending membaca tuduhan ini di Bab 6.
+  akhir membaca tuduhan terakhir ini di Bab 6.
 - **Rumah memihak (Bab 5):** pagi tidak mau masuk dan rumah "menyerang" hanya lewat suara dan
   ruang: lorong yang tidak memendek, pintu yang menutup sendiri di belakang, dapur yang menata
   lima piring, dan hitungan anak kecil yang naik dari "satu" sampai lima puluh sembilan. Rumah
   memihak ingatan, bukan Arka: yang pernah menyebut nama yang salah mendapati rumah lebih dingin,
   yang menyebut Bima dengan benar mendapati rumah lebih tenang. Tanpa hukuman, tanpa sosok, tanpa
   jumpscare. Bab berakhir dengan tiga ketukan dari bawah lantai.
+- **Bab 6 dan keputusan akhir:** papan lantai di ruang di bawah tangga dibuka dengan kode ketukan
+  (jawaban yang salah hanya membuat rumah diam). Di bawahnya ada kaset terakhir Raka dengan dua
+  sisi: sisi A wajib, sisi B opsional (kaset dibalik), dan sebuah gelas seng yang tidak dijelaskan.
+  Setelah sisi A, tombol Keputusan muncul: Buka kasus kembali, Tutup kasus, atau Lindungi Raka,
+  dengan nama di berkas mengikuti tuduhan terakhir di panel Tersangka. Keputusan dikonfirmasi dan
+  tidak bisa dibatalkan.
+- **Empat ending:** Kebenaran Terbuka (Bima terbukti dan kasus dibuka), Keadilan Pahit (kebenaran
+  utuh, termasuk bagian Raka yang tidak enak), Rumah Menang (salah tuduh, kasus ditutup, atau bukti
+  kurang), dan Yang Menjaga Rumah (ending rahasia, butuh kebenaran hampir utuh dan petunjuk halus).
+  Layar ending menampilkan epilog pelan-pelan, lalu bisikan penutup. Layar judul menandai ending yang
+  sudah dicapai, dan Main lagi tersedia dari layar ending.
 - **Papan kronologi (Bab 3):** tombol Papan di pojok layar. Ketuk satu kepingan, lalu ketuk jam
   tempatnya (tanpa seret, nyaman di HP). Sembilan jam dalam tiga fase. Susunan salah tidak
   dihukum: rumah hanya bereaksi, dan makin sering salah makin jelas petunjuknya. Susunan benar
@@ -87,10 +101,9 @@ Hasil build berada di `dist/` dan bisa disajikan dari folder mana saja (`base: '
 - Panel Bukti, Menu (volume, bisu, simpan, kembali ke judul), simpan otomatis.
 - Audio sintetis: hujan, angin, dengung listrik, jam, suara acak, suara arah, keheningan 2 sampai
   3 detik sebelum momen penting, dan suara yang sengaja tidak selesai.
-- Kartu bab di setiap pergantian bab. Kartu Bab 2, 3, 4, dan 5 membuka bab itu. Setelah Bab 5, kartu
-  Bab 6 muncul: Bab 6 belum bisa dimainkan, tetapi kemajuan sudah tersimpan di awal Bab 6
-  (Lanjutkan membawa kembali ke kartu itu). Simpanan dari 0.1.0, 0.2.0, 0.3.0, 0.4.0, dan 0.5.0
-  (termasuk yang berhenti di kartu Bab 3, 4, atau 5) tetap bisa dimuat dan dilanjutkan.
+- Kartu bab di setiap pergantian bab. Kartu Bab 2, 3, 4, 5, dan 6 membuka bab itu. Simpanan dari
+  0.1.0 sampai 0.6.0 (termasuk yang berhenti di kartu Bab 3, 4, 5, atau 6) tetap bisa dimuat dan
+  dilanjutkan.
 
 Kontrol: ketuk atau klik benda untuk memeriksa. Papan ketik: panah kiri dan kanan menggeser
 pandangan, panah atas dan bawah memilih benda, Enter memeriksa, Escape menutup panel.
@@ -117,10 +130,10 @@ rumah-terakhir/
   index.html            titik masuk Vite
   public/               favicon (buatan sendiri)
   src/
-    core/               logika murni (state, sesi, dialog, bukti, papan, tuduhan, kebenaran, ending, simpanan)
+    core/               logika murni (state, sesi, dialog, bukti, papan, tuduhan, kebenaran, keputusan, ending, simpanan)
     audio/              peta event ke suara, penjadwal, engine Web Audio, sintesis
     game/               penyambung (GameController), adegan Phaser, pelukis latar
-    ui/                 HTML/CSS: judul, HUD, dialog, panel bukti, papan kronologi, panel tersangka, menu, kartu bab
+    ui/                 HTML/CSS: judul, HUD, dialog, panel bukti, papan kronologi, panel tersangka, panel keputusan, layar ending, menu, kartu bab
     styles/             main.css
   story/                teks cerita (bab, karakter, ending, dialog, pemicu, tersangka) sebagai JSON
   data/                 ruangan, hotspot, bukti sebagai JSON

@@ -384,6 +384,65 @@
       "text": "Garis ke-21 di dinding ruang di bawah tangga belum selesai. Saat disentuh, kayunya berdenyut dan rumah menghitung: bertumpuk, dari malam yang berbeda, dari anak yang sama, dari yang paling kecil sampai yang paling lelah. Dua puluh dua, dua puluh tiga, dua puluh empat. Sampai lima puluh sembilan, lalu berhenti satu angka sebelum akhir.\n\nSeluruh rumah ikut berhenti tiga detik. Lalu dari bawah papan lantai, tepat di bawah selimut, terdengar tiga ketukan.\n\nCatatan Arka: satu ketukan artinya aku di sini, dua artinya aku baik-baik saja, tiga artinya tolong. Nadia menyuruh Raka menghitung sampai enam puluh, lalu keluar. Hitungan itu berhenti sebelum enam puluh. Aku belum tahu apakah tiga ketukan itu ingatan, atau bukan.",
       "chapter": 5,
       "truth": 1
+    },
+    {
+      "id": "ingatan_ketukan_dijawab",
+      "kind": "ingatan",
+      "title": "Ingatan: ketukan yang dijawab",
+      "summary": "Seorang gadis mengetuk satu kali pada pintu yang dikunci, lalu satu kali lagi, supaya anak di dalam tahu ia belum pergi.",
+      "text": "Ingatan yang diputar rumah ketika Arka menjawab ketukan di papan dengan benar: satu ketukan, lalu satu ketukan lagi.\n\nSeorang gadis berdiri di luar pintu kamar yang dikunci dari luar. Ia mengetuk sekali: aku di sini. Dari dalam, dua ketukan: aku baik-baik saja. Ia tahu itu tidak jujur, jadi ia mengetuk sekali lagi, supaya anak di dalam tahu ia belum pergi dan tidak harus berpura-pura sendirian. Lalu ia bersandar di pintu dan menangis tanpa suara.\n\nCatatan Arka: kode ini bukan cara membuka pintu. Ini cara tetap tinggal. Papan di bawah selimut tidak terbuka karena ditarik, melainkan karena ada yang menjawab dengan sabar.",
+      "chapter": 6,
+      "truth": 1
+    },
+    {
+      "id": "kaset_terakhir_raka",
+      "kind": "rekaman",
+      "title": "Kaset terakhir Raka, sisi A",
+      "summary": "Kaset di bawah papan lantai. Label pensil: Untuk yang mau mendengar sampai habis. A.",
+      "text": "Kaset di pemutar kecil di atas peti kayu, di ruang di bawah papan lantai. Label pensil yang dipertebal berkali-kali: Untuk yang mau mendengar sampai habis. A. Pada sisi lainnya ada huruf B yang ditulis, dihapus, dan ditulis lagi sampai kertasnya menipis.\n\nTekan Putar untuk mendengarkan sampai habis.",
+      "chapter": 6,
+      "truth": 2,
+      "leads": {
+        "bima": 2
+      },
+      "recording": {
+        "dialogue": "kaset_raka_a_putar",
+        "heardFlag": "kaset_raka_a_didengar",
+        "requires": {
+          "flags": [
+            "pemutar_kaset"
+          ]
+        },
+        "lockedHint": "Butuh pemutar kaset. Ada di ruang kerja Pak Santosa."
+      }
+    },
+    {
+      "id": "tanda_penghuni",
+      "kind": "catatan",
+      "title": "Gelas seng yang masih basah",
+      "summary": "Di ruang di bawah papan: gelas dengan lingkaran air yang belum kering, baterai baru, dan lantai yang bebas debu.",
+      "text": "Di rak kayu yang rendah di ruang di bawah papan lantai: sebuah gelas seng yang penyok, dasarnya basah dan lingkaran airnya belum sempat mengering. Di sebelahnya dua baterai besar yang masih bersegel dengan tanggal kedaluwarsa tahun depan. Di lantai, sebuah lampu minyak kecil dengan sumbu yang masih baru.\n\nTidak ada debu di ruangan itu, tidak di tangga kayu miring, tidak di rak.\n\nCatatan Arka: seseorang memakai tempat ini, dan belum lama. Ruangan ini tidak sedang diingat rumah. Ia sedang dihuni.",
+      "chapter": 6,
+      "truth": 1
+    },
+    {
+      "id": "kaset_raka_sisi_b",
+      "kind": "rekaman",
+      "title": "Kaset terakhir Raka, sisi B",
+      "summary": "Bagian yang tidak ingin didengar siapa pun, termasuk orang yang merekamnya.",
+      "text": "Sisi B kaset terakhir Raka. Huruf B pada labelnya ditulis, dihapus, dan ditulis ulang sampai kertasnya tipis. Sisi A sudah selesai dengan kalimat: kamu boleh berhenti di sini. Sisi ini untuk yang tidak berhenti.\n\nTekan Putar untuk mendengarkan sampai habis.",
+      "chapter": 6,
+      "truth": 1,
+      "recording": {
+        "dialogue": "kaset_raka_b_putar",
+        "heardFlag": "kaset_raka_b_didengar",
+        "requires": {
+          "flags": [
+            "pemutar_kaset"
+          ]
+        },
+        "lockedHint": "Butuh pemutar kaset. Ada di ruang kerja Pak Santosa."
+      }
     }
   ]
 }

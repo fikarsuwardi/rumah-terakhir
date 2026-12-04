@@ -14,12 +14,15 @@ import type { AccuseView } from '../core/accusation';
 import { artFor } from '../core/artVariant';
 import { audioProfileFor } from '../core/audioProfile';
 import { CONTENT } from '../core/content';
+import type { DecisionView } from '../core/decision';
 import { listEvidence } from '../core/evidence';
 import {
   clearSave,
   hasSave,
+  loadEndings,
   loadGame,
   loadSettings,
+  recordEnding,
   saveGame,
   saveSettings,
   type KeyValueStore,
@@ -27,7 +30,7 @@ import {
 } from '../core/save';
 import { GameSession } from '../core/session';
 import { formatClock } from '../core/state';
-import { EVIDENCE_KIND_LABEL, type DialogueLine } from '../core/types';
+import { ENDING_IDS, EVIDENCE_KIND_LABEL, type DialogueLine } from '../core/types';
 import { App } from '../ui/App';
 import { prefersReducedMotion } from '../ui/dom';
 import { RoomBridge, type RoomView } from './bridge';
@@ -47,6 +50,9 @@ const EMPTY_ACCUSE: AccuseView = {
   maxEvidence: 0,
   attention: false,
 };
+
+/** Tampilan panel Keputusan bila belum ada sesi (tidak pernah terlihat pemain). */
+const EMPTY_DECISION: DecisionView = { intro: '', filed: '', noName: true, confirm: '', options: [] };
 
 /** localStorage bila bisa dipakai, kalau tidak (mode privat, diblokir) simpanan di memori saja. */
 function safeStorage(): KeyValueStore {
@@ -81,6 +87,8 @@ export class GameController {
   private saveQueued = false;
   private cardTimer: number | null = null;
   private profile = '';
+  /** Layar ending sudah ditampilkan untuk sesi ini (supaya tidak dipasang dua kali). */
+  private endingShown = false;
 
   constructor(root: HTMLElement) {
     this.app = new App(root, {
@@ -101,6 +109,7 @@ export class GameController {
       hud: {
         onBoard: () => this.openBoard(),
         onAccuse: () => this.openAccuse(),
+        onDecision: () => this.openDecision(),
         onEvidence: () => this.openEvidence(),
         onMenu: () => this.openMenu(),
         onPan: (direction) => this.bridge.panBy(direction),
@@ -125,6 +134,20 @@ export class GameController {
         onAccuse: (suspect, ids) => this.session?.accuseWith(suspect, ids) ?? { kind: 'tidak_bisa', suspect, truthDelta: 0 },
         onClose: () => this.syncLocks(),
       },
+      decision: {
+        view: () => this.session?.decisionView() ?? EMPTY_DECISION,
+        onDecide: (decision) => void this.session?.decide(decision),
+        onOpenAccuse: () => {
+          this.app.decision.close();
+          this.openAccuse();
+        },
+        onClose: () => this.syncLocks(),
+      },
+      ending: {
+        onWhisper: () => this.session?.revealFinalWhisper(),
+        onAgain: () => void this.startNew(),
+        onTitle: () => this.returnToTitle(),
+      },
       chapterCard: {
         onExplore: (chapter) => {
           this.session?.dismissChapterCard(chapter);
@@ -143,6 +166,7 @@ export class GameController {
     this.engine.setProfile('judul');
     this.profile = 'judul';
     this.app.title.setSoundLabel(this.settings.muted);
+    this.refreshTitle();
     this.app.title.show();
 
     // Memuat kode Phaser di latar selagi pemain membaca layar judul.
@@ -184,6 +208,7 @@ export class GameController {
     this.lastLine = null;
     this.lastViewKey = '';
     this.profile = '';
+    this.endingShown = false;
     this.stopListening = [
       session.onEvent((id) => this.onStoryEvent(id)),
       session.onChange(() => this.afterChange()),
@@ -222,9 +247,18 @@ export class GameController {
     this.session = null;
     this.game?.loop.sleep();
     this.app.showTitle();
-    this.app.title.setHasSave(hasSave(this.storage, CONTENT));
+    this.refreshTitle();
     this.engine.setProfile('judul');
     this.profile = 'judul';
+  }
+
+  /** Tombol Lanjutkan, kumpulan ending, dan label simpanan yang sudah tamat di layar judul. */
+  private refreshTitle(): void {
+    const loaded = loadGame(this.storage, CONTENT);
+    this.app.title.setHasSave(loaded !== null && loaded.ok);
+    this.app.title.setFinished(loaded !== null && loaded.ok && loaded.state.decision !== null && loaded.state.flags['ending_tiba'] === true);
+    const reached = loadEndings(this.storage);
+    this.app.title.setEndings(ENDING_IDS.map((id) => ({ title: CONTENT.endings[id].title, reached: reached.includes(id) })));
   }
 
   // ------------------------------------------------------------ peristiwa cerita
@@ -269,8 +303,26 @@ export class GameController {
     this.refreshAudioProfile(s);
     this.refreshView(s);
     this.refreshDialog(s);
+    this.syncEnding(s);
     this.syncLocks();
     this.queueSave(s);
+  }
+
+  /** Layar ending tampil sekali, setelah keputusan diambil dan adegan penutupnya selesai (juga saat memuat simpanan yang sudah tamat). */
+  private syncEnding(s: GameSession): void {
+    if (this.endingShown) return;
+    const arrived = s.arrivedEnding;
+    if (!arrived) return;
+    this.endingShown = true;
+    const def = CONTENT.endings[arrived.id];
+    const reached = recordEnding(this.storage, arrived.id);
+    this.app.ending.show({
+      title: def.title,
+      epilogue: def.epilogue,
+      whisper: def.finalWhisper,
+      reached: reached.length,
+      total: ENDING_IDS.length,
+    });
   }
 
   private refreshHud(s: GameSession): void {
@@ -278,6 +330,7 @@ export class GameController {
     this.app.hud.setEvidenceCount(s.state.evidence.length);
     this.app.hud.setBoard(s.boardAvailable, s.boardAvailable && s.boardView().attention);
     this.app.hud.setAccuse(s.accuseAvailable, s.accuseAvailable && s.accuseView().attention);
+    this.app.hud.setDecision(s.decisionAvailable);
     this.app.evidence.update(listEvidence(s.state, CONTENT.evidence), s.state.truth);
   }
 
@@ -316,7 +369,13 @@ export class GameController {
   /** Dialog dan panel yang terbuka mengunci hotspot dan papan ketik adegan. */
   private syncLocks(): void {
     const panelOpen =
-      this.app.evidence.visible || this.app.board.visible || this.app.accuse.visible || this.app.menu.visible || this.app.chapterCard.visible;
+      this.app.evidence.visible ||
+      this.app.board.visible ||
+      this.app.accuse.visible ||
+      this.app.decision.visible ||
+      this.app.menu.visible ||
+      this.app.chapterCard.visible ||
+      this.app.ending.visible;
     this.app.dialog.setEnabled(!panelOpen);
     this.bridge.setLocked(panelOpen || Boolean(this.session?.locked));
   }
@@ -342,6 +401,13 @@ export class GameController {
     const s = this.session;
     if (!s || !s.accuseAvailable || s.locked) return;
     this.app.accuse.open(this.app.hud.accuseBtn);
+    this.syncLocks();
+  }
+
+  private openDecision(): void {
+    const s = this.session;
+    if (!s || !s.decisionAvailable || s.locked) return;
+    this.app.decision.open(this.app.hud.decisionBtn);
     this.syncLocks();
   }
 

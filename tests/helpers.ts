@@ -8,6 +8,7 @@ import { newGameState } from '../src/core/state';
 const ENDINGS: EndingDef[] = (['kebenaran_terbuka', 'keadilan_pahit', 'rumah_menang', 'rahasia'] as const).map((id) => ({
   id,
   title: id,
+  scene: 'adegan',
   epilogue: ['x'],
   finalWhisper: 'Kamu sudah dengar?',
 }));
@@ -82,8 +83,19 @@ export function miniContent(): Content {
         onEnd: [{ type: 'time', add: 5 }],
       },
       { id: 'ulang', lines: [{ speaker: 'arka', text: 'Sudah.' }] },
+      { id: 'adegan', lines: [{ speaker: 'arka', text: 'Selesai.' }], onEnd: [{ type: 'flag', flag: 'ending_tiba' }] },
     ],
     endings: ENDINGS,
+    decision: {
+      intro: 'i',
+      filed: { raka: 'r', bima: 'b', pak_hadi: 'p', none: 'n' },
+      confirm: 'c',
+      options: [
+        { id: 'buka_kasus', title: 'Buka', summary: 's', notes: [] },
+        { id: 'tutup_kasus', title: 'Tutup', summary: 's', notes: [] },
+        { id: 'lindungi_raka', title: 'Lindungi', summary: 's', notes: [{ when: { flags: ['raka_hidup'] }, text: 'hidup' }] },
+      ],
+    },
     triggers: [],
     board: { phases: [] },
     suspects: {

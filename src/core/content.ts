@@ -6,6 +6,7 @@ import type {
   BoardDef,
   CharacterDef,
   ChapterDef,
+  DecisionDef,
   DialogueDef,
   EndingDef,
   EndingId,
@@ -27,6 +28,8 @@ import dialogBab2Json from '../../story/dialog/bab2.json';
 import dialogBab3Json from '../../story/dialog/bab3.json';
 import dialogBab4Json from '../../story/dialog/bab4.json';
 import dialogBab5Json from '../../story/dialog/bab5.json';
+import dialogBab6Json from '../../story/dialog/bab6.json';
+import dialogEndingJson from '../../story/dialog/ending.json';
 import roomsJson from '../../data/rooms.json';
 import evidenceJson from '../../data/evidence.json';
 
@@ -38,6 +41,7 @@ export interface RawContent {
   evidence: EvidenceDef[];
   dialogues: DialogueDef[];
   endings: EndingDef[];
+  decision: DecisionDef;
   triggers: TriggerDef[];
   board: BoardDef;
   suspects: SuspectsDef;
@@ -50,6 +54,7 @@ export interface Content {
   evidence: Record<string, EvidenceDef>;
   dialogues: Record<string, DialogueDef>;
   endings: Record<EndingId, EndingDef>;
+  decision: DecisionDef;
   triggers: TriggerDef[];
   board: BoardDef;
   suspects: SuspectsDef;
@@ -75,6 +80,7 @@ export function buildContent(raw: RawContent): Content {
     evidence: index('bukti', raw.evidence),
     dialogues: index('dialog', raw.dialogues),
     endings: index('ending', raw.endings) as Record<EndingId, EndingDef>,
+    decision: raw.decision,
     triggers: raw.triggers,
     board: raw.board,
     suspects: raw.suspects,
@@ -93,8 +99,11 @@ export const RAW_CONTENT: RawContent = {
     ...(dialogBab3Json.dialogues as unknown as DialogueDef[]),
     ...(dialogBab4Json.dialogues as unknown as DialogueDef[]),
     ...(dialogBab5Json.dialogues as unknown as DialogueDef[]),
+    ...(dialogBab6Json.dialogues as unknown as DialogueDef[]),
+    ...(dialogEndingJson.dialogues as unknown as DialogueDef[]),
   ],
   endings: endingsJson.endings as unknown as EndingDef[],
+  decision: endingsJson.decision as unknown as DecisionDef,
   triggers: triggersJson.triggers as unknown as TriggerDef[],
   board: boardJson as unknown as BoardDef,
   suspects: suspectsJson as unknown as SuspectsDef,

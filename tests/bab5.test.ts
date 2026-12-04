@@ -264,7 +264,7 @@ describe('Bab 5: alur penuh', () => {
     expect(session.state.truth).toBe(84);
     runSteps(game, BAB5_STEPS);
     expect(session.state.chapter).toBe(6);
-    expect(session.chapter.status).toBe('direncanakan');
+    expect(session.chapter.status).toBe('tersedia');
     expect(session.state.flags.bab5_selesai).toBe(true);
     expect(session.locked).toBe(false);
     expect(bab5Evidence).toHaveLength(5);
@@ -308,7 +308,7 @@ describe('Bab 5: alur penuh', () => {
     }
   });
 
-  it('simpanan di awal Bab 6 menampilkan kartu "sedang dibuat" dan tidak memutar dialog', () => {
+  it('simpanan di awal Bab 6 (kartu Bab 6 tersedia) langsung Lanjutkan ke pembuka Bab 6', () => {
     const game = startBab5();
     runSteps(game, BAB5_STEPS);
     const parsed = parseSave(serialize(game.session.state, 1), CONTENT);
@@ -318,12 +318,12 @@ describe('Bab 5: alur penuh', () => {
     expect(parsed.state.truth).toBe(91);
     const resumed = new GameSession(CONTENT, parsed.state);
     resumed.resume();
-    expect(resumed.chapter.status).toBe('direncanakan');
-    expect(resumed.dialogue).toBeNull();
+    expect(resumed.chapter.status).toBe('tersedia');
+    expect(resumed.dialogue?.def.id).toBe('bab6_mulai');
   });
 
-  it('ambang ending tidak diubah dan tanpa keputusan ending tetap Rumah Menang', () => {
-    expect(BALANCE.truthOpenMin).toBe(60);
+  it('ambang ending disetel ulang di Bab 6 dan tanpa keputusan ending tetap Rumah Menang', () => {
+    expect(BALANCE.truthOpenMin).toBe(75);
     expect(BALANCE.truthSecretMin).toBe(85);
     const game = startBab5();
     runSteps(game, BAB5_STEPS);
@@ -343,8 +343,8 @@ describe('Bab 5: alur penuh', () => {
     expect(page?.text).toContain('di bawah');
     expect(page?.text).toContain('kaset');
     expect(page?.recording).toBeUndefined();
-    // Rekaman terakhir Raka adalah milik Bab 6: belum ada buktinya di katalog.
-    expect(RAW_CONTENT.evidence.filter((e) => e.chapter >= 6)).toHaveLength(0);
+    // Rekaman terakhir Raka adalah milik Bab 6: Bab 5 sendiri tidak punya rekaman yang bisa diputar.
+    expect(RAW_CONTENT.evidence.filter((e) => e.chapter === 5 && e.recording)).toHaveLength(0);
   });
 });
 

@@ -1,9 +1,10 @@
-/** Bilah atas (nama ruangan, jam, tombol Papan, Bukti, Tersangka, dan Menu), keterangan hotspot, dan tombol geser tepi layar. */
+/** Bilah atas (nama ruangan, jam, tombol Papan, Bukti, Tersangka, Keputusan, dan Menu), keterangan hotspot, dan tombol geser tepi layar. */
 import { button, h } from './dom';
 
 export interface HudOptions {
   onBoard: () => void;
   onAccuse: () => void;
+  onDecision: () => void;
   onEvidence: () => void;
   onMenu: () => void;
   onPan: (direction: -1 | 1) => void;
@@ -19,6 +20,7 @@ export class Hud {
   readonly evidenceBtn: HTMLButtonElement;
   readonly accuseBtn: HTMLButtonElement;
   private readonly accuseDot = h('span', 'hud__dot');
+  readonly decisionBtn: HTMLButtonElement;
   private readonly right = h('div', 'hud__right');
   readonly menuBtn: HTMLButtonElement;
   private readonly caption = h('div', 'caption');
@@ -40,8 +42,10 @@ export class Hud {
     this.accuseBtn = button('Tersangka', 'hud__btn', () => opts.onAccuse());
     this.accuseBtn.append(this.accuseDot);
     this.accuseBtn.hidden = true;
+    this.decisionBtn = button('Keputusan', 'hud__btn', () => opts.onDecision());
+    this.decisionBtn.hidden = true;
     this.menuBtn = button('Menu', 'hud__btn', () => opts.onMenu());
-    right.append(this.boardBtn, this.evidenceBtn, this.accuseBtn, this.menuBtn);
+    right.append(this.boardBtn, this.evidenceBtn, this.accuseBtn, this.decisionBtn, this.menuBtn);
     bar.append(left, right);
 
     this.caption.setAttribute('aria-live', 'polite');
@@ -69,7 +73,7 @@ export class Hud {
     this.boardBtn.hidden = !available;
     this.boardDot.hidden = !attention;
     this.boardBtn.setAttribute('aria-label', attention ? 'Papan kronologi, ada bagian yang siap disusun' : 'Papan kronologi');
-    this.right.classList.toggle('hud__right--many', !this.accuseBtn.hidden && available);
+    this.layout();
   }
 
   /**
@@ -80,7 +84,20 @@ export class Hud {
     this.accuseBtn.hidden = !available;
     this.accuseDot.hidden = !attention;
     this.accuseBtn.setAttribute('aria-label', attention ? 'Tersangka, ada nama yang sudah bisa disebut' : 'Tersangka');
-    this.right.classList.toggle('hud__right--many', available && !this.boardBtn.hidden);
+    this.layout();
+  }
+
+  /** Tombol Keputusan hanya ada setelah rekaman terakhir Raka didengar (Bab 6) dan sebelum keputusan diambil. */
+  setDecision(available: boolean): void {
+    this.decisionBtn.hidden = !available;
+    this.layout();
+  }
+
+  /** Dua tombol opsional atau lebih: dua baris di layar sempit. Tiga: lebar lebih. */
+  private layout(): void {
+    const optional = [this.boardBtn, this.accuseBtn, this.decisionBtn].filter((b) => !b.hidden).length;
+    this.right.classList.toggle('hud__right--many', optional >= 2);
+    this.right.classList.toggle('hud__right--five', optional >= 3);
   }
 
   setCaption(text: string | null): void {

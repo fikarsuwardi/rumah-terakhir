@@ -252,8 +252,35 @@ export function validateContent(raw: RawContent, options: ValidateOptions): stri
   for (const id of ENDING_IDS) {
     const ending = raw.endings.find((e) => e.id === id);
     if (!ending) say(`Ending belum ada: ${id}`);
-    else if (ending.epilogue.length === 0) say(`Ending ${id}: epilog kosong`);
+    else {
+      if (ending.epilogue.length === 0 || ending.epilogue.some((t) => !t.trim())) say(`Ending ${id}: epilog kosong`);
+      if (!ending.finalWhisper.trim()) say(`Ending ${id}: kalimat penutup kosong`);
+      if (!dialogueIds.has(ending.scene)) say(`Ending ${id}: dialog adegan tidak ada: ${ending.scene}`);
+    }
   }
+
+  /** Panel Keputusan: tiap keputusan tepat satu, semua teks terisi, syarat catatan merujuk bukti yang ada. */
+  function validateDecision(): void {
+    const spec = raw.decision;
+    if (!spec.intro.trim() || !spec.confirm.trim()) say('Keputusan: pengantar atau konfirmasi kosong');
+    for (const key of [...SUSPECTS, 'none'] as const) {
+      if (!spec.filed[key]?.trim()) say(`Keputusan: teks nama di berkas kosong untuk ${key}`);
+    }
+    for (const id of duplicates(spec.options.map((o) => o.id))) say(`Id ganda di keputusan: ${id}`);
+    for (const id of DECISIONS) {
+      if (!spec.options.some((o) => o.id === id)) say(`Keputusan belum ada: ${id}`);
+    }
+    for (const option of spec.options) {
+      const where = `Keputusan ${option.id}`;
+      if (!DECISIONS.includes(option.id)) say(`${where}: id tidak dikenal`);
+      if (!option.title.trim() || !option.summary.trim()) say(`${where}: judul atau ringkasan kosong`);
+      for (const note of option.notes) {
+        if (!note.text.trim()) say(`${where}: catatan kosong`);
+        checkCondition(note.when, `${where} catatan`);
+      }
+    }
+  }
+  validateDecision();
 
   // 3. Semua ruangan bisa dicapai dari ruangan awal bab yang tersedia
   const start = raw.chapters.find((c) => c.status === 'tersedia')?.startRoom;

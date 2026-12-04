@@ -166,6 +166,18 @@
         14,
         30
       ]
+    },
+    "bawah": {
+      "layers": {
+        "hujan": 0.04,
+        "angin": 0.03,
+        "jam": 0.12
+      },
+      "pool": "bawah_senyap",
+      "interval": [
+        16,
+        34
+      ]
     }
   },
   "pools": {
@@ -837,6 +849,36 @@
           0.05
         ],
         "truncate": 0.5
+      }
+    ],
+    "bawah_senyap": [
+      {
+        "sound": "tetes_air",
+        "weight": 3,
+        "direction": "kiri",
+        "volume": [
+          0.04,
+          0.08
+        ]
+      },
+      {
+        "sound": "derit_kayu",
+        "weight": 2,
+        "direction": "atas",
+        "volume": [
+          0.05,
+          0.09
+        ]
+      },
+      {
+        "sound": "langkah_jauh",
+        "weight": 1,
+        "direction": "atas",
+        "volume": [
+          0.04,
+          0.08
+        ],
+        "truncate": 0.6
       }
     ]
   }

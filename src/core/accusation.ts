@@ -6,7 +6,8 @@
  *   tidak_dikenal  : namanya belum diketahui Arka (mis. Bima sebelum dokumen adopsi). Tidak ada perubahan.
  *   tanpa_bukti    : tidak ada bukti dipilih. Tidak ada perubahan.
  *   sudah          : nama itu sudah pernah disebut. Tidak ada perubahan (mencegah mengulang hukuman
- *                    atau hadiah yang sama).
+ *                    atau hadiah yang sama). Pengecualian: Bima yang sudah disebut benar tetapi bukan
+ *                    lagi nama terakhir boleh ditegaskan ulang (hasil `benar`, kebenaran tidak berubah).
  *   belum_cukup    : pelaku sebenarnya dituduh, tetapi kecurigaan atau bukti yang dipilih belum cukup.
  *                    Tidak tercatat dan tidak ada hukuman: pemain boleh mencari bukti lagi dan mencoba.
  *   salah          : orang lain dituduh. Kebenaran turun, tuduhan tercatat, rumah bereaksi.
@@ -68,6 +69,11 @@ export function isSuspectKnown(def: SuspectDef, state: GameState): boolean {
   return checkCondition(def.known, state);
 }
 
+/** Sudah disebut dan tidak bisa disebut lagi. Bima yang tidak lagi menjadi nama terakhir boleh ditegaskan ulang. */
+function isAccused(state: GameState, id: SuspectId): boolean {
+  return state.accusations.includes(id) && !(id === CULPRIT && state.accusation !== CULPRIT);
+}
+
 export function accuseView(state: GameState, content: Content): AccuseView {
   const spec = content.suspects;
   const suspects: SuspectView[] = [];
@@ -81,7 +87,7 @@ export function accuseView(state: GameState, content: Content): AccuseView {
       summary: known ? def.summary : (def.hiddenSummary ?? def.summary),
       known,
       suspicion: known ? suspicionLabel(state.suspicion[id]) : '',
-      accused: state.accusations.includes(id),
+      accused: isAccused(state, id),
       notes: known ? def.notes.filter((n) => checkCondition(n.when, state)).map((n) => n.text) : [],
     });
   }
@@ -126,7 +132,16 @@ export function resolveAccusation(
   if (!def || !isSuspectKnown(def, state)) return { kind: 'tidak_dikenal', suspect, truthDelta: 0 };
   const { ids, support } = supportOf(state, content, suspect, evidenceIds);
   if (ids.length === 0) return { kind: 'tanpa_bukti', suspect, truthDelta: 0 };
-  if (state.accusations.includes(suspect)) return { kind: 'sudah', suspect, truthDelta: 0 };
+  if (state.accusations.includes(suspect)) {
+    // Bima sudah pernah disebut dengan benar, tetapi nama terakhir di berkas kini orang lain (mis. Pak
+    // Hadi disebut belakangan). Arka boleh menegaskan lagi supaya keputusan akhir tidak buntu.
+    // Tanpa hadiah dan tanpa hukuman: kebenaran tidak berubah.
+    if (suspect === CULPRIT && state.accusation !== CULPRIT) {
+      state.accusation = CULPRIT;
+      return { kind: 'benar', suspect, truthDelta: 0 };
+    }
+    return { kind: 'sudah', suspect, truthDelta: 0 };
+  }
 
   if (suspect !== CULPRIT) {
     const result = accuse(state, suspect);

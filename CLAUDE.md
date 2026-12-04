@@ -115,6 +115,22 @@ docs/            game-design, story-bible, audio-design, roadmap
   build 0.6.0 sebelum mengubah isinya.
 - Suara `ketukan` adalah tiga dentuman. Satu ketukan memakai `ketuk`. Jangan mengganti `ketukan`
   pada event Bab 2 tanpa memperbarui `tests/bab2.test.ts`.
+- Bab 6 dibuka lewat kode ketukan di `ruang_rahasia` (hotspot `ketuk_satu`, `ketuk_dua`,
+  `ketuk_tiga`, hilang saat flag `papan_terbuka`): satu ketukan, jeda, satu ketukan. Jawaban salah
+  hanya membuat rumah diam dan tidak boleh mengubah kebenaran atau mengunci apa pun.
+- Keputusan akhir hanya lewat `GameSession.decide` (panel Keputusan, tombol HUD muncul setelah flag
+  `keputusan_dibuka`). Satu kali, tidak bisa dibatalkan, ditolak saat dialog berjalan. Nama di berkas
+  adalah tuduhan terakhir; Bima yang sudah disebut boleh ditegaskan ulang (jangan dihapus: mencegah
+  jalan buntu). Ending dinilai `evaluateEnding`: Rahasia butuh bukti `SECRET_MARKER`
+  (`tanda_penghuni`), `raka_hidup`, dan kebenaran 85; Kebenaran Terbuka dan Keadilan Pahit 75.
+- "Kamu sudah dengar?" HANYA ada di `finalWhisper` di `story/endings.json` dan hanya diperdengarkan
+  layar ending (`EndingScreen` memanggil `revealFinalWhisper`, peristiwa `ending:<id>`). Jangan
+  menaruhnya di dialog, bukti, saran, atau epilog. `tests/bab6.test.ts` menjaganya.
+- Ending yang pernah dicapai disimpan di `rt:endings` (`loadEndings`, `recordEnding`), terpisah dari
+  simpanan permainan dan bukan field `GameState`. Simpanan tidak dibuat saat dialog berjalan,
+  jadi keputusan baru tersimpan setelah adegan penutup (`ending_tiba`) selesai.
+- Panel Keputusan memakai kelas `board accuse` (gaya yang sama dengan Tersangka). Di skrip uji
+  browser, batasi selektor ke overlay (`.overlay[aria-label="Keputusan"]` atau `"Tersangka"`).
 
 ## Verifikasi sebelum menyatakan selesai
 
@@ -125,15 +141,19 @@ docs/            game-design, story-bible, audio-design, roadmap
    --strictPort`, lalu Chrome headless (`--headless=new`) dikendalikan lewat CDP (WebSocket bawaan
    Node 22). Pakai port debug dan profil sementara sendiri, jangan menyentuh Chrome milik pengguna.
    Matikan server dan Chrome headless setelahnya.
-   Skrip main penuh (Bab 1 sampai kartu Bab 5, juga dari simpanan 0.2.0 di kartu Bab 2,
-   simpanan 0.3.0 di kartu Bab 3, dan simpanan 0.4.0 di kartu Bab 4) bukan bagian repo:
-   `node main-penuh.mjs <desktop|hp> [url] [semua|baru|lanjut|lanjut040]` di scratchpad sesi, dengan
-   klik/ketuk nyata lewat CDP. Bila tidak ada, tulis ulang dengan pola yang sama: hitung koordinat
-   klik dari `data/rooms.json`, geser kamera dengan panah di HP, tunggu sekitar 1,4 detik setelah
-   pindah ruangan (klik saat transisi diabaikan), dan gulirkan item panel Bukti ke tengah sebelum
-   mengetuknya. Untuk papan, ketuk kepingan lalu ketuk jam; tombol di dalam panel digulirkan ke
-   tengah dulu seperti item Bukti. Untuk panel Tersangka, ketuk nama, ketuk bukti, lalu Sebut nama dan
-   Ya, sebut (konfirmasi); digulirkan ke tengah dulu juga.
+   Skrip main penuh (Bab 1 sampai layar ending, juga dari simpanan 0.2.0 di kartu Bab 2, 0.3.0 di
+   kartu Bab 3, 0.4.0 di kartu Bab 4, 0.5.0 di kartu Bab 5, dan 0.6.0 di kartu Bab 6 yang mencapai
+   keempat ending) bukan bagian repo:
+   `node main-penuh.mjs <desktop|hp> [url] [semua|baru|lanjut|lanjut040|lanjut050|lanjut050raka|lanjut060[:id ending]]`
+   di scratchpad sesi, dengan klik/ketuk nyata lewat CDP. Bila tidak ada, tulis ulang dengan pola yang sama:
+   hitung koordinat klik dari `data/rooms.json`, geser kamera dengan panah di HP, tunggu sekitar 1,4
+   detik setelah pindah ruangan (klik saat transisi diabaikan), dan gulirkan item panel Bukti ke
+   tengah sebelum mengetuknya. Untuk papan, ketuk kepingan lalu ketuk jam; tombol di dalam panel
+   digulirkan ke tengah dulu seperti item Bukti. Untuk panel Tersangka dan Keputusan, ketuk nama
+   atau opsi, ketuk bukti, lalu Sebut nama atau Putuskan dan konfirmasi; digulirkan ke tengah dulu
+   juga. Simpanan hanya dibuat saat tidak ada dialog, jadi baca `rt:save` setelah dialog selesai.
+   Chrome headless yang baru mati kadang masih memegang port debug: matikan prosesnya
+   (`pkill -f remote-debugging-port=<port>`) sebelum skenario berikutnya.
 3. Pindai em dash dan en dash di seluruh proyek hingga nol (tes `no-dash` sudah melakukannya).
 4. Perbarui `docs/roadmap.md` (yang selesai, langkah berikutnya). Simpan progres di dokumen supaya
    sesi berikutnya bisa lanjut.
@@ -148,13 +168,14 @@ docs/            game-design, story-bible, audio-design, roadmap
 
 ## Tahap berikutnya
 
-Lihat `docs/roadmap.md`. Tahap 0 (fondasi), Tahap 1 (Bab 1 penuh, 0.2.0), Bab 2 (0.3.0), Bab 3
-(papan kronologi, 0.4.0), Bab 4 (panel Tersangka, rumah Pak Hadi, 0.5.0), dan Bab 5 (rumah memihak,
-0.6.0) selesai. Urutan yang disarankan berikutnya: Bab 6 (rekaman terakhir Raka, keputusan akhir,
-ending), puzzle, polish audio (kalibrasi dengan telinga), uji HP sungguhan. Keputusan kreatif yang
-diambil tanpa konfirmasi (nomor 3, 6, 7, 10, 11 sampai 19, 20 sampai 28, 29 sampai 38, dan 39 sampai
-51) bertanda "bisa diubah" di `docs/story-bible.md` bagian 10; minta pemilik membacanya, terutama
-motif Bima, keterlibatan Raka, dan arti tiga ketukan di akhir Bab 5 (3, 6, 7, 25, 29, 32, 33, 43).
-Skor setelah Bab 5: kebenaran 91 (96 bila Bima disebut dengan benar, 71 bila Raka disebut salah, 76
-bila Raka salah lalu Bima benar), kecurigaan Raka 11, Bima 16, Pak Hadi 3. Ambang ending belum
-disetel ulang (usulan angka ada di `docs/roadmap.md`, "Saran untuk Bab 6").
+Lihat `docs/roadmap.md`. Versi **1.0.0**: Tahap 0 (fondasi), Tahap 1 (Bab 1 penuh), Bab 2 sampai 6,
+keputusan akhir, layar ending, dan keempat ending selesai; game bisa ditamatkan. Yang belum:
+kalibrasi level audio dengan telinga (Tahap 5), puzzle tambahan (Tahap 3), polish visual (Tahap 6),
+uji HP sungguhan (Tahap 7), dan integrasi proyek lain (butuh persetujuan pemilik). Keputusan kreatif
+yang diambil tanpa konfirmasi (nomor 3, 6, 7, 10, 11 sampai 19, 20 sampai 28, 29 sampai 38, 39 sampai
+51, dan 52 sampai 65) bertanda "bisa diubah" di `docs/story-bible.md` bagian 10; minta pemilik
+membacanya, terutama motif Bima dan keterlibatan Raka (3, 6, 7, 25), sisi B kaset dan arti
+"pembalasan" (55), penanda jalur Rahasia (56), dan Rumah Menang tanpa kekerasan di layar (61).
+Skor jalur dan syarat ending ada di `docs/roadmap.md` ("Skor dan syarat ending (1.0.0)"): sempurna
+100, satu salah tuduh 79 sampai 82 (Rahasia tertutup), dua salah tuduh sekitar 60 (Rumah Menang).
+Simpanan asli 0.6.0 di kartu Bab 6 dibekukan sebagai `SAVE_V3_BAB6_CARD` di `tests/playthrough.ts`.

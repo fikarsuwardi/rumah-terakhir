@@ -5,6 +5,8 @@ import dialogBab2 from '../story/dialog/bab2.json';
 import dialogBab3 from '../story/dialog/bab3.json';
 import dialogBab4 from '../story/dialog/bab4.json';
 import dialogBab5 from '../story/dialog/bab5.json';
+import dialogBab6 from '../story/dialog/bab6.json';
+import dialogEnding from '../story/dialog/ending.json';
 import { CONTENT, RAW_CONTENT, buildContent, firstPlayableChapter, type RawContent } from '../src/core/content';
 import { validateContent } from '../src/core/validate';
 import { ENDING_IDS, EVIDENCE_KINDS, STAGE_HEIGHT, STAGE_WIDTH } from '../src/core/types';
@@ -39,9 +41,9 @@ describe('validasi data cerita (isi game yang sebenarnya)', () => {
     expect(firstPlayableChapter(CONTENT).id).toBe(1);
   });
 
-  it('keenam bab ada berurutan dan hanya Bab 1 sampai 5 yang tersedia untuk saat ini', () => {
+  it('keenam bab ada berurutan dan semuanya tersedia (versi 1.0.0)', () => {
     expect(CONTENT.chapters.map((c) => c.id)).toEqual([1, 2, 3, 4, 5, 6]);
-    expect(CONTENT.chapters.filter((c) => c.status === 'tersedia').map((c) => c.id)).toEqual([1, 2, 3, 4, 5]);
+    expect(CONTENT.chapters.filter((c) => c.status === 'tersedia').map((c) => c.id)).toEqual([1, 2, 3, 4, 5, 6]);
     expect(CONTENT.chapters[0].title).toBe('Panggilan Terakhir');
   });
 
@@ -202,13 +204,13 @@ describe('isi Bab 1 yang lengkap', () => {
   it('jam tambahan dari efek time di seluruh Bab 1 tidak melewati 03.11, sebelum jam diatur ke 03.12', () => {
     let total = 0;
     const later = new Set(
-      [...dialogBab2.dialogues, ...dialogBab3.dialogues, ...dialogBab4.dialogues, ...dialogBab5.dialogues].map((d) => d.id),
+      [...dialogBab2.dialogues, ...dialogBab3.dialogues, ...dialogBab4.dialogues, ...dialogBab5.dialogues, ...dialogBab6.dialogues, ...dialogEnding.dialogues].map((d) => d.id),
     );
     for (const d of RAW_CONTENT.dialogues.filter((x) => !later.has(x.id))) {
       const effects = [...(d.onEnd ?? []), ...d.lines.flatMap((l) => l.effects ?? [])];
       for (const e of effects) if (e.type === 'time') total += e.add;
     }
-    for (const t of RAW_CONTENT.triggers.filter((x) => !x.id.startsWith('bab2_') && !x.id.startsWith('bab3_') && !x.id.startsWith('bab4_') && !x.id.startsWith('bab5_'))) {
+    for (const t of RAW_CONTENT.triggers.filter((x) => !x.id.startsWith('bab2_') && !x.id.startsWith('bab3_') && !x.id.startsWith('bab4_') && !x.id.startsWith('bab5_') && !x.id.startsWith('bab6_'))) {
       for (const e of t.effects) if (e.type === 'time') total += e.add;
     }
     // 02.41 + total harus tetap di bawah 03.12.
@@ -276,7 +278,7 @@ describe('isi Bab 2 yang lengkap', () => {
   const chapter2 = RAW_CONTENT.evidence.filter((e) => e.chapter === 2);
   const roomIds = ['lantai_atas', 'kamar_raka', 'ruang_kerja', 'kamar_nadia', 'ruang_rahasia'];
 
-  it('sebelas ruangan: lima dari Bab 1, lima dari Bab 2, dan rumah Pak Hadi dari Bab 4', () => {
+  it('dua belas ruangan: lima dari Bab 1, lima dari Bab 2, rumah Pak Hadi dari Bab 4, dan ruang di bawah papan dari Bab 6', () => {
     expect(RAW_CONTENT.rooms.map((r) => r.id)).toEqual([
       'teras',
       'ruang_tamu',
@@ -285,6 +287,7 @@ describe('isi Bab 2 yang lengkap', () => {
       'dapur',
       ...roomIds,
       'rumah_hadi',
+      'ruang_bawah',
     ]);
     for (const id of roomIds) {
       const room = RAW_CONTENT.rooms.find((r) => r.id === id);
@@ -311,9 +314,9 @@ describe('isi Bab 2 yang lengkap', () => {
     expect(leads('pak_hadi')).toBe(1);
   });
 
-  it('semua rekaman (dua dari Bab 2, satu dari Bab 3) punya dialog subtitle, flag didengar, dan syarat pemutar kaset dengan petunjuk', () => {
+  it('semua rekaman (dua dari Bab 2, satu dari Bab 3, dua dari Bab 6) punya dialog subtitle, flag didengar, dan syarat pemutar kaset dengan petunjuk', () => {
     const recordings = RAW_CONTENT.evidence.filter((e) => e.recording);
-    expect(recordings.map((e) => e.id).sort()).toEqual(['kaset_keluarga', 'rekaman_ayah', 'rekaman_sisi_b']);
+    expect(recordings.map((e) => e.id).sort()).toEqual(['kaset_keluarga', 'kaset_raka_sisi_b', 'kaset_terakhir_raka', 'rekaman_ayah', 'rekaman_sisi_b']);
     for (const e of recordings) {
       const dialog = RAW_CONTENT.dialogues.find((d) => d.id === e.recording?.dialogue);
       expect(dialog, e.id).toBeTruthy();
@@ -392,12 +395,12 @@ describe('validasi rekaman dan variasi latar', () => {
 describe('isi Bab 3 yang lengkap', () => {
   const chapter3 = RAW_CONTENT.evidence.filter((e) => e.chapter === 3);
 
-  it('Bab 3 tersedia: dimulai di ruang rahasia pukul 04.03, dan hanya Bab 6 yang masih direncanakan', () => {
+  it('Bab 3 tersedia: dimulai di ruang rahasia pukul 04.03, dan semua bab sudah tersedia', () => {
     const c3 = CONTENT.chapters.find((c) => c.id === 3);
     expect(c3).toMatchObject({ status: 'tersedia', startRoom: 'ruang_rahasia', startTime: '04:03' });
     // Titik awal Bab 3 sama dengan titik akhir Bab 2: simpanan di kartu Bab 3 langsung cocok.
     expect(c3?.startDialogue).toBeUndefined();
-    expect(CONTENT.chapters.filter((c) => c.id > 5).every((c) => c.status === 'direncanakan')).toBe(true);
+    expect(CONTENT.chapters.every((c) => c.status === 'tersedia')).toBe(true);
   });
 
   it('tujuh bukti baru dari lima jenis, menambah kebenaran 19', () => {

@@ -44,8 +44,10 @@
     {
       "id": 6,
       "title": "Kebenaran Terakhir",
-      "summary": "Arka menemukan rekaman terakhir Raka dan harus memutuskan apakah kasus ini dibuka kembali.",
-      "status": "direncanakan"
+      "summary": "Di bawah papan lantai ada satu kaset yang belum didengar siapa pun. Arka harus mendengarnya sampai habis, lalu memutuskan apakah kasus ini dibuka kembali.",
+      "status": "tersedia",
+      "startRoom": "ruang_rahasia",
+      "startTime": "06:17"
     }
   ]
 }

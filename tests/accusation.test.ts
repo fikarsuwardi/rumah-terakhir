@@ -171,6 +171,25 @@ describe('aksi tuduhan', () => {
     expect(session.state.truth).toBe(truth + BALANCE.rightAccuseBonus);
   });
 
+  it('Bima boleh ditegaskan ulang bila nama terakhir di berkas sudah berpindah, tanpa hadiah kedua', () => {
+    const game = afterBab4();
+    const { session } = game;
+    expect(session.accuseWith('bima', STRONG).kind).toBe('benar');
+    finishDialogues(session);
+    expect(session.accuseWith('pak_hadi', ['catatan_ronda_hadi']).kind).toBe('salah');
+    finishDialogues(session);
+    expect(session.state.accusation).toBe('pak_hadi');
+    expect(accuseView(session.state, CONTENT).suspects.find((s) => s.id === 'bima')?.accused).toBe(false);
+    const truth = session.state.truth;
+    const outcome = session.accuseWith('bima', STRONG);
+    expect(outcome).toEqual({ kind: 'benar', suspect: 'bima', truthDelta: 0 });
+    finishDialogues(session);
+    expect(session.state.accusation).toBe('bima');
+    expect(session.state.truth).toBe(truth);
+    expect(accuseView(session.state, CONTENT).suspects.find((s) => s.id === 'bima')?.accused).toBe(true);
+    expect(session.accuseWith('bima', STRONG).kind).toBe('sudah');
+  });
+
   it('salah tuduh dulu lalu benar: kebenaran akhirnya tetap lebih rendah dari yang langsung benar', () => {
     const lucky = afterBab4();
     lucky.session.accuseWith('bima', STRONG);

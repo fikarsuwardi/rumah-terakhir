@@ -1,15 +1,18 @@
 import { describe, expect, it } from 'vitest';
 import {
   DEFAULT_SETTINGS,
+  ENDINGS_KEY,
   MIGRATIONS,
   SAVE_KEY,
   SAVE_VERSION,
   SETTINGS_KEY,
   clearSave,
   hasSave,
+  loadEndings,
   loadGame,
   loadSettings,
   parseSave,
+  recordEnding,
   sanitizeState,
   saveGame,
   saveSettings,
@@ -408,5 +411,48 @@ describe('merapikan papan yang dimuat', () => {
     const tampered = stateWith({ fase1: { slots: ['p1_selot', 'p1_kaset', 'p1_makan'], tries: 2 } }, { papan_fase1_selesai: true });
     expect(tampered?.board.fase1.slots).toEqual(['p1_makan', 'p1_kaset', 'p1_selot']);
     expect(tampered?.board.fase1.tries).toBe(2);
+  });
+});
+
+describe('ending yang sudah dicapai', () => {
+  it('kosong sebelum ada yang dicapai, dan data rusak diabaikan tanpa melempar', () => {
+    const store = fakeStore();
+    expect(loadEndings(store)).toEqual([]);
+    for (const junk of ['bukan json', '{"a":1}', '"rahasia"', 'null', '[1,2,"hantu"]']) {
+      store.setItem(ENDINGS_KEY, junk);
+      expect(loadEndings(store), junk).toEqual([]);
+    }
+  });
+
+  it('mencatat ending tanpa menggandakan, selalu menurut urutan ENDING_IDS', () => {
+    const store = fakeStore();
+    expect(recordEnding(store, 'rahasia')).toEqual(['rahasia']);
+    expect(recordEnding(store, 'kebenaran_terbuka')).toEqual(['kebenaran_terbuka', 'rahasia']);
+    expect(recordEnding(store, 'rahasia')).toEqual(['kebenaran_terbuka', 'rahasia']);
+    expect(loadEndings(store)).toEqual(['kebenaran_terbuka', 'rahasia']);
+  });
+
+  it('id tak dikenal di data lama dibuang saat ending baru dicatat', () => {
+    const store = fakeStore();
+    store.setItem(ENDINGS_KEY, JSON.stringify(['hantu', 'rumah_menang']));
+    expect(recordEnding(store, 'keadilan_pahit')).toEqual(['keadilan_pahit', 'rumah_menang']);
+  });
+
+  it('penyimpanan yang menolak tulis tidak mematikan game', () => {
+    const store: KeyValueStore = {
+      getItem: () => null,
+      setItem: () => {
+        throw new Error('penuh');
+      },
+      removeItem: () => undefined,
+    };
+    expect(recordEnding(store, 'rumah_menang')).toEqual(['rumah_menang']);
+  });
+
+  it('catatan ending terpisah dari simpanan permainan: hapus simpanan tidak menghapus ending', () => {
+    const store = fakeStore();
+    recordEnding(store, 'kebenaran_terbuka');
+    clearSave(store);
+    expect(loadEndings(store)).toEqual(['kebenaran_terbuka']);
   });
 });

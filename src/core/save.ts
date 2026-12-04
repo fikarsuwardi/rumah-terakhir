@@ -8,13 +8,15 @@ import { isPhaseSolved, solutionOf } from './board';
 import type { Content } from './content';
 import { firstPlayableChapter } from './content';
 import { emptySuspicion, newGameState, parseClock } from './state';
-import type { BoardPhaseState, DecisionId, GameState, SuspectId } from './types';
-import { DECISIONS, SUSPECTS } from './types';
+import type { BoardPhaseState, DecisionId, EndingId, GameState, SuspectId } from './types';
+import { DECISIONS, ENDING_IDS, SUSPECTS } from './types';
 
 /** Naikkan saat bentuk GameState berubah, lalu tambahkan fungsi migrasinya di MIGRATIONS. */
 export const SAVE_VERSION = 3;
 export const SAVE_KEY = 'rt:save';
 export const SETTINGS_KEY = 'rt:settings';
+/** Ending yang pernah dicapai pemain, terpisah dari simpanan supaya tidak hilang saat Mulai baru. */
+export const ENDINGS_KEY = 'rt:endings';
 
 export interface KeyValueStore {
   getItem(key: string): string | null;
@@ -275,4 +277,30 @@ export function saveSettings(store: KeyValueStore, settings: Settings): void {
   } catch {
     // Pengaturan tidak tersimpan, game tetap jalan.
   }
+}
+
+// ------------------------------------------------------------ ending yang sudah dicapai
+
+/** Ending yang pernah dicapai menurut urutan ENDING_IDS. Data rusak atau id tak dikenal diabaikan. */
+export function loadEndings(store: KeyValueStore): EndingId[] {
+  try {
+    const text = store.getItem(ENDINGS_KEY);
+    if (text === null) return [];
+    const raw: unknown = JSON.parse(text);
+    if (!Array.isArray(raw)) return [];
+    return ENDING_IDS.filter((id) => raw.includes(id));
+  } catch {
+    return [];
+  }
+}
+
+/** Mencatat ending yang baru dicapai dan mengembalikan daftar terbarunya. Gagal menyimpan tidak melempar galat. */
+export function recordEnding(store: KeyValueStore, id: EndingId): EndingId[] {
+  const reached = ENDING_IDS.filter((e) => e === id || loadEndings(store).includes(e));
+  try {
+    store.setItem(ENDINGS_KEY, JSON.stringify(reached));
+  } catch {
+    // Catatan tidak tersimpan, game tetap jalan.
+  }
+  return reached;
 }

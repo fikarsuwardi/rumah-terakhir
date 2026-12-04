@@ -32,8 +32,16 @@ const HOUSE_SVG = `
   <path d="M60 330c4-40 6-60 2-96M70 330c-2-30 2-52 14-76M740 330c-4-34-2-58 6-90M730 330c2-26-2-44-14-60" stroke="#04070a" stroke-width="5" fill="none" stroke-linecap="round"/>
 </svg>`;
 
+/** Satu ending di kumpulan ending layar judul: judul tampil hanya bila sudah dicapai. */
+export interface EndingTally {
+  title: string;
+  reached: boolean;
+}
+
 export class TitleScreen {
   readonly el: HTMLElement;
+  private readonly endings = h('p', 'title__endings');
+  private finished = false;
   private readonly startBtn: HTMLButtonElement;
   private readonly continueBtn: HTMLButtonElement;
   readonly soundBtn: HTMLButtonElement;
@@ -42,6 +50,7 @@ export class TitleScreen {
 
   constructor(private readonly opts: TitleOptions) {
     this.hasSave = opts.hasSave;
+    this.endings.hidden = true;
     this.el = h('section', 'title');
     this.el.setAttribute('aria-label', 'Layar judul Rumah Terakhir');
 
@@ -65,10 +74,10 @@ export class TitleScreen {
       h('p', undefined, 'Peringatan isi: kematian dan kekerasan dalam rumah tangga. Tanpa jumpscare.'),
     );
 
-    content.append(h('p', 'title__kicker', 'Horor investigasi'), heading, tagline, actions, notes);
+    content.append(h('p', 'title__kicker', 'Horor investigasi'), heading, tagline, actions, notes, this.endings);
 
     this.soundBtn = button('', 'title__sound', () => opts.onToggleSound());
-    const foot = h('p', 'title__version', `Bab 1 sampai 5, versi ${opts.version}`);
+    const foot = h('p', 'title__version', `Bab 1 sampai 6, versi ${opts.version}`);
     this.el.append(scene, content, this.soundBtn, foot);
     this.refresh();
   }
@@ -76,6 +85,19 @@ export class TitleScreen {
   setHasSave(has: boolean): void {
     this.hasSave = has;
     this.refresh();
+  }
+
+  /** Simpanan yang ada sudah mencapai ending: Lanjutkan berganti nama karena isinya layar ending. */
+  setFinished(finished: boolean): void {
+    this.finished = finished;
+    this.refresh();
+  }
+
+  /** Kumpulan ending: hanya tampil bila pemain pernah mencapai satu ending atau lebih. */
+  setEndings(tally: EndingTally[]): void {
+    const reached = tally.filter((e) => e.reached);
+    this.endings.hidden = reached.length === 0;
+    this.endings.textContent = `Akhir yang dicapai: ${reached.length} dari ${tally.length}. ${tally.map((e) => (e.reached ? e.title : '???')).join(', ')}.`;
   }
 
   setSoundLabel(muted: boolean): void {
@@ -95,6 +117,7 @@ export class TitleScreen {
 
   private refresh(): void {
     this.continueBtn.hidden = !this.hasSave;
+    this.continueBtn.textContent = this.finished ? 'Lihat akhir lagi' : 'Lanjutkan';
     this.startBtn.classList.toggle('btn--primary', !this.hasSave);
     this.resetConfirm();
   }

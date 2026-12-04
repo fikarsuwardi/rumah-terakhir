@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { BALANCE } from '../src/core/balance';
+import { BALANCE, SECRET_MARKER } from '../src/core/balance';
 import { evaluateEnding } from '../src/core/ending';
-import { addEvidence } from '../src/core/evidence';
 import { newGameState } from '../src/core/state';
 import type { GameState } from '../src/core/types';
 import { MINI_EVIDENCE, miniContent } from './helpers';
@@ -12,15 +11,16 @@ const catalog = Object.fromEntries(MINI_EVIDENCE.map((e) => [e.id, e]));
 function strong(): GameState {
   const content = miniContent();
   const s = newGameState(content.chapters[0]);
-  s.truth = 70;
+  s.truth = BALANCE.truthOpenMin;
   s.suspicion.bima = BALANCE.bimaProofThreshold;
   s.accusation = 'bima';
   s.decision = 'buka_kasus';
   return s;
 }
 
-function withIngatan(s: GameState, count: number): void {
-  for (const id of ['ingatan_a', 'ingatan_b', 'ingatan_c'].slice(0, count)) addEvidence(s, catalog[id]);
+/** Penanda opsional jalur Rahasia: gelas seng yang masih basah di ruang di bawah papan. */
+function withMarker(s: GameState): void {
+  s.evidence.push(SECRET_MARKER);
 }
 
 describe('penilai ending', () => {
@@ -34,14 +34,32 @@ describe('penilai ending', () => {
     expect(evaluateEnding(s, catalog).id).toBe('keadilan_pahit');
   });
 
-  it('Ending Rahasia: melindungi Raka yang hidup dengan kebenaran hampir utuh', () => {
+  it('Ending Rahasia: melindungi Raka yang hidup dengan kebenaran hampir utuh dan penanda ditemukan', () => {
     const s = strong();
     s.decision = 'lindungi_raka';
     s.truth = BALANCE.truthSecretMin;
     s.flags.raka_hidup = true;
-    withIngatan(s, BALANCE.ingatanSecretMin);
-    s.truth = BALANCE.truthSecretMin;
+    withMarker(s);
     expect(evaluateEnding(s, catalog).id).toBe('rahasia');
+  });
+
+  it('Ending Rahasia butuh penanda opsional: tanpa gelas seng, melindungi Raka jatuh ke Rumah Menang', () => {
+    const s = strong();
+    s.decision = 'lindungi_raka';
+    s.truth = 100;
+    s.flags.raka_hidup = true;
+    expect(evaluateEnding(s, catalog).id).toBe('rumah_menang');
+    withMarker(s);
+    expect(evaluateEnding(s, catalog).id).toBe('rahasia');
+  });
+
+  it('Ending Rahasia butuh kebenaran minimal 85: satu tuduhan salah (80 sampai 81) tidak cukup', () => {
+    const s = strong();
+    s.decision = 'lindungi_raka';
+    s.flags.raka_hidup = true;
+    withMarker(s);
+    s.truth = BALANCE.truthSecretMin - 1;
+    expect(evaluateEnding(s, catalog).id).toBe('rumah_menang');
   });
 
   it('Ending Rahasia lebih diutamakan daripada ending lain', () => {
@@ -49,7 +67,7 @@ describe('penilai ending', () => {
     s.decision = 'lindungi_raka';
     s.flags.raka_hidup = true;
     s.flags.raka_terlibat = true;
-    withIngatan(s, 3);
+    withMarker(s);
     s.truth = 100;
     expect(evaluateEnding(s, catalog).id).toBe('rahasia');
   });
@@ -93,7 +111,7 @@ describe('penilai ending', () => {
     const s = strong();
     s.decision = 'lindungi_raka';
     s.flags.raka_hidup = true;
-    withIngatan(s, 2);
+    s.truth = 100;
     const r = evaluateEnding(s, catalog);
     expect(r.id).toBe('rumah_menang');
     expect(r.reasons.join(' ')).toContain('melindungi Raka');

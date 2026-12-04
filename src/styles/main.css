@@ -613,6 +613,37 @@ button { font: inherit; color: inherit; }
 .suspect__notes li { margin: 0 0 0.45em; }
 .bcard:disabled { opacity: 0.45; cursor: not-allowed; }
 
+/* ------------------------------------------------------------ panel keputusan dan layar ending */
+.decision__filed {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  padding: 10px 12px;
+  border-left: 2px solid var(--line);
+}
+.decision__filed-text { margin: 0; font-family: var(--font-story); color: var(--ink); }
+.overlay--ending { background: #000; z-index: 40; }
+.ending {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: min(560px, 100%);
+  max-height: 100%;
+  padding: 20px 8px;
+  overflow-y: auto;
+  text-align: center;
+}
+.ending__title { margin: 0; font-family: var(--font-story); font-size: 1.8rem; font-weight: 400; letter-spacing: 0.06em; color: var(--lamp); }
+.ending__body { display: grid; gap: 14px; text-align: left; }
+.ending__p, .ending__whisper, .ending__tally, .ending__actions { opacity: 0; transition: opacity 2.2s ease; }
+.ending__p { margin: 0; font-family: var(--font-story); font-size: 1.08rem; line-height: 1.6; color: var(--ink); }
+.ending__p--on, .ending__whisper--on, .ending__tally--on, .ending__actions--on { opacity: 1; }
+.ending__whisper { margin: 10px 0 0; font-family: var(--font-story); font-style: italic; font-size: 1.5rem; letter-spacing: 0.04em; color: var(--ink-dim); min-height: 1.5em; }
+.ending__tally { margin: 0; font-size: 0.85rem; color: var(--muted); }
+.ending__actions { display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
+.ending__actions--on { pointer-events: auto; }
+.title__endings { margin: 14px 0 0; font-size: 0.82rem; color: var(--muted); }
+
 /* ------------------------------------------------------------ layar kecil dan tegak */
 @media (max-width: 520px) {
   .dialog__text { font-size: 1.08rem; }
@@ -620,6 +651,8 @@ button { font: inherit; color: inherit; }
   .hud__right { gap: 6px; }
   /* Empat tombol (Papan, Bukti, Tersangka, Menu) tidak muat satu baris di 375 px: dua baris. */
   .hud__right--many { flex-wrap: wrap; justify-content: flex-end; max-width: 188px; }
+  /* Lima tombol (Papan, Bukti, Tersangka, Keputusan, Menu): tiga di baris pertama, dua di baris kedua. */
+  .hud__right--five { max-width: 256px; }
   .hud__room { font-size: 0.98rem; }
   .slot { grid-template-columns: 3.4rem 1fr; gap: 10px; }
   .slot__time { font-size: 1.15rem; letter-spacing: 0.08em; }

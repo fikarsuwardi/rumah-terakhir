@@ -1,8 +1,73 @@
 {
+  "decision": {
+    "intro": "Satu keputusan, satu kali. Setelah dikonfirmasi tidak ada jalan kembali, sama seperti tanda tangan di halaman penutup berkas dua belas tahun lalu.",
+    "filed": {
+      "bima": "Nama di halaman pertama berkas: Bima. Arka menyebutnya dengan bukti di tangan.",
+      "raka": "Nama di halaman pertama berkas: Raka Santosa. Rumah ini mengingatnya, dan Arka tahu nama itu keliru. Panel Tersangka masih bisa dibuka.",
+      "pak_hadi": "Nama di halaman pertama berkas: Pak Hadi, tetangga tua yang hanya takut. Arka tahu nama itu keliru. Panel Tersangka masih bisa dibuka.",
+      "none": "Halaman pertama berkas masih kosong. Berkas tanpa nama akan berhenti di meja yang sama dengan berkas 2014. Panel Tersangka masih bisa dibuka."
+    },
+    "confirm": "Keputusan ini tidak bisa dibatalkan. Setelah ini Arka tidak bisa kembali ke ruang ini sebagai orang yang belum memutuskan.",
+    "options": [
+      {
+        "id": "buka_kasus",
+        "title": "Buka kasus kembali",
+        "summary": "Berkas 2014 dibuka dengan nama di halaman pertamanya dan semua yang Arka dengar malam ini.",
+        "notes": [
+          {
+            "when": {
+              "flags": [
+                "kaset_raka_b_didengar"
+              ]
+            },
+            "text": "Sisi B kaset itu akan ikut masuk berkas, sesuai permintaan Raka. Ia tidak mau diselamatkan dengan separuh cerita."
+          },
+          {
+            "when": {
+              "notFlags": [
+                "kaset_raka_b_didengar"
+              ]
+            },
+            "text": "Yang Arka bawa adalah apa yang cukup untuk membersihkan nama Raka."
+          }
+        ]
+      },
+      {
+        "id": "tutup_kasus",
+        "title": "Tutup kasus",
+        "summary": "Berkas tetap seperti dua belas tahun lalu. Rumah ini sudah terbiasa menyimpan hal-hal yang tidak pernah dituliskan.",
+        "notes": []
+      },
+      {
+        "id": "lindungi_raka",
+        "title": "Lindungi Raka",
+        "summary": "Tulis apa yang perlu ditulis tentang pelaku, dan tidak satu kata pun tentang tempat untuk mencari Raka.",
+        "notes": [
+          {
+            "when": {
+              "flags": [
+                "raka_hidup"
+              ]
+            },
+            "text": "Raka masih hidup. Berkas yang lengkap bisa menjadi peta untuk menemukannya."
+          },
+          {
+            "when": {
+              "notFlags": [
+                "raka_hidup"
+              ]
+            },
+            "text": "Arka belum yakin ada yang perlu dilindungi. Melindungi orang yang mungkin sudah tidak ada hanya berarti diam."
+          }
+        ]
+      }
+    ]
+  },
   "endings": [
     {
       "id": "kebenaran_terbuka",
       "title": "Kebenaran Terbuka",
+      "scene": "ending_kebenaran_terbuka",
       "epilogue": [
         "Berkas tahun 2014 dibuka kembali, dan kali ini ada orang yang membacanya sampai halaman terakhir.",
         "Nama Bima tertulis di kolom tersangka. Nama Raka Santosa dicoret dari daftar buronan, dua belas tahun terlambat bagi satu-satunya orang yang mungkin ingin membacanya.",
@@ -14,9 +79,10 @@
     {
       "id": "keadilan_pahit",
       "title": "Keadilan Pahit",
+      "scene": "ending_keadilan_pahit",
       "epilogue": [
         "Bima tertangkap. Sidangnya ramai, namanya ada di semua surat kabar.",
-        "Rekaman terakhir Raka diputar penuh di ruang sidang, termasuk bagian yang tidak ingin didengar siapa pun: suaranya sendiri mengaku menahan pintu malam itu, membiarkan kakaknya masuk, membiarkan ayah angkatnya tidak keluar.",
+        "Rekaman terakhir Raka diputar penuh di ruang sidang, termasuk bagian yang tidak ingin didengar siapa pun: suaranya sendiri mengaku menggeser selot pintu belakang malam itu, membiarkan kakaknya masuk, dan tidak keluar dari kamarnya ketika ayah angkatnya naik.",
         "Raka tidak membunuh. Raka juga tidak menyelamatkan. Hukum tidak punya satu kata untuk itu.",
         "Arka pulang membawa kebenaran yang utuh, dan tidak ada yang merasa menang. Di rumah itu, jam besar akhirnya berdetak melewati 03.13. Tidak ada yang tahu itu kabar baik atau bukan."
       ],
@@ -25,6 +91,7 @@
     {
       "id": "rumah_menang",
       "title": "Rumah Menang",
+      "scene": "ending_rumah_menang",
       "epilogue": [
         "Pintu depan yang tidak pernah dikunci itu sekarang tidak bisa dibuka dari dalam.",
         "Hujan masih turun. Seseorang berdiri di ruang tamu, dan lampu meja menyala untuknya, bukan untuk Arka.",
@@ -36,6 +103,7 @@
     {
       "id": "rahasia",
       "title": "Yang Menjaga Rumah",
+      "scene": "ending_rahasia",
       "epilogue": [
         "Berkas Bima lengkap, rapi, dan tidak menyebut satu pun tempat untuk mencari Raka.",
         "Di bawah tangga, di ruang yang tidak ada di denah mana pun, seseorang menyalakan lampu kecil dan duduk menunggu pagi. Ia sudah dewasa. Ia masih bicara pelan, seperti anak yang takut terdengar.",

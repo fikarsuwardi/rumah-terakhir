@@ -62,6 +62,9 @@ Object.assign(DOORS, {
 });
 // Bab 4: rumah Pak Hadi di seberang jalan. Pintunya baru ada sejak Bab 4.
 Object.assign(DOORS, { rumah_hadi: { teras: 'hadi_ke_teras' } });
+// Bab 6: papan lantai di bawah selimut terbuka setelah kode ketukan, dan di bawahnya ada satu ruangan kecil.
+Object.assign(DOORS.ruang_rahasia, { ruang_bawah: 'papan_terbuka_pintu' });
+Object.assign(DOORS, { ruang_bawah: { ruang_rahasia: 'bawah_ke_atas' } });
 
 /** Benda yang memberi bukti wajib, dan ruangan tempatnya. */
 export const FINDS: { room: string; hotspot: string; evidence: string }[] = [
@@ -369,6 +372,15 @@ export const SAVE_V3_BAB5_CARD =
 export const SAVE_V3_BAB5_CARD_RAKA =
   '{"version":3,"savedAt":1796339162230,"state":{"chapter":5,"roomId":"ruang_tamu","minute":349,"visited":["teras","ruang_tamu","tangga","lorong","dapur","lantai_atas","kamar_raka","ruang_kerja","kamar_nadia","ruang_rahasia","rumah_hadi"],"flags":{"bab1_tiba_selesai":true,"hotspot:kotak_surat":true,"hotspot:pintu_depan":true,"pintu_depan_dibuka":true,"hotspot:foto_keluarga":true,"hotspot:jam_besar":true,"hotspot:ke_tangga":true,"tangga_dikunjungi":true,"hotspot:noda_tangga":true,"hotspot:jejak_lembap":true,"hotspot:tangga_ke_lorong":true,"lorong_dikunjungi":true,"hotspot:telepon_lorong":true,"hotspot:ke_dapur":true,"dapur_dikunjungi":true,"hotspot:kursi_makan":true,"hotspot:rak_pisau":true,"trigger:bab1_0313":true,"lampu_mati":true,"bab1_selesai":true,"kartu_bab2_ditutup":true,"hotspot:pintu_kamar_nadia":true,"hotspot:lorong_ke_tangga":true,"hotspot:tangga_naik":true,"atas_dikunjungi":true,"hotspot:telepon_atas":true,"telepon_atas_dilihat":true,"hotspot:pintu_kamar_raka":true,"kamar_raka_dikunjungi":true,"hotspot:pintu_dalam_raka":true,"hotspot:laci_raka":true,"hotspot:meja_belajar":true,"buku_hitung_raka":true,"hotspot:kamar_raka_ke_lorong":true,"hotspot:pintu_ruang_kerja":true,"kerja_dikunjungi":true,"hotspot:piagam_dinding":true,"hotspot:lemari_arsip":true,"hotspot:meja_kerja":true,"pemutar_kaset":true,"rekaman_ayah_didengar":true,"hotspot:ruang_kerja_ke_lorong":true,"hotspot:atas_ke_tangga":true,"hotspot:tangga_ke_ruang_tamu":true,"kunci_nadia_ditemukan":true,"kamar_nadia_dibuka":true,"hotspot:meja_rias_nadia":true,"hotspot:kotak_kaset_nadia":true,"hotspot:rak_buku_nadia":true,"pintu_atas_terbuka":true,"kaset_keluarga_didengar":true,"hotspot:kamar_nadia_ke_lorong":true,"hotspot:panel_bawah_tangga":true,"ruang_rahasia_dibuka":true,"hotspot:coretan_dinding":true,"hotspot:kotak_dokumen":true,"hotspot:selimut_lantai":true,"trigger:bab2_akhir":true,"bab2_selesai":true,"kartu_bab3_ditutup":true,"trigger:bab3_mulai":true,"hotspot:rahasia_ke_tangga":true,"hotspot:meja_makan":true,"papan_fase1_selesai":true,"hotspot:pintu_belakang":true,"hotspot:dapur_ke_lorong":true,"rekaman_sisi_b_didengar":true,"papan_fase2_selesai":true,"hotspot:karpet_atas":true,"papan_fase3_selesai":true,"bab3_selesai":true,"kartu_bab4_ditutup":true,"trigger:bab4_mulai":true,"tuduhan_dibuka":true,"hotspot:ke_rumah_hadi":true,"hadi_dikunjungi":true,"hotspot:rak_buku_jaga":true,"hotspot:pak_hadi":true,"kunci_brankas":true,"hadi_bicara":true,"hotspot:kalender_hadi":true,"hotspot:jendela_hadi":true,"hotspot:hadi_ke_teras":true,"bima_diketahui":true,"accused:raka":true,"trigger:bab4_akhir":true,"bab4_selesai":true},"evidence":["catatan_laporan","surat_untuk_raka","foto_keluarga","ingatan_jam","noda_kaki_tangga","ingatan_telepon","foto_goresan_kursi","catatan_rak_pisau","ingatan_selot_kamar","laci_kamar_raka","rekaman_ayah","foto_asli_keluarga","kaset_keluarga","buku_harian_nadia","salinan_dokumen_yayasan","ingatan_ruang_rahasia","ingatan_makan_malam","ingatan_janji_nadia","catatan_ronda_hadi","rekaman_sisi_b","ingatan_nadia_berani","noda_karpet_atas","ingatan_telepon_atas","kesaksian_pak_hadi","buku_jaga_tahunan","dokumen_adopsi","permohonan_bima","surat_b_lama","foto_dua_anak","ingatan_pintu_belakang"],"truth":64,"suspicion":{"raka":11,"bima":14,"pak_hadi":3},"accusation":"raka","accusations":["raka"],"decision":null,"board":{"fase1":{"slots":["p1_makan","p1_kaset","p1_selot"],"tries":1},"fase2":{"slots":["p2_pintu","p2_kerja","p2_nadia"],"tries":1},"fase3":{"slots":["p3_telepon","p3_pisau","p3_fajar"],"tries":1}}}}';
 
+/**
+ * Simpanan asli dari game 0.6.0 yang berhenti di kartu Bab 6 tanpa tuduhan apa pun (Bab 5 selesai,
+ * Bab 6 saat itu belum bisa dimainkan), skema versi 3: 35 bukti, kebenaran 91, jam 06.17.
+ * Dibekukan di sini supaya 1.0.0 dan seterusnya tetap bisa melanjutkannya langsung ke isi Bab 6
+ * (papan ketuk di ruang di bawah tangga). Ditangkap dari 0.6.0 yang berjalan di browser.
+ */
+export const SAVE_V3_BAB6_CARD =
+  '{"version":3,"savedAt":1796347325511,"state":{"chapter":6,"roomId":"ruang_rahasia","minute":377,"visited":["teras","ruang_tamu","tangga","lorong","dapur","lantai_atas","kamar_raka","ruang_kerja","kamar_nadia","ruang_rahasia","rumah_hadi"],"flags":{"bab1_tiba_selesai":true,"hotspot:kotak_surat":true,"hotspot:pintu_depan":true,"pintu_depan_dibuka":true,"hotspot:foto_keluarga":true,"hotspot:jam_besar":true,"hotspot:ke_tangga":true,"tangga_dikunjungi":true,"hotspot:noda_tangga":true,"hotspot:jejak_lembap":true,"hotspot:tangga_ke_lorong":true,"lorong_dikunjungi":true,"hotspot:telepon_lorong":true,"hotspot:ke_dapur":true,"dapur_dikunjungi":true,"hotspot:kursi_makan":true,"hotspot:rak_pisau":true,"trigger:bab1_0313":true,"lampu_mati":true,"bab1_selesai":true,"kartu_bab2_ditutup":true,"hotspot:pintu_kamar_nadia":true,"hotspot:lorong_ke_tangga":true,"hotspot:tangga_naik":true,"atas_dikunjungi":true,"hotspot:telepon_atas":true,"telepon_atas_dilihat":true,"hotspot:pintu_kamar_raka":true,"kamar_raka_dikunjungi":true,"hotspot:pintu_dalam_raka":true,"hotspot:laci_raka":true,"hotspot:meja_belajar":true,"buku_hitung_raka":true,"hotspot:kamar_raka_ke_lorong":true,"hotspot:pintu_ruang_kerja":true,"kerja_dikunjungi":true,"hotspot:piagam_dinding":true,"hotspot:lemari_arsip":true,"hotspot:meja_kerja":true,"pemutar_kaset":true,"rekaman_ayah_didengar":true,"hotspot:ruang_kerja_ke_lorong":true,"hotspot:atas_ke_tangga":true,"hotspot:tangga_ke_ruang_tamu":true,"kunci_nadia_ditemukan":true,"kamar_nadia_dibuka":true,"hotspot:meja_rias_nadia":true,"hotspot:kotak_kaset_nadia":true,"hotspot:rak_buku_nadia":true,"pintu_atas_terbuka":true,"kaset_keluarga_didengar":true,"hotspot:kamar_nadia_ke_lorong":true,"hotspot:panel_bawah_tangga":true,"ruang_rahasia_dibuka":true,"hotspot:coretan_dinding":true,"hotspot:kotak_dokumen":true,"hotspot:selimut_lantai":true,"trigger:bab2_akhir":true,"bab2_selesai":true,"kartu_bab3_ditutup":true,"trigger:bab3_mulai":true,"hotspot:rahasia_ke_tangga":true,"hotspot:meja_makan":true,"papan_fase1_selesai":true,"hotspot:pintu_belakang":true,"hotspot:dapur_ke_lorong":true,"rekaman_sisi_b_didengar":true,"papan_fase2_selesai":true,"hotspot:karpet_atas":true,"papan_fase3_selesai":true,"bab3_selesai":true,"kartu_bab4_ditutup":true,"trigger:bab4_mulai":true,"tuduhan_dibuka":true,"hotspot:ke_rumah_hadi":true,"hadi_dikunjungi":true,"hotspot:rak_buku_jaga":true,"hotspot:pak_hadi":true,"kunci_brankas":true,"hadi_bicara":true,"hotspot:kalender_hadi":true,"hotspot:jendela_hadi":true,"hotspot:hadi_ke_teras":true,"bima_diketahui":true,"trigger:bab4_akhir":true,"bab4_selesai":true,"kartu_bab5_ditutup":true,"trigger:bab5_mulai":true,"hotspot:pintu_teras":true,"lorong_langkah_1":true,"lorong_langkah_2":true,"lorong_ditempuh":true,"meja_lima_dilihat":true,"hotspot:kursi_tamu":true,"trigger:bab5_akhir":true,"bab5_selesai":true},"evidence":["catatan_laporan","surat_untuk_raka","foto_keluarga","ingatan_jam","noda_kaki_tangga","ingatan_telepon","foto_goresan_kursi","catatan_rak_pisau","ingatan_selot_kamar","laci_kamar_raka","rekaman_ayah","foto_asli_keluarga","kaset_keluarga","buku_harian_nadia","salinan_dokumen_yayasan","ingatan_ruang_rahasia","ingatan_makan_malam","ingatan_janji_nadia","catatan_ronda_hadi","rekaman_sisi_b","ingatan_nadia_berani","noda_karpet_atas","ingatan_telepon_atas","kesaksian_pak_hadi","buku_jaga_tahunan","dokumen_adopsi","permohonan_bima","surat_b_lama","foto_dua_anak","ingatan_pintu_belakang","ingatan_kursi_tamu","ingatan_ibu_menelepon","ingatan_bedak_nadia","catatan_halaman_robek","ingatan_hitungan"],"truth":91,"suspicion":{"raka":11,"bima":16,"pak_hadi":3},"accusation":null,"accusations":[],"decision":null,"board":{"fase1":{"slots":["p1_makan","p1_kaset","p1_selot"],"tries":1},"fase2":{"slots":["p2_pintu","p2_kerja","p2_nadia"],"tries":1},"fase3":{"slots":["p3_telepon","p3_pisau","p3_fajar"],"tries":1}}}}';
+
 /** Satu langkah penyelidikan Bab 5. */
 export interface Bab5Step {
   name: string;
@@ -433,4 +445,114 @@ export function startBab5(game: Game = start()): Game {
   game.session.dismissChapterCard(5);
   finishDialogues(game.session);
   return game;
+}
+
+/** Mengerjakan langkah-langkah Bab 5 sampai kartu Bab 6 (tanpa menutup kartu). */
+export function finishBab5(game: Game): Game {
+  for (const step of BAB5_STEPS) step.run(game);
+  return game;
+}
+
+/** Memainkan Bab 1 sampai 5, menutup kartu Bab 6, dan menyelesaikan dialog pembuka Bab 6 (papan siap diketuk). */
+export function startBab6(game: Game = start()): Game {
+  startBab5(game);
+  finishBab5(game);
+  expect(game.session.state.chapter).toBe(6);
+  game.session.dismissChapterCard(6);
+  finishDialogues(game.session);
+  return game;
+}
+
+/** Satu langkah penyelidikan Bab 6. */
+export interface Bab6Step {
+  name: string;
+  /** Nama langkah yang harus sudah dikerjakan lebih dulu. */
+  needs?: string[];
+  /** Langkah opsional: tidak diperlukan untuk menamatkan game, tetapi membuka jalur ending tertentu. */
+  optional?: boolean;
+  run: (game: Game) => void;
+}
+
+/** Mengetuk papan: satu kali, lalu satu kali lagi, sehingga papan melonggar. */
+export function openPlank(game: Game): void {
+  travel(game, 'ruang_rahasia');
+  press(game, 'ketuk_satu');
+  press(game, 'ketuk_satu');
+  expect(game.session.state.flags.papan_terbuka).toBe(true);
+}
+
+export const BAB6_STEPS: Bab6Step[] = [
+  { name: 'ketuk', run: openPlank },
+  {
+    name: 'kaset',
+    needs: ['ketuk'],
+    run: (g) => {
+      travel(g, 'ruang_bawah');
+      press(g, 'pemutar_raka');
+      expect(g.session.state.evidence).toContain('kaset_terakhir_raka');
+    },
+  },
+  {
+    name: 'gelas',
+    needs: ['ketuk'],
+    optional: true,
+    run: (g) => {
+      travel(g, 'ruang_bawah');
+      press(g, 'gelas_seng');
+      expect(g.session.state.evidence).toContain('tanda_penghuni');
+    },
+  },
+  {
+    name: 'putar_a',
+    needs: ['kaset'],
+    run: (g) => {
+      expect(g.session.playRecording('kaset_terakhir_raka'), 'sisi A harus bisa diputar').toBe(true);
+      finishDialogues(g.session);
+      expect(g.session.state.flags.kaset_raka_a_didengar).toBe(true);
+    },
+  },
+  {
+    name: 'balik',
+    needs: ['putar_a'],
+    optional: true,
+    run: (g) => {
+      travel(g, 'ruang_bawah');
+      press(g, 'pemutar_raka');
+      expect(g.session.state.evidence).toContain('kaset_raka_sisi_b');
+    },
+  },
+  {
+    name: 'putar_b',
+    needs: ['balik'],
+    optional: true,
+    run: (g) => {
+      expect(g.session.playRecording('kaset_raka_sisi_b'), 'sisi B harus bisa diputar').toBe(true);
+      finishDialogues(g.session);
+      expect(g.session.state.flags.kaset_raka_b_didengar).toBe(true);
+    },
+  },
+];
+
+/** Nama langkah Bab 6 yang dikerjakan (urutan tetap menurut BAB6_STEPS). Langkah opsional hanya bila dipilih. */
+export function playBab6(game: Game, optional: readonly string[] = []): Game {
+  for (const step of BAB6_STEPS) {
+    if (step.optional && !optional.includes(step.name)) continue;
+    step.run(game);
+  }
+  return game;
+}
+
+/** Bukti yang cukup kuat untuk menyebut Bima (jumlah leads 5, batas 4). */
+export const STRONG_BIMA = ['permohonan_bima', 'buku_jaga_tahunan'];
+
+/** Mengambil keputusan akhir lewat sesi, menyelesaikan adegan penutup, dan mengembalikan ending yang tiba. */
+export function decideAndFinish(game: Game, decision: 'buka_kasus' | 'tutup_kasus' | 'lindungi_raka'): string {
+  const result = game.session.decide(decision);
+  expect(result, 'keputusan harus bisa diambil').not.toBeNull();
+  expect(game.session.arrivedEnding, 'ending belum boleh tiba sebelum adegan selesai').toBeNull();
+  finishDialogues(game.session);
+  const arrived = game.session.arrivedEnding;
+  expect(arrived).not.toBeNull();
+  expect(arrived?.id).toBe(result?.id);
+  return arrived?.id as string;
 }

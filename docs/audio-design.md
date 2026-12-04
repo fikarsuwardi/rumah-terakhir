@@ -109,7 +109,7 @@ opsi `hp`, `lp`, dan `hiss: false`, sehingga tanpa desis pita dan bernada lebih 
 suara. Bab 5 menambah dua: `dentang_piring` (tiga denting keramik pelan yang meredup, piring di
 meja makan) dan `hembus_rumah` (embusan derau yang naik lalu turun, penyaring lowpass 520 ke 180 Hz
 dengan satu sinus rendah 52 ke 44 Hz di bawahnya, seperti rumah menghela napas panjang, bukan
-angin). Total 30 suara.
+angin). Total 30 suara, dan Bab 6 tidak menambah suara baru (hanya event dan satu profil).
 
 Catatan `ketukan` dan `ketuk`: sound lama `ketukan` adalah tiga dentuman berurutan (cocok untuk
 ketukan di pintu). Event Bab 2 yang menyebut "satu ketukan" atau "dua ketukan" memakai suara itu
@@ -330,8 +330,9 @@ tidak mengulang jawaban rumah. Contoh dari kerangka awal ("suara ayah muncul dar
 pintu terbuka di dunia nyata") sekarang nyata, jadi event placeholder `story:putar_rekaman_lama`
 dihapus.
 
-Yang masih disiapkan untuk bab berikutnya (belum dipicu cerita): `ending:*` (hening, lalu bisikan pelan "Kamu sudah dengar?"; Rumah
-Menang memakai pintu menutup, Rahasia memakai ketukan dari bawah).
+`ending:*` (hening, lalu bisikan pelan "Kamu sudah dengar?"; Rumah Menang memakai pintu menutup,
+Rahasia memakai dua ketukan dari bawah) dipicu layar ending di Bab 6 (lihat "Peta event Bab 6" dan
+"Kata terakhir").
 
 #### Peta event Bab 5
 
@@ -377,16 +378,61 @@ Level Bab 5 (belum disetel telinga): volume event 0,08 sampai 0,2, semua di bawa
 bawah pembatas 0,5), keheningan 2,5 dan 3 detik, dan tidak ada ledakan suara. Suara paling keras
 bab ini hanya pintu lorong yang menutup di belakang (0,2) dan suara ingatan pria (0,2).
 
+#### Peta event Bab 6
+
+Bab 6 tidak menambah suara sintetis baru (tetap 30 suara). Ia menata ulang suara yang ada untuk
+tiga hal: **menjawab ketukan** (kode satu dan satu, jawaban dua ketukan dari bawah), **rekaman
+terakhir Raka** (suara pita tipis, hening 3 detik sebelum "enam puluh"), dan **keputusan serta
+ending** (kertas, pintu, lalu bisikan penutup). Total 144 event (20 baru) dan satu profil audio baru (`bawah`).
+
+| Peristiwa | Efek suara |
+|---|---|
+| `story:ketuk_jawab_1` | Satu ketukan (`ketuk`) dekat: Arka menjawab di papan |
+| `story:ketuk_bawah_dua` | Hening 2,5 detik, lalu dua ketukan pelan dari bawah (volume 0,13): jawaban "aku baik-baik saja" |
+| `story:ketuk_diam` | Hening total 3 detik: jawaban salah, rumah tidak membalas |
+| `story:papan_longgar` | Hening 2,5 detik, kunci berputar pelan, lalu derit kayu dari bawah: papan melonggar |
+| `story:ambil_kaset` | Gesekan kertas dekat |
+| `story:balik_kaset` | Klik pemutar, terpotong 35 persen |
+| `story:gelas_air` | Satu tetes air dekat (volume 0,1): gelas yang masih basah |
+| `room:first:ruang_bawah` | Hening 2,5 detik, lalu satu tetes dari kiri (volume 0,08) |
+| `recording:start:kaset_terakhir_raka` dan `recording:start:kaset_raka_sisi_b` | Pemutar menyala, volume 0,26 |
+| `story:kaset_remaja`, `kaset_remaja_pendek`, `kaset_berhenti` | Suara Raka remaja di pita (dipakai ulang dari Bab 2), volume mengikuti event lama |
+| `story:enam_puluh` | Hening 3 detik, lalu "enam puluh" (`kaset_anak`, `rate` 0,8, terpotong) dari depan, volume 0,22 |
+| `story:kaset_dewasa` | Suara orang dewasa di ujung pita (`kaset_pria`, `rate` 1,2), volume 0,24, tipis dan tanpa kata terbaca |
+| `story:keputusan_buka` | Gesekan kertas dekat: berkas diletakkan di meja |
+| `decision:buka_kasus`, `decision:tutup_kasus`, `decision:lindungi_raka` | Hening 2,5 detik, lalu satu gesekan kertas dekat (volume 0,14): tanda tangan |
+| `story:pintu_depan_tahan` | Kunci berputar rendah dari depan, lalu pintu menutup dari belakang (Rumah Menang) |
+| `story:lampu_meja_nyala` | Embusan rumah dekat (volume 0,14) |
+| `story:pintu_depan_lepas` | Pintu depan terbuka dari depan (Kebenaran Terbuka, tidak ada yang menahan) |
+| `story:jam_tik` dan `story:selot_dari_dapur` | Dipakai ulang: satu detak jam besar dari jauh (ending yang tenang), dan hening 3 detik lalu dua selot digeser pelan dari ruang sebelah (Rumah Menang) |
+| `story:suara_bima` | Suara ingatan pria dekat (`suara_ingatan_pria`, `rate` 0,9, volume 0,22): undangan duduk di Rumah Menang |
+
+Profil `bawah` (ruang di bawah papan): hujan 0,04, angin 0,03, jam 0,12, kolam sendiri
+(`bawah_senyap`) dengan interval 16 sampai 34 detik. Hampir sunyi: ruang itu dirawat, bukan
+ditinggalkan.
+
+Rekaman terakhir Raka memakai pola rekaman Bab 2: setiap baris pembicara `rek_*` membawa efek
+`event` dan suaranya tipis. Sisi A diakhiri hening 3 detik lalu "enam puluh" (angka yang tidak
+pernah diucapkan di Bab 5), lalu suara orang dewasa. Tidak ada sampel suara sungguhan.
+
+Level Bab 6 (belum disetel telinga): volume event 0,08 sampai 0,3, semua di bawah pembatas 0,5,
+keheningan 2,5 dan 3 detik. Suara paling keras adalah pintu yang menutup di ending Rumah Menang (0,3).
+
 ### Kata terakhir
 
-Kalimat "Kamu sudah dengar?" ada di teks ending (`finalWhisper`) dan saat ini hanya terwakili oleh
-bisikan sintetis. Rencana: rekam suara anak kecil sendiri (tanpa aset pihak ketiga) atau pertahankan
-sintesis agar tetap samar.
+Kalimat "Kamu sudah dengar?" ada di `finalWhisper` tiap ending (`story/endings.json`) dan **hanya
+tampil di layar ending**. Layar ending (`src/ui/EndingScreen.ts`) memanggil `onWhisper` setelah epilog
+selesai atau pemain mengetuk layar, yang memicu `GameSession.revealFinalWhisper()` dan peristiwa
+`ending:<id>`: hening 3 detik, lalu `bisikan` dekat (volume 0,16, `rate` 1,1) sekitar 3,4 detik
+kemudian. Teksnya baru muncul setelah jeda yang sama, jadi ia tampil bersamaan dengan bisikannya.
+Suara itu sintesis dan samar, bukan rekaman anak sungguhan. Ending Rahasia menambah dua `ketuk`
+pelan dari bawah (jawaban "aku baik-baik saja"), Rumah Menang menambah pintu menutup dari belakang.
 
 Di Bab 1 kalimat itu hanya diisyaratkan: suara di telepon 03.13 berkata "Kamu su..." dan terputus
 (disetujui Fikar, 4 Des 2026). Di Bab 2 tidak ada rekaman yang mengucapkannya utuh. Di Bab 3 ingatan
 telepon lantai atas memutar bagian sebelumnya (Raka kecil melapor) dan lagi-lagi terputus di
-"Kamu su...". Kalimat utuh tidak diucapkan sebelum ending (dijaga `tests/bab3.test.ts`).
+"Kamu su...". Kalimat utuh tidak diucapkan sebelum layar ending (dijaga `tests/bab3.test.ts` dan
+`tests/bab6.test.ts`, yang memeriksa dialog, bukti, tersangka, keputusan, papan, ruangan, dan epilog).
 
 ## 5. Audio spasial
 

@@ -343,7 +343,7 @@ describe('kebenaran dan tuduhan', () => {
     expect(session.state.truth).toBe(100);
     session.applyEffects([{ type: 'truth', delta: -500 }]);
     expect(session.state.truth).toBe(0);
-    session.decide('buka_kasus');
+    session.applyEffects([{ type: 'decision', id: 'buka_kasus' }]);
     expect(session.state.decision).toBe('buka_kasus');
   });
 });

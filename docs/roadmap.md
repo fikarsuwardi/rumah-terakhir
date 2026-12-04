@@ -3,12 +3,14 @@
 Dokumen kerja untuk sesi berikutnya. Perbarui bagian "Selesai" dan centang langkah setiap kali
 satu tahap rampung. Urutan tahap adalah urutan yang disarankan, bukan keharusan.
 
-Status saat ini: **Tahap 0 (fondasi), Tahap 1 (Bab 1 penuh), Bab 2, Bab 3, Bab 4, dan Bab 5
-(bagian dari Tahap 2) selesai.** Versi 0.6.0. Bab 1 sampai Bab 5 bisa dimainkan dari Mulai sampai
-kartu Bab 6 (sedang dibuat). Setelah Bab 5: 35 bukti, kebenaran 91, kecurigaan Raka 11, Bima 16, Pak
-Hadi 3 (kebenaran 96 bila pemain menyebut Bima dengan benar, 71 bila ia menyebut Raka dengan salah).
-Panel Tersangka, aksi tuduhan, dan sikap rumah (Bab 5) sudah ada; keputusan akhir dan layar ending
-belum. Langkah berikutnya: Bab 6, Kebenaran Terakhir.
+Status saat ini: **Tahap 0 sampai Tahap 2 (Bab 1 sampai Bab 6) dan Tahap 4 (keputusan akhir,
+ending, penyetelan ambang) selesai. Versi 1.0.0: game bisa ditamatkan.** Bab 1 sampai Bab 6 bisa
+dimainkan dari Mulai sampai layar ending, dengan keempat ending (Kebenaran Terbuka, Keadilan Pahit,
+Rumah Menang, Yang Menjaga Rumah). Setelah Bab 5: 35 bukti, kebenaran 91; Bab 6 menambah paling
+banyak 5 (total bukti 39) dan tuduhan benar +5 (dibatasi 100). Yang belum: puzzle tambahan (Tahap
+3), kalibrasi audio dengan telinga (Tahap 5), polish visual (Tahap 6), uji HP sungguhan (Tahap 7),
+dan integrasi proyek lain (butuh persetujuan pemilik). Langkah berikutnya yang disarankan: minta
+Fikar membaca keputusan kreatif 52 sampai 65 di `docs/story-bible.md`, lalu kalibrasi audio.
 
 ## Selesai (Tahap 0: fondasi dan irisan Bab 1)
 
@@ -428,6 +430,48 @@ Tertunda dari Bab 5 (sengaja tidak dikerjakan):
 - [ ] **Event Bab 2 dengan `ketukan`** masih tiga dentuman (tertunda sejak Bab 3).
 - [ ] **Uji HP sungguhan** tetap di Tahap 7.
 
+## Selesai (Tahap 2e dan Tahap 4: Bab 6 Kebenaran Terakhir dan keempat ending, versi 1.0.0)
+
+Target: game bisa ditamatkan, dengan keempat ending dan keputusan yang tidak bisa dibatalkan.
+
+- [x] **Konten:** 16 dialog Bab 6 (`story/dialog/bab6.json`) dan empat adegan penutup
+      (`story/dialog/ending.json`), empat bukti baru (kebenaran 5), satu ruangan baru
+      (`ruang_bawah`, Ruang di Bawah Papan), dua latar baru (`ruang_rahasia_terbuka`,
+      `ruang_bawah`), profil audio `bawah`, 20 event audio baru (total 144). Keputusan kreatif 52
+      sampai 65 di `docs/story-bible.md`.
+- [x] **Pembuka lewat kode ketukan** (satu, jeda, satu) di ruang di bawah tangga; jawaban salah
+      tidak dihukum. Simpanan asli di kartu Bab 6 dari 0.6.0 dibekukan sebagai
+      `SAVE_V3_BAB6_CARD` (tests/playthrough.ts) dan Lanjutkan langsung ke isi Bab 6.
+- [x] **Rekaman terakhir Raka** (`EvidenceDef.recording`, dua sisi). Sisi A wajib, sisi B opsional
+      (membalik kaset) dan menyalakan `raka_terlibat`. Gelas seng opsional (`tanda_penghuni`)
+      menyalakan `raka_hidup` dan menjadi syarat jalur Rahasia.
+- [x] **Keputusan akhir:** `GameSession.decide`, `src/core/decision.ts`, panel Keputusan
+      (`src/ui/DecisionPanel.ts`, tombol HUD "Keputusan", dua langkah konfirmasi). Nama di berkas
+      mengikuti tuduhan terakhir; Bima yang sudah disebut boleh ditegaskan ulang (supaya tidak ada
+      jalan buntu).
+- [x] **Layar ending** (`src/ui/EndingScreen.ts`): epilog paragraf demi paragraf, "Kamu sudah
+      dengar?" hanya di sini (dijaga tes), lalu Main lagi dan Kembali ke layar judul. Ending yang
+      sudah dicapai di kunci `rt:endings`, tampil di layar judul (`N dari 4`, "???" untuk yang
+      belum) dan label "Lihat akhir lagi" pada simpanan yang sudah tamat.
+- [x] **Ambang disetel** (`src/core/balance.ts`): Kebenaran Terbuka dan Keadilan Pahit 75,
+      Rahasia 85 ditambah penanda opsional `SECRET_MARKER`. `ingatanSecretMin` dihapus.
+- [x] **Tes:** `tests/bab6.test.ts` (49 tes, termasuk simulasi keempat ending, salah tuduh, tutup
+      kasus, lindungi Raka tanpa syarat, dan tes penjaga bisikan penutup), `tests/decision.test.ts`,
+      penambahan di `tests/save.test.ts` dan `tests/accusation.test.ts`. 401 tes di 17 berkas lolos.
+- [x] **Browser:** `main-penuh.mjs` (desktop dan HP): main baru Bab 1 sampai ending Yang Menjaga
+      Rumah, dan dari simpanan 0.6.0 di kartu Bab 6 mencapai keempat ending dengan klik dan ketuk
+      nyata, kembali ke judul, Lihat akhir lagi, dan Main lagi. Tanpa galat konsol.
+- [ ] **Level audio Bab 6 dan ending belum disetel dengan telinga.** Terutama keheningan 3 detik
+      sebelum bisikan penutup, hitungan "enam puluh", suara orang dewasa di ujung pita, dan lampu meja
+      di ending Rumah Menang.
+- [ ] **Latar Bab 6 dilukis dengan kode dan belum dipoles** (`ruang_bawah` sederhana: meja, pemutar,
+      gelas, dinding hitungan, tangga).
+- [ ] **Keputusan yang diambil lalu tab ditutup sebelum adegan penutup selesai** kembali ke
+      keputusan yang belum diambil (simpanan tidak dibuat saat dialog berjalan). Disengaja.
+- [ ] **Satu jalur ending untuk "pembalasan".** Keadilan Pahit memakai pengakuan Raka membukakan
+      pintu dan diam (keputusan 55). Bila pemilik menginginkan keterlibatan yang lebih aktif, ubah
+      `story/dialog/bab6.json` (sisi B) dan epilog Keadilan Pahit; mesin tidak perlu berubah.
+
 ## Tahap 2: Bab 2 sampai Bab 6 (cerita dan ruangan)
 
 Setiap bab punya berkas dialog sendiri (`story/dialog/babN.json`), ruangan baru di
@@ -446,66 +490,33 @@ alur.
       berubah, dan ingatan keluarga. Tanpa monster. Ruangan yang sama dengan isi berbeda, lorong
       yang terasa lebih panjang, pintu yang tertutup di belakang. Rumah memihak lewat tuduhan
       Arka. Selesai di 0.6.0.
-- [ ] **Bab 6, Kebenaran Terakhir:** rekaman terakhir Raka, UI tuduhan dan keputusan akhir
-      (buka kasus, tutup kasus, lindungi Raka), jalur untuk keempat ending.
+- [x] **Bab 6, Kebenaran Terakhir:** rekaman terakhir Raka, UI keputusan akhir (buka kasus, tutup
+      kasus, lindungi Raka), jalur untuk keempat ending. Selesai di 1.0.0.
 
-## Saran untuk Bab 6 (dari sesi Bab 5)
+## Skor dan syarat ending (1.0.0)
 
-- Mulai dari kartu Bab 6 (simpanan sudah di awal Bab 6: ganti `status` di `story/chapters.json`
-  dari `direncanakan` ke `tersedia`, lengkapi `startRoom` dan `startTime`; Bab 5 berakhir di ruang di
-  bawah tangga sekitar 06.10 sampai 06.20). Ikuti pola kartu bab: `chapterCardFlag(6)`, pemicu
-  `bab6_mulai` menunggu `kartu_bab6_ditutup`. Bekukan simpanan asli di kartu Bab 6 sebagai fixture
-  (`SAVE_V3_BAB6_CARD`), ditangkap dari build **0.6.0** di browser, sebelum mengubah apa pun. Bila
-  Bab 6 menambah field ke `GameState` (mis. `decision` sudah ada, tetapi bukti yang dipakai tuduhan
-  belum), naikkan `SAVE_VERSION`, tulis migrasi, dan tambah tes di `tests/save.test.ts`.
-- Pintu ke Bab 6 sudah dibuka Bab 5: halaman robek menunjuk kaset terakhir Raka "di bawah", papan di
-  bawah selimut lebih terang dan paku terpasang dari bawah, dan tiga ketukan "tolong" baru saja
-  terdengar. Saran mekanik pembukaan (puzzle ringan, tanpa hukuman): Arka menjawab kode ketukan
-  Nadia dan Raka dari buku harian (satu "aku di sini", dua "aku baik-baik saja") dengan urutan yang
-  benar, lalu papan melonggar. Jawaban salah hanya membuat rumah diam. Ini juga menjadi satu puzzle
-  Tahap 3.
-- Pertanyaan yang sengaja dibiarkan terbuka (jangan dijawab sebelum Bab 6): siapa yang membukakan
-  selot pukul 01.30, apa yang Raka tulis membalas surat Bima, apakah tiga ketukan di Bab 5 adalah
-  ingatan atau Raka yang masih hidup, dan keterlibatan Raka. Rekaman terakhir Raka menjawab
-  semuanya dan menentukan flag `raka_terlibat` dan `raka_hidup` (keputusan 6, 7, 25, 32, 33, 43).
-  "Kamu sudah dengar?" baru boleh diucapkan utuh di ending, dan angka "enam puluh" dicadangkan untuk
-  Bab 6 atau ending (hitungan berhenti di lima puluh sembilan).
-- Rumah sudah memihak di Bab 5 tanpa hukuman. Bab 6 boleh membaca `accusations` lagi untuk nuansa
-  (rekaman diputar lebih lembut bila rumah tenang), tetapi jangan menambah gerbang yang memaksa
-  pemain menebus tuduhan salah.
-- Anggaran kebenaran: setelah Bab 5 sisa 9 poin (kebenaran 91), dan tuduhan benar ke Bima menambah 5
-  sekali. Bab 6 sebaiknya menambah **sekitar 5 poin** supaya jalur sempurna (tanpa tuduhan salah,
-  Bima disebut benar) berakhir tepat di 100 (91 + 5 + 5, dibatasi 100 oleh `truthMax`).
-- Jalur dan skor akhir bila Bab 6 menambah 5: sempurna 100; Raka salah sekali lalu Bima benar 81;
-  dua tuduhan salah lalu Bima benar 61; tanpa tuduhan 96 (tetapi ending selalu Rumah Menang karena
-  `accusation` null); hanya tuduhan salah 76 atau 56 (selalu Rumah Menang).
-- **Usulan ambang ending untuk Tahap 4** (semua di `src/core/balance.ts`, jangan diubah sebelum
-  Bab 6 ada, lalu tes `tests/ending.test.ts` dan `tests/bab4.test.ts` ikut diperbarui):
-  - `truthOpenMin` 60 menjadi **75**: pemain dengan satu tuduhan salah (81) masih dapat Kebenaran
-    Terbuka atau Keadilan Pahit, tetapi dua tuduhan salah (61) tidak. Pada 60 ambang ini sudah
-    terlewati sejak Bab 3 dan tidak membedakan siapa pun.
-  - `truthSecretMin` tetap **85**: hanya jalur sempurna (100) yang melewatinya, karena satu tuduhan
-    salah (81) sudah di bawah. Menaikkannya ke 92 tidak mengubah siapa yang lolos, jadi tidak perlu.
-  - `ingatanSecretMin` 3 sudah tidak berarti (ada 13 ingatan dan semuanya wajib). Usulan: ganti
-    dengan satu bukti atau flag opsional Bab 6 untuk jalur Rahasia (mis. ingatan di papan bawah
-    tangga yang hanya terbuka bila Arka menjawab kode ketukan dua kali), atau naikkan ke 13 bila
-    tidak ingin menambah mekanik.
-  - `bimaProofThreshold` 8 aman (Bima 16 setelah Bab 5). Pembeda sebenarnya adalah aturan bukti
-    pendukung tuduhan (`accuseSupportMin` 4), bukan ambang ini.
-- **Syarat keempat ending berdasarkan skor sekarang:**
-  1. **Kebenaran Terbuka:** keputusan `buka_kasus`, `accusation` = Bima, kecurigaan Bima minimal 8
-     (sudah 16), kebenaran minimal 75, dan `raka_terlibat` tidak menyala.
-  2. **Keadilan Pahit:** syarat yang sama dengan Kebenaran Terbuka, ditambah `raka_terlibat`
-     (rekaman terakhir didengar penuh dan mengungkap keterlibatan Raka, keputusan 6 dan 7).
-  3. **Rumah Menang:** semua yang lain: tutup kasus, tidak ada tuduhan, tuduhan terakhir bukan
-     Bima, kebenaran di bawah 75, atau melindungi Raka tanpa syarat Rahasia.
-  4. **Rahasia:** keputusan `lindungi_raka`, `accusation` = Bima dengan bukti, `raka_hidup` menyala,
-     kebenaran minimal 85 (jalur sempurna saja), dan satu penanda opsional jalur Rahasia (di atas).
-- Keputusan akhir (buka kasus, tutup kasus, lindungi Raka) masuk lewat `GameSession.decide` dan
-  layar ending; panel Tersangka tidak perlu diubah. Kalimat "Kamu sudah dengar?" hanya di layar
-  ending (`finalWhisper`), dan teks ending belum ditulis (`story/endings.json` masih kerangka).
-- Panel Tersangka sudah menyala dan tuduhan sudah dicatat. Ending Rumah Menang sebaiknya tetap tanpa
-  sosok dan tanpa adegan penyerangan eksplisit (aturan proyek): cukup suara, pintu, dan keheningan.
+Titik awal Bab 6: 35 bukti, kebenaran 91. Bab 6 menambah satu (ingatan ketukan) ditambah dua
+(kaset A), satu (gelas), dan satu (sisi B), paling banyak 5. Tuduhan Bima yang benar +5, salah
+-20 per orang. Dibatasi 100.
+
+| Jalur | Kebenaran | Ending |
+|---|---|---|
+| Bima benar, gelas, sisi B | 100 | Kebenaran Terbuka atau Keadilan Pahit (buka kasus), Rahasia (lindungi), Rumah Menang (tutup) |
+| Bima benar, tanpa gelas dan sisi B | 99 | Kebenaran Terbuka (buka kasus), Rumah Menang (lindungi atau tutup) |
+| Bima benar, sisi B, tanpa gelas | 99 sampai 100 | Keadilan Pahit (buka kasus), Rumah Menang (lindungi) |
+| Bima benar, gelas, tanpa sisi B | 100 | Kebenaran Terbuka (buka kasus), Rahasia (lindungi) |
+| Raka salah sekali, lalu Bima benar | 79 sampai 82 | Kebenaran Terbuka atau Keadilan Pahit; Rahasia tertutup (di bawah 85) |
+| Dua tuduhan salah lalu Bima benar | 59 sampai 62 | Rumah Menang (di bawah 75) |
+| Hanya tuduhan salah (Raka) | 74 sampai 76 | Rumah Menang |
+| Tanpa nama di berkas | 94 sampai 96 | Rumah Menang |
+
+Syarat akhir (`src/core/ending.ts`, angka di `src/core/balance.ts`):
+- Kebenaran Terbuka: keputusan Buka kasus, tuduhan terakhir Bima, kecurigaan Bima minimal 8,
+  kebenaran minimal 75, `raka_terlibat` tidak menyala.
+- Keadilan Pahit: sama, ditambah `raka_terlibat` (sisi B kaset didengar).
+- Rahasia: keputusan Lindungi Raka, tuduhan terakhir Bima dengan bukti, `raka_hidup`, bukti
+  `tanda_penghuni` (gelas seng), kebenaran minimal 85.
+- Rumah Menang: semua yang lain, termasuk tutup kasus.
 
 ## Tahap 3: Puzzle investigasi
 
@@ -516,21 +527,18 @@ alur.
       lama buntu).
 - [ ] Tes logika puzzle di Node (murni).
 
-## Tahap 4: Tuduhan, keputusan, dan ending
+## Tahap 4: Tuduhan, keputusan, dan ending (selesai, 1.0.0)
 
 - [x] UI tuduhan (pilih tersangka, pilih bukti pendukung): selesai di 0.5.0 (panel Tersangka).
-- [ ] Keputusan akhir (buka kasus, tutup kasus, lindungi Raka) dan layar ending.
-- [ ] Penyetelan angka di `src/core/balance.ts` setelah semua bukti ada. Simulasikan jalur: semua
-      bukti dan benar, salah tuduh, tutup kasus, lindungi Raka. Titik awal setelah Bab 3: kebenaran
-      sudah 70, jadi ambang 60 untuk Kebenaran Terbuka sudah terlewati dan tidak lagi membedakan
-      pemain. Usulan: naikkan Terbuka dan Pahit ke 75 dan Rahasia ke 92, atau (lebih aman) batasi
-      total tambahan Bab 4 sampai Bab 6 sekitar 30 poin kebenaran (Bab 4 sekitar 14, Bab 5 sekitar 8,
-      Bab 6 sekitar 8) supaya total pas di 100 dan ambang tetap bermakna. Putuskan setelah Bab 6 ada,
-      karena jumlah bukti Bab 4 sampai 6 belum pasti.
-- [ ] Layar ending dengan epilog (`story/endings.json`) dan kalimat "Kamu sudah dengar?".
-- [ ] Rekaman terakhir Raka dengan variasi yang menentukan `raka_terlibat` dan `raka_hidup`.
-- [ ] Ending Rahasia: syarat, petunjuk halus, dan ruang di bawah tangga.
-- [ ] Layar kumpulan ending (opsional): ending yang sudah dicapai.
+- [x] Keputusan akhir (buka kasus, tutup kasus, lindungi Raka) dan layar ending: 1.0.0.
+- [x] Penyetelan angka di `src/core/balance.ts` (75 dan 85) dan simulasi jalur di
+      `tests/bab6.test.ts`: semua bukti dan benar, salah tuduh, tutup kasus, lindungi Raka.
+- [x] Layar ending dengan epilog (`story/endings.json`) dan kalimat "Kamu sudah dengar?".
+- [x] Rekaman terakhir Raka dengan variasi yang menentukan `raka_terlibat` dan `raka_hidup`.
+- [x] Ending Rahasia: syarat, petunjuk halus (gelas seng), dan ruang di bawah papan.
+- [x] Penanda ending yang sudah dicapai (layar judul dan layar ending, kunci `rt:endings`).
+- [ ] Layar kumpulan ending lengkap dengan ringkasan tiap ending yang sudah dicapai (opsional;
+      sekarang hanya judul dan hitungan).
 
 ## Tahap 5: Polish audio
 
@@ -538,9 +546,10 @@ alur.
 - [ ] Rekaman keluarga sebagai hantu audio: sudah ada versi sintetis (suku kata berforman) untuk
       ayah, ibu, dan anak di Bab 2. Tahap ini: setel lewat telinga, tambah variasi (nyanyian, tangis),
       atau ganti dengan rekaman sendiri. Bukan aset pihak ketiga tanpa lisensi.
-- [ ] Event audio yang belum dipakai cerita: ending. Bukti Bima (telepon berdering sekali) dipakai
-      di Bab 4. Kamar Raka, rekaman lama, ruang rahasia, dan hampir menemukan kebenaran sudah dipakai
-      di Bab 2. Papan kronologi dan ingatan malam itu sudah dipakai di Bab 3.
+- [x] Semua event contoh dari brief sudah dipakai cerita: kamar Raka, rekaman lama, ruang rahasia,
+      hampir menemukan kebenaran (Bab 2), papan kronologi dan ingatan malam itu (Bab 3), bukti
+      Bima, telepon berdering sekali (Bab 4), keputusan dan ending (Bab 6, `decision:*` dan
+      `ending:*`). Yang tersisa hanyalah penyetelan level dengan telinga.
 - [ ] Variasi suara: lebih banyak varian per suara, ambience bergantung bab.
 - [ ] Opsi aksesibilitas: teks pengganti suara (misalnya "[kursi bergeser jauh]" opsional) untuk
       pemain tunarungu.
@@ -604,15 +613,19 @@ persetujuan pemilik sebelum mengunduh apa pun.
 
 - **Level audio belum diuji telinga.** Semua volume adalah perkiraan awal.
 - **Keputusan kreatif:** nomor 1, 2, 4, 5, 8, 9 disetujui Fikar (4 Des 2026). Nomor 3, 6, 7, 10,
-  usulan 11 sampai 19 dari Bab 2, usulan 20 sampai 28 dari Bab 3, dan usulan 29 sampai 38 dari Bab 4
-  diambil tanpa konfirmasi (Fikar tidur, koordinator meminta diteruskan) dan bertanda "bisa diubah"
-  (lihat bagian terakhir `docs/story-bible.md`). Minta Fikar membacanya sebelum Bab 5, terutama
-  nomor 3, 6, 7, 25, 29, 32, 33 (motif Bima, keterlibatan Raka, dan siapa yang membukakan selot)
-  karena Bab 4 sudah mengungkap Bima lewat dokumen dan Bab 5 sampai 6 menuntaskannya.
+  11 sampai 19 (Bab 2), 20 sampai 28 (Bab 3), 29 sampai 38 (Bab 4), 39 sampai 51 (Bab 5), dan
+  52 sampai 65 (Bab 6 dan ending) diambil tanpa konfirmasi (Fikar tidur, koordinator meminta
+  diteruskan) dan bertanda "bisa diubah" (lihat bagian terakhir `docs/story-bible.md`). Minta
+  Fikar membacanya, terutama nomor 3, 6, 7, 25, 29, 32, 33 (motif Bima dan keterlibatan Raka), 55
+  (sisi B dan arti "pembalasan" di Keadilan Pahit), 56 (penanda jalur Rahasia), dan 61 (Rumah
+  Menang tanpa kekerasan di layar).
 - **Chunk Phaser besar** (1,48 MB, 340 kB gzip). Bisa dipertimbangkan build Phaser kustom atau
   pengurangan modul. Dimuat malas, jadi layar judul tetap cepat.
 - **Latar visual dilukis dengan kode.** Cukup untuk irisan, tetapi ruangan kompleks mungkin lebih
   baik memakai gambar buatan sendiri.
 - **Simpanan belum punya slot ganda.** Satu simpanan otomatis.
+- **Skrip main penuh di HP kadang meleset satu ketukan** (pernah di `rak_buku_nadia`, Bab 5, saat mesin
+  panas dan lambat), lalu semua pemeriksaan sesudahnya ikut gagal. Ulangi hanya skenario itu
+  (mis. `lanjut050`); bukan galat game.
 - **Tidak ada pengujian otomatis untuk lapisan DOM, Phaser, dan Web Audio.** Diverifikasi manual
   lewat Chrome headless (lihat CLAUDE.md untuk cara).
