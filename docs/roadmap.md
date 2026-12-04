@@ -492,7 +492,25 @@ bahasa, tanpa uji penuh):
       menyimpan pilihan (`rt:lang`) lalu memuat ulang halaman. Tes: `tests/i18n.test.ts`.
 - [ ] Belum: uji main penuh dalam bahasa Inggris (pemilik minta tanpa uji penuh), uji kirim review
       dari situs live, dan pembacaan terjemahan oleh orang. Catatan kunjungan dan jumlah pemain
-      masih belum.
+      menyusul di 1.2.0.
+
+## Selesai (versi 1.2.0: catatan kunjungan dan jumlah pemain)
+
+Permintaan pemilik 4 Des 2026 ("tambahkan juga statistik kunjungan dan jumlah pemain, disini
+https://laporan-game.pages.dev/"), pola sama dengan TANAH SUNYI:
+- [x] `src/kunjungan.ts`: sekali per halaman dibuka, situs live (`rumah-terakhir-47r.pages.dev`)
+      mengirim satu catatan ke `https://laporan-game.pages.dev/api/visit`: id acak perangkat (sama
+      dengan review, `rt:perangkat`), versi, browser, layar, bahasa, zona waktu. Tanpa IP, tanpa GPS.
+      Tidak dikirim dari localhost, alamat pratinjau Pages, `?debug`, server pengembangan, atau saat
+      offline. `sendBeacon` teks JSON, cadangan `fetch` no-cors, galat diabaikan.
+- [x] `src/jumlahPemain.ts`: baris "Sudah dimainkan 400+ orang" (`title__players`) di layar judul,
+      dibaca dari `/api/pemain?game=rumah-terakhir`. Tersembunyi di bawah 100, angka bulat, disimpan
+      di `rt:pemain`, tidak pernah turun.
+- [x] Kalimat pemberitahuan statistik di panel Pengaturan dan Menu (dua bahasa).
+- [x] laporan-game (commit e0fbfd6, live): komentar, dokumen, dan tes untuk asal Rumah Terakhir.
+      Penerimanya sudah ada sejak 581bfd2. Kunjungan tampil di https://laporan-game.pages.dev
+      (saringan Rumah Terakhir) setelah 1.2.0 live.
+- Tes: `tests/kunjungan.test.ts`.
 
 ## Tahap 2: Bab 2 sampai Bab 6 (cerita dan ruangan)
 
@@ -600,15 +618,14 @@ Tahap awal ini sengaja tidak menyentuh integrasi di bawah ini. Rujukan lengkapny
 `../tanah-sunyi/CLAUDE.md` (jangan disalin mentah; baca lalu sesuaikan untuk game ini). Semuanya
 butuh persetujuan pemilik sebelum dikerjakan.
 
-- [ ] **Statistik kunjungan ke laporan pribadi** (`laporan-game.pages.dev`): satu catatan per
-      halaman dibuka dari situs live, tanpa IP, tanpa GPS. Lihat `src/kunjungan.ts` di
-      `../tanah-sunyi`.
+- [x] **Statistik kunjungan ke laporan pribadi** (1.2.0, `laporan-game.pages.dev`): satu catatan per
+      halaman dibuka dari situs live, tanpa IP, tanpa GPS (`src/kunjungan.ts`).
 - [x] **Tombol Trakteer** (1.1.0): tautan biasa ke `https://trakteer.id/fikarsuwardi/tip` di Menu, dibuka
       di tab baru, tanpa SDK atau kode pembayaran.
 - [x] **Review skor 1 sampai 10** (1.1.0): bagian di Menu setelah pemain pernah bermain, tidak muncul di
       layar ending, dikirim ke laporan pribadi pemilik, satu review per perangkat.
-- [ ] **Jumlah pemain di layar judul:** angka bulat dari endpoint laporan, baru tampil mulai 100,
-      tidak pernah turun, tidak pernah menampilkan angka pasti.
+- [x] **Jumlah pemain di layar judul** (1.2.0): angka bulat dari endpoint laporan, baru tampil mulai
+      100, tidak pernah turun, tidak pernah menampilkan angka pasti (`src/jumlahPemain.ts`).
 - [ ] **Deploy ke Cloudflare Pages** dan **itch.io:** tanya pemilik dulu. Rujuk `itch/` dan
       `tools/` di `../tanah-sunyi`. Build ini memakai `base: './'` sehingga bisa disajikan dari
       subfolder, tetapi belum diuji di iframe itch.

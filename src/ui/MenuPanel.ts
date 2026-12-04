@@ -116,10 +116,11 @@ export class MenuPanel {
       h('p', undefined, L('Pakai headphone kalau bisa. Banyak petunjuk ada di suara.', 'Use headphones if you can. Many clues are in the sound.')),
     );
 
+    const stats = h('p', 'menu__note', L('Setiap kunjungan dihitung untuk statistik kami: jenis perangkat dan perkiraan kota. Alamat IP tidak disimpan.', 'Each visit is counted for our statistics: device type and approximate city. IP addresses are not stored.'));
     const version = h('p', 'menu__version', `Rumah Terakhir ${opts.version}`);
 
     this.gameOnly = [save, toTitle, help];
-    card.append(head, volume, langPart, this.status, save, toTitle, this.reviewPart, support, help, version);
+    card.append(head, volume, langPart, this.status, save, toTitle, this.reviewPart, support, help, stats, version);
     this.el.append(card);
     this.el.addEventListener('click', (e) => {
       if (e.target === this.el) this.close();

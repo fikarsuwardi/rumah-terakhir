@@ -687,6 +687,8 @@ button { font: inherit; color: inherit; }
 .ending__actions { display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
 .ending__actions--on { pointer-events: auto; }
 .title__endings { margin: 14px 0 0; font-size: 0.82rem; color: var(--muted); }
+.title__players { margin: 14px 0 0; font-size: 0.82rem; letter-spacing: 0.04em; color: var(--muted); }
+.title__players + .title__endings { margin-top: 6px; }
 
 /* ------------------------------------------------------------ layar kecil dan tegak */
 @media (max-width: 520px) {

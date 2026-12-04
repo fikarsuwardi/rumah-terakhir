@@ -2,6 +2,8 @@ import './styles/main.css';
 import { GameController } from './game/GameController';
 import { CONTENT, buildContent, translatedRaw, type Content } from './core/content';
 import { lang, setCurrentLang } from './i18n/lang';
+import { ambilJumlahPemain } from './jumlahPemain';
+import { catatKunjungan } from './kunjungan';
 
 /** Isi game menurut bahasa. Terjemahan Inggris dimuat terpisah; bila gagal, game tetap jalan dalam Bahasa Indonesia. */
 async function contentForLang(): Promise<Content> {
@@ -20,4 +22,10 @@ async function contentForLang(): Promise<Content> {
 const root = document.getElementById('app');
 if (!root) throw new Error('Elemen #app tidak ditemukan');
 document.documentElement.lang = lang();
-void contentForLang().then((content) => new GameController(root, content));
+// Satu catatan per halaman dibuka untuk laporan pribadi pemilik (hanya situs live, lihat kunjungan.ts).
+catatKunjungan();
+void contentForLang().then((content) => {
+  new GameController(root, content);
+  // Setelah layar judul ada, supaya angka baru langsung mengisi barisnya.
+  ambilJumlahPemain();
+});

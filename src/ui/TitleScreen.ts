@@ -1,5 +1,6 @@
 /** Layar judul: suasana gelap, tombol Mulai dan Lanjutkan, suara dan Pengaturan di pojok. */
 import { L } from '../i18n/lang';
+import { KELAS_PEMAIN, teksPemain, tonggakTersimpan } from '../jumlahPemain';
 import { button, h } from './dom';
 
 export interface TitleOptions {
@@ -70,7 +71,11 @@ export class TitleScreen {
     this.startBtn = button(L('Mulai', 'Start'), 'btn', () => this.onStartTap());
     actions.append(this.continueBtn, this.startBtn);
 
-    content.append(h('p', 'title__kicker', L('Horor investigasi', 'Investigative horror')), heading, tagline, actions, this.endings);
+    // Jumlah pemain bulat dari laporan-game, tersembunyi di bawah 100 (lihat jumlahPemain.ts).
+    const players = h('p', KELAS_PEMAIN, teksPemain(tonggakTersimpan()));
+    players.hidden = players.textContent === '';
+
+    content.append(h('p', 'title__kicker', L('Horor investigasi', 'Investigative horror')), heading, tagline, actions, players, this.endings);
 
     const corner = h('div', 'title__corner');
     this.soundBtn = button('', 'title__sound', () => opts.onToggleSound());

@@ -149,6 +149,13 @@ docs/            game-design, story-bible, audio-design, roadmap
   Alamat live baru harus didaftarkan di `lib/games.ts` laporan-game dan laporan-game di-deploy dulu.
 - Tautan donasi: `TRAKTEER_URL` di `src/ui/MenuPanel.ts`, tautan biasa ke tab baru. Tanpa SDK,
   kode pembayaran, atau pelacakan.
+- Catatan kunjungan dan jumlah pemain (permintaan pemilik 4 Des 2026, pola TANAH SUNYI):
+  `src/kunjungan.ts` mengirim sekali per halaman ke `laporan-game.pages.dev/api/visit`, hanya dari
+  `HOST_LIVE` (bukan localhost, pratinjau Pages, `?debug`, atau dev), id perangkat sama dengan
+  review. `src/jumlahPemain.ts` mengisi baris `title__players` di layar judul (angka bulat mulai
+  100, `rt:pemain`, tidak pernah turun). Kalimat pemberitahuan statistik ada di `MenuPanel`.
+  Tanpa IP, tanpa GPS. Alamat live baru: ubah `HOST_LIVE`, daftarkan di laporan-game, deploy
+  laporan-game dulu.
 
 ## Verifikasi sebelum menyatakan selesai
 
@@ -179,9 +186,8 @@ docs/            game-design, story-bible, audio-design, roadmap
 ## Jangan dikerjakan tanpa diminta
 
 - `git init`, commit, push, dan deploy (Cloudflare Pages, itch.io). Tanya pemilik dulu.
-- Integrasi proyek lain yang belum: statistik kunjungan ke `laporan-game.pages.dev` dan jumlah
-  pemain di layar judul. Catatan dan rujukannya ada di `docs/roadmap.md`
-  (bagian "Integrasi yang BELUM dikerjakan") dan di `../tanah-sunyi/CLAUDE.md`.
+- Menambah data yang dikirim ke laporan-game (kunjungan, review) atau mengubah kalimat
+  pemberitahuannya.
 - Mengubah `.claude/agents/rumah-terakhir-dev.md`.
 
 ## Tahap berikutnya
@@ -189,7 +195,8 @@ docs/            game-design, story-bible, audio-design, roadmap
 Lihat `docs/roadmap.md`. Versi **1.0.0**: Tahap 0 (fondasi), Tahap 1 (Bab 1 penuh), Bab 2 sampai 6,
 keputusan akhir, layar ending, dan keempat ending selesai; game bisa ditamatkan. Yang belum:
 kalibrasi level audio dengan telinga (Tahap 5), puzzle tambahan (Tahap 3), polish visual (Tahap 6),
-uji HP sungguhan (Tahap 7), dan integrasi proyek lain (butuh persetujuan pemilik). Keputusan kreatif
+uji HP sungguhan (Tahap 7), dan itch.io (butuh persetujuan pemilik). Versi 1.2.0 menambah
+Pengaturan, review, Trakteer, dua bahasa, catatan kunjungan, dan jumlah pemain. Keputusan kreatif
 yang diambil tanpa konfirmasi (nomor 3, 6, 7, 10, 11 sampai 19, 20 sampai 28, 29 sampai 38, 39 sampai
 51, dan 52 sampai 65) bertanda "bisa diubah" di `docs/story-bible.md` bagian 10; minta pemilik
 membacanya, terutama motif Bima dan keterlibatan Raka (3, 6, 7, 25), sisi B kaset dan arti
