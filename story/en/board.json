@@ -1,0 +1,115 @@
+{
+  "phases": {
+    "fase1": {
+      "title": "Early night",
+      "intro": "From the dinner table to the locked door. Three hours, three pieces. The house keeps only what truly happened.",
+      "cards": {
+        "p1_selot": {
+          "title": "Bolted from outside",
+          "text": "Raka was locked in his room. From outside came the sound of a bolt sliding, then a pair of footsteps that paused for a moment before moving away.",
+          "source": "Memory: the door bolted from outside",
+          "lockedHint": "There is a memory on the inside of Raka's bedroom door."
+        },
+        "p1_makan": {
+          "title": "Family dinner",
+          "text": "Four plates, one table. Pak Santosa brought up the shortfall in the foundation's funds in front of everyone. Bu Santosa steered the talk to the soup that was nearly cold. A child counted under the table.",
+          "source": "Memory: a dinner that was too neat",
+          "lockedHint": "The dining table in the kitchen hasn't told its story yet."
+        },
+        "p1_kaset": {
+          "title": "A tape recorded in secret",
+          "text": "In the study, Pak Santosa made a phone call about the fund report, then called Raka in and warned him to keep quiet. At the end of the tape, a single knock from outside the door.",
+          "source": "Tape 21:10: voices in the study",
+          "lockedHint": "The tape is on the desk in Pak Santosa's Study."
+        }
+      },
+      "wrong": [
+        "In the next room, a chair scrapes softly. The house is listening, and does not agree yet.",
+        "The chair scrapes again, closer. Someone is waiting for the right order."
+      ],
+      "lie": "There is a piece that isn't from this night. The house rejects it.",
+      "hints": [
+        "The label on the tape doesn't lie: 21:10. Dinner must have come before that.",
+        "On the tape, the father warns Raka before punishing him. The warning first, the bolt after."
+      ]
+    },
+    "fase2": {
+      "title": "Small hours",
+      "intro": "After the house fell asleep. Three hours, four pieces. The house keeps only what truly happened.",
+      "cards": {
+        "p2_nadia": {
+          "title": "Nadia at the foot of the stairs",
+          "text": "Nadia was found on her back at the foot of the stairs, one hand reaching toward the plank wall. Raka found her first, then ran to the phone upstairs.",
+          "source": "The stain at the foot of the stairs and the memory of the hallway phone",
+          "lockedHint": "Two things downstairs once told a story about Nadia."
+        },
+        "p2_berkas": {
+          "title": "The 2014 file's version: Raka attacked his father",
+          "text": "The file that closed the case states that Raka entered the study shortly before three, attacked his adoptive father, then got his sister out of the way on the stairs.",
+          "source": "2014 case closure file (signed by Arka)"
+        },
+        "p2_pintu": {
+          "title": "The back door opens",
+          "text": "Someone stood in the kitchen doorway in the dark. From the fence, Pak Hadi took him for Raka, then chose to stay silent.",
+          "source": "Pak Hadi's watch log: rounds at 01:30",
+          "lockedHint": "The back door in the kitchen hasn't told what came through it yet."
+        },
+        "p2_kerja": {
+          "title": "A voice in the study",
+          "text": "Pak Santosa said the time aloud in front of someone he had not invited, then asked who had opened the door. His sentence broke off before it was finished.",
+          "source": "Tape 21:10, side B: ten to three",
+          "lockedHint": "Side B of the tape can only be used once it has been heard to the end. Open Evidence, choose that tape, press Play."
+        }
+      },
+      "wrong": [
+        "Upstairs, the footsteps that were moving stop. The house is waiting for a different order.",
+        "The footsteps upstairs stop again, longer this time."
+      ],
+      "lie": "The paper goes wet in Arka's hand, its ink running. Behind him, a door closes softly. The house rejects this lie.",
+      "hints": [
+        "Pak Santosa says \"ten to three\" on side B of the tape. That is the time.",
+        "The back door was opened first of all. Nadia was found after everything that happened in the study.",
+        "One piece on the tray comes from the file, not from the house. The house won't keep it."
+      ]
+    },
+    "fase3": {
+      "title": "Toward morning",
+      "intro": "From the call that was cut off until dawn. Three hours, four pieces. The house keeps only what truly happened.",
+      "cards": {
+        "p3_fajar": {
+          "title": "Breath under the stairs",
+          "text": "Behind the boards, a child held his breath until the footsteps above him were gone, then waited for dawn.",
+          "source": "Memory: waiting for dawn",
+          "lockedHint": "There is a memory behind the boards under the stairs."
+        },
+        "p3_berkas": {
+          "title": "The 2014 file's version: the suspect fled",
+          "text": "The file states that at 03:30 the suspect left the house through the back door and disappeared. There were no witnesses.",
+          "source": "2014 case closure file (signed by Arka)"
+        },
+        "p3_telepon": {
+          "title": "The call that was cut off",
+          "text": "A child made a report on the upstairs phone, then his sentence broke off. The grandfather clock stopped at the same moment.",
+          "source": "A resident's report and the memory in the grandfather clock",
+          "lockedHint": "There is a memory in the grandfather clock and a resident's report in the file."
+        },
+        "p3_pisau": {
+          "title": "The knife laid in the drawer",
+          "text": "Someone carried the butcher knife up from downstairs, crossed the hallway with even steps, and laid it straight in the drawer of a room that was already empty.",
+          "source": "Raka's bedroom drawer and drops on the hallway carpet",
+          "lockedHint": "The upstairs hallway holds one trace Arka hasn't seen yet."
+        }
+      },
+      "wrong": [
+        "In the upstairs hallway, a clock that isn't there ticks once. The house isn't satisfied yet.",
+        "The tick comes again, from the same direction."
+      ],
+      "lie": "The paper goes wet in Arka's hand, its ink running. Behind him, a door closes softly. The house rejects this lie.",
+      "hints": [
+        "Only one time is written in the resident's report: 03:13. Place that one first.",
+        "The knife was put in a room that was already empty. Raka was under the stairs, not upstairs.",
+        "One piece on the tray comes from the file, not from the house. The house won't keep it."
+      ]
+    }
+  }
+}

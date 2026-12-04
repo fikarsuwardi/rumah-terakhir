@@ -4,6 +4,7 @@
  * story/endings.json. Kalimat penutup HANYA tampil di sini. Ketuk di mana saja (selain tombol)
  * memunculkan semuanya sekaligus. Tidak ada jumpscare: hanya teks yang muncul pelan.
  */
+import { L } from '../i18n/lang';
 import { button, h } from './dom';
 
 export interface EndingScreenInfo {
@@ -30,7 +31,7 @@ const WHISPER_TEXT_DELAY_MS = 3400;
 
 export class EndingScreen {
   readonly el: HTMLElement;
-  private readonly kicker = h('p', 'end__kicker', 'Akhir');
+  private readonly kicker = h('p', 'end__kicker', L('Akhir', 'Ending'));
   private readonly title = h('h2', 'ending__title');
   private readonly body = h('div', 'ending__body');
   private readonly whisper = h('p', 'ending__whisper');
@@ -45,14 +46,14 @@ export class EndingScreen {
     this.el.hidden = true;
     this.el.setAttribute('role', 'dialog');
     this.el.setAttribute('aria-modal', 'true');
-    this.el.setAttribute('aria-label', 'Akhir permainan');
+    this.el.setAttribute('aria-label', L('Akhir permainan', 'End of the game'));
     const card = h('section', 'ending');
     this.actions.append(
-      button('Main lagi', 'btn btn--primary', () => {
+      button(L('Main lagi', 'Play again'), 'btn btn--primary', () => {
         this.hide();
         opts.onAgain();
       }),
-      button('Kembali ke layar judul', 'btn', () => {
+      button(L('Kembali ke layar judul', 'Back to the title screen'), 'btn', () => {
         this.hide();
         opts.onTitle();
       }),
@@ -74,7 +75,7 @@ export class EndingScreen {
     this.title.textContent = info.title;
     this.whisper.textContent = info.whisper;
     this.whisper.classList.remove('ending__whisper--on');
-    this.tally.textContent = `Akhir yang sudah kamu capai: ${info.reached} dari ${info.total}.`;
+    this.tally.textContent = L(`Akhir yang sudah kamu capai: ${info.reached} dari ${info.total}.`, `Endings you have reached: ${info.reached} of ${info.total}.`);
     this.tally.classList.remove('ending__tally--on');
     this.actions.classList.remove('ending__actions--on');
     this.paragraphs = info.epilogue.map((text) => h('p', 'ending__p', text));

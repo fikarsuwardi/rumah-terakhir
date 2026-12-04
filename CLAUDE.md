@@ -132,6 +132,24 @@ docs/            game-design, story-bible, audio-design, roadmap
 - Panel Keputusan memakai kelas `board accuse` (gaya yang sama dengan Tersangka). Di skrip uji
   browser, batasi selektor ke overlay (`.overlay[aria-label="Keputusan"]` atau `"Tersangka"`).
 
+- Layar judul sengaja polos (permintaan pemilik 4 Des 2026): tanpa catatan headphone, peringatan
+  isi, atau baris versi. Jangan ditambah lagi tanpa diminta. Versi ada di bawah panel Pengaturan.
+- Pengaturan (layar judul) dan Menu (game) adalah satu `MenuPanel` dengan mode `judul` atau `game`.
+- Dua bahasa (permintaan pemilik 4 Des 2026): Bahasa Indonesia sumber, English lapisan terjemahan.
+  Teks di kode lewat `L('id', 'en')` dari `src/i18n/lang.ts`. Isi game di `story/en/` dan
+  `data/en/`, bentuk sama dengan sumber tetapi hanya teks (larik ber-id menjadi objek ber-id).
+  Menambah atau mengubah teks cerita berarti memperbarui berkas `en` yang sama; `tests/i18n.test.ts`
+  menunjukkan jalur yang hilang. Bahasa tidak berubah di tengah sesi: ganti bahasa menyimpan
+  `rt:lang` lalu memuat ulang (ditolak saat dialog berjalan). Di Node (tes) bahasa selalu `id`.
+  Versi Inggris bisikan penutup adalah "Did you hear it?" dan hanya ada di `finalWhisper`.
+- Review pemain (permintaan pemilik 4 Des 2026): `src/review.ts` dan `src/ui/ReviewPanel.ts`, ke
+  `https://laporan-game.pages.dev/api/review` (proyek `../laporan-game`, hanya pemilik yang
+  membaca). Bagian Review hanya muncul setelah pernah main, tidak pernah sebagai pop-up atau di
+  layar ending. Satu review per perangkat (`rt:perangkat`), review terkirim di `rt:review`.
+  Alamat live baru harus didaftarkan di `lib/games.ts` laporan-game dan laporan-game di-deploy dulu.
+- Tautan donasi: `TRAKTEER_URL` di `src/ui/MenuPanel.ts`, tautan biasa ke tab baru. Tanpa SDK,
+  kode pembayaran, atau pelacakan.
+
 ## Verifikasi sebelum menyatakan selesai
 
 1. `npm run typecheck`, `npm test`, `npm run build` harus sukses.
@@ -161,8 +179,8 @@ docs/            game-design, story-bible, audio-design, roadmap
 ## Jangan dikerjakan tanpa diminta
 
 - `git init`, commit, push, dan deploy (Cloudflare Pages, itch.io). Tanya pemilik dulu.
-- Integrasi proyek lain: statistik ke `laporan-game.pages.dev`, tombol Trakteer, review skor
-  1 sampai 10, jumlah pemain di layar judul. Catatan dan rujukannya ada di `docs/roadmap.md`
+- Integrasi proyek lain yang belum: statistik kunjungan ke `laporan-game.pages.dev` dan jumlah
+  pemain di layar judul. Catatan dan rujukannya ada di `docs/roadmap.md`
   (bagian "Integrasi yang BELUM dikerjakan") dan di `../tanah-sunyi/CLAUDE.md`.
 - Mengubah `.claude/agents/rumah-terakhir-dev.md`.
 

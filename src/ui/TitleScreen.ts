@@ -1,12 +1,13 @@
-/** Layar judul: suasana gelap, tombol Mulai dan Lanjutkan, catatan peringatan. */
+/** Layar judul: suasana gelap, tombol Mulai dan Lanjutkan, suara dan Pengaturan di pojok. */
+import { L } from '../i18n/lang';
 import { button, h } from './dom';
 
 export interface TitleOptions {
   hasSave: boolean;
-  version: string;
   onStart: () => void;
   onContinue: () => void;
   onToggleSound: () => void;
+  onSettings: () => void;
 }
 
 /** Siluet rumah dengan satu jendela menyala di sisi kiri, jauh dari tombol. Digambar sebagai SVG, tanpa berkas gambar. */
@@ -45,6 +46,7 @@ export class TitleScreen {
   private readonly startBtn: HTMLButtonElement;
   private readonly continueBtn: HTMLButtonElement;
   readonly soundBtn: HTMLButtonElement;
+  readonly settingsBtn: HTMLButtonElement;
   private confirmTimer: number | null = null;
   private hasSave: boolean;
 
@@ -52,7 +54,7 @@ export class TitleScreen {
     this.hasSave = opts.hasSave;
     this.endings.hidden = true;
     this.el = h('section', 'title');
-    this.el.setAttribute('aria-label', 'Layar judul Rumah Terakhir');
+    this.el.setAttribute('aria-label', L('Layar judul Rumah Terakhir', 'Rumah Terakhir title screen'));
 
     const scene = h('div', 'title__scene');
     scene.setAttribute('aria-hidden', 'true');
@@ -61,24 +63,20 @@ export class TitleScreen {
 
     const content = h('div', 'title__content');
     const heading = h('h1', 'title__name', 'Rumah Terakhir');
-    const tagline = h('p', 'title__tagline', 'Rumah ini tidak lupa. Ia hanya menunggu ada yang mau mendengar.');
+    const tagline = h('p', 'title__tagline', L('Rumah ini tidak lupa. Ia hanya menunggu ada yang mau mendengar.', 'This house does not forget. It only waits for someone willing to listen.'));
 
     const actions = h('div', 'title__actions');
-    this.continueBtn = button('Lanjutkan', 'btn btn--primary', () => opts.onContinue());
-    this.startBtn = button('Mulai', 'btn', () => this.onStartTap());
+    this.continueBtn = button(L('Lanjutkan', 'Continue'), 'btn btn--primary', () => opts.onContinue());
+    this.startBtn = button(L('Mulai', 'Start'), 'btn', () => this.onStartTap());
     actions.append(this.continueBtn, this.startBtn);
 
-    const notes = h('div', 'title__notes');
-    notes.append(
-      h('p', undefined, 'Gunakan headphone. Game ini dimainkan dengan telinga.'),
-      h('p', undefined, 'Peringatan isi: kematian dan kekerasan dalam rumah tangga. Tanpa jumpscare.'),
-    );
+    content.append(h('p', 'title__kicker', L('Horor investigasi', 'Investigative horror')), heading, tagline, actions, this.endings);
 
-    content.append(h('p', 'title__kicker', 'Horor investigasi'), heading, tagline, actions, notes, this.endings);
-
+    const corner = h('div', 'title__corner');
     this.soundBtn = button('', 'title__sound', () => opts.onToggleSound());
-    const foot = h('p', 'title__version', `Bab 1 sampai 6, versi ${opts.version}`);
-    this.el.append(scene, content, this.soundBtn, foot);
+    this.settingsBtn = button(L('Pengaturan', 'Settings'), 'title__sound', () => opts.onSettings());
+    corner.append(this.soundBtn, this.settingsBtn);
+    this.el.append(scene, content, corner);
     this.refresh();
   }
 
@@ -97,11 +95,11 @@ export class TitleScreen {
   setEndings(tally: EndingTally[]): void {
     const reached = tally.filter((e) => e.reached);
     this.endings.hidden = reached.length === 0;
-    this.endings.textContent = `Akhir yang dicapai: ${reached.length} dari ${tally.length}. ${tally.map((e) => (e.reached ? e.title : '???')).join(', ')}.`;
+    this.endings.textContent = `${L('Akhir yang dicapai', 'Endings reached')}: ${reached.length} ${L('dari', 'of')} ${tally.length}. ${tally.map((e) => (e.reached ? e.title : '???')).join(', ')}.`;
   }
 
   setSoundLabel(muted: boolean): void {
-    this.soundBtn.textContent = muted ? 'Suara: mati' : 'Suara: nyala';
+    this.soundBtn.textContent = muted ? L('Suara: mati', 'Sound: off') : L('Suara: nyala', 'Sound: on');
     this.soundBtn.setAttribute('aria-pressed', String(muted));
   }
 
@@ -117,7 +115,7 @@ export class TitleScreen {
 
   private refresh(): void {
     this.continueBtn.hidden = !this.hasSave;
-    this.continueBtn.textContent = this.finished ? 'Lihat akhir lagi' : 'Lanjutkan';
+    this.continueBtn.textContent = this.finished ? L('Lihat akhir lagi', 'See the ending again') : L('Lanjutkan', 'Continue');
     this.startBtn.classList.toggle('btn--primary', !this.hasSave);
     this.resetConfirm();
   }
@@ -129,7 +127,7 @@ export class TitleScreen {
       this.opts.onStart();
       return;
     }
-    this.startBtn.textContent = 'Timpa simpanan? Ketuk lagi';
+    this.startBtn.textContent = L('Timpa simpanan? Ketuk lagi', 'Overwrite your save? Tap again');
     this.startBtn.classList.add('btn--warn');
     this.confirmTimer = window.setTimeout(() => this.resetConfirm(), 4000);
   }
@@ -137,7 +135,7 @@ export class TitleScreen {
   private resetConfirm(): void {
     if (this.confirmTimer !== null) window.clearTimeout(this.confirmTimer);
     this.confirmTimer = null;
-    this.startBtn.textContent = this.hasSave ? 'Mulai baru' : 'Mulai';
+    this.startBtn.textContent = this.hasSave ? L('Mulai baru', 'New game') : L('Mulai', 'Start');
     this.startBtn.classList.remove('btn--warn');
   }
 }

@@ -1,0 +1,104 @@
+{
+  "dialogues": {
+    "ending_kebenaran_terbuka": {
+      "lines": [
+        {
+          "text": "Arka climbs up from the room under the stairs with one tape in his pocket and one decision he can't take back."
+        },
+        {
+          "text": "The 2014 file will be reopened. My name is on its closing page, and beneath it I'll write that I was wrong."
+        },
+        {
+          "text": "In the living room, the grandfather clock that stopped at 03:13 ticks once. Then once more. Slowly, like someone learning to walk again after sitting for a long time."
+        },
+        {
+          "text": "The living room window is no longer black. At the end of Jalan Kenanga, that thin gray is morning at last."
+        },
+        {
+          "text": "I heard it."
+        },
+        {
+          "text": "The front door opens before his hand reaches the handle. Nothing holds it back this time."
+        }
+      ]
+    },
+    "ending_keadilan_pahit": {
+      "lines": [
+        {
+          "text": "Arka climbs up from the room under the stairs with both sides of a tape, and nothing feels light."
+        },
+        {
+          "text": "Side B goes into the file. He told me to, and I will."
+        },
+        {
+          "text": "The law will call what he did by a word he didn't choose. I'll sit in the courtroom and listen to the end, for once."
+        },
+        {
+          "text": "In the living room, the grandfather clock ticks past 03:13 for the first time in twelve years. One, two, three, and it doesn't stop again. A sound that should make people feel relieved."
+        },
+        {
+          "text": "I heard it. All of it."
+        },
+        {
+          "text": "No one answers. Not because the house is empty. Because there is nothing left it needs to repeat."
+        }
+      ]
+    },
+    "ending_rumah_menang": {
+      "lines": [
+        {
+          "text": "Arka climbs up from the room under the stairs and closes the floorboards behind him. He doesn't know why he does it so quietly."
+        },
+        {
+          "text": "I've signed this file once. For twelve years no one asked. No one will ask this time either."
+        },
+        {
+          "text": "I'll protect him the only way I know: I write nothing down. Nowhere for anyone to look."
+        },
+        {
+          "text": "I'll open this file and put the name I'm sure of on its first page."
+        },
+        {
+          "text": "In the living room, the table lamp comes on. Not for Arka. The chair beside it is pulled out a little, as if for a guest long awaited."
+        },
+        {
+          "text": "Rain is still falling on Jalan Kenanga. The front door that was never locked now can't be opened from inside, and its handle is cold, like a lock that was never there."
+        },
+        {
+          "text": "From the kitchen, two iron bolts slide across, one after the other. Slowly, in order, like someone who knows this house by heart."
+        },
+        {
+          "text": "Sit down, Detective. It's been a long time since this house had a guest willing to listen. I'll tell it properly."
+        },
+        {
+          "text": "Arka doesn't run. There is nowhere to go, and he knew it before his hand touched the handle. The table lamp flickers once. The house keeps what was never written down."
+        }
+      ]
+    },
+    "ending_rahasia": {
+      "lines": [
+        {
+          "text": "Arka climbs up from the room under the stairs and closes the floorboards with the same nails. From above, this time."
+        },
+        {
+          "text": "Bima's file will be complete. Neat. Not a single page will point to a place to look for Raka."
+        },
+        {
+          "text": "He didn't ask to be saved. He asked for time to keep the only place that remembers truly."
+        },
+        {
+          "text": "On the small shelf near the boards, Arka leaves a sealed pack of large batteries and a sheet of paper in close handwriting: For the one below. Two knocks, if you're all right."
+        },
+        {
+          "text": "He knocks on the boards once. Waits. Three long seconds, no answer. Then, from under the floor, two knocks, very soft."
+        },
+        {
+          "text": "I'm here. I'm going now. I heard it."
+        },
+        {
+          "text": "In the living room, the grandfather clock ticks once. Outside, morning on Jalan Kenanga is only a thin line, and the window of the house blinks, like an eye that has just closed again."
+        }
+      ]
+    }
+  }
+}

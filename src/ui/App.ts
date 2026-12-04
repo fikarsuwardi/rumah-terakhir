@@ -11,6 +11,7 @@ import { ChapterCard } from './ChapterCard';
 import { EvidencePanel } from './EvidencePanel';
 import { Hud } from './Hud';
 import { MenuPanel, type MenuOptions } from './MenuPanel';
+import { ReviewPanel, type ReviewPanelOptions } from './ReviewPanel';
 import { TitleScreen, type TitleOptions } from './TitleScreen';
 import { Toast } from './Toast';
 import type { RecordingStatus } from '../core/session';
@@ -19,6 +20,7 @@ import { h } from './dom';
 export interface AppOptions {
   title: TitleOptions;
   menu: MenuOptions;
+  review: ReviewPanelOptions;
   hud: { onBoard: () => void; onAccuse: () => void; onDecision: () => void; onEvidence: () => void; onMenu: () => void; onPan: (direction: -1 | 1) => void };
   onDialogAdvance: () => void;
   evidence: {
@@ -45,6 +47,7 @@ export class App {
   readonly decision: DecisionPanel;
   readonly ending: EndingScreen;
   readonly menu: MenuPanel;
+  readonly review: ReviewPanel;
   readonly toast = new Toast();
   readonly chapterCard: ChapterCard;
   private readonly game: HTMLElement;
@@ -59,6 +62,7 @@ export class App {
     this.decision = new DecisionPanel(opts.decision);
     this.ending = new EndingScreen(opts.ending);
     this.menu = new MenuPanel(opts.menu);
+    this.review = new ReviewPanel(opts.review);
     this.chapterCard = new ChapterCard(opts.chapterCard);
 
     const vignette = h('div', 'vignette');
@@ -68,7 +72,7 @@ export class App {
     game.append(this.stage, vignette, this.hud.el, this.toast.el, this.dialog.el);
     this.game = game;
 
-    root.replaceChildren(game, this.title.el, this.evidence.el, this.board.el, this.accuse.el, this.decision.el, this.menu.el, this.chapterCard.el, this.ending.el);
+    root.replaceChildren(game, this.title.el, this.evidence.el, this.board.el, this.accuse.el, this.decision.el, this.menu.el, this.review.el, this.chapterCard.el, this.ending.el);
   }
 
   showGame(): void {
@@ -84,6 +88,7 @@ export class App {
     this.board.close();
     this.accuse.close();
     this.decision.close();
+    this.review.close();
     this.menu.close();
     this.chapterCard.hide();
     this.ending.hide();

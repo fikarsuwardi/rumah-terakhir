@@ -1,0 +1,84 @@
+{
+  "decision": {
+    "intro": "One decision, made once. Once it is confirmed there is no way back, just like the signature on the closing page of the file twelve years ago.",
+    "filed": {
+      "bima": "The name on the first page of the file: Bima. Arka named him with the evidence in hand.",
+      "raka": "The name on the first page of the file: Raka Santosa. The house remembers it, and Arka knows that name is wrong. The Suspects panel can still be opened.",
+      "pak_hadi": "The name on the first page of the file: Pak Hadi, an old neighbor who was only ever afraid. Arka knows that name is wrong. The Suspects panel can still be opened.",
+      "none": "The first page of the file is still blank. A file with no name will end up stuck on the same desk as the 2014 file. The Suspects panel can still be opened."
+    },
+    "confirm": "This decision cannot be undone. After this, Arka can't come back to this room as someone who hasn't decided yet.",
+    "options": {
+      "buka_kasus": {
+        "title": "Reopen the case",
+        "summary": "The 2014 file is reopened, with a name on its first page and everything Arka heard tonight.",
+        "notes": [
+          {
+            "text": "Side B of the tape will go into the file too, as Raka asked. He doesn't want to be saved with half the story."
+          },
+          {
+            "text": "What Arka is carrying is enough to clear Raka's name."
+          }
+        ]
+      },
+      "tutup_kasus": {
+        "title": "Close the case",
+        "summary": "The file stays as it was twelve years ago. This house is used to keeping things that were never written down."
+      },
+      "lindungi_raka": {
+        "title": "Protect Raka",
+        "summary": "Write what needs to be written about the perpetrator, and not a single word about where to look for Raka.",
+        "notes": [
+          {
+            "text": "Raka is still alive. A complete file could become a map for finding him."
+          },
+          {
+            "text": "Arka isn't sure yet that there is anyone to protect. Protecting someone who may already be gone only means staying silent."
+          }
+        ]
+      }
+    }
+  },
+  "endings": {
+    "kebenaran_terbuka": {
+      "title": "The Truth Revealed",
+      "epilogue": [
+        "The 2014 file was reopened, and this time someone read it to the last page.",
+        "Bima's name was written in the suspect column. Raka Santosa's name was struck from the list of fugitives, twelve years too late for the one person who might have wanted to read it.",
+        "Arka signed an admission about the report he had once closed without listening to the end. Two signatures on the same page, in inks of different ages.",
+        "That night, in the house on Jalan Kenanga, there was no small child's voice at 03:13. People said the house was finally calm. Arka knew the difference between calm and silent."
+      ],
+      "finalWhisper": "Did you hear it?"
+    },
+    "keadilan_pahit": {
+      "title": "Bitter Justice",
+      "epilogue": [
+        "Bima was caught. The trial drew crowds, and his name was in every newspaper.",
+        "Raka's last recording was played in full in the courtroom, including the part no one wanted to hear: his own voice admitting that he slid the bolt on the back door that night, let his older brother in, and did not come out of his room when his adoptive father came upstairs.",
+        "Raka did not kill. Raka did not save anyone either. The law has no single word for that.",
+        "Arka went home carrying the whole truth, and no one felt they had won. In that house, the grandfather clock finally ticked past 03:13. No one knew whether that was good news or not."
+      ],
+      "finalWhisper": "Did you hear it?"
+    },
+    "rumah_menang": {
+      "title": "The House Wins",
+      "epilogue": [
+        "The front door that was never locked can no longer be opened from inside.",
+        "The rain is still falling. Someone is standing in the living room, and the table lamp is lit for them, not for Arka.",
+        "By tomorrow morning the Santosa case file will have gained just one more name: a detective who came alone, a little before three, and never wrote his report.",
+        "Upstairs, the small child doesn't laugh anymore. The house has one more secret to keep."
+      ],
+      "finalWhisper": "Did you hear it?"
+    },
+    "rahasia": {
+      "title": "The One Who Keeps the House",
+      "epilogue": [
+        "Bima's file was complete, neat, and did not name a single place to look for Raka.",
+        "Under the stairs, in a room that appears on no floor plan, someone switched on a small lamp and sat waiting for morning. He was grown now. He still spoke softly, like a child afraid of being heard.",
+        "Raka kept the house so that no other family would live in it with a secret that large, and so that no other child would stand alone beneath the grandfather clock, counting the seconds.",
+        "At 03:13, a small child's voice asked something, softly. This time, far beneath the stairs, someone answered."
+      ],
+      "finalWhisper": "Did you hear it?"
+    }
+  }
+}

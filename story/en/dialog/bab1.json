@@ -1,0 +1,178 @@
+{
+  "dialogues": {
+    "bab1_tiba": {
+      "lines": [
+        {
+          "text": "02:41. Jalan Kenanga, number 7. The rain started in the afternoon and has no intention of stopping."
+        },
+        {
+          "text": "The house stands at the end of the lane, darker than its own shadow. For twelve years no one has lived in it. For twelve years, someone has heard it."
+        },
+        {
+          "text": "Detective. Thank God you came alone, not with a crowd. Here's the key. I've kept it since that night."
+        },
+        {
+          "text": "Your report says a small child's voice. Every night, at thirteen minutes past three."
+        },
+        {
+          "text": "Twelve years, sir. The child talks like someone on the telephone. The sentences never get finished."
+        },
+        {
+          "text": "A small child? Raka was sixteen back then."
+        },
+        {
+          "text": "I didn't say it was Raka, sir. I only said it was a small child's voice."
+        },
+        {
+          "text": "Why report it only now? After twelve years?"
+        },
+        {
+          "text": "Because this week the voice is coming closer to the door."
+        },
+        {
+          "text": "Pak Hadi walks away without looking back. The dark swallows his umbrella before Arka can ask anything else."
+        },
+        {
+          "text": "Arka still remembers his own signature on the last page of that file. Twelve years ago. Suspect: Raka Santosa, sixteen. Fugitive. Case closed."
+        },
+        {
+          "text": "He has never felt that the case was truly over."
+        }
+      ]
+    },
+    "teras_kotak_surat_1": {
+      "lines": [
+        {
+          "text": "The mailbox on the gatepost has rusted. Its little door hangs half open, like a mouth someone forgot to close."
+        },
+        {
+          "text": "Empty for twelve years, and the mailbox isn't stuffed with junk."
+        },
+        {
+          "text": "Just one envelope. No stamp, no sender's name. Handwritten on the front: For Raka."
+        },
+        {
+          "text": "Arka opens the envelope and reads, almost without a sound."
+        },
+        {
+          "text": "I still come every year, on the same day. I'm not angry. I just want to know you're all right."
+        },
+        {
+          "text": "If you read this, come home. I won't lock the door. B."
+        },
+        {
+          "text": "The ink hasn't faded. This letter was written this year. Maybe this month."
+        },
+        {
+          "text": "Inside the house, something scrapes. Like a chair. Only once."
+        },
+        {
+          "text": "Empty houses don't move chairs."
+        }
+      ]
+    },
+    "teras_kotak_surat_2": {
+      "lines": [
+        {
+          "text": "The mailbox is empty now. I've already put the envelope away."
+        }
+      ]
+    },
+    "teras_pintu_pertama": {
+      "lines": [
+        {
+          "text": "The key goes in without catching. The hinges don't creak."
+        },
+        {
+          "text": "A house left alone for twelve years should be rusted through. This door handle is clean."
+        },
+        {
+          "text": "Someone has been looking after it. Or someone still uses it."
+        }
+      ]
+    },
+    "ruang_tamu_masuk": {
+      "lines": [
+        {
+          "text": "The smell of damp wood and old paper. Outside, the rain sounds like someone talking on the other side of the wall."
+        },
+        {
+          "text": "Sofas draped in white sheets. A grandfather clock ticks in the corner. On the side table, a lamp is lit."
+        },
+        {
+          "text": "The electricity meter here was removed in 2015. That's in the file."
+        },
+        {
+          "text": "So who turned that lamp on?"
+        },
+        {
+          "text": "The house doesn't answer. The house only remembers."
+        }
+      ]
+    },
+    "foto_keluarga_1": {
+      "lines": [
+        {
+          "text": "On the side table by the lamp, a framed photo. The glass is cracked in one corner, but there's no dust on it."
+        },
+        {
+          "text": "Four people stand neatly in front of this house. Pak Santosa with his hand on a boy's shoulder. Bu Santosa smiling, not looking at the camera. A girl at the end of the row. And the boy."
+        },
+        {
+          "text": "That's Raka. About nine. Everyone is facing the camera. He isn't."
+        },
+        {
+          "text": "The boy's eyes are turned toward the stairs."
+        },
+        {
+          "text": "Pak Santosa's fingers on his shoulder. That isn't a hug. That's a grip."
+        },
+        {
+          "text": "On the back of the frame, in handwriting: Raka's 9th birthday. Everyone smiling. Everyone has to smile. N."
+        },
+        {
+          "text": "Why are you looking at the stairs, kid?"
+        }
+      ]
+    },
+    "foto_keluarga_2": {
+      "lines": [
+        {
+          "text": "I've noted it. I'll leave the frame where it is."
+        }
+      ]
+    },
+    "jam_besar_1": {
+      "lines": [
+        {
+          "text": "The clock stands as tall as the door, its wood black and smooth. The pendulum swings. Both hands sit still at 03:13."
+        },
+        {
+          "text": "My watch isn't at three yet. This clock is stuck at 03:13, but the pendulum keeps swinging."
+        },
+        {
+          "text": "Arka touches the clock's glass. Cold. Too cold for a room this warm."
+        },
+        {
+          "text": "A memory, not his own. A boy stands in front of this clock, barefoot, so close his breath fogs the glass. He is whispering, counting the ticks."
+        },
+        {
+          "text": "Upstairs, something falls. The boy stops counting. The clock stops with him."
+        },
+        {
+          "text": "03:13."
+        },
+        {
+          "text": "This clock isn't broken. It's waiting."
+        }
+      ]
+    },
+    "jam_besar_2": {
+      "lines": [
+        {
+          "text": "The clock keeps ticking. Or it's counting something."
+        }
+      ]
+    }
+  }
+}

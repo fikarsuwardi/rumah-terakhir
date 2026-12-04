@@ -1,0 +1,330 @@
+{
+  "dialogues": {
+    "tangga_masuk": {
+      "lines": [
+        {
+          "text": "The stairs climb to the upper floor and vanish into the dark before they reach the top."
+        },
+        {
+          "text": "The wood of the bottom step is shiny. As if just wiped. As if just walked on."
+        },
+        {
+          "text": "Twelve years. Wood doesn't polish itself."
+        }
+      ]
+    },
+    "noda_tangga_1": {
+      "lines": [
+        {
+          "text": "On the wooden floor, right in front of the bottom step, one patch is darker than the rest. Not a shadow. A stain."
+        },
+        {
+          "text": "Twelve years isn't enough to erase it. Blood sinks into the grain of the wood, and the grain never forgets."
+        },
+        {
+          "text": "The file says this is where Nadia was found. On her back. One hand reaching out."
+        },
+        {
+          "text": "Reaching toward the wall under the stairs. Not toward the way out, only five steps away."
+        },
+        {
+          "text": "Arka shines his flashlight. The floor around the stain gleams with mop wax, but the stain itself has been left alone. Someone mopped carefully, going around it, as if out of respect for something."
+        },
+        {
+          "text": "People don't mop around a stain. Unless they want the stain to stay."
+        }
+      ]
+    },
+    "noda_tangga_2": {
+      "lines": [
+        {
+          "text": "Nadia was reaching for that wall. Reaching for what, or for whom?"
+        }
+      ]
+    },
+    "jejak_lembap_1": {
+      "lines": [
+        {
+          "text": "On the first three steps there are footprints. Small. Bare. And still wet."
+        },
+        {
+          "text": "The rain doesn't get in this far. The living room floor is dry all the way to the door."
+        },
+        {
+          "text": "The prints go up, one after another, toward the dark. Not a single one comes down."
+        },
+        {
+          "text": "Water doesn't last long on wood this old. Whoever came this way came a few minutes ago."
+        },
+        {
+          "text": "I'm alone in this house. I hope."
+        }
+      ]
+    },
+    "jejak_lembap_2": {
+      "lines": [
+        {
+          "text": "The prints are still there, still wet. None of them has dried. None of them has faded."
+        },
+        {
+          "text": "I'm not following them. Not yet."
+        }
+      ]
+    },
+    "panel_bawah_tangga_1": {
+      "lines": [
+        {
+          "text": "The wall under the stairs is made of boards fitted tighter than anywhere else in the house. There is one thin line, straight, too straight to call a crack."
+        },
+        {
+          "text": "A seam. Like a door painted to blend into its wall."
+        },
+        {
+          "text": "Arka presses his palm to the boards. Cold. And air is moving through the gap, slow and steady, like breathing."
+        },
+        {
+          "text": "No handle. No hinges I can see."
+        },
+        {
+          "text": "This is where Nadia was reaching."
+        }
+      ]
+    },
+    "panel_bawah_tangga_2": {
+      "lines": [
+        {
+          "text": "The cold air still flows through the gap in the boards. Arka pulls his hand away before he feels it for too long."
+        },
+        {
+          "text": "Not tonight."
+        }
+      ]
+    },
+    "lorong_masuk": {
+      "lines": [
+        {
+          "text": "The hallway is long and narrow, and its far end is darker than where Arka stands."
+        },
+        {
+          "text": "A single bulb hangs from the ceiling. Its light trembles, as if unsure it's allowed to be on."
+        },
+        {
+          "text": "The power was cut in 2015. I'm tired of saying it."
+        }
+      ]
+    },
+    "kamar_nadia_1": {
+      "lines": [
+        {
+          "text": "The only door on the left side of the hallway. From its handle hangs a small wooden sign with the letter N, the paint peeling."
+        },
+        {
+          "text": "Nadia's room."
+        },
+        {
+          "text": "Locked. The key isn't in the lock, isn't on the door frame, isn't anywhere Arka can see."
+        },
+        {
+          "text": "No light comes through the gap under the door. But the air that seeps out is warm, and smells of cheap bath soap."
+        },
+        {
+          "text": "Later."
+        }
+      ]
+    },
+    "kamar_nadia_2": {
+      "lines": [
+        {
+          "text": "Still locked. Still no key."
+        }
+      ]
+    },
+    "telepon_lorong_1": {
+      "lines": [
+        {
+          "text": "A black telephone sits on a small table. Its cord runs to the wall and stops there."
+        },
+        {
+          "text": "The phone line to this house was cut off in 2015. That's in the file too."
+        },
+        {
+          "text": "Arka bends down. The cord didn't break with age. The end is flat and clean, as if cut with a single snip."
+        },
+        {
+          "text": "That's not time. That's a hand."
+        },
+        {
+          "text": "He lifts the receiver. Cold and damp, as if someone has only just let go of it. No dial tone. Only a very long silence."
+        },
+        {
+          "text": "Then a memory, not his own: a shaking hand dialing the same number again and again. Overhead, heavy footsteps cross the upper floor. The hand lets go of the receiver and runs for the stairs. Not for the way out."
+        },
+        {
+          "text": "The downstairs line was cut first. That's why they ran upstairs."
+        },
+        {
+          "text": "They were looking for a phone that still worked."
+        }
+      ]
+    },
+    "telepon_lorong_2": {
+      "lines": [
+        {
+          "text": "No dial tone. There never will be, not from this phone."
+        }
+      ]
+    },
+    "dapur_masuk": {
+      "lines": [
+        {
+          "text": "The kitchen and dining room are one space, divided only by a long table still set for four."
+        },
+        {
+          "text": "Four chairs. Three of them are neat, touching the edge of the table. The fourth is pulled out and a little crooked, as if someone just left it in a hurry."
+        },
+        {
+          "text": "The chair that moved earlier. It didn't fall, it wasn't pushed. It was pulled."
+        },
+        {
+          "text": "The lamp hanging over the table glows dim and yellow. Arka didn't turn it on."
+        },
+        {
+          "text": "Four plates, four chairs. And one chair that won't pretend to be tidy."
+        }
+      ]
+    },
+    "kursi_makan_1": {
+      "lines": [
+        {
+          "text": "The pulled-out chair is the only thing in the kitchen without dust. The wood is clean and feels warm, as if someone was just sitting in it."
+        },
+        {
+          "text": "This is the one that moved. And there's no wind inside the house."
+        },
+        {
+          "text": "Arka kneels and shines his flashlight under the seat."
+        },
+        {
+          "text": "Scratches. Dozens of them, grouped in fives, with a slanted line through each group. Made with the tip of a spoon or a fingernail, a little at a time, over days."
+        },
+        {
+          "text": "People who are locked up count the days."
+        },
+        {
+          "text": "The last group has only four lines. The fifth was never drawn. At the edge of the seat, cut deeper than the rest, there is a single letter: R."
+        },
+        {
+          "text": "Raka was counting something here. And never got to finish."
+        }
+      ]
+    },
+    "kursi_makan_2": {
+      "lines": [
+        {
+          "text": "Raka's chair. I won't move it again."
+        }
+      ]
+    },
+    "rak_pisau_1": {
+      "lines": [
+        {
+          "text": "A magnetic knife rack is mounted on the wall above the kitchen counter. Five knives in a row, from the largest down. At the end, one empty space."
+        },
+        {
+          "text": "The butcher knife. In the file: found in a drawer in Raka's room. His fingerprints on the handle, Pak Santosa's blood on the blade."
+        },
+        {
+          "text": "I wrote that sentence myself. With a sure hand."
+        },
+        {
+          "text": "He reads his notes again in his head. Raka's fingerprints, complete and neat, almost as if they were stamped on. Not the prints of someone gripping in a panic."
+        },
+        {
+          "text": "Twelve years ago I called it evidence. Tonight I'm not sure that's the right word."
+        }
+      ]
+    },
+    "rak_pisau_2": {
+      "lines": [
+        {
+          "text": "The knife has been gone a long time. The empty space is what stayed."
+        }
+      ]
+    },
+    "pintu_belakang_1": {
+      "lines": [
+        {
+          "text": "The back door, thick wood with peeling green paint. Two bolts on the inside, both shot home."
+        },
+        {
+          "text": "Locked from the inside. Nobody went out this way that night."
+        },
+        {
+          "text": "The bolt handles are shiny with the oil of hands."
+        },
+        {
+          "text": "The front door handle is clean. These bolts are shiny. Twelve years, and someone is still looking after a house that's supposed to be empty."
+        }
+      ]
+    },
+    "pintu_belakang_2": {
+      "lines": [
+        {
+          "text": "Two bolts, still shut. I'm not opening them from here."
+        }
+      ]
+    },
+    "bab1_0313": {
+      "lines": [
+        {
+          "text": "Arka's watch reads 03:12."
+        },
+        {
+          "text": "One more minute."
+        },
+        {
+          "text": "The lights go out. One by one, without a sound, without anyone touching a switch. The electric hum he has been hearing all along dies with them, and only now does Arka realize how loud that hum was."
+        },
+        {
+          "text": "Only one light is left, cold and distant, at the top of the stairs. Arka doesn't remember deciding to walk. But now he is standing at the foot of the stairs."
+        },
+        {
+          "text": "03:13."
+        },
+        {
+          "text": "No sound. The rain can't be heard. The grandfather clock in the living room stops ticking, or stops being heard."
+        },
+        {
+          "text": "Then, upstairs, a telephone rings."
+        },
+        {
+          "text": "The third ring is cut off halfway. Someone picks up."
+        },
+        {
+          "text": "Hello? Hello, please help. I want to report something. At my house, right now..."
+        },
+        {
+          "text": "The sentence breaks off halfway. A hiss. Then a silence longer than the one before."
+        },
+        {
+          "text": "I've heard this before."
+        },
+        {
+          "text": "Not in this house. Not tonight. Twelve years ago, in a small duty room that smelled of cold coffee, a phone rang at 03:13, and a young detective thought it was some kid playing a prank."
+        },
+        {
+          "text": "I was the one who picked up."
+        },
+        {
+          "text": "Did you h..."
+        },
+        {
+          "text": "The sentence doesn't finish, just like twelve years ago."
+        },
+        {
+          "text": "Under the stairs, behind the wall of boards that are too straight, something shifts. Slowly. Like an answer."
+        }
+      ]
+    }
+  }
+}

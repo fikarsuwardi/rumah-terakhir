@@ -2,6 +2,7 @@
  * Tipe bersama untuk logika game. Berkas di src/core/ adalah TypeScript murni:
  * tanpa DOM, tanpa Phaser, tanpa Web Audio, supaya semuanya bisa dites di Node.
  */
+import { L } from '../i18n/lang';
 
 /** Ukuran panggung ruangan (koordinat hotspot dan lampu memakai satuan ini). */
 export const STAGE_WIDTH = 1600;
@@ -11,12 +12,12 @@ export const EVIDENCE_KINDS = ['foto', 'rekaman', 'surat', 'bekas_darah', 'catat
 export type EvidenceKind = (typeof EVIDENCE_KINDS)[number];
 
 export const EVIDENCE_KIND_LABEL: Record<EvidenceKind, string> = {
-  foto: 'Foto',
-  rekaman: 'Rekaman',
-  surat: 'Surat',
-  bekas_darah: 'Bekas darah',
-  catatan: 'Catatan',
-  ingatan: 'Ingatan',
+  foto: L('Foto', 'Photo'),
+  rekaman: L('Rekaman', 'Recording'),
+  surat: L('Surat', 'Letter'),
+  bekas_darah: L('Bekas darah', 'Bloodstain'),
+  catatan: L('Catatan', 'Note'),
+  ingatan: L('Ingatan', 'Memory'),
 };
 
 /** Tersangka yang bisa dituduh Arka. Pelaku sebenarnya: lihat CULPRIT di balance.ts. */

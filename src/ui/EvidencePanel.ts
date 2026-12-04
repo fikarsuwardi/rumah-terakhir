@@ -1,4 +1,5 @@
 /** Panel bukti: daftar per jenis, penyaring, dan tampilan detail. Hanya membaca, tidak mengubah state. */
+import { L } from '../i18n/lang';
 import { truthLabel } from '../core/balance';
 import type { RecordingStatus } from '../core/session';
 import { EVIDENCE_KINDS, EVIDENCE_KIND_LABEL, type EvidenceDef, type EvidenceKind } from '../core/types';
@@ -37,10 +38,10 @@ export class EvidencePanel {
     this.el.hidden = true;
     this.el.setAttribute('role', 'dialog');
     this.el.setAttribute('aria-modal', 'true');
-    this.el.setAttribute('aria-label', 'Bukti');
+    this.el.setAttribute('aria-label', L('Bukti', 'Evidence'));
     const card = h('section', 'panel');
     const head = h('div', 'panel__head');
-    this.closeBtn = button('Tutup', 'btn btn--small', () => this.close());
+    this.closeBtn = button(L('Tutup', 'Close'), 'btn btn--small', () => this.close());
     head.append(this.title, this.closeBtn);
     card.append(head, this.body);
     this.el.append(card);
@@ -118,13 +119,13 @@ export class EvidencePanel {
 
   private renderList(): void {
     this.title.textContent = `Bukti (${this.items.length})`;
-    this.body.append(h('p', 'panel__belief', `Keyakinan Arka: ${truthLabel(this.truth)}`));
+    this.body.append(h('p', 'panel__belief', `${L('Keyakinan Arka', 'What Arka believes')}: ${truthLabel(this.truth)}`));
     if (this.fresh.size > 0) {
-      this.body.append(h('p', 'panel__new', `${this.fresh.size} bukti baru sejak terakhir kamu membuka panel ini. Ditandai Baru.`));
+      this.body.append(h('p', 'panel__new', L(`${this.fresh.size} bukti baru sejak terakhir kamu membuka panel ini. Ditandai Baru.`, `${this.fresh.size} new since you last opened this panel. Marked New.`)));
     }
 
     if (this.items.length === 0) {
-      this.body.append(h('p', 'panel__empty', 'Belum ada bukti. Periksa benda-benda di sekitarmu.'));
+      this.body.append(h('p', 'panel__empty', L('Belum ada bukti. Periksa benda-benda di sekitarmu.', 'No evidence yet. Examine the things around you.')));
       return;
     }
 
@@ -139,7 +140,7 @@ export class EvidencePanel {
       chip.setAttribute('aria-pressed', String(this.filter === value));
       chips.append(chip);
     };
-    addChip('semua', `Semua ${this.items.length}`);
+    addChip('semua', `${L('Semua', 'All')} ${this.items.length}`);
     for (const kind of EVIDENCE_KINDS) {
       const n = this.items.filter((i) => i.kind === kind).length;
       if (n > 0) addChip(kind, `${EVIDENCE_KIND_LABEL[kind]} ${n}`);
@@ -158,7 +159,7 @@ export class EvidencePanel {
       open.dataset.key = `item:${item.id}`;
       const head = h('span', 'evidence-item__head');
       head.append(h('span', `kind kind--${item.kind}`, EVIDENCE_KIND_LABEL[item.kind]));
-      if (isNew) head.append(h('span', 'tag-new', 'Baru'));
+      if (isNew) head.append(h('span', 'tag-new', L('Baru', 'New')));
       open.append(
         head,
         h('span', 'evidence-item__title', item.title),
@@ -173,23 +174,23 @@ export class EvidencePanel {
   /** Tombol putar rekaman: aktif bila pemutarnya sudah ada, kalau tidak menampilkan petunjuk. */
   private renderRecording(item: EvidenceDef, status: RecordingStatus): HTMLElement {
     const box = h('div', 'recording');
-    const play = button(status.heard ? 'Putar lagi' : 'Putar rekaman', 'btn btn--primary', () => this.opts.onPlay(item.id));
+    const play = button(status.heard ? L('Putar lagi', 'Play again') : L('Putar rekaman', 'Play recording'), 'btn btn--primary', () => this.opts.onPlay(item.id));
     play.disabled = !status.playable;
-    const note = status.hint ?? (status.heard ? 'Sudah kamu dengar.' : 'Belum didengar.');
+    const note = status.hint ?? (status.heard ? L('Sudah kamu dengar.', 'You have heard it.') : L('Belum didengar.', 'Not heard yet.'));
     box.append(play, h('p', 'recording__note', note));
     return box;
   }
 
   private renderDetail(item: EvidenceDef): void {
     this.title.textContent = item.title;
-    const back = button('Kembali ke daftar', 'btn btn--small', () => {
+    const back = button(L('Kembali ke daftar', 'Back to the list'), 'btn btn--small', () => {
       this.detail = null;
       this.pendingScroll = this.listScroll;
       this.pendingFocus = `item:${item.id}`;
       this.render();
     });
     const meta = h('p', 'detail__meta');
-    meta.append(h('span', `kind kind--${item.kind}`, EVIDENCE_KIND_LABEL[item.kind]), ` Ditemukan di Bab ${item.chapter}`);
+    meta.append(h('span', `kind kind--${item.kind}`, EVIDENCE_KIND_LABEL[item.kind]), ` ${L('Ditemukan di Bab', 'Found in Chapter')} ${item.chapter}`);
     const text = h('div', 'detail__text');
     for (const para of item.text.split('\n\n')) text.append(h('p', undefined, para));
     this.body.append(back, meta);

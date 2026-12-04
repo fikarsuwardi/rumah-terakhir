@@ -26,6 +26,7 @@
  * jalur tanpa tuduhan salah, 80 sampai 81 tidak cukup). Jalur Rahasia juga butuh penanda opsional
  * (SECRET_MARKER), menggantikan hitungan ingatan yang sudah tidak membedakan siapa pun.
  */
+import { L } from '../i18n/lang';
 import type { SuspectId } from './types';
 
 /** Pelaku sebenarnya. Satu-satunya tuduhan yang benar. */
@@ -63,11 +64,11 @@ export const BALANCE = {
 
 /** Teks kualitatif keyakinan Arka untuk ditampilkan di panel bukti (skor aslinya tidak ditampilkan). */
 export function truthLabel(truth: number): string {
-  if (truth < 15) return 'Belum ada pegangan.';
-  if (truth < 40) return 'Ada yang janggal, tapi belum bisa dibuktikan.';
-  if (truth < 70) return 'Ceritanya mulai terbentuk, dengan lubang di sana-sini.';
-  if (truth < 90) return 'Gambaran kejadian itu hampir utuh.';
-  return 'Arka tahu apa yang sebenarnya terjadi.';
+  if (truth < 15) return L('Belum ada pegangan.', 'Nothing to hold on to yet.');
+  if (truth < 40) return L('Ada yang janggal, tapi belum bisa dibuktikan.', 'Something is off, but nothing can be proven yet.');
+  if (truth < 70) return L('Ceritanya mulai terbentuk, dengan lubang di sana-sini.', 'The story is taking shape, with holes here and there.');
+  if (truth < 90) return L('Gambaran kejadian itu hampir utuh.', 'The picture of that night is almost whole.');
+  return L('Arka tahu apa yang sebenarnya terjadi.', 'Arka knows what really happened.');
 }
 
 /**
@@ -75,10 +76,10 @@ export function truthLabel(truth: number): string {
  * Ambang 8 sejajar dengan bimaProofThreshold: dari "Mencurigakan" ke atas, tuduhan punya dasar.
  */
 export function suspicionLabel(suspicion: number): string {
-  if (suspicion <= 0) return 'Tidak ada alasan menaruh curiga';
-  if (suspicion < 4) return 'Sedikit janggal';
-  if (suspicion < 8) return 'Ada yang tidak cocok';
-  if (suspicion < 12) return 'Mencurigakan';
-  if (suspicion < 15) return 'Kuat dugaannya';
-  return 'Hampir pasti';
+  if (suspicion <= 0) return L('Tidak ada alasan menaruh curiga', 'No reason for suspicion');
+  if (suspicion < 4) return L('Sedikit janggal', 'Slightly odd');
+  if (suspicion < 8) return L('Ada yang tidak cocok', 'Something does not fit');
+  if (suspicion < 12) return L('Mencurigakan', 'Suspicious');
+  if (suspicion < 15) return L('Kuat dugaannya', 'Strongly suspected');
+  return L('Hampir pasti', 'Almost certain');
 }

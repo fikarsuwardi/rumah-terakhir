@@ -1,0 +1,520 @@
+{
+  "dialogues": {
+    "bab4_mulai": {
+      "lines": [
+        {
+          "text": "A little before five. At the end of the upstairs hallway, the window is turning gray, no longer black. The rain is still falling, but lazily now."
+        },
+        {
+          "text": "Raka. Someone called that name the way you call a child hiding behind a door: patient, sure he'll come out."
+        },
+        {
+          "text": "That voice is no stranger to this house. No stranger to its doors. And every year, on the same day, someone still comes."
+        },
+        {
+          "text": "Arka opens his notebook. On the newest page he writes a single letter, then stares at it. B."
+        },
+        {
+          "text": "Everyone in this house has a name in the file. Father, mother, sister, adopted son. This person has no name in any file."
+        },
+        {
+          "text": "Only one person ever saw that figure standing in the back doorway. And he didn't say so for twelve years."
+        },
+        {
+          "text": "Arka goes down the stairs. The front door opens before he touches it, or he forgets touching it. The house lets him out."
+        },
+        {
+          "text": "On the porch, the rain has thinned to a drizzle. The sky above the neighbors' roofs is the color of dirty milk. At the end of the lane, the window of number 5 is already lit."
+        },
+        {
+          "text": "Old people go to bed late, or get up early. Pak Hadi doesn't seem to sleep at all."
+        },
+        {
+          "text": "Before that, one thing. There's a Suspects button in the corner of the screen now. I can name someone there, with evidence I choose myself."
+        },
+        {
+          "text": "Twelve years ago I signed a name without asking enough questions. This house remembers lies, mine included. I won't sign anyone's name again until I'm sure."
+        }
+      ]
+    },
+    "ke_rumah_hadi_1": {
+      "lines": [
+        {
+          "text": "Jalan Kenanga is wet and empty. The gate of number 5 isn't locked. Inside, a small radio is switched off before Arka has a chance to knock."
+        },
+        {
+          "text": "A frightened man turns off the radio before his guest comes in."
+        },
+        {
+          "text": "The door opens before the second knock."
+        }
+      ]
+    },
+    "hadi_masuk": {
+      "lines": [
+        {
+          "text": "A small, warm living room that smells of coffee, medicated oil, and dry wood. After the house next door, the warmth almost hurt."
+        },
+        {
+          "text": "Pak Hadi sits in a rattan chair, his umbrella still leaning by the door. He is dressed like a man who never meant to sleep."
+        },
+        {
+          "text": "I knew you'd come out. The house let you out, didn't it? Not everyone is allowed."
+        },
+        {
+          "text": "I need to talk to you, Pak Hadi. About the book hanging on the back door."
+        },
+        {
+          "text": "Sit down first. The tea's still hot. I've been waiting twelve years. The tea, only twenty minutes."
+        }
+      ]
+    },
+    "hadi_bicara": {
+      "lines": [
+        {
+          "text": "Arka sets the plastic-covered pocket notebook on the table, between two cups. Pak Hadi looks at it for a long time before touching it, like something he thought was gone."
+        },
+        {
+          "text": "At 01:30, someone in a dark jacket in the kitchen doorway. You thought it was Raka. Why did you never say so? Not in the file, not in the report. Twelve years."
+        },
+        {
+          "text": "Because I thought it was Raka, sir. In the morning the police came and said his name. I thought: if I tell them I saw him at the door at half past one, then I'm the one handing that boy over. So I kept quiet. I thought keeping quiet would help."
+        },
+        {
+          "text": "Keeping quiet doesn't help anyone, Pak Hadi. I know. I'm the one who signed the file."
+        },
+        {
+          "text": "Then we both kept quiet."
+        },
+        {
+          "text": "That book turned up on the nail by the back door after I'd pieced together the hours of that night. Before that, the nail was empty."
+        },
+        {
+          "text": "I hung it there that night, same as always. Last year it was still there. That house keeps whatever is put inside it, sir. It gives things back to whoever is willing to read to the end."
+        },
+        {
+          "text": "The front door handle is clean. The back door bolts shine. Someone looks after that house."
+        },
+        {
+          "text": "I know who looks after it. What I don't know is who he really is."
+        },
+        {
+          "text": "Tell me."
+        },
+        {
+          "text": "A year after that night, on the ninth of November, there was a young man standing at my gate. Tall. Dark jacket. The same one I saw at the kitchen door. Very polite, sir. He called me Pak Hadi before I could even give my name."
+        },
+        {
+          "text": "He said: thank you for looking after that house. I'm Raka's brother."
+        },
+        {
+          "text": "Raka has no brother. My file says: orphan, no relatives."
+        },
+        {
+          "text": "That's what I thought too. But his face wasn't the face of a liar. It was the face of someone who had waited a long time for his turn to speak."
+        },
+        {
+          "text": "He left an envelope with me. For looking after the house, he said. Every year, twelve times. My wife was sick then. I took it. And afterward I kept taking it."
+        },
+        {
+          "text": "I know it wasn't wages. It was a gentle way of making sure I didn't ask. And I didn't ask. Twice I kept quiet in the same place."
+        },
+        {
+          "text": "Did he ever tell you his name?"
+        },
+        {
+          "text": "Only one letter. Just call me B, sir, he said. Like someone ashamed of his own name."
+        },
+        {
+          "text": "And Raka?"
+        },
+        {
+          "text": "Never. Not once. But the letters, sir. The letter he put in the box every year was always gone within a week. Not from the street, I was watching. Someone took it from inside the fence, in the hours I was asleep."
+        },
+        {
+          "text": "Pak Hadi stares into his cup. The little radio on the shelf is already off, but he glances at it as if there is still a sound he has to make sure no one can hear."
+        },
+        {
+          "text": "From inside the fence. Either he took it back himself, or someone was waiting for that letter."
+        },
+        {
+          "text": "I don't know, sir. I don't want to know. That's what I'm most afraid of: knowing."
+        },
+        {
+          "text": "Why are you afraid of him? He never threatened you."
+        },
+        {
+          "text": "That's just it. Twelve years, and he never got angry with me. Not once. A man who never gets angry, I don't know what's inside him."
+        },
+        {
+          "text": "There's one more thing. When Pak Santosa was still alive, he once left a small key on my key ring. For the iron box in his study. Don't you ever open it, Hadi, he said."
+        },
+        {
+          "text": "Twelve years I obeyed. Now I don't know whether obeying was a kindness or a sin."
+        },
+        {
+          "text": "Pak Hadi works a small brass key off the ring at his waist and places it in Arka's hand. Cold, and light."
+        },
+        {
+          "text": "An iron box in the study. The filing cabinet is empty, the desk only had the tape player. That leaves the right-hand wall, full of frames."
+        },
+        {
+          "text": "Thank you, Pak Hadi. If I'm right, you've helped more than you know."
+        },
+        {
+          "text": "One request, sir. Don't say anyone's name until you're sure. For twelve years I've learned what it means to let a name stay wrong."
+        }
+      ]
+    },
+    "hadi_ulang": {
+      "lines": [
+        {
+          "text": "The key's in your hands now. I don't know where the box is, sir, and I don't want to know."
+        },
+        {
+          "text": "I'm starting to have an idea, Pak Hadi."
+        },
+        {
+          "text": "Then go before the rain stops. Rain keeps people from being seen."
+        }
+      ]
+    },
+    "hadi_belum": {
+      "lines": [
+        {
+          "text": "Pak Hadi looks toward the watch log that isn't in my hand. I should have brought that book first."
+        }
+      ]
+    },
+    "rak_buku_jaga_1": {
+      "lines": [
+        {
+          "text": "A chest-high wooden shelf full of plastic-covered pocket notebooks. Twelve volumes, the years written on the spines: 2015, 2016, all the way to 2026. Every spine aligned, every volume pressed tight against the next."
+        },
+        {
+          "text": "These aren't ordinary watch logs. This shelf is keeping something."
+        },
+        {
+          "text": "I'd better talk to their owner first."
+        }
+      ]
+    },
+    "rak_buku_jaga_2": {
+      "lines": [
+        {
+          "text": "Pak Hadi nods from his chair without turning. Arka pulls out the 2015 volume and opens it at the page marked with a slip of paper."
+        },
+        {
+          "text": "9 November 2015. Light rain. At 10:40 the young man came. Dark jacket. Cleaned the front door handle, the hinges, the two bolts on the back door. Put a letter in the box. Left an envelope. Went home at 11:50."
+        },
+        {
+          "text": "The 2016 volume: 9 November. 10:40. The 2017 volume: 9 November. 10:40. Word for word the same, year after year, like a prayer learned by heart."
+        },
+        {
+          "text": "In the 2019 volume there is one extra line, in shakier writing: Letter in the box gone before Sunday. Couldn't see who took it."
+        },
+        {
+          "text": "Twelve years, the same date, almost the same hour. People in mourning aren't this exact. People who are tending something are."
+        },
+        {
+          "text": "The ninth of November. That night was the ninth too, just past midnight. He comes back every year on the day he changed this family."
+        }
+      ]
+    },
+    "rak_buku_jaga_3": {
+      "lines": [
+        {
+          "text": "Twelve volumes. I've read what I needed. The rest are exactly the same, and that's the part that bothers me most."
+        }
+      ]
+    },
+    "kalender_hadi_1": {
+      "lines": [
+        {
+          "text": "A paper calendar from a hardware store, this year's. The days already past are crossed out in pencil, one by one, neatly. The nine in November is circled, and not crossed out."
+        },
+        {
+          "text": "Every day crossed out once it's gone. Not that one. He treats it like something unfinished."
+        }
+      ]
+    },
+    "kalender_hadi_2": {
+      "lines": [
+        {
+          "text": "One day not crossed out. Twelve years."
+        }
+      ]
+    },
+    "jendela_hadi_1": {
+      "lines": [
+        {
+          "text": "From Pak Hadi's living room window, number 7 can be seen side-on: the wet kitchen wall, the back door under a tin awning, and right above it, the window of Raka's room."
+        },
+        {
+          "text": "From that window to the awning roof is less than two meters."
+        },
+        {
+          "text": "A sixteen-year-old could jump it. If he wanted to."
+        },
+        {
+          "text": "Pak Hadi's rattan chair faces this window exactly. Every night, for twelve years."
+        }
+      ]
+    },
+    "jendela_hadi_2": {
+      "lines": [
+        {
+          "text": "Two meters. I don't know if Raka ever jumped it."
+        }
+      ]
+    },
+    "piagam_brankas": {
+      "lines": [
+        {
+          "text": "The small brass key is cold in his palm. Arka stands before the right-hand wall of the study and looks along the row of frames one by one: the mayor, a ribbon being cut, a hand on a shoulder."
+        },
+        {
+          "text": "One frame hangs lower than the others. A photo of the foundation building's opening. The hand on the shoulder is the same as in all the others, but this frame doesn't sit flush against the wall."
+        },
+        {
+          "text": "The frame is hinged. Behind it is an iron door the size of a phone book, with a keyhole that has never been oiled. Pak Hadi's key goes in without catching, as if it has long been expected."
+        },
+        {
+          "text": "Inside is a single brown folder with a handwritten label: Child Placement, 2002. And beneath it, a clipped stack of letters, not one of which was ever answered."
+        },
+        {
+          "text": "An official record of a foster placement. Kasih Ibu Orphanage to the Kenanga Santosa Foundation, March 2002. Two brothers by blood: Bima, nine years old, and Raka, four. The foundation took only one."
+        },
+        {
+          "text": "Bima."
+        },
+        {
+          "text": "Raka has a brother. The 2014 file I signed says orphan, no relatives. I never looked any further back than 2002."
+        },
+        {
+          "text": "In the margin, Pak Santosa's firm handwriting: The younger child adjusts more easily. The older one is not part of the program. And beneath that, in the same ink: Donation to the orphanage, twenty-five million, recorded today."
+        },
+        {
+          "text": "He didn't just adopt. He chose, and then he paid."
+        },
+        {
+          "text": "The next sheet is a note from an orphanage caretaker, in round, tired handwriting: Bima, 9 years old. Orderly, tidy, does not talk much. Every night lines up his little brother's sandals and clothes in one straight line. Would not eat for three days after his brother was taken away. Asked to say goodbye, was not allowed."
+        },
+        {
+          "text": "Sandals lined up. One straight line."
+        },
+        {
+          "text": "The knife in that drawer was laid straight, like something set out on a table. The books on Raka's desk were arranged too neatly. I took it for the neatness of a calm person. It's the neatness of someone used to tidying up for his little brother."
+        },
+        {
+          "text": "Then the clipped letters. Not one stamped as received. The one on top is lined paper from a child's exercise book, its folds nearly worn through."
+        },
+        {
+          "text": "To the Respected Board of the Foundation. My name is Bima. My little brother's name is Raka, at the house of Pak Santosa. I am not asking to take him home. I am only asking to see him once. I will sit outside the fence. Thank you. B."
+        },
+        {
+          "text": "The B at the end of the letter has a small hook at its lower foot, like a pen tip that paused for a moment before it was drawn away."
+        },
+        {
+          "text": "I've seen that B before. At the end of the letter from the porch mailbox. Twenty-two years apart, and that pen hasn't changed its habit."
+        },
+        {
+          "text": "In the next room, a telephone rings. Once. Then silence."
+        },
+        {
+          "text": "There's no working phone on this floor. The cord of the hallway phone was cut twelve years ago."
+        },
+        {
+          "text": "Pak Santosa didn't throw these letters away. A man who keeps letters he has no intention of answering knows exactly who will come one day to collect."
+        },
+        {
+          "text": "There are places in this house I haven't searched with the right question. Raka's drawer, and the back door. I know now what I'm looking for there."
+        }
+      ]
+    },
+    "piagam_brankas_2": {
+      "lines": [
+        {
+          "text": "The frame from the opening ceremony still stands slightly open from the wall. The safe behind it is empty."
+        },
+        {
+          "text": "Pak Santosa kept those letters behind a photo of himself cutting a ribbon. He knew exactly what he was hiding."
+        }
+      ]
+    },
+    "laci_raka_dasar": {
+      "lines": [
+        {
+          "text": "The bottom drawer. Neat blue flannel, the neat outline of a knife. Arka used to see it as a place for a knife. Now he sees it as a place for something else."
+        },
+        {
+          "text": "Bima arranges things. But this cloth isn't someone else's arranging. The edges are hand-stitched, in small stitches, with the same thread as the buttons on the shirt on the hanger. Raka put this in."
+        },
+        {
+          "text": "One corner of the flannel isn't stuck down. Arka lifts it. Beneath it is a thin board that can be lifted out, and under that board, a shallow empty space big enough for a pocket notebook."
+        },
+        {
+          "text": "Three small envelopes held together with a rubber band, and one photograph. The knife was laid on top of this hiding place, and for twelve years no one lifted the flannel."
+        },
+        {
+          "text": "March 2014: Raka, my name is Bima. You might not remember. You were very small then and wouldn't let go of my hand. I found your photo in the foundation newsletter. You weren't smiling. I know you don't smile when you're made to."
+        },
+        {
+          "text": "July 2014: If they hurt you, you only have to say one word and I'll come. If you say nothing's wrong, I'll believe you. Until I can't anymore."
+        },
+        {
+          "text": "October 2014: Thank you for writing back. I won't write down what you asked for, in case someone reads this. I've marked the day you named. I'll wait behind the fence. You don't need to lock the door."
+        },
+        {
+          "text": "Thank you for writing back. Raka wrote back. Raka chose a day."
+        },
+        {
+          "text": "Or he chose a day to leave. A child who is locked up doesn't always dream of revenge. Sometimes he only dreams of a door."
+        },
+        {
+          "text": "And outside the fence, someone wrote: until I can't anymore."
+        },
+        {
+          "text": "A small photo with a white border, its colors gone over to yellow. Two boys in front of an iron gate. The taller one holds the smaller one's hand too tightly, his knuckles white. The little one looks at the camera. The big one looks at the little one."
+        },
+        {
+          "text": "On the back of the photo, in a careful child's handwriting: Bima and Raka. Kasih Ibu, March 2002. Don't separate us. Beneath it, in newer ink, the hooked B: One I sent to you. One I kept."
+        },
+        {
+          "text": "In the family photo, Pak Santosa's hand on Raka's shoulder is clamping down. In this photo, a nine-year-old's hand is holding on. It took me a while to understand that from the outside the two can look the same."
+        },
+        {
+          "text": "An older brother who lost his little brother at nine and never stopped looking. That doesn't make any of it lighter. It makes him more frightening."
+        }
+      ]
+    },
+    "pintu_belakang_ingatan": {
+      "lines": [
+        {
+          "text": "Top bolt, bottom bolt. Brass worn bright by the oil of hands. Arka touches the top one, and the touch doesn't stop at the metal."
+        },
+        {
+          "text": "He is standing in the dark kitchen. Rain outside the door. On the inside, though he sees no hand, the top bolt slides back. Then the bottom one. Slowly, like opening the door for an expected guest."
+        },
+        {
+          "text": "The door swings inward. In the doorway stands a tall silhouette in a dark jacket, soaked to the shoulders. It doesn't come in right away. It waits, like someone who knows they have been let in."
+        },
+        {
+          "text": "Thank you."
+        },
+        {
+          "text": "No answer. The door is closed softly from inside. Two bolts, one after the other. Then footsteps of an even stride, climbing, moving away."
+        },
+        {
+          "text": "Someone inside opened it. Raka had been locked in his room since 22:45. Nadia hadn't dared yet. His father and mother wouldn't open the back door for someone who wasn't a guest."
+        },
+        {
+          "text": "So someone was waiting for him. I don't know who."
+        },
+        {
+          "text": "And whoever stood in that doorway wasn't surprised to be let in."
+        }
+      ]
+    },
+    "bab4_akhir": {
+      "lines": [
+        {
+          "text": "Arka lays everything out on the living room floor, beneath the grandfather clock whose hands are still stopped at 03:13: the placement record, the eleven-year-old's letter, three small envelopes, two photographs, and the pocket notebook carried between two houses."
+        },
+        {
+          "text": "Two brothers. One brought into this house. One left outside the fence."
+        },
+        {
+          "text": "The one inside learned to keep quiet. The one outside learned to wait."
+        },
+        {
+          "text": "Bima searched for Raka until he found him. And he found Raka in a house that locked the boy's door from the outside."
+        },
+        {
+          "text": "I don't know what he felt that night. Files don't record what's in a person's heart. I only know what he left behind: a knife laid out straight, a cord cut neatly, and letters that never stopped coming."
+        },
+        {
+          "text": "The one who came in at 01:30 through a door someone opened for him. The one who called Raka softly in the hallway at 03:13. The one who arranged that night so the police would look for only one boy."
+        },
+        {
+          "text": "Raka didn't run because he killed anyone. He ran because he knew who people would believe, and it wasn't him."
+        },
+        {
+          "text": "And Raka himself. That October letter says he wrote back, chose a day, and someone waited behind the fence. I don't know what he asked for, or what he thought would happen."
+        },
+        {
+          "text": "Until I hear it from Raka himself, I won't say anything about him."
+        },
+        {
+          "text": "The rain stops. Not eases. Stops, like someone holding their breath. The grandfather clock, the old wood, the hum that shouldn't exist, all of it silent."
+        },
+        {
+          "text": "I have a name now. I can say it with the Suspects button, with evidence I choose myself. If I say it, this house will hear."
+        },
+        {
+          "text": "Or I wait until I'm sure, the way Pak Hadi asked."
+        },
+        {
+          "text": "In the kitchen, far behind, a chair scrapes softly. Like someone pulling out a chair for an expected guest."
+        },
+        {
+          "text": "This house is listening. I'm starting to wonder whose side it's on."
+        }
+      ]
+    },
+    "tuduh_raka_salah": {
+      "lines": [
+        {
+          "text": "Raka Santosa. I say that name with evidence I chose myself, and the words come out more easily than I expected."
+        },
+        {
+          "text": "The house doesn't answer with sound. It answers with temperature. The air around Arka goes cold all at once, like a refrigerator door opened in a distant room."
+        },
+        {
+          "text": "Behind him, a door closes softly."
+        },
+        {
+          "text": "That isn't an answer. It's a refusal. This house doesn't like the wrong name."
+        },
+        {
+          "text": "I signed this name once, twelve years ago. I've just signed it a second time."
+        }
+      ]
+    },
+    "tuduh_pak_hadi_salah": {
+      "lines": [
+        {
+          "text": "Pak Hadi. I say it the way you say something you don't want to believe."
+        },
+        {
+          "text": "Far behind, a door closes. Like someone who doesn't want to hear the rest of the sentence."
+        },
+        {
+          "text": "For twelve years he kept quiet, and I thought silence always meant guilt. He kept quiet because he was afraid. I know that feeling."
+        },
+        {
+          "text": "I've just added one more lie to a house that's already too full of them."
+        }
+      ]
+    },
+    "tuduh_bima_benar": {
+      "lines": [
+        {
+          "text": "Bima. I say his name, and for the first time since I came to Jalan Kenanga, this house doesn't move. No creak. No whisper."
+        },
+        {
+          "text": "Every sound stops. Rain, wood, hum, clock. Three seconds, and nothing breathes."
+        },
+        {
+          "text": "Then, far off, from the direction of the front door, a key turns. Once. Slowly, like someone finally answering."
+        },
+        {
+          "text": "It heard. It remembers. And now it knows where to look."
+        },
+        {
+          "text": "I've just given this house a choice."
+        }
+      ]
+    }
+  }
+}

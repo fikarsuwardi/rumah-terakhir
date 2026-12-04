@@ -472,6 +472,28 @@ Target: game bisa ditamatkan, dengan keempat ending dan keputusan yang tidak bis
       pintu dan diam (keputusan 55). Bila pemilik menginginkan keterlibatan yang lebih aktif, ubah
       `story/dialog/bab6.json` (sisi B) dan epilog Keadilan Pahit; mesin tidak perlu berubah.
 
+## Selesai (versi 1.1.0: layar judul, Pengaturan, review, Trakteer, dua bahasa)
+
+Permintaan pemilik 4 Des 2026 ("teks ini hapus saja, kamu terlalu kaku", review, donasi, dua
+bahasa, tanpa uji penuh):
+- [x] Layar judul tanpa catatan headphone, peringatan isi, dan baris "Bab 1 sampai 6, versi".
+      Versi pindah ke bawah panel Pengaturan; saran headphone pindah ke Cara bermain.
+- [x] Tombol Pengaturan di pojok layar judul. Panelnya sama dengan Menu di dalam game
+      (`MenuPanel`, mode `judul` atau `game`): volume, bahasa, review, dukungan, versi. Di game
+      ditambah simpan, kembali ke layar judul, dan cara bermain.
+- [x] Review pemain (`src/review.ts`, `src/ui/ReviewPanel.ts`): skor 1 sampai 10, teks, nama atau
+      anonim, ke `https://laporan-game.pages.dev/api/review` (game `rumah-terakhir`). Bagian Review
+      baru muncul setelah pernah main. laporan-game menerima asal
+      `https://rumah-terakhir-47r.pages.dev` (lib/games.ts di proyek itu).
+- [x] Tautan Trakteer `https://trakteer.id/fikarsuwardi/tip` di Pengaturan dan Menu, tab baru.
+- [x] Dua bahasa: Indonesia (sumber) dan English. Teks UI lewat `L()` (`src/i18n/lang.ts`), isi
+      game di `story/en/` dan `data/en/` (lapisan `src/i18n/overlay.ts`, dimuat terpisah lewat
+      `src/i18n/en.ts`). Kunjungan pertama mengikuti bahasa browser; ganti bahasa di Pengaturan
+      menyimpan pilihan (`rt:lang`) lalu memuat ulang halaman. Tes: `tests/i18n.test.ts`.
+- [ ] Belum: uji main penuh dalam bahasa Inggris (pemilik minta tanpa uji penuh), uji kirim review
+      dari situs live, dan pembacaan terjemahan oleh orang. Catatan kunjungan dan jumlah pemain
+      masih belum.
+
 ## Tahap 2: Bab 2 sampai Bab 6 (cerita dan ruangan)
 
 Setiap bab punya berkas dialog sendiri (`story/dialog/babN.json`), ruangan baru di
@@ -581,16 +603,16 @@ butuh persetujuan pemilik sebelum dikerjakan.
 - [ ] **Statistik kunjungan ke laporan pribadi** (`laporan-game.pages.dev`): satu catatan per
       halaman dibuka dari situs live, tanpa IP, tanpa GPS. Lihat `src/kunjungan.ts` di
       `../tanah-sunyi`.
-- [ ] **Tombol Trakteer:** tautan biasa ke `https://trakteer.id/fikarsuwardi/tip` di Menu, dibuka
+- [x] **Tombol Trakteer** (1.1.0): tautan biasa ke `https://trakteer.id/fikarsuwardi/tip` di Menu, dibuka
       di tab baru, tanpa SDK atau kode pembayaran.
-- [ ] **Review skor 1 sampai 10:** bagian di Menu setelah pemain pernah bermain, tidak muncul di
+- [x] **Review skor 1 sampai 10** (1.1.0): bagian di Menu setelah pemain pernah bermain, tidak muncul di
       layar ending, dikirim ke laporan pribadi pemilik, satu review per perangkat.
 - [ ] **Jumlah pemain di layar judul:** angka bulat dari endpoint laporan, baru tampil mulai 100,
       tidak pernah turun, tidak pernah menampilkan angka pasti.
 - [ ] **Deploy ke Cloudflare Pages** dan **itch.io:** tanya pemilik dulu. Rujuk `itch/` dan
       `tools/` di `../tanah-sunyi`. Build ini memakai `base: './'` sehingga bisa disajikan dari
       subfolder, tetapi belum diuji di iframe itch.
-- [ ] **Dua bahasa (Indonesia dan Inggris):** hanya bila pemilik meminta. Tanah Sunyi sudah punya
+- [x] **Dua bahasa (Indonesia dan Inggris)** (1.1.0): hanya bila pemilik meminta. Tanah Sunyi sudah punya
       lapisan terjemahan sebagai contoh.
 
 ## Usulan aset (belum diunduh, hanya usulan)

@@ -4,6 +4,7 @@
  * kepingan terpilih, mengangkat kepingannya kembali ke baki. Logikanya ada di src/core/board.ts;
  * panel ini hanya menampilkan BoardView dan meneruskan perintah.
  */
+import { L } from '../i18n/lang';
 import type { BoardCardView, BoardOutcome, BoardPhaseView, BoardView } from '../core/board';
 import { button, h } from './dom';
 
@@ -33,11 +34,11 @@ export class BoardPanel {
     this.el.hidden = true;
     this.el.setAttribute('role', 'dialog');
     this.el.setAttribute('aria-modal', 'true');
-    this.el.setAttribute('aria-label', 'Papan kronologi');
+    this.el.setAttribute('aria-label', L('Papan kronologi', 'Timeline board'));
     const card = h('section', 'panel panel--board');
     const head = h('div', 'panel__head');
-    this.closeBtn = button('Tutup', 'btn btn--small', () => this.close());
-    head.append(h('h2', 'panel__title', 'Papan kronologi'), this.closeBtn);
+    this.closeBtn = button(L('Tutup', 'Close'), 'btn btn--small', () => this.close());
+    head.append(h('h2', 'panel__title', L('Papan kronologi', 'Timeline board')), this.closeBtn);
     card.append(head, this.body);
     this.el.append(card);
     this.el.addEventListener('click', (e) => {
@@ -83,7 +84,7 @@ export class BoardPanel {
     const phase = view.phases.find((p) => p.id === this.phaseId) ?? view.phases[0];
     this.body.replaceChildren();
     if (!phase) {
-      this.body.append(h('p', 'panel__empty', 'Papan masih kosong.'));
+      this.body.append(h('p', 'panel__empty', L('Papan masih kosong.', 'The board is still empty.')));
       return;
     }
     this.phaseId = phase.id;
@@ -91,7 +92,7 @@ export class BoardPanel {
     this.body.append(h('p', 'board__intro', phase.intro));
     this.body.append(this.renderSlots(phase));
     if (phase.status === 'berjalan') this.body.append(this.renderTray(phase));
-    else this.body.append(h('p', 'board__done', phase.status === 'selesai' ? 'Bagian ini sudah tersusun. Rumah mengingatnya persis seperti ini.' : 'Selesaikan bagian sebelumnya dulu.'));
+    else this.body.append(h('p', 'board__done', phase.status === 'selesai' ? L('Bagian ini sudah tersusun. Rumah mengingatnya persis seperti ini.', 'This part is in place. The house remembers it exactly like this.') : L('Selesaikan bagian sebelumnya dulu.', 'Finish the previous part first.')));
     this.body.append(this.renderMessage());
     this.body.append(this.renderActions(phase));
     this.body.scrollTop = scroll;
@@ -131,10 +132,10 @@ export class BoardPanel {
       const btn = button('', `slot${filled ? ' slot--filled' : ''}${open && this.selected ? ' slot--target' : ''}`, () => this.tapSlot(phase, i));
       btn.dataset.key = `slot:${i}`;
       btn.disabled = !open;
-      const label = filled ? `Jam ${slot.time}, berisi ${slot.card?.title}.` : `Jam ${slot.time}, kosong.`;
-      btn.setAttribute('aria-label', open && filled && !this.selected ? `${label} Ketuk untuk mengangkatnya.` : label);
+      const label = filled ? L(`Jam ${slot.time}, berisi ${slot.card?.title}.`, `${slot.time}, holding ${slot.card?.title}.`) : L(`Jam ${slot.time}, kosong.`, `${slot.time}, empty.`);
+      btn.setAttribute('aria-label', open && filled && !this.selected ? `${label} ${L('Ketuk untuk mengangkatnya.', 'Tap to lift it.')}` : label);
       btn.append(h('span', 'slot__time', slot.time));
-      btn.append(h('span', 'slot__card', slot.card ? slot.card.title : open ? (this.selected ? 'Ketuk untuk menaruh di sini' : 'Kosong') : 'Kosong'));
+      btn.append(h('span', 'slot__card', slot.card ? slot.card.title : open ? (this.selected ? L('Ketuk untuk menaruh di sini', 'Tap to place it here') : L('Kosong', 'Empty')) : L('Kosong', 'Empty')));
       li.append(btn);
       list.append(li);
     });
@@ -143,9 +144,9 @@ export class BoardPanel {
 
   private renderTray(phase: BoardPhaseView): HTMLElement {
     const wrap = h('div', 'board__tray-wrap');
-    wrap.append(h('h3', 'board__subtitle', 'Kepingan'));
+    wrap.append(h('h3', 'board__subtitle', L('Kepingan', 'Pieces')));
     if (phase.tray.length === 0 && phase.locked.length === 0) {
-      wrap.append(h('p', 'panel__empty', 'Semua kepingan sudah di papan.'));
+      wrap.append(h('p', 'panel__empty', L('Semua kepingan sudah di papan.', 'Every piece is on the board.')));
     }
     const tray = h('ul', 'board__tray');
     for (const card of phase.tray) {
@@ -156,7 +157,7 @@ export class BoardPanel {
     for (const locked of phase.locked) {
       const li = h('li');
       const ghost = h('div', 'bcard bcard--locked');
-      ghost.append(h('span', 'bcard__title', 'Belum ada kepingan'), h('span', 'bcard__text', locked.hint));
+      ghost.append(h('span', 'bcard__title', L('Belum ada kepingan', 'No piece yet')), h('span', 'bcard__text', locked.hint));
       li.append(ghost);
       tray.append(li);
     }
@@ -188,16 +189,16 @@ export class BoardPanel {
   private renderActions(phase: BoardPhaseView): HTMLElement {
     const bar = h('div', 'board__actions');
     const open = phase.status === 'berjalan';
-    const check = button('Periksa susunan', 'btn btn--primary', () => this.check(phase));
+    const check = button(L('Periksa susunan', 'Check the order'), 'btn btn--primary', () => this.check(phase));
     check.dataset.key = 'check';
     check.disabled = !open || !phase.ready;
-    const clear = button('Kosongkan', 'btn', () => {
+    const clear = button(L('Kosongkan', 'Clear'), 'btn', () => {
       if (this.opts.onClear(phase.id)) this.afterChange([], 'info', 'clear');
     });
     clear.dataset.key = 'clear';
     clear.disabled = !open || phase.slots.every((s) => s.card === null);
     bar.append(check, clear);
-    if (open && !phase.ready) bar.append(h('p', 'board__note', 'Kumpulkan dulu bukti yang kurang. Kepingan yang belum ada tampil sebagai petunjuk.'));
+    if (open && !phase.ready) bar.append(h('p', 'board__note', L('Kumpulkan dulu bukti yang kurang. Kepingan yang belum ada tampil sebagai petunjuk.', 'Gather the missing evidence first. Pieces you do not have yet show as hints.')));
     return bar;
   }
 

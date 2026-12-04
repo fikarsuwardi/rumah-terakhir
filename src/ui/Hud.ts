@@ -1,4 +1,5 @@
 /** Bilah atas (nama ruangan, jam, tombol Papan, Bukti, Tersangka, Keputusan, dan Menu), keterangan hotspot, dan tombol geser tepi layar. */
+import { L } from '../i18n/lang';
 import { button, h } from './dom';
 
 export interface HudOptions {
@@ -34,15 +35,15 @@ export class Hud {
     const left = h('div', 'hud__left');
     left.append(this.room, this.clock);
     const right = this.right;
-    this.boardBtn = button('Papan', 'hud__btn', () => opts.onBoard());
+    this.boardBtn = button(L('Papan', 'Board'), 'hud__btn', () => opts.onBoard());
     this.boardBtn.append(this.boardDot);
     this.boardBtn.hidden = true;
-    this.evidenceBtn = button('Bukti', 'hud__btn', () => opts.onEvidence());
+    this.evidenceBtn = button(L('Bukti', 'Evidence'), 'hud__btn', () => opts.onEvidence());
     this.evidenceBtn.append(' ', this.badge);
-    this.accuseBtn = button('Tersangka', 'hud__btn', () => opts.onAccuse());
+    this.accuseBtn = button(L('Tersangka', 'Suspects'), 'hud__btn', () => opts.onAccuse());
     this.accuseBtn.append(this.accuseDot);
     this.accuseBtn.hidden = true;
-    this.decisionBtn = button('Keputusan', 'hud__btn', () => opts.onDecision());
+    this.decisionBtn = button(L('Keputusan', 'Decision'), 'hud__btn', () => opts.onDecision());
     this.decisionBtn.hidden = true;
     this.menuBtn = button('Menu', 'hud__btn', () => opts.onMenu());
     right.append(this.boardBtn, this.evidenceBtn, this.accuseBtn, this.decisionBtn, this.menuBtn);
@@ -50,9 +51,9 @@ export class Hud {
 
     this.caption.setAttribute('aria-live', 'polite');
     this.panLeft = button('', 'pan pan--left', () => opts.onPan(-1));
-    this.panLeft.setAttribute('aria-label', 'Geser pandangan ke kiri');
+    this.panLeft.setAttribute('aria-label', L('Geser pandangan ke kiri', 'Turn view left'));
     this.panRight = button('', 'pan pan--right', () => opts.onPan(1));
-    this.panRight.setAttribute('aria-label', 'Geser pandangan ke kanan');
+    this.panRight.setAttribute('aria-label', L('Geser pandangan ke kanan', 'Turn view right'));
 
     this.el.append(bar, this.caption, this.panLeft, this.panRight);
     this.setPan({ left: false, right: false });
@@ -72,7 +73,7 @@ export class Hud {
   setBoard(available: boolean, attention: boolean): void {
     this.boardBtn.hidden = !available;
     this.boardDot.hidden = !attention;
-    this.boardBtn.setAttribute('aria-label', attention ? 'Papan kronologi, ada bagian yang siap disusun' : 'Papan kronologi');
+    this.boardBtn.setAttribute('aria-label', attention ? L('Papan kronologi, ada bagian yang siap disusun', 'Timeline board, a part is ready to arrange') : L('Papan kronologi', 'Timeline board'));
     this.layout();
   }
 
@@ -83,7 +84,7 @@ export class Hud {
   setAccuse(available: boolean, attention: boolean): void {
     this.accuseBtn.hidden = !available;
     this.accuseDot.hidden = !attention;
-    this.accuseBtn.setAttribute('aria-label', attention ? 'Tersangka, ada nama yang sudah bisa disebut' : 'Tersangka');
+    this.accuseBtn.setAttribute('aria-label', attention ? L('Tersangka, ada nama yang sudah bisa disebut', 'Suspects, a name can now be named') : L('Tersangka', 'Suspects'));
     this.layout();
   }
 

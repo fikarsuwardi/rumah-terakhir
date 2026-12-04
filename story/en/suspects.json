@@ -1,0 +1,78 @@
+{
+  "intro": "Naming someone means writing them into the file, and this house hears it too. Choose the person, then the evidence you believe truly points to them.",
+  "evidenceHint": "Choose the evidence you think points to this person.",
+  "confirm": "Once spoken, this accusation goes on record. If it's wrong, the house will remember. Continue?",
+  "messages": {
+    "noEvidence": "Arka never names anyone without something in his hand. Choose at least one piece of evidence.",
+    "unknown": "Arka doesn't know who this person is yet. He can't name a name he doesn't have.",
+    "notEnough": "Arka holds back. What you have isn't enough to bring this name into the file. Keep looking, or choose evidence that points to them more clearly.",
+    "already": "You've already spoken that name, and this house still remembers it."
+  },
+  "suspects": {
+    "raka": {
+      "name": "Raka Santosa",
+      "summary": "The family's adopted son. The 2014 file named him the killer, and then he disappeared.",
+      "notes": [
+        {
+          "text": "A butcher knife from the kitchen, with his fingerprints on the handle. This is where the 2014 file stopped reading."
+        },
+        {
+          "text": "The knife was found in his bedroom drawer, but laid straight and neat, not hidden."
+        },
+        {
+          "text": "At 04:10 he was hiding under the stairs. Someone who runs away doesn't hide inside his own house."
+        },
+        {
+          "text": "He kept letters from someone outside the house, and wrote back. What he wrote is not in Arka's hands."
+        },
+        {
+          "text": "Was preparing one more tape for whoever will listen to the end, and meant to leave it in the place where he counted. Arka hasn't found it yet."
+        },
+        {
+          "text": "Recorded his own testimony under the floorboards, then gave his listener a way to stop. He does not call himself a victim."
+        },
+        {
+          "text": "Opened the back door for his brother at 01:30, then sat waiting in his room and did not come out. He didn't kill, but he didn't save anyone either. He says so himself."
+        }
+      ]
+    },
+    "bima": {
+      "name": "Bima",
+      "summary": "Raka's older brother by blood, separated from him as a child. Signs his letters with a single initial: B.",
+      "hiddenName": "The writer of the B letters",
+      "hiddenSummary": "A single initial at the end of a letter. He comes every year, on the same day. His name isn't known yet, so he can't be named.",
+      "notes": [
+        {
+          "text": "Introduced himself to Pak Hadi as Raka's older brother, and left an envelope with him every year."
+        },
+        {
+          "text": "Comes every 9 November at 10:40 to tend the handles, hinges, and bolts of a house that is supposed to be empty."
+        },
+        {
+          "text": "The handwriting and the hooked B on the eleven-year-old's letter match the letter in the porch mailbox."
+        },
+        {
+          "text": "Came in through the back door at 01:30, into a house someone had already opened for him."
+        },
+        {
+          "text": "Every year he sits in the chair pulled out for a guest, facing the small empty chair, and talks to a child he is sure can hear him. He isn't stalking. He's waiting."
+        },
+        {
+          "text": "Named outright by his own younger brother: the one who spoke softly from the hallway, cut the phone line, laid the knife neatly in the drawer, and stood a long time above the floorboards before leaving."
+        }
+      ]
+    },
+    "pak_hadi": {
+      "name": "Pak Hadi",
+      "summary": "The neighbor at number 5 and the house's former watchman. For twelve years he has kept what he saw to himself.",
+      "notes": [
+        {
+          "text": "Saw a figure in a dark jacket at the back door at 01:30, took it for Raka, and chose to stay silent."
+        },
+        {
+          "text": "Accepts an envelope every year and asks no questions. Arka knows that kind of fear. Fear is not conspiracy."
+        }
+      ]
+    }
+  }
+}

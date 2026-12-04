@@ -1,0 +1,353 @@
+{
+  "dialogues": {
+    "bab6_mulai": {
+      "lines": [
+        {
+          "text": "It should have been morning half an hour ago. In the room under the stairs, time never moves, and the wooden floor still holds the cold of the night."
+        },
+        {
+          "text": "One tape, in a place nobody searched. Nails from below, a board with no handle. Whoever put this in didn't want it opened from above."
+        },
+        {
+          "text": "I won't pry it open with a crowbar. This house has been forced open long enough by people who claimed to know."
+        },
+        {
+          "text": "Arka kneels beside the blanket. In his coat pocket is a piece of paper he has folded over many times: his note of the knock code from Nadia's diary."
+        },
+        {
+          "text": "One: I'm here. Two: I'm fine. Three: help. Someone once talked this way through a locked door, and someone answered."
+        },
+        {
+          "text": "Those three knocks earlier were asking for help. I remember how Nadia answered: from outside, and never by sending back the same word."
+        },
+        {
+          "text": "The rain outside is far away now. Under his knees, the board is a little warmer than the floor around it."
+        },
+        {
+          "text": "I'll answer. Quietly, the way she did."
+        }
+      ]
+    },
+    "ketuk_satu_pertama": {
+      "lines": [
+        {
+          "text": "Arka knocks on the board once. With his knuckles, like someone standing outside a door who doesn't want to frighten anyone inside."
+        },
+        {
+          "text": "Nothing. Distant rain, and wood holding its breath. Then, from under the board, two very soft knocks."
+        },
+        {
+          "text": "Two. I'm fine."
+        },
+        {
+          "text": "Not three anymore. But Nadia didn't stop at one. She knocked again, so the child would know she hadn't gone."
+        }
+      ]
+    },
+    "ketuk_satu_kedua": {
+      "lines": [
+        {
+          "text": "One more knock. This time no one answers, and Arka understands that this is the answer."
+        },
+        {
+          "text": "The house waits with him. Then the nails in the board turn in place on their own, one by one, from below."
+        },
+        {
+          "text": "And the house shows what it remembers: a girl standing outside a locked door, knocking once, then once more, not knowing whether anyone can hear. From inside, two knocks. The girl leans against the door and cries without a sound."
+        },
+        {
+          "text": "No one opened it from below. It was the house that let it go. Or someone who once learned patience from this house."
+        },
+        {
+          "text": "The board lifts a hand's span. From the gap rises air that smells of kerosene and old paper, the smell of a place someone once used for waiting."
+        },
+        {
+          "text": "Nothing is breathing down there. I listen first, before I go down, and there's nothing."
+        }
+      ]
+    },
+    "ketuk_salah_dua": {
+      "lines": [
+        {
+          "text": "Two knocks. I'm fine. Arka waits."
+        },
+        {
+          "text": "The house is silent. Not angry. Just silent, like a child who asks for help and is answered with the wrong words."
+        },
+        {
+          "text": "Someone asking for help doesn't need to be told you're all right. They need to know someone is here."
+        }
+      ]
+    },
+    "ketuk_salah_tiga": {
+      "lines": [
+        {
+          "text": "Three knocks. Arka sends the plea back exactly as he heard it."
+        },
+        {
+          "text": "The house is silent, and its silence is like a hand pulled back before it can be touched."
+        },
+        {
+          "text": "Repeating help doesn't answer help. I have to answer with what never came."
+        }
+      ]
+    },
+    "bawah_turun": {
+      "lines": [
+        {
+          "text": "Seven wooden steps nailed at a slant, made by hand by someone who measured them against a child's body. Arka goes down facing the wall, the way you climb down from an attic."
+        },
+        {
+          "text": "The space below is no bigger than a bathroom. Its ceiling is the board he was just standing on. Through the gap, the grandfather clock in the living room ticks once, very far away."
+        },
+        {
+          "text": "They never searched underneath. Neither did I. Twelve years."
+        }
+      ]
+    },
+    "pemutar_raka_1": {
+      "lines": [
+        {
+          "text": "On a small wooden crate sits a tape player the size of a palm, a tape already inside. On its label, pencil lettering traced over again and again: For whoever will listen to the end. A."
+        },
+        {
+          "text": "On the other side of the tape, the letter B has been written, erased, and written again, until the paper label has worn thin."
+        },
+        {
+          "text": "He didn't write his name. He wrote who he was hoping for: someone willing to listen to the end."
+        },
+        {
+          "text": "Arka takes the tape. It weighs almost nothing. He knows nothing left in this room matters more."
+        },
+        {
+          "text": "I'll listen to it now. The Evidence panel, then Play. To the end."
+        }
+      ]
+    },
+    "pemutar_raka_2": {
+      "lines": [
+        {
+          "text": "The little player is empty now. I have the tape. If I want to hear it again: the Evidence panel, then Play."
+        }
+      ]
+    },
+    "balik_kaset": {
+      "lines": [
+        {
+          "text": "Arka turns the tape over. The B that was erased and rewritten feels warm under his thumb, like paper that has been handled often."
+        },
+        {
+          "text": "The other side. The part nobody wants to hear, not even the one who recorded it."
+        },
+        {
+          "text": "He said I could stop here. But I'm the one who closed this file twelve years ago without listening to the end. I won't do it twice."
+        },
+        {
+          "text": "The tape goes back among his evidence, this time with the other side facing up."
+        }
+      ]
+    },
+    "gelas_seng_sebelum": {
+      "lines": [
+        {
+          "text": "On a low wooden shelf stands a tin cup, dented on one side. Arka lifts it. The bottom is wet. Not damp: wet, with a ring of water that hasn't had time to dry."
+        },
+        {
+          "text": "Beside it are two large batteries still in their plastic packaging, expiring next year. On the floor, a small oil lamp with a wick that is still black and new."
+        },
+        {
+          "text": "There's no dust here. Not on the shelf, not on the floor, not on those slanted steps. Someone sweeps this place, and not just once in twelve years."
+        },
+        {
+          "text": "Whoever left this cup here hasn't been gone long."
+        }
+      ]
+    },
+    "gelas_seng_sesudah": {
+      "lines": [
+        {
+          "text": "On a low wooden shelf stands a tin cup, dented on one side. Arka lifts it. The bottom is wet. Not damp: wet, with a ring of water that hasn't had time to dry."
+        },
+        {
+          "text": "Beside it are two large batteries still in their plastic packaging, expiring next year. On the floor, a small oil lamp with a wick that is still black and new."
+        },
+        {
+          "text": "The voice at the end of the tape. I thought it was recorded in the first few years. No. These batteries are new, and that tape was used to speak again, this year, maybe this month."
+        },
+        {
+          "text": "Raka is still alive. He comes back here, and he isn't down here now because he knew I was coming."
+        },
+        {
+          "text": "Or those three knocks under the floor weren't a memory at all."
+        }
+      ]
+    },
+    "gelas_seng_2": {
+      "lines": [
+        {
+          "text": "The tin cup is still wet at the bottom. I won't lift it again. People who wait for morning don't like their things moved."
+        }
+      ]
+    },
+    "dinding_bawah": {
+      "lines": [
+        {
+          "text": "The wooden wall under the boards is covered with names scratched in with a nail, not the tip of a spoon. Nadia. Mom. Dad. A careful child's handwriting."
+        },
+        {
+          "text": "And one name beneath them, scratched, crossed out, scratched again, crossed out again, until the wood is hollowed like a wound that refuses to heal: B."
+        },
+        {
+          "text": "He didn't hate his brother. People who hate don't scratch a name in that many times. People who hate just stop writing it."
+        }
+      ]
+    },
+    "kaset_raka_a_putar": {
+      "lines": [
+        {
+          "text": "Arka presses the button. The tape turns without any hiss at the start, like a tape kept safe from damp for years. Then rain, very far off, and someone drawing a breath they don't want heard."
+        },
+        {
+          "text": "This is Raka. Today is the tenth of November. It'll be morning soon."
+        },
+        {
+          "text": "I'm recording this quietly, because there are still people upstairs. If you have to put your ear close, that's okay. I'm used to talking so I won't be heard."
+        },
+        {
+          "text": "My name is Raka Santosa. I'm sixteen. People are going to say I killed my family. I want you to hear the part that isn't in the file."
+        },
+        {
+          "text": "The tape crackles. A long pause, no words, only breathing, steadied one breath at a time."
+        },
+        {
+          "text": "Dad kept the scholarship money meant for other kids. Mom knew, and told everyone to smile. I got locked in when I asked questions. That wasn't new. What was new was that Nadia was brave that night. Once."
+        },
+        {
+          "text": "She slid my bolt open and told me to count to sixty. I counted. Up to fifty-nine. Then the house got too quiet, and I came out without saying the last number."
+        },
+        {
+          "text": "Nadia was at the foot of the stairs. Her hand was reaching for the wall, toward where I used to hide. She didn't turn her head. She couldn't anymore."
+        },
+        {
+          "text": "From the hallway, someone spoke to me. Really gently. He said my name the way you'd call a little brother who's scared of the dark. I knew his voice from the letters. His name is Bima. He's my brother."
+        },
+        {
+          "text": "I ran to the phone upstairs because the one downstairs had been cut. I got to talk to someone. My brother took the receiver out of my hand, gently, not angry. He said: enough now, enough."
+        },
+        {
+          "text": "He put the knife in my drawer, neatly. I heard it from under the floorboards: footsteps in no hurry, the drawer pulled out, closed with patience. Then the footsteps stopped right above my head, for a long, long time."
+        },
+        {
+          "text": "I'm sure he knew I was here. And he left. I don't know if that was kindness, or another way of owning someone."
+        },
+        {
+          "text": "I'm leaving soon. If I stay, the story's already written: adopted kid, ran away twice, been locked up, knife in the drawer. Nobody's going to believe a kid like me. So I'm choosing to be someone who can't be questioned."
+        },
+        {
+          "text": "One more thing, for whoever writes the report: Nadia was one second late that night, not one year. Please write it that way."
+        },
+        {
+          "text": "There's a part I haven't told yet. It's on the other side. You can stop here. What you've heard is enough to clear my name. If you want to hear it to the end, turn the tape over."
+        },
+        {
+          "text": "Sixty."
+        },
+        {
+          "text": "The count is complete. Twelve years after a child stopped at fifty-nine, the last number is finally spoken, and the house above Arka's head holds its breath."
+        },
+        {
+          "text": "The tape keeps running. Empty hiss, for a long time. Then another voice, lower, older, hoarse, very close to the player, like someone who has spoken only to machines for a long time."
+        },
+        {
+          "text": "This tape still has a little room on it. Every year I come and play it and add one sentence, so it knows I'm still listening."
+        },
+        {
+          "text": "Every ninth of November, someone sits in the kitchen and calls me home. I hear all of it. I never answer."
+        },
+        {
+          "text": "If this house is sold, torn down, or given a new name, don't let another child live in it. It isn't evil. It only remembers. I didn't leave. I just stopped being seen."
+        },
+        {
+          "text": "A small click. The tape runs out."
+        },
+        {
+          "text": "He named Bima, named Nadia, named the times. It all matches what this house remembers, down to the drawer closed with patience."
+        },
+        {
+          "text": "Raka didn't kill anyone. That much I can prove now. And he gave me a way to stop here. People who lie don't give you a way to stop."
+        },
+        {
+          "text": "The voice at the end of the tape isn't a sixteen-year-old's. But I don't know when it was recorded: the first year, or last year. I need to look at this room once more, more patiently."
+        },
+        {
+          "text": "The voice at the end of the tape was recorded again. The cup, the new batteries, the lamp with a wick that has never burned. Raka is still alive."
+        },
+        {
+          "text": "And there's still the other side."
+        }
+      ]
+    },
+    "kaset_raka_b_putar": {
+      "lines": [
+        {
+          "text": "Side B turns. There is no rain here. The room where this part was recorded is very quiet, and someone has decided to speak louder than before."
+        },
+        {
+          "text": "This is the part I didn't tell you before."
+        },
+        {
+          "text": "Bima had been writing me letters since March. I wrote back in October. I said: if you want to come, come on the night Dad is angriest. I picked the date myself."
+        },
+        {
+          "text": "I didn't say what I wanted. I said: take me away. But I picked that night because I wanted Dad to be afraid. Just for one night. I told myself that was all."
+        },
+        {
+          "text": "At half past one I went out my window, dropped onto the kitchen awning, and came in through the kitchen window with the broken hinge. I slid both bolts on the back door myself."
+        },
+        {
+          "text": "Bima stood in the doorway, soaked to the shoulders. He said thank you. That was the last thing he ever said to me in a voice I knew."
+        },
+        {
+          "text": "I went back to my room and waited. I heard Dad in the study. I heard my brother's voice, calm, and from the tone I knew. From the way he talked softly, like to a little kid, I knew nobody was going home."
+        },
+        {
+          "text": "And I didn't come out. When Nadia slid my bolt open, I could have gone after her. I could have screamed. I counted."
+        },
+        {
+          "text": "I didn't kill anyone. I didn't save anyone either. I opened the door, and I kept quiet. The law has a word for that. I have a word I use myself, and I'm not going to say it here."
+        },
+        {
+          "text": "If you reopen my case, take this part too. I don't want to be saved with half a story. Nadia saved me with half a story once, and she died because of it."
+        },
+        {
+          "text": "The tape stops with a small click. For a long time, the narrow room says nothing."
+        },
+        {
+          "text": "Raka opened the door. Raka didn't kill. I can understand both. I can't make them into one and the same thing."
+        },
+        {
+          "text": "Twelve years ago I closed the file because I didn't want to hear the ugly part. He handed it to me whole, when he could have kept it."
+        }
+      ]
+    },
+    "bab6_keputusan": {
+      "lines": [
+        {
+          "text": "The silence in the small room feels like something waiting for an answer, not like something empty."
+        },
+        {
+          "text": "This file is mine. I signed its closing twelve years ago, and now I'm the one holding everything that could open it."
+        },
+        {
+          "text": "Three choices, and not one of them feels like justice. Reopen the case, with everything I know. Close it, and let this house keep the rest. Or protect someone who has spent twelve years choosing to be someone no one can question."
+        },
+        {
+          "text": "Before that, a name. A file is only as good as the name on its first page. I still have the Suspects panel."
+        },
+        {
+          "text": "Arka knows this decision cannot be taken back. He will sign it once, like before. The difference is that this time, he knows what he is signing."
+        }
+      ]
+    }
+  }
+}

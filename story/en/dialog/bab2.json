@@ -1,0 +1,661 @@
+{
+  "dialogues": {
+    "atas_masuk": {
+      "lines": [
+        {
+          "text": "The stairs creak one at a time, like something counting his steps."
+        },
+        {
+          "text": "At the top, a narrow hallway cuts through the upper floor. The air is colder than downstairs, and stiller. Three doors, one small table, one window catching the light of the rain."
+        },
+        {
+          "text": "The floor Raka walked that night. I've only ever read about it in the file."
+        },
+        {
+          "text": "One thing I missed downstairs: that family photo. The frame is newer than the photo."
+        }
+      ]
+    },
+    "kamar_raka_masuk": {
+      "lines": [
+        {
+          "text": "The nearest bedroom door. On the outside, just above the handle, there's an iron bolt that was fitted later. Its paint is newer than the door's."
+        },
+        {
+          "text": "A bolt on the outside of a child's room. Not the inside."
+        },
+        {
+          "text": "The door opens without a sound. Arka steps in, and behind him the door swings slowly shut until there is a small click."
+        },
+        {
+          "text": "I didn't touch it."
+        }
+      ]
+    },
+    "kerja_masuk": {
+      "lines": [
+        {
+          "text": "The study door stands open a hand's width, as if someone went in first."
+        },
+        {
+          "text": "The study door is shut tight, with a heavy brass handle."
+        },
+        {
+          "text": "The room smells of cigars long gone out and of paper that has never met the outside air. A large desk faces the door, so that whoever comes in is always seen first."
+        },
+        {
+          "text": "In this city his name is on the sign of an orphanage and two schools. This room is where he stopped being the man they knew."
+        }
+      ]
+    },
+    "telepon_atas_1": {
+      "lines": [
+        {
+          "text": "A telephone on a small table at the end of the hallway. The receiver isn't in its cradle. It hangs at the end of its cord, almost touching the floor, swinging very slowly, as if someone just let it go."
+        },
+        {
+          "text": "The cord is intact. Only the phone in the downstairs hallway was cut."
+        },
+        {
+          "text": "Raka ran here that night. To the only phone that still worked."
+        },
+        {
+          "text": "Arka doesn't pick it up. Not yet."
+        }
+      ]
+    },
+    "telepon_atas_2": {
+      "lines": [
+        {
+          "text": "The hanging receiver. I'll come back here at the right hour."
+        }
+      ]
+    },
+    "foto_asli_1": {
+      "lines": [
+        {
+          "text": "Arka lifts the frame from the side table. The glass is cracked in one corner, there's no dust, and someone has loosened the metal clips on the backing board."
+        },
+        {
+          "text": "This frame is newer than the photo. People don't change a frame unless there's something they want to hide behind it."
+        },
+        {
+          "text": "Between the photo and the backing, another photo is tucked away. The same print, the same people. But Raka's face is different."
+        },
+        {
+          "text": "His cheek is swollen. His lip is split at one corner. The photo on display was retouched."
+        },
+        {
+          "text": "In the original, Bu Santosa isn't smiling. She is looking at the boy's cheek, not at the camera. She knew, from that day on."
+        },
+        {
+          "text": "Someone chose a tidier lie, then put it on display where guests would see it."
+        },
+        {
+          "text": "On the back of the original, in the same handwriting as on the frame: The one in front is a lie. This one is true. If you're not part of this family and you're reading this: look for the key where Raka counted, behind the thing that never stops. N."
+        },
+        {
+          "text": "Where Raka counted. Behind the thing that never stops."
+        }
+      ]
+    },
+    "jam_kunci": {
+      "lines": [
+        {
+          "text": "Where Raka counted. The boy counted the seconds in front of this clock. And this clock has never really stopped."
+        },
+        {
+          "text": "Arka opens the glass door of the grandfather clock. The hands still point to 03:13, but the pendulum swings, slowly, moved by nothing at all."
+        },
+        {
+          "text": "Behind the pendulum weight, on the back panel of the clock case, yellowed tape holds a small brass key. The paper folded around it says just two words: Room N."
+        },
+        {
+          "text": "The thing that never stops. Even after the clock has stopped."
+        },
+        {
+          "text": "The key is warm in his palm, as if someone has only just let go of it."
+        }
+      ]
+    },
+    "kursi_bukan_kunci": {
+      "lines": [
+        {
+          "text": "Raka counted days on this chair. But behind the thing that never stops? Raka's days always stopped. He stopped them himself, one line at a time."
+        },
+        {
+          "text": "There's another place in this house where that boy counted. Something that moves on its own, even when everything else has stopped."
+        }
+      ]
+    },
+    "kamar_nadia_3": {
+      "lines": [
+        {
+          "text": "Nadia's door, still locked. The warm air still seeps out from the gap beneath it, with the smell of cheap soap."
+        },
+        {
+          "text": "A key like this doesn't get lost. It gets hidden, by someone who wants it found one day."
+        },
+        {
+          "text": "I'm starting to have my doubts about a certain frame in the living room."
+        }
+      ]
+    },
+    "nadia_kunci_pintu": {
+      "lines": [
+        {
+          "text": "The small brass key slides into the lock without resistance, as if the door never forgot it."
+        },
+        {
+          "text": "Click. The hinges don't creak, as if someone has oiled them every year, patiently."
+        },
+        {
+          "text": "The front door handle is clean. The back door bolts are shiny. Now these hinges."
+        },
+        {
+          "text": "Someone looks after this house the way you look after a grave."
+        },
+        {
+          "text": "Warm air and the smell of cheap soap meet Arka at the doorway. He steps inside."
+        }
+      ]
+    },
+    "laci_raka_1": {
+      "lines": [
+        {
+          "text": "A small wardrobe against the right wall. The bottom drawer isn't fully closed, as if it was shut in a hurry, or in no hurry at all."
+        },
+        {
+          "text": "Its bottom is lined with blue flannel, smoothed flat. In the middle is a long impression: the outline of a large knife. A blackish-brown stain fills that impression, and only the impression."
+        },
+        {
+          "text": "The butcher knife. This drawer. This is where I signed off on the case."
+        },
+        {
+          "text": "The edges of the cloth are clean. No smeared stains, no rumpled folds. The knife was laid down straight, in the middle, like something set out on a table."
+        },
+        {
+          "text": "People in a panic hide things. Calm people arrange them."
+        }
+      ]
+    },
+    "laci_raka_2": {
+      "lines": [
+        {
+          "text": "A neat outline of a knife. I'll be thinking about that for a long time."
+        }
+      ]
+    },
+    "pintu_dalam_raka_1": {
+      "lines": [
+        {
+          "text": "The inside of the bedroom door has no handle. Only a round hole where a handle used to be, and around it, at the height of a small child's chest, dozens of fine scratches."
+        },
+        {
+          "text": "Arka touches them, and the house remembers for him. A small back leaning against the door from the inside. Outside, the iron bolt slides across, slow and practiced. Footsteps moving away down the hall. One pair of feet stops for a moment outside the door."
+        },
+        {
+          "text": "Just count. Until Father calms down. Don't make any noise."
+        },
+        {
+          "text": "The boy starts counting. He already knows how."
+        },
+        {
+          "text": "An older woman's voice. Gentle when she tells him what to do. And she doesn't open the door."
+        },
+        {
+          "text": "There's only one older woman in this house."
+        }
+      ]
+    },
+    "pintu_dalam_raka_2": {
+      "lines": [
+        {
+          "text": "Scratches at the height of a small child's chest. I don't want to hear that voice again."
+        }
+      ]
+    },
+    "meja_belajar_1": {
+      "lines": [
+        {
+          "text": "A narrow desk under the window. Schoolbooks lined up from the tallest down, covers clean, not one page corner folded. They belong to a child who was never given the chance to make mistakes."
+        },
+        {
+          "text": "Only one notebook is different: a blue cover, every page full of columns of numbers in small, upright handwriting. Dates, money in, money out. And in the column on the far right, circled again and again: discrepancy."
+        },
+        {
+          "text": "A sixteen-year-old checking the books of his father's foundation. Nobody asked him to."
+        },
+        {
+          "text": "He didn't make noise. He counted."
+        }
+      ]
+    },
+    "meja_belajar_2": {
+      "lines": [
+        {
+          "text": "Discrepancy. Discrepancy. Discrepancy. He wouldn't stop counting until someone listened."
+        }
+      ]
+    },
+    "meja_kerja_1": {
+      "lines": [
+        {
+          "text": "Pak Santosa's desk is bigger than most people's bedrooms. On it there is only a pen stand, a letter opener, and a stack of folders, all of them empty."
+        },
+        {
+          "text": "In the corner, tucked under the folders, is a small tape player. The battery cover is open and the compartment empty, the contacts crusted green. Inside, there is still a tape, labeled in small, upright handwriting: 21:10."
+        },
+        {
+          "text": "The play button is pressed halfway down. And there are no batteries."
+        },
+        {
+          "text": "This house doesn't need batteries to remember."
+        },
+        {
+          "text": "I have to listen to it. Open Evidence, choose the tape, press Play."
+        }
+      ]
+    },
+    "meja_kerja_2": {
+      "lines": [
+        {
+          "text": "It's only a desk now. I've already taken what mattered."
+        }
+      ]
+    },
+    "lemari_arsip_1": {
+      "lines": [
+        {
+          "text": "A steel filing cabinet, four drawers. Every folder inside is neatly labeled: Foundation Funds, Audit, Scholarships, Partner Schools. All of them empty."
+        },
+        {
+          "text": "Not burned, not thrown away. Emptied by someone who knew exactly what they were looking for."
+        },
+        {
+          "text": "In the bottom drawer, the dust makes a rectangle: the mark of a box that was once pulled out."
+        },
+        {
+          "text": "Someone moved something from here to a safer place."
+        }
+      ]
+    },
+    "lemari_arsip_2": {
+      "lines": [
+        {
+          "text": "Dust in the shape of a box. The box is somewhere else in this house."
+        }
+      ]
+    },
+    "piagam_1": {
+      "lines": [
+        {
+          "text": "The right wall is covered in frames: a city award for philanthropy, a photo of the foundation building's opening, a photo of Pak Santosa cutting a ribbon with the mayor."
+        },
+        {
+          "text": "In every photo, the foundation's children stand around him. And in every photo, his hand is on one of their shoulders."
+        },
+        {
+          "text": "A hand on a shoulder. Always on a shoulder."
+        }
+      ]
+    },
+    "piagam_2": {
+      "lines": [
+        {
+          "text": "The same smile in fourteen photos. Not one of them reaches his eyes."
+        }
+      ]
+    },
+    "buku_harian_1": {
+      "lines": [
+        {
+          "text": "Nadia's bookshelf is arranged by the color of the covers, not by title. Only one thing breaks the order: a green cloth book with nothing on its spine, slipped in upside down among the red books."
+        },
+        {
+          "text": "The small padlock on its cover was opened by someone years ago. Inside is Nadia's handwriting, neat at the start, faster and more slanted toward the end."
+        },
+        {
+          "text": "She wrote for whoever would read it after her. Not for herself."
+        },
+        {
+          "text": "In the fold of the back cover, a strip of tape holds a small steel key, much smaller than the key to this room."
+        },
+        {
+          "text": "The boards under the stairs. The nail with the shiny head. And a hole I took for a knot in the wood."
+        }
+      ]
+    },
+    "buku_harian_2": {
+      "lines": [
+        {
+          "text": "The last page is slanted and rushed. Please remember that I wanted to be brave. I remember."
+        }
+      ]
+    },
+    "kaset_nadia_1": {
+      "lines": [
+        {
+          "text": "Under the dressing table, hidden behind its cloth skirt, there's a shoebox. Inside is a single tape with no case. The label is in Nadia's handwriting: Foundation thanksgiving gathering, June 2009. Do not play in front of Father. N."
+        },
+        {
+          "text": "A recording of a party that the man who threw it must never hear."
+        },
+        {
+          "text": "I need a tape player."
+        },
+        {
+          "text": "I already have the player. Open Evidence, choose this tape, press Play."
+        }
+      ]
+    },
+    "kaset_nadia_2": {
+      "lines": [
+        {
+          "text": "The family tape. Nadia hid it from her own father."
+        }
+      ]
+    },
+    "meja_rias_nadia_1": {
+      "lines": [
+        {
+          "text": "A plain dressing table with a spotted mirror. No makeup. Only a comb, a small bottle of liquid soap gone to crust, and a polaroid tucked into the mirror frame."
+        },
+        {
+          "text": "Raka, maybe ten, laughing wide with a mouth full of cake. Under the photo, in Nadia's writing: Raka laughing. Remember this."
+        },
+        {
+          "text": "Two words for herself: remember this. So she wouldn't forget that the boy was once able to laugh."
+        }
+      ]
+    },
+    "meja_rias_nadia_2": {
+      "lines": [
+        {
+          "text": "Raka laughing. I'll remember it too."
+        }
+      ]
+    },
+    "panel_buka": {
+      "lines": [
+        {
+          "text": "Arka runs his palm over the boards under the stairs, and finds it: the third nail from the bottom, its head polished by fingers that have touched it often."
+        },
+        {
+          "text": "Below that nail is a hole the size of a little fingertip. The small key from Nadia's book goes in without resistance, and turns."
+        },
+        {
+          "text": "The board slides inward. A steady cold flows out, like a breath held for a long time. And, far inside, another breath, a small one, that doesn't come from the wind."
+        },
+        {
+          "text": "No one is hiding here now. No one could be."
+        },
+        {
+          "text": "Arka stoops and goes in."
+        }
+      ]
+    },
+    "coretan_dinding_1": {
+      "lines": [
+        {
+          "text": "On the board wall, at the height of someone sitting cross-legged, there are small scratches, grouped in fives with one slanted line across each group."
+        },
+        {
+          "text": "Four full groups, and one unfinished line."
+        },
+        {
+          "text": "Like the dining chair. Same person, same method. Only the count is shorter."
+        },
+        {
+          "text": "Twenty-one lines. If one line is five minutes, that's almost two hours. From dark until dawn."
+        }
+      ]
+    },
+    "coretan_dinding_2": {
+      "lines": [
+        {
+          "text": "One unfinished line. He stopped just before it got light."
+        }
+      ]
+    },
+    "kotak_dokumen_1": {
+      "lines": [
+        {
+          "text": "A big cardboard box on a plank shelf. Full of photocopies, neatly stacked, numbered in the top right corner, the edges of the paper gone yellow."
+        },
+        {
+          "text": "In the margins, the numbers that don't add up are circled in blue ink, by a neat and impatient hand."
+        },
+        {
+          "text": "For twelve years this sat under the stairs, while I signed a file that said Raka ran away."
+        },
+        {
+          "text": "Eight names of scholarship children on the last page. Not one of them is on any school's register."
+        },
+        {
+          "text": "Pak Santosa wasn't afraid of Raka because the boy misbehaved. He was afraid because Raka could count."
+        }
+      ]
+    },
+    "kotak_dokumen_2": {
+      "lines": [
+        {
+          "text": "Not a single page is missing. For someone who looks after this house so carefully, that's strange."
+        }
+      ]
+    },
+    "selimut_1": {
+      "lines": [
+        {
+          "text": "A thin gray blanket lies neatly folded in the farthest corner, on top of a small pillow worn thin."
+        },
+        {
+          "text": "Folded. Whoever hid here tidied up before leaving."
+        },
+        {
+          "text": "Arka touches the cloth, and the house shows him the rest. A tight darkness that smells of wet wood. A breath held until the chest hurts, then let out slowly through the mouth so it makes no sound. Someone counting in a whisper. Every time they reach sixty, they start again from one."
+        },
+        {
+          "text": "Overhead, on the wooden floor, footsteps. Not running. Not hesitating. Doors opened and closed one by one. A drawer pulled out, something long and cold laid inside, then the drawer pushed shut, slowly, patiently."
+        },
+        {
+          "text": "Then the footsteps come down toward the stairs, stop right above the boards, and don't move for a very long time."
+        },
+        {
+          "text": "The child holds their breath until dawn."
+        },
+        {
+          "text": "Footsteps in no hurry. Someone who knew no one would interrupt."
+        },
+        {
+          "text": "And the floor around this blanket is free of dust. Someone still sweeps this place."
+        }
+      ]
+    },
+    "selimut_2": {
+      "lines": [
+        {
+          "text": "A folded blanket. A clean floor. I don't know yet who looks after it."
+        }
+      ]
+    },
+    "rekaman_ayah_putar": {
+      "lines": [
+        {
+          "text": "Arka presses the button. The tape turns with a thin, wet sound, then a hiss."
+        },
+        {
+          "text": "The same study, twelve years younger. The creak of a leather chair, a glass set down on glass. Only one side of a phone call. The other side was never recorded."
+        },
+        {
+          "text": "I told you, that report will never reach the auditors. I've taken care of the numbers. Our accountant knows what happens if they talk."
+        },
+        {
+          "text": "Scholarships. Those children don't need that much in scholarships. A nice photo is enough for them."
+        },
+        {
+          "text": "The phone is put down. The door opens, and a lighter step comes in."
+        },
+        {
+          "text": "Sit down, Raka. You opened the ledger at the foundation office. You counted. You copied."
+        },
+        {
+          "text": "I just wanted to know where the money went, Dad."
+        },
+        {
+          "text": "Somewhere you don't need to know about. Listen carefully, because I'm only going to say this once."
+        },
+        {
+          "text": "If you talk to anyone, the police, a teacher, your sister, anyone at all, nobody will believe an adopted boy who has run away from home twice. They'll believe me. They always believe me."
+        },
+        {
+          "text": "I won't tell."
+        },
+        {
+          "text": "Good boy."
+        },
+        {
+          "text": "A chair scrapes back. Footsteps leave. The door closes. For a moment the tape records an empty room: the tick of a clock, the hiss of the rain."
+        },
+        {
+          "text": "Then one soft knock on the study door, from outside. Just once. No one answers."
+        },
+        {
+          "text": "One knock. In Nadia's diary: I'm here."
+        },
+        {
+          "text": "Someone knocked once, then went away. I'll remember that."
+        },
+        {
+          "text": "The tape runs out. Only hiss."
+        },
+        {
+          "text": "Arka sits for a long time in front of the stopped player. When he looks at his watch, twelve minutes are gone."
+        },
+        {
+          "text": "This is what Pak Santosa was afraid of. Not Raka. This tape."
+        },
+        {
+          "text": "The house goes suddenly silent. Every faint sound from before, the rain, the wood, the hum that can't be there, stops. Three seconds. Then, from under the floor, one knock."
+        }
+      ]
+    },
+    "kaset_keluarga_putar": {
+      "lines": [
+        {
+          "text": "Arka puts in the tape with Nadia's label. The play button goes down. The tape turns."
+        },
+        {
+          "text": "The noise of a crowd. Spoons against glasses, chairs scraping, someone laughing too loud. A full room, in a house that is empty now."
+        },
+        {
+          "text": "Ladies and gentlemen. Ten years ago this house had only three bedrooms and one belief: no child should grow up without a home."
+        },
+        {
+          "text": "Applause. Beside him, Bu Santosa gives a small laugh, polite, like a laugh she has practiced."
+        },
+        {
+          "text": "Dad, Dad, I know the poem by heart now!"
+        },
+        {
+          "text": "Later, son. Later, all right?"
+        },
+        {
+          "text": "The guests say goodbye one by one. The tape isn't stopped. All that's left are footsteps in the living room and one voice that is no longer warm."
+        },
+        {
+          "text": "Who told you to speak in front of them?"
+        },
+        {
+          "text": "Mom said I could."
+        },
+        {
+          "text": "Mom said I could. They came to see me, not to hear an adopted kid recite a poem. Do you understand?"
+        },
+        {
+          "text": "I understand, Dad. I'm sorry."
+        },
+        {
+          "text": "That's enough. Not here. There are still guests in the yard."
+        },
+        {
+          "text": "Footsteps. A door. Then only blank tape, still turning, and one small sob, held in until it's gone."
+        },
+        {
+          "text": "That's not Raka's voice. The boy had already learned not to make a sound."
+        },
+        {
+          "text": "Nadia was holding this tape player, and she didn't turn it off. She recorded it so that someone would know."
+        },
+        {
+          "text": "The tape runs out. Only hiss."
+        },
+        {
+          "text": "Arka doesn't know how long he sits without moving. When he lifts his head, four minutes have passed."
+        },
+        {
+          "text": "Upstairs, a door opens. Slowly. The hinges don't creak."
+        },
+        {
+          "text": "This house is listening too."
+        }
+      ]
+    },
+    "bab2_putar_rekaman": {
+      "lines": [
+        {
+          "text": "I've gathered almost everything this house can give me."
+        },
+        {
+          "text": "I still haven't listened to Tape 21:10 all the way through. Open Evidence, choose the tape, press Play."
+        },
+        {
+          "text": "Or the tape from Nadia's room."
+        }
+      ]
+    },
+    "bab2_akhir": {
+      "lines": [
+        {
+          "text": "Arka doesn't remember going down the stairs. But he is standing in the small room beneath them, between the box of copies and the folded blanket, with the tape player gone cold in his hand."
+        },
+        {
+          "text": "Pak Santosa stole from the children he claimed to save."
+        },
+        {
+          "text": "Bu Santosa knew, and told her son to count."
+        },
+        {
+          "text": "Nadia recorded, copied, hid. And never got the chance to be brave."
+        },
+        {
+          "text": "And Raka. Raka didn't run because he was a killer. He took all of this and hid here, because he knew who would be believed."
+        },
+        {
+          "text": "The file from 2014 holds one sentence that Arka signed back then: the suspect fled the scene."
+        },
+        {
+          "text": "He didn't flee. He hid. I'm the one who wrote it down as an escape."
+        },
+        {
+          "text": "But someone else was in this house that night. Footsteps in no hurry. Someone who laid something long and cold inside a drawer."
+        },
+        {
+          "text": "Not Raka. Raka was here."
+        },
+        {
+          "text": "Then everything stops. The rain, the breathing wood, the hum that shouldn't be there. Three seconds that feel longer than twelve years."
+        },
+        {
+          "text": "From far away, from the living room, one tick. The grandfather clock, stopped since 03:13, ticks once. Only once."
+        },
+        {
+          "text": "This house isn't finished talking."
+        },
+        {
+          "text": "From behind the boards, very softly, like a child starting over from the beginning, a voice whispers: one."
+        }
+      ]
+    }
+  }
+}

@@ -4,6 +4,7 @@
  * tidak pernah tampil. Aturannya ada di src/core/accusation.ts; panel ini hanya menampilkan
  * AccuseView dan meneruskan perintah. Ramah sentuhan: semuanya ketuk.
  */
+import { L } from '../i18n/lang';
 import type { AccusationOutcome, AccuseView, SuspectView } from '../core/accusation';
 import { EVIDENCE_KIND_LABEL, type EvidenceDef, type SuspectId } from '../core/types';
 import { button, h } from './dom';
@@ -31,11 +32,11 @@ export class AccusePanel {
     this.el.hidden = true;
     this.el.setAttribute('role', 'dialog');
     this.el.setAttribute('aria-modal', 'true');
-    this.el.setAttribute('aria-label', 'Tersangka');
+    this.el.setAttribute('aria-label', L('Tersangka', 'Suspects'));
     const card = h('section', 'panel panel--board');
     const head = h('div', 'panel__head');
-    this.closeBtn = button('Tutup', 'btn btn--small', () => this.close());
-    head.append(h('h2', 'panel__title', 'Tersangka'), this.closeBtn);
+    this.closeBtn = button(L('Tutup', 'Close'), 'btn btn--small', () => this.close());
+    head.append(h('h2', 'panel__title', L('Tersangka', 'Suspects')), this.closeBtn);
     card.append(head, this.body);
     this.el.append(card);
     this.el.addEventListener('click', (e) => {
@@ -106,9 +107,9 @@ export class AccusePanel {
       card.setAttribute('aria-pressed', String(on));
       const head = h('span', 'suspect__head');
       head.append(h('span', 'suspect__name', s.name));
-      if (s.accused) head.append(h('span', 'tag-new suspect__tag', 'Sudah disebut'));
+      if (s.accused) head.append(h('span', 'tag-new suspect__tag', L('Sudah disebut', 'Already named')));
       card.append(head, h('span', 'suspect__summary', s.summary));
-      if (s.known) card.append(h('span', 'suspect__level', `Dugaan Arka: ${s.suspicion}`));
+      if (s.known) card.append(h('span', 'suspect__level', `${L('Dugaan Arka', 'Arka suspects')}: ${s.suspicion}`));
       if (on) card.append(this.renderNotes(s));
       li.append(card);
       list.append(li);
@@ -119,7 +120,7 @@ export class AccusePanel {
   private renderNotes(s: SuspectView): HTMLElement {
     const notes = h('ul', 'suspect__notes');
     if (s.notes.length === 0) {
-      notes.append(h('li', undefined, s.known ? 'Belum ada catatan yang menunjuk orang ini.' : 'Belum ada yang bisa dicatat.'));
+      notes.append(h('li', undefined, s.known ? L('Belum ada catatan yang menunjuk orang ini.', 'No notes point to this person yet.') : L('Belum ada yang bisa dicatat.', 'Nothing to note yet.')));
     }
     for (const text of s.notes) notes.append(h('li', undefined, text));
     return notes;
@@ -127,7 +128,7 @@ export class AccusePanel {
 
   private renderEvidence(view: AccuseView): HTMLElement {
     const wrap = h('div', 'board__tray-wrap');
-    wrap.append(h('h3', 'board__subtitle', `Bukti (${this.picked.length} dari ${view.maxEvidence})`));
+    wrap.append(h('h3', 'board__subtitle', `${L('Bukti', 'Evidence')} (${this.picked.length} ${L('dari', 'of')} ${view.maxEvidence})`));
     wrap.append(h('p', 'board__note', view.evidenceHint));
     const list = h('ul', 'board__tray');
     const items = this.opts.evidence().slice().reverse();
@@ -159,9 +160,9 @@ export class AccusePanel {
     const bar = h('div', 'board__actions');
     if (this.confirming && chosen) {
       bar.append(h('p', 'board__note', view.confirm));
-      const yes = button(`Ya, sebut ${chosen.name}`, 'btn btn--primary', () => this.submit());
+      const yes = button(L(`Ya, sebut ${chosen.name}`, `Yes, name ${chosen.name}`), 'btn btn--primary', () => this.submit());
       yes.dataset.key = 'confirm';
-      const no = button('Batal', 'btn', () => {
+      const no = button(L('Batal', 'Cancel'), 'btn', () => {
         this.confirming = false;
         this.render('accuse');
       });
@@ -170,7 +171,7 @@ export class AccusePanel {
       return bar;
     }
     const can = Boolean(chosen && chosen.known && !chosen.accused);
-    const go = button('Sebut nama', 'btn btn--primary', () => {
+    const go = button(L('Sebut nama', 'Name them'), 'btn btn--primary', () => {
       if (this.picked.length === 0) this.submit();
       else {
         this.confirming = true;
@@ -181,7 +182,7 @@ export class AccusePanel {
     go.dataset.key = 'accuse';
     go.disabled = !can;
     bar.append(go);
-    if (!chosen) bar.append(h('p', 'board__note', 'Pilih satu orang untuk melihat catatannya.'));
+    if (!chosen) bar.append(h('p', 'board__note', L('Pilih satu orang untuk melihat catatannya.', 'Pick one person to see the notes.')));
     else if (!chosen.known) bar.append(h('p', 'board__note', view.messages.unknown));
     return bar;
   }

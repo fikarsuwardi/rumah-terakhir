@@ -3,6 +3,7 @@
  * pada kotak, atau tekan Enter/Spasi, untuk melanjutkan. Ketukan pertama menyelesaikan teks yang
  * sedang diketik, ketukan kedua lanjut ke baris berikutnya.
  */
+import { L } from '../i18n/lang';
 import type { CharacterDef, DialogueLine } from '../core/types';
 import { h, prefersReducedMotion } from './dom';
 
@@ -14,7 +15,7 @@ export class DialogBox {
   readonly el: HTMLElement;
   private readonly name = h('div', 'dialog__name');
   private readonly text = h('p', 'dialog__text');
-  private readonly hint = h('div', 'dialog__hint', 'Ketuk untuk lanjut');
+  private readonly hint = h('div', 'dialog__hint', L('Ketuk untuk lanjut', 'Tap to continue'));
   private full = '';
   private shown = 0;
   private timer: number | null = null;

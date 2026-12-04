@@ -1,0 +1,235 @@
+{
+  "rooms": {
+    "teras": {
+      "name": "Front Porch",
+      "hotspots": {
+        "kotak_surat": {
+          "label": "Mailbox"
+        },
+        "pintu_depan": {
+          "label": "Front door"
+        },
+        "ke_rumah_hadi": {
+          "label": "Path to Pak Hadi's house"
+        }
+      }
+    },
+    "ruang_tamu": {
+      "name": "Living Room",
+      "hotspots": {
+        "pintu_teras": {
+          "label": "Door to the porch"
+        },
+        "jam_besar": {
+          "label": "Grandfather clock"
+        },
+        "foto_keluarga": {
+          "label": "Framed photo"
+        },
+        "ke_tangga": {
+          "label": "Stairs"
+        }
+      }
+    },
+    "tangga": {
+      "name": "Foot of the Stairs",
+      "hotspots": {
+        "tangga_ke_ruang_tamu": {
+          "label": "Living room"
+        },
+        "tangga_ke_lorong": {
+          "label": "Hallway"
+        },
+        "noda_tangga": {
+          "label": "Stain on the floor"
+        },
+        "jejak_lembap": {
+          "label": "Prints on the steps"
+        },
+        "panel_bawah_tangga": {
+          "label": "Wall under the stairs"
+        },
+        "tangga_naik": {
+          "label": "Go upstairs"
+        }
+      }
+    },
+    "lorong": {
+      "name": "Hallway",
+      "hotspots": {
+        "lorong_ke_tangga": {
+          "label": "Foot of the stairs"
+        },
+        "pintu_kamar_nadia": {
+          "label": "Door to Nadia's room"
+        },
+        "ke_dapur": {
+          "label": "Kitchen"
+        },
+        "telepon_lorong": {
+          "label": "Telephone"
+        }
+      }
+    },
+    "dapur": {
+      "name": "Kitchen and Dining Room",
+      "hotspots": {
+        "dapur_ke_lorong": {
+          "label": "Hallway"
+        },
+        "kursi_makan": {
+          "label": "Pulled-out chair"
+        },
+        "rak_pisau": {
+          "label": "Knife rack"
+        },
+        "pintu_belakang": {
+          "label": "Back door"
+        },
+        "meja_makan": {
+          "label": "Dining table"
+        },
+        "kursi_tamu": {
+          "label": "The fifth chair"
+        }
+      }
+    },
+    "lantai_atas": {
+      "name": "Upstairs Hallway",
+      "hotspots": {
+        "atas_ke_tangga": {
+          "label": "Down to the foot of the stairs"
+        },
+        "pintu_kamar_raka": {
+          "label": "Door to Raka's room"
+        },
+        "pintu_ruang_kerja": {
+          "label": "Door to the study"
+        },
+        "telepon_atas": {
+          "label": "Telephone on the table"
+        },
+        "karpet_atas": {
+          "label": "Hallway carpet"
+        }
+      }
+    },
+    "kamar_raka": {
+      "name": "Raka's Room",
+      "hotspots": {
+        "kamar_raka_ke_lorong": {
+          "label": "Out to the upstairs hallway"
+        },
+        "pintu_dalam_raka": {
+          "label": "Scratches on the inside of the door"
+        },
+        "laci_raka": {
+          "label": "Wardrobe"
+        },
+        "meja_belajar": {
+          "label": "Study desk"
+        }
+      }
+    },
+    "ruang_kerja": {
+      "name": "Pak Santosa's Study",
+      "hotspots": {
+        "ruang_kerja_ke_lorong": {
+          "label": "Out to the upstairs hallway"
+        },
+        "piagam_dinding": {
+          "label": "Certificates and photos on the wall"
+        },
+        "lemari_arsip": {
+          "label": "Filing cabinet"
+        },
+        "meja_kerja": {
+          "label": "Desk"
+        }
+      }
+    },
+    "kamar_nadia": {
+      "name": "Nadia's Room",
+      "hotspots": {
+        "kamar_nadia_ke_lorong": {
+          "label": "Out to the hallway"
+        },
+        "rak_buku_nadia": {
+          "label": "Bookshelf"
+        },
+        "meja_rias_nadia": {
+          "label": "Dressing table"
+        },
+        "kotak_kaset_nadia": {
+          "label": "Box under the dressing table"
+        }
+      }
+    },
+    "ruang_rahasia": {
+      "name": "The Room Under the Stairs",
+      "hotspots": {
+        "rahasia_ke_tangga": {
+          "label": "Out to the foot of the stairs"
+        },
+        "coretan_dinding": {
+          "label": "Scratches on the wall"
+        },
+        "kotak_dokumen": {
+          "label": "Cardboard box on the shelf"
+        },
+        "selimut_lantai": {
+          "label": "Blanket on the floor"
+        },
+        "ketuk_satu": {
+          "label": "Knock once"
+        },
+        "ketuk_dua": {
+          "label": "Knock twice"
+        },
+        "ketuk_tiga": {
+          "label": "Knock three times"
+        },
+        "papan_terbuka_pintu": {
+          "label": "The open floorboards"
+        }
+      }
+    },
+    "rumah_hadi": {
+      "name": "Pak Hadi's House (No. 5)",
+      "hotspots": {
+        "rak_buku_jaga": {
+          "label": "Shelf of watch logs"
+        },
+        "pak_hadi": {
+          "label": "Pak Hadi"
+        },
+        "jendela_hadi": {
+          "label": "Window facing number 7"
+        },
+        "kalender_hadi": {
+          "label": "Calendar on the wall"
+        },
+        "hadi_ke_teras": {
+          "label": "Door to the street"
+        }
+      }
+    },
+    "ruang_bawah": {
+      "name": "The Space Under the Floorboards",
+      "hotspots": {
+        "bawah_ke_atas": {
+          "label": "Up to the room under the stairs"
+        },
+        "pemutar_raka": {
+          "label": "Tape player on the chest"
+        },
+        "gelas_seng": {
+          "label": "Tin cup on the shelf"
+        },
+        "dinding_bawah": {
+          "label": "Names on the wall"
+        }
+      }
+    }
+  }
+}

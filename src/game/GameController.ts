@@ -13,7 +13,7 @@ import { AudioEngine } from '../audio/engine';
 import type { AccuseView } from '../core/accusation';
 import { artFor } from '../core/artVariant';
 import { audioProfileFor } from '../core/audioProfile';
-import { CONTENT } from '../core/content';
+import type { Content } from '../core/content';
 import type { DecisionView } from '../core/decision';
 import { listEvidence } from '../core/evidence';
 import {
@@ -31,7 +31,10 @@ import {
 import { GameSession } from '../core/session';
 import { formatClock } from '../core/state';
 import { ENDING_IDS, EVIDENCE_KIND_LABEL, type DialogueLine } from '../core/types';
+import { L, saveLang, type Lang } from '../i18n/lang';
+import { bacaReview, bolehReview, draftDari, idPerangkat, isiReview, kirimReview, simpanReview, type DraftReview, type HasilKirim } from '../review';
 import { App } from '../ui/App';
+import type { ReviewState } from '../ui/MenuPanel';
 import { prefersReducedMotion } from '../ui/dom';
 import { RoomBridge, type RoomView } from './bridge';
 
@@ -90,21 +93,31 @@ export class GameController {
   /** Layar ending sudah ditampilkan untuk sesi ini (supaya tidak dipasang dua kali). */
   private endingShown = false;
 
-  constructor(root: HTMLElement) {
+  constructor(
+    root: HTMLElement,
+    private readonly content: Content,
+  ) {
     this.app = new App(root, {
       title: {
-        hasSave: hasSave(this.storage, CONTENT),
-        version: pkg.version,
+        hasSave: hasSave(this.storage, content),
         onStart: () => void this.startNew(),
         onContinue: () => void this.continueGame(),
         onToggleSound: () => this.setMuted(!this.settings.muted),
+        onSettings: () => this.openSettings(),
       },
       menu: {
+        version: pkg.version,
         onVolume: (volume) => this.updateSettings({ volume }),
         onMute: (muted) => this.setMuted(muted),
         onSave: () => this.saveNow(),
         onTitle: () => this.returnToTitle(),
+        onLang: (l) => this.changeLang(l),
+        onReview: () => this.openReview(),
         onClose: () => this.syncLocks(),
+      },
+      review: {
+        onSend: (draft, website) => this.sendReview(draft, website),
+        onClose: () => this.app.menu.focusReview(),
       },
       hud: {
         onBoard: () => this.openBoard(),
@@ -130,7 +143,7 @@ export class GameController {
       },
       accuse: {
         view: () => this.session?.accuseView() ?? EMPTY_ACCUSE,
-        evidence: () => (this.session ? listEvidence(this.session.state, CONTENT.evidence) : []),
+        evidence: () => (this.session ? listEvidence(this.session.state, this.content.evidence) : []),
         onAccuse: (suspect, ids) => this.session?.accuseWith(suspect, ids) ?? { kind: 'tidak_bisa', suspect, truthDelta: 0 },
         onClose: () => this.syncLocks(),
       },
@@ -190,16 +203,16 @@ export class GameController {
 
   private async startNew(): Promise<void> {
     clearSave(this.storage);
-    await this.enter(new GameSession(CONTENT), 'new');
+    await this.enter(new GameSession(this.content), 'new');
   }
 
   private async continueGame(): Promise<void> {
-    const loaded = loadGame(this.storage, CONTENT);
+    const loaded = loadGame(this.storage, this.content);
     if (!loaded || !loaded.ok) {
       this.app.title.setHasSave(false);
       return;
     }
-    await this.enter(new GameSession(CONTENT, loaded.state), 'resume');
+    await this.enter(new GameSession(this.content, loaded.state), 'resume');
   }
 
   private async enter(session: GameSession, mode: 'new' | 'resume'): Promise<void> {
@@ -254,11 +267,11 @@ export class GameController {
 
   /** Tombol Lanjutkan, kumpulan ending, dan label simpanan yang sudah tamat di layar judul. */
   private refreshTitle(): void {
-    const loaded = loadGame(this.storage, CONTENT);
+    const loaded = loadGame(this.storage, this.content);
     this.app.title.setHasSave(loaded !== null && loaded.ok);
     this.app.title.setFinished(loaded !== null && loaded.ok && loaded.state.decision !== null && loaded.state.flags['ending_tiba'] === true);
     const reached = loadEndings(this.storage);
-    this.app.title.setEndings(ENDING_IDS.map((id) => ({ title: CONTENT.endings[id].title, reached: reached.includes(id) })));
+    this.app.title.setEndings(ENDING_IDS.map((id) => ({ title: this.content.endings[id].title, reached: reached.includes(id) })));
   }
 
   // ------------------------------------------------------------ peristiwa cerita
@@ -267,8 +280,8 @@ export class GameController {
     this.director.handle(id);
     const chapterStart = /^chapter:(\d+):start$/.exec(id);
     if (id.startsWith('evidence:')) {
-      const item = CONTENT.evidence[id.slice('evidence:'.length)];
-      if (item) this.app.toast.show('Bukti baru', `${EVIDENCE_KIND_LABEL[item.kind]}: ${item.title}`);
+      const item = this.content.evidence[id.slice('evidence:'.length)];
+      if (item) this.app.toast.show(L('Bukti baru', 'New evidence'), `${EVIDENCE_KIND_LABEL[item.kind]}: ${item.title}`);
     } else if (chapterStart && Number(chapterStart[1]) > 1) {
       // Pindah ke bab berikutnya (selain bab pertama): kartu bab setelah suara penutup selesai.
       this.scheduleChapterCard(Number(chapterStart[1]), CHAPTER_CARD_DELAY_MS);
@@ -281,7 +294,7 @@ export class GameController {
     this.cardTimer = window.setTimeout(() => {
       this.cardTimer = null;
       const s = this.session;
-      const def = CONTENT.chapters.find((c) => c.id === chapter);
+      const def = this.content.chapters.find((c) => c.id === chapter);
       if (!s || !def) return;
       this.app.chapterCard.show({
         chapter: def.id,
@@ -314,7 +327,7 @@ export class GameController {
     const arrived = s.arrivedEnding;
     if (!arrived) return;
     this.endingShown = true;
-    const def = CONTENT.endings[arrived.id];
+    const def = this.content.endings[arrived.id];
     const reached = recordEnding(this.storage, arrived.id);
     this.app.ending.show({
       title: def.title,
@@ -331,7 +344,7 @@ export class GameController {
     this.app.hud.setBoard(s.boardAvailable, s.boardAvailable && s.boardView().attention);
     this.app.hud.setAccuse(s.accuseAvailable, s.accuseAvailable && s.accuseView().attention);
     this.app.hud.setDecision(s.decisionAvailable);
-    this.app.evidence.update(listEvidence(s.state, CONTENT.evidence), s.state.truth);
+    this.app.evidence.update(listEvidence(s.state, this.content.evidence), s.state.truth);
   }
 
   /** Suasana suara mengikuti ruangan dan progres (mis. dengung listrik hilang saat lampu padam). */
@@ -362,7 +375,7 @@ export class GameController {
     const line = s.dialogue?.current ?? null;
     if (line === this.lastLine) return;
     this.lastLine = line;
-    if (line) this.app.dialog.show(line, CONTENT.characters[line.speaker]);
+    if (line) this.app.dialog.show(line, this.content.characters[line.speaker]);
     else this.app.dialog.hide();
   }
 
@@ -385,7 +398,7 @@ export class GameController {
   private openEvidence(): void {
     const s = this.session;
     if (!s) return;
-    this.app.evidence.open(listEvidence(s.state, CONTENT.evidence), s.state.truth, this.app.hud.evidenceBtn);
+    this.app.evidence.open(listEvidence(s.state, this.content.evidence), s.state.truth, this.app.hud.evidenceBtn);
     this.syncLocks();
   }
 
@@ -420,8 +433,55 @@ export class GameController {
   }
 
   private openMenu(): void {
-    this.app.menu.open(this.settings.volume, this.settings.muted, this.app.hud.menuBtn);
+    this.app.menu.open('game', this.settings.volume, this.settings.muted, this.reviewState(), this.app.hud.menuBtn);
     this.syncLocks();
+  }
+
+  /** Pengaturan dari layar judul: panel yang sama dengan Menu, tanpa simpan dan kembali ke judul. */
+  private openSettings(): void {
+    this.app.menu.open('judul', this.settings.volume, this.settings.muted, this.reviewState(), this.app.title.settingsBtn);
+  }
+
+  // ------------------------------------------------------------ bahasa
+
+  /** Menyimpan pilihan bahasa lalu memuat ulang. Progres sudah tersimpan otomatis bila tidak ada dialog. */
+  private changeLang(l: Lang): string | null {
+    const s = this.session;
+    if (s?.locked) return L('Ganti bahasa setelah dialog selesai, supaya progresmu tidak hilang.', 'Change the language after the dialogue ends, so your progress is not lost.');
+    if (s) saveGame(this.storage, s.state);
+    saveLang(l);
+    window.location.reload();
+    return null;
+  }
+
+  // ------------------------------------------------------------ review
+
+  /** Bagian Review di Pengaturan dan Menu: hanya setelah pemain pernah bermain. */
+  private reviewState(): ReviewState {
+    const sent = bacaReview(this.storage);
+    const allowed = bolehReview({
+      adaSave: hasSave(this.storage, this.content),
+      adaEnding: loadEndings(this.storage).length > 0,
+      adaReview: sent !== null,
+      diGame: this.session !== null,
+    });
+    if (!allowed) return null;
+    return sent ? 'ubah' : 'tulis';
+  }
+
+  private openReview(): void {
+    this.app.review.open(draftDari(bacaReview(this.storage)));
+  }
+
+  private async sendReview(draft: DraftReview, website: string): Promise<HasilKirim> {
+    const isi = isiReview(draft, idPerangkat(this.storage), website);
+    if (!isi) return 'gagal';
+    const result = await kirimReview(isi, navigator.onLine);
+    if (result === 'ok') {
+      simpanReview(isi, new Date().toISOString(), this.storage);
+      this.app.menu.setReview('ubah');
+    }
+    return result;
   }
 
   // ------------------------------------------------------------ simpan
@@ -442,7 +502,9 @@ export class GameController {
   private saveNow(): string {
     const s = this.session;
     if (!s) return '';
-    if (s.locked) return 'Dialog sedang berjalan. Progres disimpan otomatis begitu dialog selesai.';
-    return saveGame(this.storage, s.state) ? 'Tersimpan. Game juga menyimpan otomatis.' : 'Gagal menyimpan. Penyimpanan peramban mungkin diblokir.';
+    if (s.locked) return L('Dialog sedang berjalan. Progres disimpan otomatis begitu dialog selesai.', 'A dialogue is running. Progress saves automatically once it ends.');
+    return saveGame(this.storage, s.state)
+      ? L('Tersimpan. Game juga menyimpan otomatis.', 'Saved. The game also saves automatically.')
+      : L('Gagal menyimpan. Penyimpanan peramban mungkin diblokir.', 'Could not save. Browser storage may be blocked.');
   }
 }

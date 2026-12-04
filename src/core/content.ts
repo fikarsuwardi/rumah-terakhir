@@ -32,6 +32,7 @@ import dialogBab6Json from '../../story/dialog/bab6.json';
 import dialogEndingJson from '../../story/dialog/ending.json';
 import roomsJson from '../../data/rooms.json';
 import evidenceJson from '../../data/evidence.json';
+import { applyText } from '../i18n/overlay';
 
 /** Bentuk mentah (daftar) sebelum diindeks per id. Tes memakainya untuk mendeteksi id ganda. */
 export interface RawContent {
@@ -87,27 +88,66 @@ export function buildContent(raw: RawContent): Content {
   };
 }
 
-export const RAW_CONTENT: RawContent = {
-  characters: charactersJson.characters as unknown as CharacterDef[],
-  chapters: chaptersJson.chapters as unknown as ChapterDef[],
-  rooms: roomsJson.rooms as unknown as RoomDef[],
-  evidence: evidenceJson.evidence as unknown as EvidenceDef[],
-  dialogues: [
-    ...(dialogBab1Json.dialogues as unknown as DialogueDef[]),
-    ...(dialogBab1RumahJson.dialogues as unknown as DialogueDef[]),
-    ...(dialogBab2Json.dialogues as unknown as DialogueDef[]),
-    ...(dialogBab3Json.dialogues as unknown as DialogueDef[]),
-    ...(dialogBab4Json.dialogues as unknown as DialogueDef[]),
-    ...(dialogBab5Json.dialogues as unknown as DialogueDef[]),
-    ...(dialogBab6Json.dialogues as unknown as DialogueDef[]),
-    ...(dialogEndingJson.dialogues as unknown as DialogueDef[]),
-  ],
-  endings: endingsJson.endings as unknown as EndingDef[],
-  decision: endingsJson.decision as unknown as DecisionDef,
-  triggers: triggersJson.triggers as unknown as TriggerDef[],
-  board: boardJson as unknown as BoardDef,
-  suspects: suspectsJson as unknown as SuspectsDef,
+/**
+ * Berkas sumber (Bahasa Indonesia) menurut jalurnya. Terjemahan di `story/en/` dan `data/en/`
+ * memakai kunci jalur yang sama (lihat `src/i18n/en.ts` dan `src/i18n/overlay.ts`).
+ */
+export const SOURCE_FILES = {
+  'story/characters.json': charactersJson,
+  'story/chapters.json': chaptersJson,
+  'story/endings.json': endingsJson,
+  'story/triggers.json': triggersJson,
+  'story/board.json': boardJson,
+  'story/suspects.json': suspectsJson,
+  'story/dialog/bab1.json': dialogBab1Json,
+  'story/dialog/bab1_rumah.json': dialogBab1RumahJson,
+  'story/dialog/bab2.json': dialogBab2Json,
+  'story/dialog/bab3.json': dialogBab3Json,
+  'story/dialog/bab4.json': dialogBab4Json,
+  'story/dialog/bab5.json': dialogBab5Json,
+  'story/dialog/bab6.json': dialogBab6Json,
+  'story/dialog/ending.json': dialogEndingJson,
+  'data/rooms.json': roomsJson,
+  'data/evidence.json': evidenceJson,
 };
+
+export type SourceFiles = typeof SOURCE_FILES;
+export type ContentPath = keyof SourceFiles;
+/** Terjemahan per berkas: bentuk sama dengan sumbernya, hanya teks (lihat `extractText`). */
+export type TranslationFiles = Partial<Record<ContentPath, unknown>>;
+
+function rawFrom(f: SourceFiles): RawContent {
+  return {
+    characters: f['story/characters.json'].characters as unknown as CharacterDef[],
+    chapters: f['story/chapters.json'].chapters as unknown as ChapterDef[],
+    rooms: f['data/rooms.json'].rooms as unknown as RoomDef[],
+    evidence: f['data/evidence.json'].evidence as unknown as EvidenceDef[],
+    dialogues: [
+      ...(f['story/dialog/bab1.json'].dialogues as unknown as DialogueDef[]),
+      ...(f['story/dialog/bab1_rumah.json'].dialogues as unknown as DialogueDef[]),
+      ...(f['story/dialog/bab2.json'].dialogues as unknown as DialogueDef[]),
+      ...(f['story/dialog/bab3.json'].dialogues as unknown as DialogueDef[]),
+      ...(f['story/dialog/bab4.json'].dialogues as unknown as DialogueDef[]),
+      ...(f['story/dialog/bab5.json'].dialogues as unknown as DialogueDef[]),
+      ...(f['story/dialog/bab6.json'].dialogues as unknown as DialogueDef[]),
+      ...(f['story/dialog/ending.json'].dialogues as unknown as DialogueDef[]),
+    ],
+    endings: f['story/endings.json'].endings as unknown as EndingDef[],
+    decision: f['story/endings.json'].decision as unknown as DecisionDef,
+    triggers: f['story/triggers.json'].triggers as unknown as TriggerDef[],
+    board: f['story/board.json'] as unknown as BoardDef,
+    suspects: f['story/suspects.json'] as unknown as SuspectsDef,
+  };
+}
+
+export const RAW_CONTENT: RawContent = rawFrom(SOURCE_FILES);
+
+/** Isi mentah dengan teks diganti terjemahan. Id, syarat, efek, dan angka tidak pernah berubah. */
+export function translatedRaw(tr: TranslationFiles): RawContent {
+  const files = { ...SOURCE_FILES } as Record<ContentPath, unknown>;
+  for (const path of Object.keys(SOURCE_FILES) as ContentPath[]) files[path] = applyText(SOURCE_FILES[path], tr[path]);
+  return rawFrom(files as SourceFiles);
+}
 
 export const CONTENT: Content = buildContent(RAW_CONTENT);
 

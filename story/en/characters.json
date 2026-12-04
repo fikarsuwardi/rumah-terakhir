@@ -1,0 +1,55 @@
+{
+  "characters": {
+    "narator": {
+      "role": "Narration"
+    },
+    "arka": {
+      "name": "Arka",
+      "role": "The detective leading the reinvestigation"
+    },
+    "pak_hadi": {
+      "name": "Pak Hadi",
+      "role": "Elderly neighbor and former watchman of the house"
+    },
+    "raka": {
+      "name": "Raka",
+      "role": "Adopted son of the Santosa family, accused of killing his family"
+    },
+    "pak_santosa": {
+      "name": "Pak Santosa",
+      "role": "The father, a philanthropist with a dark secret"
+    },
+    "bu_santosa": {
+      "name": "Bu Santosa",
+      "role": "The mother, who knew and chose silence"
+    },
+    "nadia": {
+      "name": "Nadia",
+      "role": "Raka's adoptive older sister"
+    },
+    "bima": {
+      "name": "Bima",
+      "role": "Raka's brother by blood, the real culprit"
+    },
+    "suara": {
+      "name": "???",
+      "role": "A voice with no source"
+    },
+    "rek_pak_santosa": {
+      "name": "Pak Santosa (recording)",
+      "role": "Pak Santosa's voice on the tape"
+    },
+    "rek_bu_santosa": {
+      "name": "Bu Santosa (recording)",
+      "role": "Bu Santosa's voice on the tape"
+    },
+    "rek_nadia": {
+      "name": "Nadia (recording)",
+      "role": "Nadia's voice on the tape"
+    },
+    "rek_raka": {
+      "name": "Raka (recording)",
+      "role": "Raka's voice on the tape"
+    }
+  }
+}

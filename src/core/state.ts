@@ -1,3 +1,4 @@
+import { L } from '../i18n/lang';
 import type { ChapterDef, GameState, SuspectId } from './types';
 import { SUSPECTS } from './types';
 
@@ -22,7 +23,7 @@ export function formatClock(minute: number): string {
   const total = ((Math.floor(minute) % 1440) + 1440) % 1440;
   const h = Math.floor(total / 60);
   const m = total % 60;
-  return `${String(h).padStart(2, '0')}.${String(m).padStart(2, '0')}`;
+  return `${String(h).padStart(2, '0')}${L('.', ':')}${String(m).padStart(2, '0')}`;
 }
 
 /** State awal untuk memulai sebuah bab dari nol. */

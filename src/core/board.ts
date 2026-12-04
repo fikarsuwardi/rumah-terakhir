@@ -9,6 +9,7 @@
  *   percobaan salah ke-3+ : ditambah petunjuk Arka, satu per percobaan.
  * Kepingan menyesatkan (tanpa slot, mis. "versi berkas 2014") yang ikut ditaruh memicu reaksi khusus.
  */
+import { L } from '../i18n/lang';
 import { checkCondition } from './condition';
 import { formatClock, parseClock } from './state';
 import type { BoardCardDef, BoardDef, BoardPhaseDef, BoardPhaseState, GameState } from './types';
@@ -163,7 +164,7 @@ export function resolvePhase(state: GameState, board: BoardDef, phaseId: string)
   if (result.filled < result.total) {
     return {
       kind: 'belum_penuh',
-      messages: ['Masih ada jam yang kosong. Isi semuanya dulu, baru rumah bisa menjawab.'],
+      messages: [L('Masih ada jam yang kosong. Isi semuanya dulu, baru rumah bisa menjawab.', 'Some hours are still empty. Fill them all first, then the house can answer.')],
       tries: current.tries,
     };
   }
@@ -183,9 +184,9 @@ export function resolvePhase(state: GameState, board: BoardDef, phaseId: string)
 }
 
 function firmText(correct: number): string {
-  if (correct === 0) return 'Tidak satu pun kepingan terasa kokoh.';
-  if (correct === 1) return 'Satu kepingan terasa kokoh.';
-  return `${correct} kepingan terasa kokoh.`;
+  if (correct === 0) return L('Tidak satu pun kepingan terasa kokoh.', 'Not a single piece feels solid.');
+  if (correct === 1) return L('Satu kepingan terasa kokoh.', 'One piece feels solid.');
+  return L(`${correct} kepingan terasa kokoh.`, `${correct} pieces feel solid.`);
 }
 
 // ------------------------------------------------------------ tampilan (view model)
@@ -268,7 +269,7 @@ export function boardView(state: GameState, board: BoardDef): BoardView {
         status === 'berjalan'
           ? phase.cards
               .filter((c) => !isCardAvailable(state, c) && c.slot !== undefined)
-              .map((c) => ({ id: c.id, hint: c.lockedHint ?? 'Belum ada buktinya.' }))
+              .map((c) => ({ id: c.id, hint: c.lockedHint ?? L('Belum ada buktinya.', 'No evidence for this yet.') }))
           : [],
     };
   });

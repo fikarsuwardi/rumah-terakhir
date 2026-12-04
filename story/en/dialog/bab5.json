@@ -1,0 +1,426 @@
+{
+  "dialogues": {
+    "bab5_mulai": {
+      "lines": [
+        {
+          "text": "Almost six. The living room window should have turned gray by now, like the upstairs window earlier. It is black. Black like three o'clock."
+        },
+        {
+          "text": "The rain stopped when a chair was pulled out in the kitchen. No drip from the gutter, no sigh of wind through the crack of the door. The house is no longer holding its breath. It lets it out, one very long exhale, and Arka stands inside it."
+        },
+        {
+          "text": "Morning is already out there. The house hasn't let it in yet."
+        },
+        {
+          "text": "Cold creeps up the back of Arka's neck, and it isn't the cold of the air. It's the cold of someone standing too close, waiting for you to notice."
+        },
+        {
+          "text": "I named the wrong person inside these walls. The house remembers, and it doesn't forgive quickly."
+        },
+        {
+          "text": "The floorboards don't creak under Arka's steps. The house seems to move aside a little, making way, like someone who has finally been told the truth."
+        },
+        {
+          "text": "I named the right person, and the house grew calm. Calm doesn't mean safe."
+        },
+        {
+          "text": "The house is neither cold nor warm. It waits, like someone who hasn't decided yet whether to trust their guest."
+        },
+        {
+          "text": "I haven't named anyone, or I'm not sure enough to name them. The house is weighing it up."
+        },
+        {
+          "text": "I keep asking whose side this house is on. Maybe that's the wrong question. A house has no enemies. It only has memories, and it won't let a single one of them be lied to."
+        },
+        {
+          "text": "From somewhere no one could point to, upstairs, the walls, or from inside Arka's own ear, comes a small voice."
+        },
+        {
+          "text": "Two."
+        },
+        {
+          "text": "Earlier tonight, under the boards, the whisper stopped at one. Now it is moving again."
+        },
+        {
+          "text": "Someone is counting. Not for me. I just happen to be standing inside the count."
+        },
+        {
+          "text": "The chair pulled out in the kitchen is still waiting. I have to go through the hallway to get there."
+        }
+      ]
+    },
+    "pintu_teras_bab5": {
+      "lines": [
+        {
+          "text": "Arka touches the front door. The handle isn't locked, and it won't go down. Held back, like a hand holding another hand."
+        },
+        {
+          "text": "The cold from the handle spreads into his wrist. The house isn't ready to let go of someone who once named the wrong person inside its walls."
+        },
+        {
+          "text": "The handle is warm and gives a little, but doesn't go all the way down. The house isn't holding Arka back out of anger. It's holding him because it isn't finished."
+        },
+        {
+          "text": "The door doesn't move. Not angry, not friendly. Like a servant waiting for the guest to finish a sentence."
+        },
+        {
+          "text": "It's not time to leave yet. There are things in this house that want to be heard to the end."
+        }
+      ]
+    },
+    "lorong_panjang_1": {
+      "lines": [
+        {
+          "text": "Arka walks toward the kitchen. Eight steps, as usual. The kitchen doorway stays as small as before, like a door seen through the wrong end of a telescope."
+        },
+        {
+          "text": "The bulb on the ceiling sways once, with no wind. The carpet under his feet feels longer than it did."
+        },
+        {
+          "text": "Arka's footsteps sound twice. One is his. The other comes half a second late, behind him."
+        },
+        {
+          "text": "His steps fall even and calm, as if the floor were adjusting itself to his feet."
+        },
+        {
+          "text": "I stop and count my steps. Eight, nine, ten. The kitchen doorway hasn't moved from where it was."
+        }
+      ]
+    },
+    "lorong_panjang_2": {
+      "lines": [
+        {
+          "text": "Arka walks on. Nineteen, twenty. He stops counting on purpose, the way you stop scratching a wound."
+        },
+        {
+          "text": "Behind him, at the end of the hallway he has just left, a door closes. Slowly, not slammed. The door to the foot of the stairs."
+        },
+        {
+          "text": "That door was open. I opened it myself."
+        },
+        {
+          "text": "He looks back. The hallway behind him is as long as the hallway ahead. From either end, far."
+        },
+        {
+          "text": "Seven."
+        },
+        {
+          "text": "A child counting seconds doesn't jump from two to seven. The one jumping is the house. It's folding that night so it fits in one hallway."
+        }
+      ]
+    },
+    "lorong_panjang_3": {
+      "lines": [
+        {
+          "text": "Arka stops fighting it. He doesn't speed up and doesn't slow down. He walks, like someone who already knows where he is being led."
+        },
+        {
+          "text": "And the kitchen doorway is in front of him. It never seemed any closer before that. Suddenly it is simply there."
+        },
+        {
+          "text": "The hallway didn't get shorter. I just stopped measuring it."
+        },
+        {
+          "text": "The house isn't keeping me here. It's showing me how far a lie can walk when nobody stops it."
+        },
+        {
+          "text": "Arka steps across the threshold. The smell of dish soap and soup just taken off the stove, a smell that has no business in a kitchen empty for twelve years."
+        },
+        {
+          "text": "The dining table is set. Five plates."
+        },
+        {
+          "text": "Five."
+        }
+      ]
+    },
+    "meja_lima": {
+      "lines": [
+        {
+          "text": "Five plates, all of them warm. Four in places Arka knows from the file: the head of the table, the mother's side, the sister's side, and the small chair pulled out. The fifth plate sits at the far right end, in a place that never held a plate on any night."
+        },
+        {
+          "text": "Four chairs. Twelve years ago I signed a file that counted four chairs."
+        },
+        {
+          "text": "The fifth plate is clean. Its spoon lies face down, set there by a neat, unhurried hand. Thin steam rises from the bowl in front of it, toward Arka."
+        },
+        {
+          "text": "The fifth chair slides half a hand-span back from the table. No hand."
+        },
+        {
+          "text": "The house set the table. Not for the family. For a guest."
+        },
+        {
+          "text": "And it's waiting for me to decide who the guest is."
+        }
+      ]
+    },
+    "meja_lima_2": {
+      "lines": [
+        {
+          "text": "Five plates, still warm. The fifth chair is still half a hand-span from the table, waiting."
+        },
+        {
+          "text": "I don't need to ask who it's waiting for. I need to sit in that chair and listen to what this house is keeping."
+        }
+      ]
+    },
+    "kursi_tamu_1": {
+      "lines": [
+        {
+          "text": "Arka pulls out the fifth chair and sits down. He doesn't remember deciding to. The wood is warm, and his shoulders drop like the shoulders of someone who has just been invited."
+        },
+        {
+          "text": "From this chair the whole table is in view. The empty head of the table. The mother's chair. The sister's chair. And directly across, the small chair pulled out, with scratches under its seat, facing an empty plate."
+        },
+        {
+          "text": "Someone has sat here before. Not just once. No face, only the pressure in the cushion and footsteps of the same length, every year, on the same day, at ten forty. Whoever it was set one plate in front of that small chair. One plate, one spoon."
+        },
+        {
+          "text": "I came earlier this year. You don't have to answer. I know you can hear me."
+        },
+        {
+          "text": "Come home, whenever you're ready. I'm waiting."
+        },
+        {
+          "text": "The wood under Arka goes cold all at once, like a chair that knows he is not the guest it invited."
+        },
+        {
+          "text": "The chair doesn't go cold. The house lets Arka sit until the memory is finished, patiently, the way you let someone finish a hard sentence."
+        },
+        {
+          "text": "Every year. Facing an empty chair and talking to someone they were sure could hear."
+        },
+        {
+          "text": "This isn't someone lurking. This is someone waiting for something they think belongs to them."
+        },
+        {
+          "text": "Twelve."
+        },
+        {
+          "text": "Twelve years, twelve plates. The house counts the same thing in its own way."
+        },
+        {
+          "text": "In the hallway, far behind him, something lifts the telephone receiver."
+        },
+        {
+          "text": "The phone with the cut cord. No one can call from it, and someone is answering it."
+        }
+      ]
+    },
+    "kursi_tamu_2": {
+      "lines": [
+        {
+          "text": "The fifth chair is pulled neatly away from the table, warm, waiting for someone who won't sit there tonight."
+        },
+        {
+          "text": "I've sat in that chair once. That's enough."
+        }
+      ]
+    },
+    "telepon_ibu": {
+      "lines": [
+        {
+          "text": "The black receiver has lifted from its cradle, half a finger above the phone, trembling as if just let go. The cord is still cut clean. From the small holes at its end comes a voice."
+        },
+        {
+          "text": "That line has been dead for twelve years. It isn't connected to anything."
+        },
+        {
+          "text": "A woman's voice, low and controlled, like someone on the phone with her palm covering half the mouthpiece."
+        },
+        {
+          "text": "Good evening, sir. I'm sorry to call so late. Yes, we're all at home. No, nothing's wrong."
+        },
+        {
+          "text": "The child has calmed down. I've taken care of it, sir. By tomorrow morning everything will be as usual."
+        },
+        {
+          "text": "The gentleman from the foundation mustn't find out. The neighbors mustn't find out. We're a respectable family, sir. Always respectable."
+        },
+        {
+          "text": "A long pause. On the other end, which is connected to nothing, someone answers, and Arka cannot hear the answer. The house kept only one side of the conversation."
+        },
+        {
+          "text": "Thank you, sir. I know you understand."
+        },
+        {
+          "text": "A soft click. The receiver is set down carefully, like someone who doesn't want to wake anyone, or doesn't want anyone to hear her hang up."
+        },
+        {
+          "text": "Ten fifty. Her child had just been locked in. She didn't call a doctor. She didn't call the police. She called someone who could protect the name."
+        },
+        {
+          "text": "She didn't shout. That's the worst part. Silence was a job in this house, and she did it very well."
+        },
+        {
+          "text": "Upstairs, a stair creaks once, like someone who has just finished listening to that conversation too."
+        },
+        {
+          "text": "Twenty-eight."
+        },
+        {
+          "text": "Beside Arka, the door to Nadia's room slides open a hand-span. A smell of cheap soap, warm, like someone who has just stood up from the dressing table."
+        },
+        {
+          "text": "Nadia heard that conversation too. She was the first to get up."
+        }
+      ]
+    },
+    "bedak_nadia": {
+      "lines": [
+        {
+          "text": "The small lamp beside the dressing table mirror is on, yellow, and beneath it lies an open powder compact, its puff still damp."
+        },
+        {
+          "text": "The mirror shows only the room behind Arka and the door he just came through. No one else. But from the dressing table stool comes something small: a puff being patted softly, twice, three times."
+        },
+        {
+          "text": "Chin up. Don't move. Just for a second."
+        },
+        {
+          "text": "Tomorrow in PE, don't roll up your sleeves. Just say you fell off your bike. Everyone believes a kid who fell off a bike."
+        },
+        {
+          "text": "One tap of a finger on the dressing table. Soft, barely more than a breath. I'm here."
+        },
+        {
+          "text": "I'm sorry. I'm sorry, little brother. I can't make them stop yet. I can only make people not see it."
+        },
+        {
+          "text": "She covered her little brother's bruises with powder. She thought it was help."
+        },
+        {
+          "text": "And it was help. It was also part of this house's lie. Both are true."
+        },
+        {
+          "text": "The puff is set down. The small lamp by the mirror dims slowly, not out, like someone lowering their voice."
+        },
+        {
+          "text": "Forty-one."
+        },
+        {
+          "text": "Her diary is on the bookshelf. Its pages are moving on their own."
+        },
+        {
+          "text": "I've heard them both. There's one place left I haven't been since the house started counting: under the stairs."
+        }
+      ]
+    },
+    "halaman_robek": {
+      "lines": [
+        {
+          "text": "The green diary opens by itself on the shelf, page after page, as if turned by the wind. There is no wind. It stops between the page for 2 September and a hurried page with no date, at the bare edge where a sheet was torn out."
+        },
+        {
+          "text": "Torn out neatly, along a ruler. Not in a hurry. Someone who didn't want it read, but didn't want to damage anything either."
+        },
+        {
+          "text": "Arka rubs the side of his pencil gently over the page beneath. Writing that was once pressed too hard comes up as white lines on gray."
+        },
+        {
+          "text": "Raka said he has another blank tape ready, and this time it isn't for Father and it isn't for the police. It's for anyone willing to listen to the end."
+        },
+        {
+          "text": "If something happens, he said, he'll record the last part himself and put it in the place where he always counts. I told him not in his room, not in the kitchen, they'll find it. He said, Nadia, they never look underneath."
+        },
+        {
+          "text": "Underneath. Where he counted, where he hid, and the only place in this house the police never searched."
+        },
+        {
+          "text": "One more tape, for anyone willing to listen to the end."
+        },
+        {
+          "text": "Twelve years ago I signed that file, and not one of us ever looked underneath."
+        },
+        {
+          "text": "The dressing table. Its little lamp has switched itself on."
+        },
+        {
+          "text": "I've heard them both. There's one place left I haven't been since the house started counting: under the stairs."
+        }
+      ]
+    },
+    "hitungan_dinding": {
+      "lines": [
+        {
+          "text": "Twenty-one marks on the wall, four groups of five and one line left unfinished. Arka touches that last line with his fingertip."
+        },
+        {
+          "text": "The wood is warm. And under his palm something is pulsing, slow and steady, like the pulse at someone's wrist. Counting."
+        },
+        {
+          "text": "Not one voice. Many, layered, from different nights, the same child, from the smallest to the most tired. Twenty-two. Twenty-three. Twenty-four."
+        },
+        {
+          "text": "Fifty-seven. Fifty-eight. Fifty-nine."
+        },
+        {
+          "text": "And it stops. Not at the end. One number before the end, like a child holding their breath in the last second before opening a door."
+        },
+        {
+          "text": "The whole house stops with it. No rain, no hum, no clock. Three very long seconds."
+        },
+        {
+          "text": "Then, from under the floorboards, right beneath the folded blanket, three knocks."
+        },
+        {
+          "text": "Three."
+        },
+        {
+          "text": "Not one: I'm here. Not two: I'm fine. Three. Help."
+        },
+        {
+          "text": "No more knocks come."
+        }
+      ]
+    },
+    "bab5_akhir": {
+      "lines": [
+        {
+          "text": "Nadia told him to count to sixty, then come out. This house stopped at fifty-nine. For twelve years."
+        },
+        {
+          "text": "Those three knocks could be a memory: a child hiding under the stairs, hearing footsteps stop right above their head, and knocking, just that once, without hope."
+        },
+        {
+          "text": "Or not a memory."
+        },
+        {
+          "text": "I don't know yet. And I won't name anything I haven't heard to the end."
+        },
+        {
+          "text": "The floorboards under the blanket are slightly lighter than the boards around them, as if often touched. The nails were driven in from below."
+        },
+        {
+          "text": "One tape, in the place no one searched. I know where. I don't know how yet."
+        },
+        {
+          "text": "The cold in the house no longer keeps its distance from Arka. It turns around and waits to see what he will do next."
+        },
+        {
+          "text": "I named the wrong person once, and this house still remembers. I won't name anyone again until I've heard it myself."
+        },
+        {
+          "text": "The house makes no more sound. Not out of anger. Because it has heard what it was waiting for: someone who named the right name and is still willing to listen to the end."
+        },
+        {
+          "text": "It takes the side of memory, not mine. It's just that tonight, that memory trusts me a little more."
+        },
+        {
+          "text": "The house hasn't taken Arka's side yet. It takes the side of memory, and all through this night that memory has begun, little by little, to trust him."
+        },
+        {
+          "text": "This house doesn't take the killer's side, and it doesn't take the victims' side. It takes the side of what really happened."
+        },
+        {
+          "text": "And what really happened is still under this floor."
+        },
+        {
+          "text": "Above his head, in the living room, the grandfather clock that stopped at 03:13 ticks once."
+        }
+      ]
+    }
+  }
+}
