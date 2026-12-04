@@ -3,11 +3,12 @@
 Dokumen kerja untuk sesi berikutnya. Perbarui bagian "Selesai" dan centang langkah setiap kali
 satu tahap rampung. Urutan tahap adalah urutan yang disarankan, bukan keharusan.
 
-Status saat ini: **Tahap 0 (fondasi), Tahap 1 (Bab 1 penuh), Bab 2, Bab 3, dan Bab 4 (bagian dari
-Tahap 2) selesai.** Versi 0.5.0. Bab 1 sampai Bab 4 bisa dimainkan dari Mulai sampai kartu Bab 5
-(sedang dibuat). Setelah Bab 4: 30 bukti, kebenaran 84, kecurigaan Raka 11, Bima 14, Pak Hadi 3
-(kebenaran 89 bila pemain menyebut Bima dengan benar). Panel Tersangka dan aksi tuduhan sudah ada;
-keputusan akhir dan layar ending belum. Langkah berikutnya: Bab 5, Rumah Memilih Sisi.
+Status saat ini: **Tahap 0 (fondasi), Tahap 1 (Bab 1 penuh), Bab 2, Bab 3, Bab 4, dan Bab 5
+(bagian dari Tahap 2) selesai.** Versi 0.6.0. Bab 1 sampai Bab 5 bisa dimainkan dari Mulai sampai
+kartu Bab 6 (sedang dibuat). Setelah Bab 5: 35 bukti, kebenaran 91, kecurigaan Raka 11, Bima 16, Pak
+Hadi 3 (kebenaran 96 bila pemain menyebut Bima dengan benar, 71 bila ia menyebut Raka dengan salah).
+Panel Tersangka, aksi tuduhan, dan sikap rumah (Bab 5) sudah ada; keputusan akhir dan layar ending
+belum. Langkah berikutnya: Bab 6, Kebenaran Terakhir.
 
 ## Selesai (Tahap 0: fondasi dan irisan Bab 1)
 
@@ -345,6 +346,88 @@ Tertunda dari Bab 4 (sengaja tidak dikerjakan):
 - [ ] **Event Bab 2 dengan `ketukan`** masih tiga dentuman (tertunda sejak Bab 3).
 - [ ] **Uji HP sungguhan** tetap di Tahap 7.
 
+## Selesai (Tahap 2d: Bab 5 Rumah Memilih Sisi, versi 0.6.0)
+
+Target: Bab 5 dapat dimainkan dari kartu Bab 5 sampai kartu Bab 6, dengan rumah yang memihak
+ingatan.
+
+- [x] **Konten:** 14 dialog (`story/dialog/bab5.json`), lima bukti baru (kebenaran 7, total 91;
+      kecurigaan Bima +2, lainnya tidak berubah), tanpa ruangan baru. Tiga latar baru lewat
+      `artVariants` (`ruang_tamu_gelap`, `lorong_panjang`, `dapur_tamu`), satu hotspot baru
+      (`kursi_tamu`), dan interaksi Bab 5 pada tujuh hotspot lama. Alur: lorong tiga langkah, kursi
+      kelima, telepon Bu Santosa, lalu bedak Nadia dan halaman robek (bebas urutan), lalu dinding
+      hitungan; tanpa jalan buntu (25 urutan acak teruji). Pertanyaan Bab 6 tetap terbuka (dijaga
+      tes): siapa yang membuka selot, isi balasan Raka, dan apakah Raka hidup.
+- [x] **Rumah memihak:** sikap dingin, tenang, atau menunggu dibaca dari `accusations` lewat flag
+      yang sudah ada (`accused:raka`, `accused:pak_hadi`, `tuduhan_bima_berdasar`), tanpa field
+      `GameState` baru. Variasinya di dialog pembuka dan penutup, lorong, kursi kelima, pintu depan,
+      dan profil audio. Tidak ada hukuman: tiga sikap menyelesaikan bab dengan skor yang sama.
+      Kondisi baru `anyFlags` (ATAU) di `Condition`, divalidasi di `validateContent`.
+- [x] **Audio:** dua suara sintetis baru (`dentang_piring`, `hembus_rumah`, total 30), tiga profil
+      (`sisi`, `sisi_dingin`, `sisi_tenang`) dengan kolam sendiri di delapan ruangan dalam, dan 24
+      event baru (total 124). Hitungan anak naik sampai 59 dan berhenti, keheningan 2,5 dan 3 detik,
+      tiga ketukan "tolong" memakai `ketukan` sedangkan satu ketukan memakai `ketuk`. Volume event
+      0,08 sampai 0,2.
+- [x] **Simpanan:** `SAVE_VERSION` tetap 3 (tidak ada field baru). Simpanan 0.5.0 di kartu Bab 5
+      langsung Lanjutkan ke isi Bab 5 (pemicu `bab5_mulai` menunggu `kartu_bab5_ditutup`). Fixture
+      asli `SAVE_V3_BAB5_CARD` (tanpa tuduhan) dan `SAVE_V3_BAB5_CARD_RAKA` (tuduhan salah ke Raka)
+      dibekukan di `tests/playthrough.ts`, ditangkap dari build 0.5.0 di browser. Simpanan di awal
+      Bab 6 menampilkan kartu "sedang dibuat".
+- [x] **Tes:** `tests/bab5.test.ts` (alur penuh, gerbang, 25 urutan acak, tiga sikap rumah dan
+      perubahan di tengah bab, suara, ambiguitas, dua fixture 0.5.0, `anyFlags`),
+      perluasan `tests/content.test.ts`, `tests/bab4.test.ts`, `tests/accusation.test.ts`, dan
+      `tests/playthrough.ts` (`BAB5_STEPS`, `startBab5`).
+
+Verifikasi: `npm run typecheck` bersih, `npm test` 339 dari 339 lolos (15 berkas), `npm run build`
+sukses (index 280,35 kB, 73,46 kB gzip; phaserGame 48,96 kB, 16,59 kB gzip; css 16,35 kB, 4,27 kB
+gzip; phaser 1.481,77 kB, 339,84 kB gzip). Main penuh dengan klik dan ketuk nyata di Chrome headless
+desktop (1280x720) dan HP (375x812, dpr 2, sentuhan), skenario `semua`: main baru dari Mulai sampai
+kartu Bab 6 (satu tuduhan benar ke Bima, rumah tenang), Lanjutkan dari simpanan 0.3.0 di kartu Bab 3,
+Lanjutkan dari simpanan 0.4.0 di kartu Bab 4 sampai kartu Bab 6 (tuduhan salah ke Raka lalu benar ke
+Bima, rumah dingin), serta Lanjutkan dari dua simpanan asli 0.5.0 di kartu Bab 5 (tanpa tuduhan,
+rumah menunggu; dan tuduhan salah ke Raka, rumah dingin): 560 pemeriksaan per perangkat, semuanya
+lolos, tanpa galat konsol. Skenario lama `lanjut020` (simpanan 0.2.0 di kartu Bab 2) juga lolos di
+desktop. Hasil akhir: kebenaran 96 (tenang), 91 (menunggu), 76 dan 71 (dingin), kecurigaan Raka 11,
+Bima 16, Pak Hadi 3, 35 bukti, kartu Bab 6 "sedang dibuat". Render offline 30 suara: tanpa NaN.
+
+Temuan saat pengerjaan (sudah dikerjakan):
+- Setelah Bab 5 menjadi `tersedia` dan varian Bab 5 diletakkan paling depan, sepuluh tes lama
+  (status bab, indeks `audioVariants[0]`, jumlah efek `time` Bab 1, simpanan di awal Bab 5) gagal dan
+  diperbarui (`.find` menurut nama, bukan indeks).
+- Pada main HP penuh yang pertama (dua Chrome berjalan bersamaan, CPU padat) satu ketukan ke `ke_dapur`
+  di langkah ketiga lorong tidak sampai ke hotspot dan rangkaian pemeriksaan sesudahnya ikut gagal.
+  Tidak terulang pada dua main HP berikutnya (satu skenario tunggal dan satu `semua` penuh, tanpa
+  peringatan diagnostik) dan tidak pernah terjadi di desktop, jadi dinilai ketukan yang hilang akibat
+  beban pada skrip uji, bukan galat game. Skrip uji sekarang mencatat peringatan dan mengulang satu
+  kali bila itu terjadi lagi. Patut dicek di perangkat sungguhan (Tahap 7).
+- Kondisi `anyFlags` baru dibuat karena sikap dingin ("Raka atau Pak Hadi pernah dituduh") butuh
+  logika ATAU yang tidak bisa diungkapkan dengan `flags` dan `notFlags`.
+
+Skor setelah Bab 5 dan ambang ending:
+- Kebenaran 91 (84 + 7) tanpa tuduhan. Dengan tuduhan: 96 (Bima disebut benar), 71 (Raka atau Pak
+  Hadi disebut salah), 76 (Raka salah lalu Bima benar), 51 (dua salah), 56 (dua salah lalu Bima
+  benar). Kecurigaan Raka 11, Bima 16, Pak Hadi 3 (hanya `ingatan_kursi_tamu` menunjuk Bima, +2).
+  Bab 5 sendiri tidak menghukum dan tidak menghadiahi.
+- Ambang ending **tidak diubah** (Terbuka dan Pahit 60, Rahasia 85, tiga ingatan). Usulan angka
+  ada di "Saran untuk Bab 6".
+
+Tertunda dari Bab 5 (sengaja tidak dikerjakan):
+- [ ] **Level audio Bab 5 belum disetel telinga.** Terutama: pintu lorong yang menutup di belakang
+      (0,2), embusan rumah, kerapatan bisikan hitungan, dan perbedaan terasa antara profil `sisi`,
+      `sisi_dingin`, dan `sisi_tenang`. Suara baru hanya diperiksa lewat render offline.
+- [ ] **Latar Bab 5 baru dilukis dengan kode dan belum dipoles** (`lorong_panjang` hanya empat
+      kotak pintu, `dapur_tamu` tanpa animasi uap). Tahap 6.
+- [ ] **Sikap rumah hanya mengubah suara dan teks**, bukan lukisan. Sikap dingin tidak punya
+      varian latar sendiri (sengaja, supaya tes varian tetap sederhana).
+- [ ] **Sikap tidak tersimpan** sebagai field: dibaca dari flag tuduhan setiap kali. Bila Bab 6
+      menambah tuduhan baru di tengah bab, dialog Bab 5 yang diulang ikut berubah (tidak ada yang
+      diulang saat ini).
+- [ ] **Lorong yang memanjang hanya sekali.** Pulang dari dapur lewat lorong lagi tidak
+      memanjang. Bila ingin lebih menekan, tambah variasi per kunjungan (hati-hati agar tidak
+      menjadi gerbang paksa).
+- [ ] **Event Bab 2 dengan `ketukan`** masih tiga dentuman (tertunda sejak Bab 3).
+- [ ] **Uji HP sungguhan** tetap di Tahap 7.
+
 ## Tahap 2: Bab 2 sampai Bab 6 (cerita dan ruangan)
 
 Setiap bab punya berkas dialog sendiri (`story/dialog/babN.json`), ruangan baru di
@@ -359,39 +442,70 @@ alur.
 - [x] **Bab 4, Raka Bukan Satu-satunya:** keberadaan Bima, dokumen adopsi, surat B yang lain.
       Pemain mulai bisa menuduh (panel Tersangka). Kecurigaan antar tersangka ditampilkan secara
       kualitatif. Selesai di 0.5.0.
-- [ ] **Bab 5, Rumah Memilih Sisi:** rumah "menyerang" secara psikologis lewat suara, ruangan yang
+- [x] **Bab 5, Rumah Memilih Sisi:** rumah "menyerang" secara psikologis lewat suara, ruangan yang
       berubah, dan ingatan keluarga. Tanpa monster. Ruangan yang sama dengan isi berbeda, lorong
-      yang terasa lebih panjang, pintu yang tertutup di belakang.
+      yang terasa lebih panjang, pintu yang tertutup di belakang. Rumah memihak lewat tuduhan
+      Arka. Selesai di 0.6.0.
 - [ ] **Bab 6, Kebenaran Terakhir:** rekaman terakhir Raka, UI tuduhan dan keputusan akhir
       (buka kasus, tutup kasus, lindungi Raka), jalur untuk keempat ending.
 
-## Saran untuk Bab 5 (dari sesi Bab 4)
+## Saran untuk Bab 6 (dari sesi Bab 5)
 
-- Mulai dari kartu Bab 5 (simpanan sudah di awal Bab 5: `startRoom` dan `startTime` di
-  `story/chapters.json`, status `direncanakan` perlu diganti `tersedia`). Bab 4 berakhir di ruang
-  tamu sekitar 05.50, dengan semua suara berhenti tiga detik dan kursi bergeser di dapur. Dialog
-  pembuka bertumpu pada pertanyaan Arka: rumah ini memihak siapa.
-- Ikuti pola kartu bab: `chapterCardFlag(5)`, pemicu `bab5_mulai` menunggu `kartu_bab5_ditutup`,
-  `resume()` sudah menanganinya untuk bab `tersedia`. Bekukan simpanan asli di kartu Bab 5 sebagai
-  fixture (`SAVE_V3_BAB5_CARD`), ditangkap dari build 0.5.0 di browser seperti `SAVE_V3_BAB4_CARD`.
-- Bab 5 baru boleh membuat rumah "menyerang" secara psikologis, tanpa monster: ruangan yang sama
-  dengan isi berbeda (`artVariants` dan `audioVariants` per progres), lorong yang terasa lebih
-  panjang, pintu yang menutup di belakang, dan ingatan keluarga yang diputar. Pakai
-  `GameState.accusations` untuk memihak: rumah yang pernah dituduh salah (mis. Raka disebut)
-  menjawab lebih dingin, sedangkan yang menuduh Bima dengan benar lebih tenang. Jangan buat
-  rumah memihak berarti menghukum pemain: salah tuduh tetap harus bisa dilanjutkan.
-- Pertanyaan yang sengaja dibiarkan terbuka untuk Bab 5 dan 6: siapa yang membukakan selot
-  pukul 01.30 (Raka, Nadia, atau jendela kamar Raka), apa yang Raka tulis membalas surat Bima,
-  dan apakah Raka masih di rumah (ketuk dua kali dari bawah tangga). Jangan dijawab sebelum Bab 6.
-- Rekaman terakhir Raka (Bab 6) menentukan `raka_terlibat` dan `raka_hidup`. Arka berjanji tidak
-  menyebut apa pun tentang Raka sebelum mendengarnya sendiri (akhir Bab 4), jadi menuduh Raka
-  setelah Bab 4 terasa melanggar janji itu. Itu disengaja.
-- Anggarkan kebenaran: setelah Bab 4 sisa 16 poin (11 bila tuduhan benar sudah diambil) untuk Bab 5
-  dan 6 bila ambang tidak diubah. Bab 5 sekitar 6 poin dan Bab 6 sekitar 6 poin.
-- Jangan mengucapkan "Kamu sudah dengar?" utuh sebelum ending. Hitungan "satu" dari akhir Bab 2
-  (keputusan 19) siap dipakai lagi sebagai hitungan naik di Bab 5.
-- Panel Tersangka sudah menyala. Bab 6 hanya perlu menambah keputusan akhir (buka kasus, tutup
-  kasus, lindungi Raka) di `GameSession.decide` dan layar ending, bukan mengubah panel.
+- Mulai dari kartu Bab 6 (simpanan sudah di awal Bab 6: ganti `status` di `story/chapters.json`
+  dari `direncanakan` ke `tersedia`, lengkapi `startRoom` dan `startTime`; Bab 5 berakhir di ruang di
+  bawah tangga sekitar 06.10 sampai 06.20). Ikuti pola kartu bab: `chapterCardFlag(6)`, pemicu
+  `bab6_mulai` menunggu `kartu_bab6_ditutup`. Bekukan simpanan asli di kartu Bab 6 sebagai fixture
+  (`SAVE_V3_BAB6_CARD`), ditangkap dari build **0.6.0** di browser, sebelum mengubah apa pun. Bila
+  Bab 6 menambah field ke `GameState` (mis. `decision` sudah ada, tetapi bukti yang dipakai tuduhan
+  belum), naikkan `SAVE_VERSION`, tulis migrasi, dan tambah tes di `tests/save.test.ts`.
+- Pintu ke Bab 6 sudah dibuka Bab 5: halaman robek menunjuk kaset terakhir Raka "di bawah", papan di
+  bawah selimut lebih terang dan paku terpasang dari bawah, dan tiga ketukan "tolong" baru saja
+  terdengar. Saran mekanik pembukaan (puzzle ringan, tanpa hukuman): Arka menjawab kode ketukan
+  Nadia dan Raka dari buku harian (satu "aku di sini", dua "aku baik-baik saja") dengan urutan yang
+  benar, lalu papan melonggar. Jawaban salah hanya membuat rumah diam. Ini juga menjadi satu puzzle
+  Tahap 3.
+- Pertanyaan yang sengaja dibiarkan terbuka (jangan dijawab sebelum Bab 6): siapa yang membukakan
+  selot pukul 01.30, apa yang Raka tulis membalas surat Bima, apakah tiga ketukan di Bab 5 adalah
+  ingatan atau Raka yang masih hidup, dan keterlibatan Raka. Rekaman terakhir Raka menjawab
+  semuanya dan menentukan flag `raka_terlibat` dan `raka_hidup` (keputusan 6, 7, 25, 32, 33, 43).
+  "Kamu sudah dengar?" baru boleh diucapkan utuh di ending, dan angka "enam puluh" dicadangkan untuk
+  Bab 6 atau ending (hitungan berhenti di lima puluh sembilan).
+- Rumah sudah memihak di Bab 5 tanpa hukuman. Bab 6 boleh membaca `accusations` lagi untuk nuansa
+  (rekaman diputar lebih lembut bila rumah tenang), tetapi jangan menambah gerbang yang memaksa
+  pemain menebus tuduhan salah.
+- Anggaran kebenaran: setelah Bab 5 sisa 9 poin (kebenaran 91), dan tuduhan benar ke Bima menambah 5
+  sekali. Bab 6 sebaiknya menambah **sekitar 5 poin** supaya jalur sempurna (tanpa tuduhan salah,
+  Bima disebut benar) berakhir tepat di 100 (91 + 5 + 5, dibatasi 100 oleh `truthMax`).
+- Jalur dan skor akhir bila Bab 6 menambah 5: sempurna 100; Raka salah sekali lalu Bima benar 81;
+  dua tuduhan salah lalu Bima benar 61; tanpa tuduhan 96 (tetapi ending selalu Rumah Menang karena
+  `accusation` null); hanya tuduhan salah 76 atau 56 (selalu Rumah Menang).
+- **Usulan ambang ending untuk Tahap 4** (semua di `src/core/balance.ts`, jangan diubah sebelum
+  Bab 6 ada, lalu tes `tests/ending.test.ts` dan `tests/bab4.test.ts` ikut diperbarui):
+  - `truthOpenMin` 60 menjadi **75**: pemain dengan satu tuduhan salah (81) masih dapat Kebenaran
+    Terbuka atau Keadilan Pahit, tetapi dua tuduhan salah (61) tidak. Pada 60 ambang ini sudah
+    terlewati sejak Bab 3 dan tidak membedakan siapa pun.
+  - `truthSecretMin` tetap **85**: hanya jalur sempurna (100) yang melewatinya, karena satu tuduhan
+    salah (81) sudah di bawah. Menaikkannya ke 92 tidak mengubah siapa yang lolos, jadi tidak perlu.
+  - `ingatanSecretMin` 3 sudah tidak berarti (ada 13 ingatan dan semuanya wajib). Usulan: ganti
+    dengan satu bukti atau flag opsional Bab 6 untuk jalur Rahasia (mis. ingatan di papan bawah
+    tangga yang hanya terbuka bila Arka menjawab kode ketukan dua kali), atau naikkan ke 13 bila
+    tidak ingin menambah mekanik.
+  - `bimaProofThreshold` 8 aman (Bima 16 setelah Bab 5). Pembeda sebenarnya adalah aturan bukti
+    pendukung tuduhan (`accuseSupportMin` 4), bukan ambang ini.
+- **Syarat keempat ending berdasarkan skor sekarang:**
+  1. **Kebenaran Terbuka:** keputusan `buka_kasus`, `accusation` = Bima, kecurigaan Bima minimal 8
+     (sudah 16), kebenaran minimal 75, dan `raka_terlibat` tidak menyala.
+  2. **Keadilan Pahit:** syarat yang sama dengan Kebenaran Terbuka, ditambah `raka_terlibat`
+     (rekaman terakhir didengar penuh dan mengungkap keterlibatan Raka, keputusan 6 dan 7).
+  3. **Rumah Menang:** semua yang lain: tutup kasus, tidak ada tuduhan, tuduhan terakhir bukan
+     Bima, kebenaran di bawah 75, atau melindungi Raka tanpa syarat Rahasia.
+  4. **Rahasia:** keputusan `lindungi_raka`, `accusation` = Bima dengan bukti, `raka_hidup` menyala,
+     kebenaran minimal 85 (jalur sempurna saja), dan satu penanda opsional jalur Rahasia (di atas).
+- Keputusan akhir (buka kasus, tutup kasus, lindungi Raka) masuk lewat `GameSession.decide` dan
+  layar ending; panel Tersangka tidak perlu diubah. Kalimat "Kamu sudah dengar?" hanya di layar
+  ending (`finalWhisper`), dan teks ending belum ditulis (`story/endings.json` masih kerangka).
+- Panel Tersangka sudah menyala dan tuduhan sudah dicatat. Ending Rumah Menang sebaiknya tetap tanpa
+  sosok dan tanpa adegan penyerangan eksplisit (aturan proyek): cukup suara, pintu, dan keheningan.
 
 ## Tahap 3: Puzzle investigasi
 

@@ -17,7 +17,8 @@
         { "when": { "evidence": ["catatan_rak_pisau"] }, "text": "Pisau daging dari dapur, dengan sidik jarinya di gagang. Di sinilah berkas 2014 berhenti membaca." },
         { "when": { "evidence": ["laci_kamar_raka"] }, "text": "Pisau itu ditemukan di laci kamarnya, tetapi diletakkan lurus dan rapi, bukan disembunyikan." },
         { "when": { "evidence": ["ingatan_ruang_rahasia"] }, "text": "Pada pukul 04.10 ia bersembunyi di bawah tangga. Orang yang melarikan diri tidak bersembunyi di dalam rumahnya sendiri." },
-        { "when": { "evidence": ["surat_b_lama"] }, "text": "Ia menyimpan surat dari seseorang di luar rumah, dan membalasnya. Apa yang ia tulis tidak ada di tangan Arka." }
+        { "when": { "evidence": ["surat_b_lama"] }, "text": "Ia menyimpan surat dari seseorang di luar rumah, dan membalasnya. Apa yang ia tulis tidak ada di tangan Arka." },
+        { "when": { "evidence": ["catatan_halaman_robek"] }, "text": "Menyiapkan satu kaset lagi untuk siapa pun yang mau mendengar sampai habis, dan akan menaruhnya di tempat ia menghitung. Arka belum menemukannya." }
       ],
       "wrongDialogue": "tuduh_raka_salah"
     },
@@ -32,7 +33,8 @@
         { "when": { "evidence": ["kesaksian_pak_hadi"] }, "text": "Memperkenalkan diri kepada Pak Hadi sebagai kakak Raka, dan menitipkan amplop setiap tahun." },
         { "when": { "evidence": ["buku_jaga_tahunan"] }, "text": "Datang setiap 9 November pukul 10.40, merawat gagang, engsel, dan selot rumah yang katanya kosong." },
         { "when": { "evidence": ["permohonan_bima"] }, "text": "Tulisan tangan dan huruf B yang berkait pada surat anak sebelas tahun itu sama dengan surat di kotak surat teras." },
-        { "when": { "evidence": ["ingatan_pintu_belakang"] }, "text": "Masuk lewat pintu belakang pukul 01.30, ke dalam rumah yang seseorang sudah membukakan untuknya." }
+        { "when": { "evidence": ["ingatan_pintu_belakang"] }, "text": "Masuk lewat pintu belakang pukul 01.30, ke dalam rumah yang seseorang sudah membukakan untuknya." },
+        { "when": { "evidence": ["ingatan_kursi_tamu"] }, "text": "Setiap tahun duduk di kursi yang ditarik untuk tamu, menghadap kursi kecil yang kosong, dan bicara pada anak yang ia yakin mendengarnya. Ia tidak mengintai. Ia menunggu." }
       ],
       "rightDialogue": "tuduh_bima_benar"
     },

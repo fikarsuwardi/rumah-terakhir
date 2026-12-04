@@ -526,6 +526,27 @@ const SOUNDS: Record<SoundId, Builder> = {
     return tapeVoice(env, out, t, rate, { f0: 200, formant: 1.1, syllables: [7, 12], peak: 0.45, hp: 160, lp: 2800, hiss: false });
   },
 
+  dentang_piring(env, out, t, rate) {
+    // Sendok menyentuh porselen: tiga denting kecil yang cepat meredup, tidak sama tingginya.
+    const ping = (at: number, f: number, peak: number): void => {
+      const when = t + at / rate;
+      tone(env, out, when, { type: 'sine', f0: f * rate, f1: f * 0.985 * rate, dur: 0.22 / rate, peak, attack: 0.002 });
+      tone(env, out, when, { type: 'sine', f0: f * 2.76 * rate, dur: 0.1 / rate, peak: peak * 0.35, attack: 0.002 });
+      burst(env, out, when, { dur: 0.02, type: 'bandpass', freq: 4200 * rate, q: 3, peak: peak * 0.4, attack: 0.001 });
+    };
+    ping(0, 2350, 0.3);
+    ping(0.31, 1980, 0.18);
+    ping(0.58, 2600, 0.1);
+    return 0.9 / rate;
+  },
+
+  hembus_rumah(env, out, t, rate) {
+    // Rumah menarik napas: embusan derau rendah yang naik pelan lalu turun, ditemani dengung yang sangat rendah.
+    burst(env, out, t, { dur: 2.6 / rate, type: 'lowpass', freq: 520 * rate, freqEnd: 180 * rate, q: 0.8, peak: 0.34, attack: 1.1 });
+    tone(env, out, t, { type: 'sine', f0: 52 * rate, f1: 44 * rate, dur: 2.6 / rate, peak: 0.1, attack: 1.2 });
+    return 2.7 / rate;
+  },
+
   jam_tik(env, out, t, rate) {
     burst(env, out, t, { dur: 0.04, type: 'bandpass', freq: 2200 * rate, q: 8, peak: 0.55, attack: 0.002 });
     tone(env, out, t, { type: 'sine', f0: 900 * rate, f1: 500 * rate, dur: 0.07, peak: 0.3, attack: 0.002 });

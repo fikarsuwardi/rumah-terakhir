@@ -198,6 +198,13 @@
           "h": 420,
           "interactions": [
             {
+              "when": {
+                "chapterMin": 5,
+                "chapterMax": 5
+              },
+              "dialogue": "pintu_teras_bab5"
+            },
+            {
               "effects": [
                 {
                   "type": "room",
@@ -302,6 +309,31 @@
       "audioVariants": [
         {
           "when": {
+            "chapterMin": 5,
+            "anyFlags": [
+              "accused:raka",
+              "accused:pak_hadi"
+            ]
+          },
+          "profile": "sisi_dingin"
+        },
+        {
+          "when": {
+            "chapterMin": 5,
+            "flags": [
+              "tuduhan_bima_berdasar"
+            ]
+          },
+          "profile": "sisi_tenang"
+        },
+        {
+          "when": {
+            "chapterMin": 5
+          },
+          "profile": "sisi"
+        },
+        {
+          "when": {
             "flags": [
               "lampu_mati"
             ]
@@ -310,6 +342,12 @@
         }
       ],
       "artVariants": [
+        {
+          "when": {
+            "chapterMin": 5
+          },
+          "art": "ruang_tamu_gelap"
+        },
         {
           "when": {
             "flags": [
@@ -326,6 +364,31 @@
       "art": "tangga",
       "audioProfile": "tangga",
       "audioVariants": [
+        {
+          "when": {
+            "chapterMin": 5,
+            "anyFlags": [
+              "accused:raka",
+              "accused:pak_hadi"
+            ]
+          },
+          "profile": "sisi_dingin"
+        },
+        {
+          "when": {
+            "chapterMin": 5,
+            "flags": [
+              "tuduhan_bima_berdasar"
+            ]
+          },
+          "profile": "sisi_tenang"
+        },
+        {
+          "when": {
+            "chapterMin": 5
+          },
+          "profile": "sisi"
+        },
         {
           "when": {
             "flags": [
@@ -559,6 +622,31 @@
       "audioVariants": [
         {
           "when": {
+            "chapterMin": 5,
+            "anyFlags": [
+              "accused:raka",
+              "accused:pak_hadi"
+            ]
+          },
+          "profile": "sisi_dingin"
+        },
+        {
+          "when": {
+            "chapterMin": 5,
+            "flags": [
+              "tuduhan_bima_berdasar"
+            ]
+          },
+          "profile": "sisi_tenang"
+        },
+        {
+          "when": {
+            "chapterMin": 5
+          },
+          "profile": "sisi"
+        },
+        {
+          "when": {
             "flags": [
               "lampu_mati"
             ]
@@ -606,6 +694,20 @@
             "color": "#6f8fb0",
             "intensity": 0.1,
             "flicker": 0.05
+          },
+          {
+            "x": 800,
+            "y": 450,
+            "radius": 240,
+            "color": "#7fa6c8",
+            "intensity": 0.2,
+            "flicker": 0.3,
+            "when": {
+              "chapterMin": 5,
+              "notFlags": [
+                "lorong_ditempuh"
+              ]
+            }
           }
         ]
       },
@@ -692,6 +794,41 @@
           "interactions": [
             {
               "when": {
+                "chapterMin": 5,
+                "flags": [
+                  "lorong_langkah_2"
+                ],
+                "notFlags": [
+                  "lorong_ditempuh"
+                ]
+              },
+              "dialogue": "lorong_panjang_3"
+            },
+            {
+              "when": {
+                "chapterMin": 5,
+                "flags": [
+                  "lorong_langkah_1"
+                ],
+                "notFlags": [
+                  "lorong_langkah_2",
+                  "lorong_ditempuh"
+                ]
+              },
+              "dialogue": "lorong_panjang_2"
+            },
+            {
+              "when": {
+                "chapterMin": 5,
+                "notFlags": [
+                  "lorong_langkah_1",
+                  "lorong_ditempuh"
+                ]
+              },
+              "dialogue": "lorong_panjang_1"
+            },
+            {
+              "when": {
                 "flags": [
                   "dapur_dikunjungi"
                 ]
@@ -719,6 +856,18 @@
           "interactions": [
             {
               "when": {
+                "chapterMin": 5,
+                "evidence": [
+                  "ingatan_kursi_tamu"
+                ],
+                "notEvidence": [
+                  "ingatan_ibu_menelepon"
+                ]
+              },
+              "dialogue": "telepon_ibu"
+            },
+            {
+              "when": {
                 "evidence": [
                   "ingatan_telepon"
                 ]
@@ -732,6 +881,15 @@
         }
       ],
       "artVariants": [
+        {
+          "when": {
+            "chapterMin": 5,
+            "notFlags": [
+              "lorong_ditempuh"
+            ]
+          },
+          "art": "lorong_panjang"
+        },
         {
           "when": {
             "flags": [
@@ -748,6 +906,31 @@
       "art": "dapur",
       "audioProfile": "dapur",
       "audioVariants": [
+        {
+          "when": {
+            "chapterMin": 5,
+            "anyFlags": [
+              "accused:raka",
+              "accused:pak_hadi"
+            ]
+          },
+          "profile": "sisi_dingin"
+        },
+        {
+          "when": {
+            "chapterMin": 5,
+            "flags": [
+              "tuduhan_bima_berdasar"
+            ]
+          },
+          "profile": "sisi_tenang"
+        },
+        {
+          "when": {
+            "chapterMin": 5
+          },
+          "profile": "sisi"
+        },
         {
           "when": {
             "flags": [
@@ -784,6 +967,17 @@
             "color": "#6f8fb0",
             "intensity": 0.17,
             "flicker": 0.05
+          },
+          {
+            "x": 1290,
+            "y": 760,
+            "radius": 320,
+            "color": "#ffb866",
+            "intensity": 0.2,
+            "flicker": 0.35,
+            "when": {
+              "chapterMin": 5
+            }
           }
         ]
       },
@@ -928,6 +1122,24 @@
           "interactions": [
             {
               "when": {
+                "chapterMin": 5,
+                "notFlags": [
+                  "meja_lima_dilihat"
+                ]
+              },
+              "dialogue": "meja_lima"
+            },
+            {
+              "when": {
+                "chapterMin": 5,
+                "notEvidence": [
+                  "ingatan_kursi_tamu"
+                ]
+              },
+              "dialogue": "meja_lima_2"
+            },
+            {
+              "when": {
                 "evidence": [
                   "ingatan_makan_malam"
                 ]
@@ -938,9 +1150,43 @@
               "dialogue": "meja_makan_1"
             }
           ]
+        },
+        {
+          "id": "kursi_tamu",
+          "label": "Kursi kelima",
+          "kind": "periksa",
+          "x": 1220,
+          "y": 600,
+          "w": 180,
+          "h": 260,
+          "when": {
+            "chapterMin": 5,
+            "flags": [
+              "meja_lima_dilihat"
+            ]
+          },
+          "interactions": [
+            {
+              "when": {
+                "evidence": [
+                  "ingatan_kursi_tamu"
+                ]
+              },
+              "dialogue": "kursi_tamu_2"
+            },
+            {
+              "dialogue": "kursi_tamu_1"
+            }
+          ]
         }
       ],
       "artVariants": [
+        {
+          "when": {
+            "chapterMin": 5
+          },
+          "art": "dapur_tamu"
+        },
         {
           "when": {
             "flags": [
@@ -1125,6 +1371,31 @@
       "audioVariants": [
         {
           "when": {
+            "chapterMin": 5,
+            "anyFlags": [
+              "accused:raka",
+              "accused:pak_hadi"
+            ]
+          },
+          "profile": "sisi_dingin"
+        },
+        {
+          "when": {
+            "chapterMin": 5,
+            "flags": [
+              "tuduhan_bima_berdasar"
+            ]
+          },
+          "profile": "sisi_tenang"
+        },
+        {
+          "when": {
+            "chapterMin": 5
+          },
+          "profile": "sisi"
+        },
+        {
+          "when": {
             "flags": [
               "papan_fase2_selesai"
             ]
@@ -1256,6 +1527,31 @@
         }
       ],
       "audioVariants": [
+        {
+          "when": {
+            "chapterMin": 5,
+            "anyFlags": [
+              "accused:raka",
+              "accused:pak_hadi"
+            ]
+          },
+          "profile": "sisi_dingin"
+        },
+        {
+          "when": {
+            "chapterMin": 5,
+            "flags": [
+              "tuduhan_bima_berdasar"
+            ]
+          },
+          "profile": "sisi_tenang"
+        },
+        {
+          "when": {
+            "chapterMin": 5
+          },
+          "profile": "sisi"
+        },
         {
           "when": {
             "flags": [
@@ -1433,6 +1729,31 @@
       "audioVariants": [
         {
           "when": {
+            "chapterMin": 5,
+            "anyFlags": [
+              "accused:raka",
+              "accused:pak_hadi"
+            ]
+          },
+          "profile": "sisi_dingin"
+        },
+        {
+          "when": {
+            "chapterMin": 5,
+            "flags": [
+              "tuduhan_bima_berdasar"
+            ]
+          },
+          "profile": "sisi_tenang"
+        },
+        {
+          "when": {
+            "chapterMin": 5
+          },
+          "profile": "sisi"
+        },
+        {
+          "when": {
             "flags": [
               "papan_fase2_selesai"
             ]
@@ -1498,6 +1819,18 @@
           "interactions": [
             {
               "when": {
+                "chapterMin": 5,
+                "evidence": [
+                  "ingatan_ibu_menelepon"
+                ],
+                "notEvidence": [
+                  "catatan_halaman_robek"
+                ]
+              },
+              "dialogue": "halaman_robek"
+            },
+            {
+              "when": {
                 "evidence": [
                   "buku_harian_nadia"
                 ]
@@ -1517,6 +1850,18 @@
           "w": 340,
           "h": 380,
           "interactions": [
+            {
+              "when": {
+                "chapterMin": 5,
+                "evidence": [
+                  "ingatan_ibu_menelepon"
+                ],
+                "notEvidence": [
+                  "ingatan_bedak_nadia"
+                ]
+              },
+              "dialogue": "bedak_nadia"
+            },
             {
               "when": {
                 "flags": [
@@ -1550,6 +1895,33 @@
               "dialogue": "kaset_nadia_1"
             }
           ]
+        }
+      ],
+      "audioVariants": [
+        {
+          "when": {
+            "chapterMin": 5,
+            "anyFlags": [
+              "accused:raka",
+              "accused:pak_hadi"
+            ]
+          },
+          "profile": "sisi_dingin"
+        },
+        {
+          "when": {
+            "chapterMin": 5,
+            "flags": [
+              "tuduhan_bima_berdasar"
+            ]
+          },
+          "profile": "sisi_tenang"
+        },
+        {
+          "when": {
+            "chapterMin": 5
+          },
+          "profile": "sisi"
         }
       ]
     },
@@ -1608,6 +1980,19 @@
           "w": 460,
           "h": 260,
           "interactions": [
+            {
+              "when": {
+                "chapterMin": 5,
+                "evidence": [
+                  "ingatan_bedak_nadia",
+                  "catatan_halaman_robek"
+                ],
+                "notEvidence": [
+                  "ingatan_hitungan"
+                ]
+              },
+              "dialogue": "hitungan_dinding"
+            },
             {
               "when": {
                 "flags": [

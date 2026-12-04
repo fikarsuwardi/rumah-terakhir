@@ -1548,17 +1548,127 @@ function paintRuangRahasia(ctx: CanvasRenderingContext2D): void {
   ellipse(ctx, 1361, 520, 5, 5, '#7a5d34');
 }
 
+// ------------------------------------------------------------ Bab 5: ruangan yang sama, isi berbeda
+
+/** Bab 5: pagi tidak masuk. Jendela ruang tamu kembali hitam seperti tengah malam. */
+function paintRuangTamuGelap(ctx: CanvasRenderingContext2D): void {
+  paintRuangTamu(ctx, true);
+  ctx.fillStyle = vertical(ctx, 142, 426, [
+    [0, '#040506'],
+    [1, '#080a0c'],
+  ]);
+  ctx.fillRect(584, 142, 232, 284);
+  line(ctx, 700, 142, 700, 426, '#0c0a09', 8);
+  line(ctx, 584, 284, 816, 284, '#0c0a09', 8);
+}
+
+/** Bab 5: lorong yang terasa lebih panjang. Ujung lama tertutup gelap dan lorong terus menyempit ke dalam. */
+function paintLorongPanjang(ctx: CanvasRenderingContext2D): void {
+  paintLorong(ctx, true);
+  const rng = seededRng(5530);
+  ctx.fillStyle = '#050403';
+  ctx.fillRect(620, 300, 360, 300);
+  const cx = 800;
+  const cy = 450;
+  const box = (k: number): [number, number, number, number] => {
+    const scale = Math.pow(0.62, k);
+    const w = 360 * scale;
+    const h = 300 * scale;
+    return [cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2];
+  };
+  for (let k = 0; k < 4; k++) {
+    const [x0, y0, x1, y1] = box(k);
+    const [a0, b0, a1, b1] = box(k + 1);
+    const dim = Math.max(0, 0.9 - k * 0.2);
+    const shade = (r: number, g: number, b: number): string =>
+      `rgb(${Math.round(r * dim)},${Math.round(g * dim)},${Math.round(b * dim)})`;
+    poly(ctx, [[x0, y0], [x1, y0], [a1, b0], [a0, b0]], shade(16, 12, 9));
+    poly(ctx, [[x0, y1], [x1, y1], [a1, b1], [a0, b1]], shade(28, 19, 13));
+    poly(ctx, [[x0, y0], [a0, b0], [a0, b1], [x0, y1]], shade(24, 18, 14));
+    poly(ctx, [[x1, y0], [a1, b0], [a1, b1], [x1, y1]], shade(24, 18, 14));
+    // Pintu-pintu kecil di dinding lanjutan, selalu satu tingkat lebih jauh dari yang bisa dijangkau.
+    const midY = (y0 + y1) / 2;
+    const dh = (y1 - y0) * 0.5;
+    const dw = (a0 - x0) * 0.46;
+    for (const side of [-1, 1]) {
+      const wallX = side < 0 ? x0 + (a0 - x0) * 0.22 : x1 + (a1 - x1) * 0.22;
+      ctx.fillStyle = `rgba(4,3,2,${0.9 - k * 0.12})`;
+      ctx.fillRect(side < 0 ? wallX : wallX - dw, midY - dh * 0.1, dw, dh * 0.6);
+    }
+    // Karpet melanjut ke dalam.
+    poly(ctx, [[cx - 92 * Math.pow(0.62, k), y1], [cx + 92 * Math.pow(0.62, k), y1], [cx + 92 * Math.pow(0.62, k + 1), b1], [cx - 92 * Math.pow(0.62, k + 1), b1]], `rgba(36,16,16,${dim})`);
+  }
+  // Di paling dalam, ambang dengan cahaya dingin yang tidak pernah terasa lebih dekat.
+  const [fx0, fy0, fx1, fy1] = box(4);
+  ctx.fillStyle = '#1a2431';
+  ctx.fillRect(fx0, fy0, fx1 - fx0, fy1 - fy0);
+  ctx.fillStyle = 'rgba(120,150,180,0.12)';
+  ctx.fillRect(fx0 - 6, fy0 - 6, fx1 - fx0 + 12, fy1 - fy0 + 12);
+  grain(ctx, rng, 620, 300, 360, 300, 260, 'rgba(255,255,255,0.025)');
+}
+
+/** Bab 5: meja disiapkan untuk lima orang. Kursi kelima di ujung kanan ditarik setengah jengkal. */
+function paintDapurTamu(ctx: CanvasRenderingContext2D): void {
+  paintDapur(ctx, true);
+  // Taplak pucat dan lima piring yang hangat (uap tipis naik).
+  poly(ctx, [[440, 706], [1160, 706], [1260, 800], [340, 800]], 'rgba(235,228,215,0.07)');
+  const plates: [number, number, number][] = [
+    [640, 736, 52],
+    [960, 736, 52],
+    [500, 772, 62],
+    [1100, 772, 62],
+    [1196, 790, 56],
+  ];
+  for (const [px, py, rx] of plates) {
+    ellipse(ctx, px, py, rx, rx * 0.2, 'rgba(228,224,208,0.34)');
+    ellipse(ctx, px, py, rx * 0.62, rx * 0.12, 'rgba(20,14,10,0.35)');
+    for (const dx of [-0.25, 0.1, 0.35]) {
+      ctx.beginPath();
+      ctx.moveTo(px + dx * rx, py - 4);
+      ctx.bezierCurveTo(px + dx * rx - 12, py - 28, px + dx * rx + 14, py - 50, px + dx * rx, py - 74);
+      ctx.strokeStyle = 'rgba(225,230,235,0.09)';
+      ctx.lineWidth = 4;
+      ctx.stroke();
+    }
+  }
+  // Sendok piring kelima terbalik.
+  line(ctx, 1170, 784, 1226, 790, 'rgba(210,205,190,0.5)', 5);
+  ellipse(ctx, 1160, 783, 10, 6, 'rgba(210,205,190,0.5)');
+  // Kursi kelima, ditarik keluar ke arah pemain.
+  ctx.save();
+  ctx.translate(1318, 770);
+  ctx.rotate(0.12);
+  ctx.scale(0.82, 0.82);
+  ctx.fillStyle = '#3a2a1c';
+  ctx.fillRect(-100, -130, 18, 210);
+  ctx.fillRect(82, -130, 18, 210);
+  ctx.fillRect(-100, -140, 200, 18);
+  ctx.fillRect(-92, -96, 184, 12);
+  ctx.fillRect(-92, -58, 184, 12);
+  ctx.fillStyle = '#4a3624';
+  ctx.fillRect(-110, -8, 220, 30);
+  ctx.fillStyle = 'rgba(255,230,190,0.2)';
+  ctx.fillRect(-110, -8, 220, 5);
+  ctx.fillStyle = '#3a2a1c';
+  ctx.fillRect(-100, 22, 16, 112);
+  ctx.fillRect(84, 22, 16, 112);
+  ctx.restore();
+}
+
 export const ROOM_ART: Record<string, Painter> = {
   teras: (ctx) => paintTeras(ctx, false),
   teras_fajar: (ctx) => paintTeras(ctx, true),
   ruang_tamu: (ctx) => paintRuangTamu(ctx, false),
   ruang_tamu_padam: (ctx) => paintRuangTamu(ctx, true),
+  ruang_tamu_gelap: paintRuangTamuGelap,
   tangga: (ctx) => paintTangga(ctx, false),
   tangga_padam: (ctx) => paintTangga(ctx, true),
   lorong: (ctx) => paintLorong(ctx, false),
   lorong_padam: (ctx) => paintLorong(ctx, true),
+  lorong_panjang: paintLorongPanjang,
   dapur: (ctx) => paintDapur(ctx, false),
   dapur_padam: (ctx) => paintDapur(ctx, true),
+  dapur_tamu: paintDapurTamu,
   lantai_atas: paintLantaiAtas,
   kamar_raka: paintKamarRaka,
   ruang_kerja: (ctx) => paintRuangKerja(ctx, false),

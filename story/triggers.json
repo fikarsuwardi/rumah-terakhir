@@ -79,6 +79,26 @@
         ]
       },
       "effects": [{ "type": "dialogue", "id": "bab4_akhir" }]
+    },
+    {
+      "id": "bab5_mulai",
+      "when": { "chapterMin": 5, "chapterMax": 5, "flags": ["kartu_bab5_ditutup"] },
+      "effects": [{ "type": "dialogue", "id": "bab5_mulai" }]
+    },
+    {
+      "id": "bab5_akhir",
+      "when": {
+        "chapterMin": 5,
+        "chapterMax": 5,
+        "evidence": [
+          "ingatan_kursi_tamu",
+          "ingatan_ibu_menelepon",
+          "ingatan_bedak_nadia",
+          "catatan_halaman_robek",
+          "ingatan_hitungan"
+        ]
+      },
+      "effects": [{ "type": "dialogue", "id": "bab5_akhir" }]
     }
   ]
 }

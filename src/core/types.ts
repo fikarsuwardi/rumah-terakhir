@@ -36,6 +36,8 @@ export interface Condition {
   flags?: string[];
   /** Semua flag ini harus tidak true. */
   notFlags?: string[];
+  /** Paling sedikit satu flag ini harus true (logika ATAU, mis. salah satu tuduhan salah pernah diucapkan). */
+  anyFlags?: string[];
   /** Semua bukti ini harus sudah dimiliki. */
   evidence?: string[];
   /** Semua bukti ini belum boleh dimiliki. */

@@ -87,7 +87,16 @@ setelah `lampu_mati`). Bab 3 tidak punya ruangan baru. Bab 4 menambah satu ruang
 `rumah_hadi` (hotspot `ke_rumah_hadi` di teras, hanya sejak Bab 4, kunjungan pertama memicu dialog
 lalu pindah ruangan; pintu pulang `hadi_ke_teras`). Teras memakai `artVariants` ke `teras_fajar` sejak
 Bab 4 dan lampunya berubah lewat syarat `chapterMax: 3` (lampu jalan malam) dan `chapterMin: 4`
-(jendela rumah nomor 5 dan cahaya pucat). Ruangan Bab 5 dan seterusnya direncanakan (lihat roadmap).
+(jendela rumah nomor 5 dan cahaya pucat). Bab 5 tidak menambah ruangan, hanya mengubah isi yang
+ada. Latar berganti lewat `artVariants` ke `ruang_tamu_gelap` (jendela hitam pada jam pagi),
+`lorong_panjang` (empat kotak pintu yang mengecil, sampai lorong ditempuh) dan `dapur_tamu` (meja
+lima piring, kursi kelima ditarik). Profil audio delapan ruangan dalam berganti ke `sisi`,
+`sisi_dingin`, atau `sisi_tenang` menurut tuduhan Arka (bagian 8). Hotspot baru hanya satu:
+`kursi_tamu` di dapur (muncul setelah `meja_lima_dilihat`). Hotspot lama yang berubah: `pintu_teras`
+(ditahan selama Bab 5, bab 5 saja), `ke_dapur` (tiga interaksi berurutan: lorong memanjang sekali,
+`lorong_ditempuh`), `meja_makan`, `telepon_lorong`, `meja_rias_nadia`, `rak_buku_nadia`, dan
+`coretan_dinding` (masing-masing mendapat satu interaksi Bab 5 di depan yang lama, dengan syarat
+bukti sebelumnya). Ruangan Bab 6 direncanakan (lihat roadmap).
 
 ## 5. Dialog
 
@@ -118,8 +127,9 @@ Semua perubahan cerita memakai satu daftar efek terbatas (`Effect` di `src/core/
 | `accuse` | Arka menuduh seorang tersangka |
 | `decision` | Keputusan akhir Bab 6 |
 
-Syarat (`Condition`) memakai logika DAN dari: `flags`, `notFlags`, `evidence`, `notEvidence`,
-`chapterMin/Max`, `truthMin/Max`.
+Syarat (`Condition`) memakai logika DAN dari: `flags`, `notFlags`, `anyFlags` (0.6.0: paling sedikit
+satu flag menyala, logika ATAU di dalam satu syarat, dipakai bagi dialog yang memihak "Raka atau Pak
+Hadi pernah dituduh"), `evidence`, `notEvidence`, `chapterMin/Max`, `truthMin/Max`.
 
 Pemicu (`story/triggers.json`) menjalankan efek satu kali begitu syarat terpenuhi dan tidak ada dialog
 berjalan. Dipakai untuk kemajuan cerita yang tidak terikat satu benda. Contoh: setelah kedelapan
@@ -230,6 +240,23 @@ State di `GameState`: `truth` (0 sampai 100), `suspicion` per tersangka (`raka`,
   apa yang sebenarnya terjadi"). Skor angka tidak ditampilkan.
 - Semua angka ada di `src/core/balance.ts` dan masih sementara.
 
+### Sikap rumah (0.6.0, Bab 5)
+
+Rumah memihak ingatan, bukan Arka. Sikapnya dibaca dari tuduhan yang pernah Arka sebut, lewat flag
+yang sudah ada (`accused:<id>` dan `tuduhan_bima_berdasar`), tanpa field baru dan tanpa hukuman:
+
+| Sikap | Kapan | Akibat di Bab 5 |
+|---|---|---|
+| Dingin | `accused:raka` atau `accused:pak_hadi` menyala (menang atas yang benar) | Profil `sisi_dingin`, langkah terlambat di lorong, kursi dan gagang dingin |
+| Tenang | `tuduhan_bima_berdasar` menyala dan tidak ada tuduhan salah | Profil `sisi_tenang`, langkah teratur, kursi tidak mendingin |
+| Menunggu | tidak ada tuduhan sama sekali | Profil `sisi`, rumah menimbang |
+
+Ketiganya menyelesaikan bab yang sama dengan skor yang sama (+7 kebenaran, Bima +2 kecurigaan), jadi
+yang berbeda hanya suasana, dialog pembuka, dan beberapa baris. Dialog membaca keadaan saat baris
+tampil (bukan saat bab mulai), jadi menyebut nama di tengah Bab 5 menggeser sikap rumah dari saat
+itu, termasuk dialog penutup. Tuduhan tetap dilakukan lewat panel Tersangka, yang tetap terbuka
+selama Bab 5.
+
 ### Panel Tersangka (0.5.0)
 
 Tombol Tersangka di HUD (terbuka oleh dialog pembuka Bab 4 lewat flag `tuduhan_dibuka`). Logika
@@ -267,8 +294,8 @@ ending: "Kamu sudah dengar?".
 ## 10. Waktu dalam game
 
 Jam game dihitung dalam menit sejak tengah malam (`state.minute`) dan ditampilkan di HUD. Bab 1
-mulai 02.41 dan berakhir 03.13, Bab 2 berakhir sekitar 04.03, Bab 3 berakhir sekitar 05.00, dan Bab 4 berakhir
-sekitar 05.50. Efek `time`
+mulai 02.41 dan berakhir 03.13, Bab 2 berakhir sekitar 04.03, Bab 3 berakhir sekitar 05.00, Bab 4 berakhir
+sekitar 05.50, dan Bab 5 berakhir sekitar 06.17 (hari belum pagi di dalam rumah). Efek `time`
 menggeser jam, efek `clock` memajukannya ke jam tertentu. Jam melambangkan tekanan, bukan batas
 waktu: tidak ada game over karena waktu. Jam di papan kronologi (19.30 sampai 04.10) adalah jam malam
 kejadian 2014, bukan jam game.
@@ -306,6 +333,13 @@ Riwayat versi simpanan:
   fixture `SAVE_V3_BAB4_CARD` di `tests/playthrough.ts` dan langsung Lanjutkan ke isi Bab 4 (pemicu
   `bab4_mulai` menunggu flag `kartu_bab4_ditutup`). Simpanan di awal Bab 5 menampilkan kartu "sedang
   dibuat".
+- v3 tetap berlaku di 0.6.0. Bab 5 hanya menambah flag, bukti, dan dialog yang membaca flag tuduhan
+  yang sudah ada, jadi tidak ada migrasi. Simpanan asli 0.5.0 di kartu Bab 5 (chapter 5, Ruang Tamu,
+  05.48, 30 bukti, kebenaran 84, tanpa tuduhan) dan satu varian dengan tuduhan salah ke Raka
+  (kebenaran 64) dibekukan sebagai fixture `SAVE_V3_BAB5_CARD` dan `SAVE_V3_BAB5_CARD_RAKA` di
+  `tests/playthrough.ts`. Keduanya langsung Lanjutkan ke isi Bab 5 (pemicu `bab5_mulai` menunggu
+  flag `kartu_bab5_ditutup`) dengan sikap rumah yang sesuai tuduhan. Simpanan di awal Bab 6
+  menampilkan kartu "sedang dibuat".
 - `sanitizeState` menerima bab yang berstatus `direncanakan` (simpanan di Bab 2 tetap dimuat), dan
   menolak bab yang tidak ada di katalog.
 

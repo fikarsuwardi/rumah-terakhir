@@ -168,7 +168,7 @@ describe('Bab 4: alur penuh', () => {
     expect(session.state.truth).toBe(70);
     runSteps(game, BAB4_STEPS);
     expect(session.state.chapter).toBe(5);
-    expect(session.chapter.status).toBe('direncanakan');
+    expect(session.chapter.status).toBe('tersedia');
     expect(session.state.flags.bab4_selesai).toBe(true);
     expect(session.locked).toBe(false);
     expect(bab4Evidence).toHaveLength(7);
@@ -227,7 +227,7 @@ describe('Bab 4: alur penuh', () => {
     expect(evaluateEnding(probe, CONTENT.evidence).id).toBe('kebenaran_terbuka');
   });
 
-  it('simpanan di awal Bab 5 menampilkan kartu "sedang dibuat" dan tidak memutar dialog', () => {
+  it('simpanan di awal Bab 5 langsung Lanjutkan ke isi Bab 5: pembuka berjalan, bukan kartu "sedang dibuat"', () => {
     const game = startBab4();
     runSteps(game, BAB4_STEPS);
     const parsed = parseSave(serialize(game.session.state, 1), CONTENT);
@@ -237,8 +237,8 @@ describe('Bab 4: alur penuh', () => {
     expect(parsed.state.truth).toBe(84);
     const resumed = new GameSession(CONTENT, parsed.state);
     resumed.resume();
-    expect(resumed.chapter.status).toBe('direncanakan');
-    expect(resumed.dialogue).toBeNull();
+    expect(resumed.chapter.status).toBe('tersedia');
+    expect(resumed.dialogue?.def.id).toBe('bab5_mulai');
     expect(resumed.accuseAvailable).toBe(true);
   });
 });
@@ -334,7 +334,7 @@ describe('Bab 4: isi cerita', () => {
     const finale = RAW_CONTENT.dialogues.find((d) => d.id === 'bab4_akhir');
     expect(finale?.onEnd).toContainEqual({ type: 'chapter', chapter: 5 });
     expect(finale?.onEnd).toContainEqual({ type: 'flag', flag: 'bab4_selesai' });
-    expect(CONTENT.chapters.find((c) => c.id === 5)?.status).toBe('direncanakan');
+    expect(CONTENT.chapters.find((c) => c.id === 5)?.status).toBe('tersedia');
   });
 
   it('bukti Bab 4 mencakup foto, surat, catatan, dan ingatan, dan semuanya menambah kebenaran', () => {

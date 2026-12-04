@@ -4,6 +4,7 @@ import { validateAudio, type StoryIds } from '../src/audio/validate';
 import dialogBab2 from '../story/dialog/bab2.json';
 import dialogBab3 from '../story/dialog/bab3.json';
 import dialogBab4 from '../story/dialog/bab4.json';
+import dialogBab5 from '../story/dialog/bab5.json';
 import { CONTENT, RAW_CONTENT, buildContent, firstPlayableChapter, type RawContent } from '../src/core/content';
 import { validateContent } from '../src/core/validate';
 import { ENDING_IDS, EVIDENCE_KINDS, STAGE_HEIGHT, STAGE_WIDTH } from '../src/core/types';
@@ -38,9 +39,9 @@ describe('validasi data cerita (isi game yang sebenarnya)', () => {
     expect(firstPlayableChapter(CONTENT).id).toBe(1);
   });
 
-  it('keenam bab ada berurutan dan hanya Bab 1 sampai 4 yang tersedia untuk saat ini', () => {
+  it('keenam bab ada berurutan dan hanya Bab 1 sampai 5 yang tersedia untuk saat ini', () => {
     expect(CONTENT.chapters.map((c) => c.id)).toEqual([1, 2, 3, 4, 5, 6]);
-    expect(CONTENT.chapters.filter((c) => c.status === 'tersedia').map((c) => c.id)).toEqual([1, 2, 3, 4]);
+    expect(CONTENT.chapters.filter((c) => c.status === 'tersedia').map((c) => c.id)).toEqual([1, 2, 3, 4, 5]);
     expect(CONTENT.chapters[0].title).toBe('Panggilan Terakhir');
   });
 
@@ -200,12 +201,14 @@ describe('isi Bab 1 yang lengkap', () => {
 
   it('jam tambahan dari efek time di seluruh Bab 1 tidak melewati 03.11, sebelum jam diatur ke 03.12', () => {
     let total = 0;
-    const later = new Set([...dialogBab2.dialogues, ...dialogBab3.dialogues, ...dialogBab4.dialogues].map((d) => d.id));
+    const later = new Set(
+      [...dialogBab2.dialogues, ...dialogBab3.dialogues, ...dialogBab4.dialogues, ...dialogBab5.dialogues].map((d) => d.id),
+    );
     for (const d of RAW_CONTENT.dialogues.filter((x) => !later.has(x.id))) {
       const effects = [...(d.onEnd ?? []), ...d.lines.flatMap((l) => l.effects ?? [])];
       for (const e of effects) if (e.type === 'time') total += e.add;
     }
-    for (const t of RAW_CONTENT.triggers.filter((x) => !x.id.startsWith('bab2_') && !x.id.startsWith('bab3_') && !x.id.startsWith('bab4_'))) {
+    for (const t of RAW_CONTENT.triggers.filter((x) => !x.id.startsWith('bab2_') && !x.id.startsWith('bab3_') && !x.id.startsWith('bab4_') && !x.id.startsWith('bab5_'))) {
       for (const e of t.effects) if (e.type === 'time') total += e.add;
     }
     // 02.41 + total harus tetap di bawah 03.12.
@@ -264,7 +267,7 @@ describe('isi Bab 1 yang lengkap', () => {
   it('ruangan dalam rumah punya variasi suara "padam" setelah lampu mati', () => {
     for (const id of ['ruang_tamu', 'tangga', 'lorong', 'dapur']) {
       const room = RAW_CONTENT.rooms.find((r) => r.id === id);
-      expect(room?.audioVariants?.[0], id).toEqual({ when: { flags: ['lampu_mati'] }, profile: 'padam' });
+      expect(room?.audioVariants?.find((v) => v.profile === 'padam'), id).toEqual({ when: { flags: ['lampu_mati'] }, profile: 'padam' });
     }
   });
 });
@@ -359,7 +362,7 @@ describe('isi Bab 2 yang lengkap', () => {
   it('ruangan baru dan ruangan dalam lama punya variasi latar dan hotspot yang valid', () => {
     for (const id of ['ruang_tamu', 'tangga', 'lorong', 'dapur']) {
       const room = RAW_CONTENT.rooms.find((r) => r.id === id);
-      expect(room?.artVariants?.[0], id).toEqual({ when: { flags: ['lampu_mati'] }, art: `${id}_padam` });
+      expect(room?.artVariants?.find((v) => v.art === `${id}_padam`), id).toEqual({ when: { flags: ['lampu_mati'] }, art: `${id}_padam` });
     }
   });
 });
@@ -389,12 +392,12 @@ describe('validasi rekaman dan variasi latar', () => {
 describe('isi Bab 3 yang lengkap', () => {
   const chapter3 = RAW_CONTENT.evidence.filter((e) => e.chapter === 3);
 
-  it('Bab 3 tersedia: dimulai di ruang rahasia pukul 04.03, lalu Bab 5 dan 6 masih direncanakan', () => {
+  it('Bab 3 tersedia: dimulai di ruang rahasia pukul 04.03, dan hanya Bab 6 yang masih direncanakan', () => {
     const c3 = CONTENT.chapters.find((c) => c.id === 3);
     expect(c3).toMatchObject({ status: 'tersedia', startRoom: 'ruang_rahasia', startTime: '04:03' });
     // Titik awal Bab 3 sama dengan titik akhir Bab 2: simpanan di kartu Bab 3 langsung cocok.
     expect(c3?.startDialogue).toBeUndefined();
-    expect(CONTENT.chapters.filter((c) => c.id > 4).every((c) => c.status === 'direncanakan')).toBe(true);
+    expect(CONTENT.chapters.filter((c) => c.id > 5).every((c) => c.status === 'direncanakan')).toBe(true);
   });
 
   it('tujuh bukti baru dari lima jenis, menambah kebenaran 19', () => {
@@ -449,9 +452,9 @@ describe('isi Bab 3 yang lengkap', () => {
 
   it('latar malam ruang kerja ada dan variasi suara "ingatan" dipasang di tiga ruangan atas', () => {
     expect(ROOM_ART.ruang_kerja_malam).toBeTypeOf('function');
-    expect(RAW_CONTENT.rooms.find((r) => r.id === 'ruang_kerja')?.artVariants?.[0]).toEqual({ when: { flags: ['papan_fase1_selesai'] }, art: 'ruang_kerja_malam' });
+    expect(RAW_CONTENT.rooms.find((r) => r.id === 'ruang_kerja')?.artVariants?.find((v) => v.art === 'ruang_kerja_malam')).toEqual({ when: { flags: ['papan_fase1_selesai'] }, art: 'ruang_kerja_malam' });
     for (const id of ['lantai_atas', 'kamar_raka', 'ruang_kerja']) {
-      expect(RAW_CONTENT.rooms.find((r) => r.id === id)?.audioVariants?.[0], id).toEqual({ when: { flags: ['papan_fase2_selesai'] }, profile: 'ingatan' });
+      expect(RAW_CONTENT.rooms.find((r) => r.id === id)?.audioVariants?.find((v) => v.profile === 'ingatan'), id).toEqual({ when: { flags: ['papan_fase2_selesai'] }, profile: 'ingatan' });
     }
     expect(AUDIO_PROFILES.profiles.ingatan.pool).toBe('ingatan_malam');
   });

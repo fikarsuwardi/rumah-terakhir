@@ -5,6 +5,7 @@ export function checkCondition(cond: Condition | undefined, state: GameState): b
   if (!cond) return true;
   if (cond.flags?.some((f) => state.flags[f] !== true)) return false;
   if (cond.notFlags?.some((f) => state.flags[f] === true)) return false;
+  if (cond.anyFlags && !cond.anyFlags.some((f) => state.flags[f] === true)) return false;
   if (cond.evidence?.some((id) => !state.evidence.includes(id))) return false;
   if (cond.notEvidence?.some((id) => state.evidence.includes(id))) return false;
   if (cond.chapterMin !== undefined && state.chapter < cond.chapterMin) return false;

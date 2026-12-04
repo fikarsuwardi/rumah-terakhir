@@ -336,6 +336,54 @@
       "text": "Selot atas, lalu selot bawah, bergeser dari sisi dalam pintu belakang. Pelan, tanpa tergesa, seperti membuka pintu untuk tamu yang ditunggu. Arka tidak melihat tangan yang menggesernya.\n\nPintu terbuka ke dalam. Di ambangnya berdiri siluet tinggi berjaket gelap, basah sampai bahu, yang tidak langsung masuk. Suara pria yang tenang: \"Terima kasih.\"\n\nPintu ditutup pelan dari dalam, kedua selot kembali terpasang satu per satu, lalu langkah-langkah yang sama panjang naik dan menjauh.\n\nCatatan Arka: Raka dikunci sejak 22.45. Nadia belum berani. Orang tuanya tidak akan membukakan pintu belakang untuk orang yang bukan tamu. Seseorang di dalam menunggunya. Aku belum tahu siapa.",
       "chapter": 4,
       "truth": 2
+    },
+    {
+      "id": "ingatan_kursi_tamu",
+      "kind": "ingatan",
+      "title": "Ingatan: kursi kelima di meja makan",
+      "summary": "Setiap tahun seseorang duduk di kursi yang ditarik untuk tamu, menghadap kursi kecil yang kosong, dan bicara pada anak yang ia yakin mendengarnya.",
+      "text": "Meja makan ditata lima piring. Empat dikenal berkas, yang kelima tidak pernah ada di malam mana pun. Arka duduk di kursi kelima dan rumah memperlihatkan siapa yang biasa duduk di situ: seseorang yang datang setiap tahun, pada hari yang sama, pukul sepuluh lewat empat puluh. Tidak ada wajah. Hanya tekanan di bantalan, langkah yang sama panjang, dan satu piring dengan satu sendok yang ditaruh di depan kursi kecil milik Raka.\n\nSuara pria yang tenang, sabar: \"Tahun ini aku datang lebih pagi. Kamu tidak perlu menjawab. Aku tahu kamu mendengar.\" Lalu: \"Pulanglah, kapan pun kamu siap. Aku menunggu.\"\n\nCatatan Arka: ini bukan orang yang mengintai. Dua belas tahun, dua belas piring. Ia menunggu sesuatu yang ia anggap miliknya, dan ia tidak pernah berhenti menyiapkan meja.",
+      "chapter": 5,
+      "truth": 2,
+      "leads": {
+        "bima": 2
+      }
+    },
+    {
+      "id": "ingatan_ibu_menelepon",
+      "kind": "ingatan",
+      "title": "Ingatan: telepon Bu Santosa pukul 22.50",
+      "summary": "Beberapa menit setelah Raka dikunci, Bu Santosa menelepon orang yayasan, bukan dokter atau polisi: sudah saya urus.",
+      "text": "Gagang telepon lorong, yang kabelnya dipotong rata, bicara dengan suara Bu Santosa. Rendah, terkendali, separuh mulut pesawat tertutup telapak tangan.\n\n\"Anak itu sudah tenang. Sudah saya urus, Pak. Besok pagi semuanya seperti biasa. Jangan sampai Bapak dari yayasan tahu. Jangan sampai tetangga tahu. Kita ini keluarga baik-baik, Pak. Selalu baik-baik.\"\n\nRumah hanya menyimpan satu sisi percakapan. Jawaban dari seberang tidak terdengar. Setelahnya gagang diletakkan dengan hati-hati.\n\nCatatan Arka: pukul sepuluh lewat lima puluh, beberapa menit setelah selot dipasang. Ia tidak memanggil dokter, tidak memanggil polisi. Ia memanggil orang yang bisa menjaga nama. Ia tidak berteriak, dan itu bagian terburuknya.",
+      "chapter": 5,
+      "truth": 2
+    },
+    {
+      "id": "ingatan_bedak_nadia",
+      "kind": "ingatan",
+      "title": "Ingatan: bedak di meja rias Nadia",
+      "summary": "Nadia menutup memar adiknya dengan bedak supaya orang tidak melihat. Ia mengira itu pertolongan.",
+      "text": "Lampu kecil di sisi cermin meja rias menyala sendiri. Bunyi puff yang ditepuk pelan, lalu suara Nadia: \"Angkat dagumu. Jangan bergerak. Sebentar saja. Besok waktu olahraga, jangan gulung lengan bajumu. Bilang saja jatuh dari sepeda. Semua orang percaya pada anak yang jatuh dari sepeda.\"\n\nSatu ketukan jari di meja rias: aku di sini. Lalu: \"Maaf. Maaf, Dik. Aku belum bisa membuat mereka berhenti. Aku hanya bisa membuat orang tidak melihatnya.\"\n\nCatatan Arka: ia menolong adiknya dan, pada saat yang sama, ikut menutupi apa yang dilakukan ayahnya. Dua-duanya benar. Inilah cara kebohongan di rumah ini bertahan: dengan tangan-tangan yang mencoba menolong.",
+      "chapter": 5,
+      "truth": 1
+    },
+    {
+      "id": "catatan_halaman_robek",
+      "kind": "catatan",
+      "title": "Halaman yang disobek dari buku harian Nadia",
+      "summary": "Raka menyiapkan satu kaset lagi untuk siapa pun yang mau mendengar sampai habis, dan akan menaruhnya di tempat ia menghitung. Di bawah.",
+      "text": "Satu halaman disobek rapi dari buku harian, di antara 2 September dan halaman tergesa tanpa tanggal. Tulisan di halaman di bawahnya, yang dulu ditekan terlalu keras, muncul sebagai garis putih saat digosok pensil:\n\n7 November. Raka bilang ia sudah menyiapkan satu kaset kosong lagi, kali ini bukan untuk Ayah dan bukan untuk polisi. Untuk siapa pun yang mau mendengar sampai habis. Kalau sesuatu terjadi, katanya, ia akan merekam bagian terakhirnya sendiri dan menaruhnya di tempat ia selalu menghitung. Aku bilang jangan di kamar, jangan di dapur, mereka akan menemukannya. Ia bilang, Kak, mereka tidak pernah mencari di bawah. Aku tidak berani bertanya bawah apa.\n\nCatatan Arka: tempat ia menghitung adalah dua puluh satu goresan di dinding ruang di bawah tangga. Polisi, termasuk aku, tidak pernah mencari di bawah.",
+      "chapter": 5,
+      "truth": 1
+    },
+    {
+      "id": "ingatan_hitungan",
+      "kind": "ingatan",
+      "title": "Ingatan: hitungan yang berhenti di lima puluh sembilan",
+      "summary": "Di dinding hitungan, rumah menghitung dari dua puluh dua sampai lima puluh sembilan. Lalu tiga ketukan dari bawah lantai.",
+      "text": "Garis ke-21 di dinding ruang di bawah tangga belum selesai. Saat disentuh, kayunya berdenyut dan rumah menghitung: bertumpuk, dari malam yang berbeda, dari anak yang sama, dari yang paling kecil sampai yang paling lelah. Dua puluh dua, dua puluh tiga, dua puluh empat. Sampai lima puluh sembilan, lalu berhenti satu angka sebelum akhir.\n\nSeluruh rumah ikut berhenti tiga detik. Lalu dari bawah papan lantai, tepat di bawah selimut, terdengar tiga ketukan.\n\nCatatan Arka: satu ketukan artinya aku di sini, dua artinya aku baik-baik saja, tiga artinya tolong. Nadia menyuruh Raka menghitung sampai enam puluh, lalu keluar. Hitungan itu berhenti sebelum enam puluh. Aku belum tahu apakah tiga ketukan itu ingatan, atau bukan.",
+      "chapter": 5,
+      "truth": 1
     }
   ]
 }

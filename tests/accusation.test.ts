@@ -221,6 +221,8 @@ describe('aksi tuduhan', () => {
     expect(parsed.state.accusations).toEqual(['raka', 'bima']);
     const resumed = newGame(parsed.state);
     resumed.session.resume();
+    // Setelah Bab 4 simpanan ada di Bab 5, jadi pembuka bab berjalan lebih dulu dan mengunci tuduhan.
+    finishDialogues(resumed.session);
     expect(resumed.session.accuseView().suspects.filter((s) => s.accused).map((s) => s.id)).toEqual(['raka', 'bima']);
     expect(resumed.session.accuseWith('bima', STRONG).kind).toBe('sudah');
   });

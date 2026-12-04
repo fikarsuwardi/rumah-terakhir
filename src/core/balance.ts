@@ -9,6 +9,13 @@
  * menuduh Bima dengan benar berada di 89 setelah Bab 4. Sisa Bab 5 dan 6 sekitar 8 poin
  * masing-masing. Ambang di bawah sengaja belum diubah: Terbuka dan Pahit 60 sudah terlewati
  * sejak Bab 3, Rahasia 85. Setel ulang di Tahap 4 setelah Bab 6 ada (lihat roadmap).
+ *
+ * Catatan setelah Bab 5 (0.6.0): bukti Bab 5 menambah kebenaran 7 (total 91), kecurigaan Bima 2
+ * (total 16), Raka dan Pak Hadi tidak berubah. Bab 5 tidak menghukum dan tidak menghadiahi apa pun
+ * dari tuduhan: rumah hanya memihak lewat suara dan dialog, jadi jalur tuduhan tetap menghasilkan
+ * 91 (tanpa tuduhan), 96 (Bima disebut benar), 71 (Raka disebut salah), atau 76 (Raka lalu Bima).
+ * Sisa anggaran Bab 6 sekitar 5 poin supaya jalur sempurna berakhir tepat di 100. Ambang masih
+ * belum diubah (usulan angka dan alasannya di docs/roadmap.md, Tahap 4).
  */
 import type { SuspectId } from './types';
 

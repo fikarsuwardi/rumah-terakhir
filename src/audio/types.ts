@@ -34,6 +34,8 @@ export const SOUND_IDS = [
   'benda_jatuh',
   'suara_ingatan_pria',
   'suara_ingatan_wanita',
+  'dentang_piring',
+  'hembus_rumah',
 ] as const;
 export type SoundId = (typeof SOUND_IDS)[number];
 

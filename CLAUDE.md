@@ -93,6 +93,26 @@ docs/            game-design, story-bible, audio-design, roadmap
   (`artVariants`, `audioProfile: hadi`). Hotspot `ke_rumah_hadi` hanya ada sejak Bab 4
   (`when.chapterMin`), jadi `DOORS` di `tests/playthrough.ts` memuatnya tetapi `travel` tidak
   melewatinya kecuali tujuannya.
+- Syarat `anyFlags` di `Condition` berarti paling sedikit satu flag menyala (ATAU). Sikap rumah di
+  Bab 5 dibaca dari flag tuduhan yang sudah ada: dingin bila `accused:raka` atau `accused:pak_hadi`
+  (menang atas yang benar), tenang bila `tuduhan_bima_berdasar` dan tidak ada tuduhan salah,
+  menunggu selain itu. Tiga syarat itu ada di `story/dialog/bab5.json` (COLD, CALM, NEUTRAL) dan
+  `audioVariants`. Sikap tidak boleh menghukum: ketiganya menyelesaikan bab yang sama dengan skor
+  yang sama. Jangan menambah field sikap ke `GameState`.
+- Varian Bab 5 (`artVariants` dan `audioVariants`) diletakkan paling depan di `data/rooms.json`
+  karena yang pertama memenuhi syarat menang. Tes yang membaca varian memakai `.find` menurut nama,
+  bukan indeks. Lorong ke dapur butuh tiga kali menekan `ke_dapur` sekali saja (`lorong_ditempuh`),
+  dan `travel` di `tests/playthrough.ts` menekan pintu sampai ruangan berganti. Pintu depan ditahan
+  selama Bab 5 saja (dialog, bukan kunci), jadi jangan menutup jalan lain.
+- Hitungan anak naik sepanjang Bab 5 (dua, tujuh, dua belas, dua puluh delapan, empat puluh satu,
+  lima puluh sembilan) dan **berhenti di lima puluh sembilan**: "enam puluh" tidak boleh diucapkan
+  sebelum Bab 6 atau ending. Tiga ketukan "tolong" dari bawah memakai `ketukan` (tiga), satu ketukan
+  "aku di sini" memakai `ketuk`. Bab 5 sengaja tidak menjawab apakah Raka hidup, terlibat, atau
+  siapa yang membukakan selot (`raka_hidup` dan `raka_terlibat` tidak boleh menyala di Bab 5).
+- Fixture Bab 5: `SAVE_V3_BAB5_CARD` (tanpa tuduhan, kebenaran 84) dan `SAVE_V3_BAB5_CARD_RAKA`
+  (tuduhan salah ke Raka, kebenaran 64) di `tests/playthrough.ts`, ditangkap dari build 0.5.0 di
+  browser. Pola yang sama dipakai bila membuat Bab 6: bekukan simpanan asli di kartu Bab 6 dari
+  build 0.6.0 sebelum mengubah isinya.
 - Suara `ketukan` adalah tiga dentuman. Satu ketukan memakai `ketuk`. Jangan mengganti `ketukan`
   pada event Bab 2 tanpa memperbarui `tests/bab2.test.ts`.
 
@@ -129,10 +149,12 @@ docs/            game-design, story-bible, audio-design, roadmap
 ## Tahap berikutnya
 
 Lihat `docs/roadmap.md`. Tahap 0 (fondasi), Tahap 1 (Bab 1 penuh, 0.2.0), Bab 2 (0.3.0), Bab 3
-(papan kronologi, 0.4.0), dan Bab 4 (panel Tersangka, rumah Pak Hadi, 0.5.0) selesai. Urutan yang
-disarankan berikutnya: Bab 5 dan 6, puzzle, keputusan akhir dan ending, polish audio (kalibrasi
-dengan telinga), uji HP sungguhan. Keputusan kreatif yang diambil tanpa konfirmasi (nomor 3, 6, 7, 10,
-11 sampai 19, 20 sampai 28, dan 29 sampai 38) bertanda "bisa diubah" di `docs/story-bible.md` bagian
-10; minta pemilik membacanya, terutama motif Bima dan keterlibatan Raka (3, 6, 7, 25, 29, 32, 33).
-Skor setelah Bab 4: kebenaran 84 (89 bila Bima disebut dengan benar, turun 20 per tuduhan salah),
-kecurigaan Raka 11, Bima 14, Pak Hadi 3. Ambang ending belum disetel ulang (lihat roadmap Tahap 4).
+(papan kronologi, 0.4.0), Bab 4 (panel Tersangka, rumah Pak Hadi, 0.5.0), dan Bab 5 (rumah memihak,
+0.6.0) selesai. Urutan yang disarankan berikutnya: Bab 6 (rekaman terakhir Raka, keputusan akhir,
+ending), puzzle, polish audio (kalibrasi dengan telinga), uji HP sungguhan. Keputusan kreatif yang
+diambil tanpa konfirmasi (nomor 3, 6, 7, 10, 11 sampai 19, 20 sampai 28, 29 sampai 38, dan 39 sampai
+51) bertanda "bisa diubah" di `docs/story-bible.md` bagian 10; minta pemilik membacanya, terutama
+motif Bima, keterlibatan Raka, dan arti tiga ketukan di akhir Bab 5 (3, 6, 7, 25, 29, 32, 33, 43).
+Skor setelah Bab 5: kebenaran 91 (96 bila Bima disebut dengan benar, 71 bila Raka disebut salah, 76
+bila Raka salah lalu Bima benar), kecurigaan Raka 11, Bima 16, Pak Hadi 3. Ambang ending belum
+disetel ulang (usulan angka ada di `docs/roadmap.md`, "Saran untuk Bab 6").

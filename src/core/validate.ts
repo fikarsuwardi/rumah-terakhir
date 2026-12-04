@@ -64,7 +64,7 @@ export function validateContent(raw: RawContent, options: ValidateOptions): stri
   // 2. Rujukan dalam syarat dan efek
   const checkCondition = (cond: Condition | undefined, where: string): void => {
     if (!cond) return;
-    for (const flag of [...(cond.flags ?? []), ...(cond.notFlags ?? [])]) {
+    for (const flag of [...(cond.flags ?? []), ...(cond.notFlags ?? []), ...(cond.anyFlags ?? [])]) {
       if (isPhaseFlag(flag) && !phaseFlags.has(flag)) say(`${where}: flag papan tidak dikenal: ${flag}`);
     }
     for (const id of [...(cond.evidence ?? []), ...(cond.notEvidence ?? [])]) {

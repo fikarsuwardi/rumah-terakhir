@@ -1,0 +1,1055 @@
+{
+  "dialogues": [
+    {
+      "id": "bab5_mulai",
+      "lines": [
+        {
+          "speaker": "narator",
+          "text": "Hampir pukul enam. Jendela ruang tamu seharusnya sudah kelabu, seperti jendela di lantai atas tadi. Ia hitam. Hitam seperti pukul tiga."
+        },
+        {
+          "speaker": "narator",
+          "text": "Hujan sudah berhenti sejak sebuah kursi ditarik di dapur. Tidak ada tetes dari talang, tidak ada desau di celah pintu. Rumah ini tidak lagi menahan napas. Ia menghembuskannya, panjang sekali, dan Arka berdiri di dalam embusan itu.",
+          "effects": [
+            {
+              "type": "event",
+              "id": "story:rumah_menghembus"
+            }
+          ]
+        },
+        {
+          "speaker": "arka",
+          "text": "Pagi sudah ada di luar sana. Rumah ini belum mengizinkannya masuk."
+        },
+        {
+          "speaker": "narator",
+          "text": "Dingin merayap di tengkuk Arka, bukan dingin udara. Dingin orang yang berdiri terlalu dekat dan menunggu sampai kau menyadarinya.",
+          "when": {
+            "anyFlags": [
+              "accused:raka",
+              "accused:pak_hadi"
+            ]
+          },
+          "effects": [
+            {
+              "type": "event",
+              "id": "story:sisi_dingin"
+            }
+          ]
+        },
+        {
+          "speaker": "arka",
+          "text": "Aku menyebut nama yang salah di dalam dinding ini. Rumah ini mengingatnya, dan ia tidak memaafkan dengan cepat.",
+          "when": {
+            "anyFlags": [
+              "accused:raka",
+              "accused:pak_hadi"
+            ]
+          }
+        },
+        {
+          "speaker": "narator",
+          "text": "Papan lantai tidak berderit di bawah langkah Arka. Rumah seperti menyingkir sedikit, memberi jalan, seperti orang yang akhirnya diberi tahu dengan benar.",
+          "when": {
+            "flags": [
+              "tuduhan_bima_berdasar"
+            ],
+            "notFlags": [
+              "accused:raka",
+              "accused:pak_hadi"
+            ]
+          },
+          "effects": [
+            {
+              "type": "event",
+              "id": "story:sisi_tenang"
+            }
+          ]
+        },
+        {
+          "speaker": "arka",
+          "text": "Aku menyebut nama yang tepat, dan rumah ini menjadi tenang. Tenang bukan berarti aman.",
+          "when": {
+            "flags": [
+              "tuduhan_bima_berdasar"
+            ],
+            "notFlags": [
+              "accused:raka",
+              "accused:pak_hadi"
+            ]
+          }
+        },
+        {
+          "speaker": "narator",
+          "text": "Rumah ini tidak dingin dan tidak hangat. Ia menunggu, seperti orang yang belum memutuskan apakah akan mempercayai tamunya.",
+          "when": {
+            "notFlags": [
+              "tuduhan_bima_berdasar",
+              "accused:raka",
+              "accused:pak_hadi"
+            ]
+          },
+          "effects": [
+            {
+              "type": "event",
+              "id": "story:sisi_menunggu"
+            }
+          ]
+        },
+        {
+          "speaker": "arka",
+          "text": "Aku belum menyebut nama siapa pun, atau belum cukup yakin untuk menyebutnya. Rumah ini sedang menimbang.",
+          "when": {
+            "notFlags": [
+              "tuduhan_bima_berdasar",
+              "accused:raka",
+              "accused:pak_hadi"
+            ]
+          }
+        },
+        {
+          "speaker": "arka",
+          "text": "Aku bertanya rumah ini memihak siapa. Mungkin pertanyaannya keliru. Rumah tidak punya musuh. Ia hanya punya ingatan, dan ia tidak akan membiarkan satu pun dari ingatan itu dibohongi."
+        },
+        {
+          "speaker": "narator",
+          "text": "Dari tempat yang tidak bisa ditunjuk, lantai atas, dinding, atau dari dalam telinga Arka sendiri, sebuah suara kecil."
+        },
+        {
+          "speaker": "suara",
+          "text": "Dua.",
+          "effects": [
+            {
+              "type": "event",
+              "id": "story:hitung_2"
+            }
+          ]
+        },
+        {
+          "speaker": "narator",
+          "text": "Semalam, di bawah papan, bisikan itu berhenti di satu. Sekarang ia berjalan lagi."
+        },
+        {
+          "speaker": "arka",
+          "text": "Seseorang sedang menghitung. Bukan untukku. Aku hanya kebetulan berdiri di dalam hitungan itu."
+        },
+        {
+          "speaker": "arka",
+          "text": "Kursi yang ditarik di dapur masih menunggu. Aku harus lewat lorong untuk sampai ke sana."
+        }
+      ],
+      "onEnd": [
+        {
+          "type": "time",
+          "add": 3
+        }
+      ]
+    },
+    {
+      "id": "pintu_teras_bab5",
+      "lines": [
+        {
+          "speaker": "narator",
+          "text": "Arka menyentuh pintu depan. Gagangnya tidak terkunci dan tidak mau turun. Ditahan, seperti tangan yang menahan tangan."
+        },
+        {
+          "speaker": "narator",
+          "text": "Dingin dari gagang itu menjalar ke pergelangan tangannya. Rumah belum mau melepaskan orang yang pernah menyebut nama yang salah di dalam dindingnya.",
+          "when": {
+            "anyFlags": [
+              "accused:raka",
+              "accused:pak_hadi"
+            ]
+          }
+        },
+        {
+          "speaker": "narator",
+          "text": "Gagang itu hangat dan sedikit mengendur, tetapi tidak sampai turun. Rumah tidak menahan Arka karena marah. Ia menahan karena belum selesai.",
+          "when": {
+            "flags": [
+              "tuduhan_bima_berdasar"
+            ],
+            "notFlags": [
+              "accused:raka",
+              "accused:pak_hadi"
+            ]
+          }
+        },
+        {
+          "speaker": "narator",
+          "text": "Pintu itu bergeming. Tidak marah, tidak ramah. Seperti pelayan yang menunggu tamunya menyelesaikan kalimat.",
+          "when": {
+            "notFlags": [
+              "tuduhan_bima_berdasar",
+              "accused:raka",
+              "accused:pak_hadi"
+            ]
+          }
+        },
+        {
+          "speaker": "arka",
+          "text": "Belum waktunya keluar. Ada hal-hal di rumah ini yang ingin didengar sampai habis."
+        }
+      ]
+    },
+    {
+      "id": "lorong_panjang_1",
+      "lines": [
+        {
+          "speaker": "narator",
+          "text": "Arka melangkah ke arah dapur. Delapan langkah, seperti biasa. Ambang dapur tetap sekecil tadi, seperti pintu yang dilihat dari ujung teropong yang terbalik."
+        },
+        {
+          "speaker": "narator",
+          "text": "Bola lampu di langit-langit bergoyang sekali, tanpa angin. Karpet di bawah kakinya terasa lebih panjang daripada tadi.",
+          "effects": [
+            {
+              "type": "event",
+              "id": "story:lorong_memanjang"
+            }
+          ]
+        },
+        {
+          "speaker": "narator",
+          "text": "Langkah Arka terdengar dua kali. Yang satu miliknya. Yang satu terlambat setengah detik, di belakang.",
+          "when": {
+            "anyFlags": [
+              "accused:raka",
+              "accused:pak_hadi"
+            ]
+          },
+          "effects": [
+            {
+              "type": "event",
+              "id": "story:langkah_terlambat"
+            }
+          ]
+        },
+        {
+          "speaker": "narator",
+          "text": "Langkahnya jatuh teratur dan tenang, seolah lantai menyesuaikan diri dengan kakinya.",
+          "when": {
+            "flags": [
+              "tuduhan_bima_berdasar"
+            ],
+            "notFlags": [
+              "accused:raka",
+              "accused:pak_hadi"
+            ]
+          }
+        },
+        {
+          "speaker": "arka",
+          "text": "Aku berhenti dan menghitung langkahku. Delapan, sembilan, sepuluh. Ambang dapur belum bergeser dari tempatnya."
+        }
+      ],
+      "onEnd": [
+        {
+          "type": "flag",
+          "flag": "lorong_langkah_1"
+        },
+        {
+          "type": "time",
+          "add": 1
+        }
+      ]
+    },
+    {
+      "id": "lorong_panjang_2",
+      "lines": [
+        {
+          "speaker": "narator",
+          "text": "Arka melangkah lagi. Sembilan belas, dua puluh. Ia berhenti menghitung dengan sengaja, seperti berhenti menggaruk luka."
+        },
+        {
+          "speaker": "narator",
+          "text": "Di belakangnya, di ujung lorong yang baru ia tinggalkan, sebuah pintu menutup. Pelan, tanpa dibanting. Pintu menuju kaki tangga.",
+          "effects": [
+            {
+              "type": "event",
+              "id": "story:pintu_belakang_tutup"
+            }
+          ]
+        },
+        {
+          "speaker": "arka",
+          "text": "Pintu itu tadi terbuka. Aku yang membukanya."
+        },
+        {
+          "speaker": "narator",
+          "text": "Ia menoleh. Lorong di belakangnya sama panjang dengan lorong di depannya. Dari ujung mana pun, jauh."
+        },
+        {
+          "speaker": "suara",
+          "text": "Tujuh.",
+          "effects": [
+            {
+              "type": "event",
+              "id": "story:hitung_7"
+            }
+          ]
+        },
+        {
+          "speaker": "arka",
+          "text": "Anak yang menghitung detik tidak melompat dari dua ke tujuh. Yang melompat adalah rumah ini. Ia melipat malam itu supaya muat di satu lorong."
+        }
+      ],
+      "onEnd": [
+        {
+          "type": "flag",
+          "flag": "lorong_langkah_2"
+        },
+        {
+          "type": "time",
+          "add": 1
+        }
+      ]
+    },
+    {
+      "id": "lorong_panjang_3",
+      "lines": [
+        {
+          "speaker": "narator",
+          "text": "Arka berhenti melawan. Ia tidak mempercepat langkah dan tidak memperlambatnya. Ia berjalan, seperti orang yang sudah tahu ke mana ia dituntun."
+        },
+        {
+          "speaker": "narator",
+          "text": "Dan ambang dapur ada di depannya. Tidak terasa lebih dekat sebelum itu. Tiba-tiba hanya ada."
+        },
+        {
+          "speaker": "arka",
+          "text": "Lorong ini tidak memendek. Aku hanya berhenti mengukurnya."
+        },
+        {
+          "speaker": "arka",
+          "text": "Rumah ini tidak menahanku. Ia memperlihatkan sejauh apa sebuah kebohongan bisa berjalan kalau tidak ada yang menghentikannya."
+        },
+        {
+          "speaker": "narator",
+          "text": "Arka melangkah melewati ambang. Bau sabun cuci piring dan sup yang baru diangkat, bau yang tidak seharusnya ada di dapur yang kosong dua belas tahun.",
+          "effects": [
+            {
+              "type": "flag",
+              "flag": "lorong_ditempuh"
+            },
+            {
+              "type": "room",
+              "id": "dapur"
+            }
+          ]
+        },
+        {
+          "speaker": "narator",
+          "text": "Meja makan sudah ditata. Piringnya lima."
+        },
+        {
+          "speaker": "arka",
+          "text": "Lima."
+        }
+      ],
+      "onEnd": [
+        {
+          "type": "time",
+          "add": 2
+        }
+      ]
+    },
+    {
+      "id": "meja_lima",
+      "lines": [
+        {
+          "speaker": "narator",
+          "text": "Lima piring, semuanya hangat. Empat di tempat yang Arka kenal dari berkas: kepala meja, sisi ibu, sisi kakak, dan kursi kecil yang ditarik keluar. Piring kelima ada di ujung kanan, di tempat yang tidak pernah punya piring di malam mana pun.",
+          "effects": [
+            {
+              "type": "event",
+              "id": "story:piring_dentang"
+            }
+          ]
+        },
+        {
+          "speaker": "arka",
+          "text": "Empat kursi. Dua belas tahun lalu aku menandatangani berkas yang menghitung empat kursi."
+        },
+        {
+          "speaker": "narator",
+          "text": "Piring kelima bersih. Sendoknya terbalik, ditaruh oleh tangan yang rapi dan tidak terburu-buru. Uap tipis naik dari mangkuk di depannya, ke arah Arka."
+        },
+        {
+          "speaker": "narator",
+          "text": "Kursi kelima itu bergeser setengah jengkal dari meja. Tidak ada tangan.",
+          "effects": [
+            {
+              "type": "event",
+              "id": "story:kursi_tamu_tarik"
+            }
+          ]
+        },
+        {
+          "speaker": "arka",
+          "text": "Rumah ini menyiapkan meja. Bukan untuk keluarga. Untuk tamu."
+        },
+        {
+          "speaker": "arka",
+          "text": "Dan ia menunggu aku memutuskan siapa tamunya."
+        }
+      ],
+      "onEnd": [
+        {
+          "type": "flag",
+          "flag": "meja_lima_dilihat"
+        },
+        {
+          "type": "time",
+          "add": 2
+        }
+      ]
+    },
+    {
+      "id": "meja_lima_2",
+      "lines": [
+        {
+          "speaker": "narator",
+          "text": "Lima piring masih hangat. Kursi kelima masih setengah jengkal dari meja, menunggu."
+        },
+        {
+          "speaker": "arka",
+          "text": "Aku tidak perlu bertanya siapa yang ia tunggu. Aku perlu duduk di kursi itu dan mendengar apa yang rumah ini simpan."
+        }
+      ]
+    },
+    {
+      "id": "kursi_tamu_1",
+      "lines": [
+        {
+          "speaker": "narator",
+          "text": "Arka menarik kursi kelima dan duduk. Ia tidak ingat memutuskan itu. Kayunya hangat, dan bahunya turun seperti bahu orang yang baru diundang."
+        },
+        {
+          "speaker": "narator",
+          "text": "Dari kursi ini seluruh meja terlihat. Kepala meja yang kosong. Kursi ibu. Kursi kakak. Dan tepat di seberang, kursi kecil yang ditarik keluar, dengan goresan di bawah dudukannya, menghadap sebuah piring kosong."
+        },
+        {
+          "speaker": "narator",
+          "text": "Seseorang pernah duduk di sini. Bukan sekali. Tidak ada wajah, hanya tekanan di bantalan dan langkah-langkah yang sama panjang, setiap tahun, pada hari yang sama, pukul sepuluh lewat empat puluh. Ia menaruh satu piring di depan kursi kecil itu. Satu piring, satu sendok.",
+          "effects": [
+            {
+              "type": "event",
+              "id": "story:piring_dentang"
+            }
+          ]
+        },
+        {
+          "speaker": "suara",
+          "text": "Tahun ini aku datang lebih pagi. Kamu tidak perlu menjawab. Aku tahu kamu mendengar.",
+          "effects": [
+            {
+              "type": "event",
+              "id": "story:ingatan_tamu_dekat"
+            }
+          ]
+        },
+        {
+          "speaker": "suara",
+          "text": "Pulanglah, kapan pun kamu siap. Aku menunggu.",
+          "effects": [
+            {
+              "type": "event",
+              "id": "story:ingatan_tamu_dekat"
+            }
+          ]
+        },
+        {
+          "speaker": "narator",
+          "text": "Kayu di bawah Arka mendingin seketika, seperti kursi yang tahu ia bukan tamu yang diundang.",
+          "when": {
+            "anyFlags": [
+              "accused:raka",
+              "accused:pak_hadi"
+            ]
+          }
+        },
+        {
+          "speaker": "narator",
+          "text": "Kursi itu tidak mendingin. Rumah membiarkan Arka duduk sampai ingatan itu selesai, sabar, seperti membiarkan seseorang menamatkan kalimat yang sulit.",
+          "when": {
+            "flags": [
+              "tuduhan_bima_berdasar"
+            ],
+            "notFlags": [
+              "accused:raka",
+              "accused:pak_hadi"
+            ]
+          }
+        },
+        {
+          "speaker": "arka",
+          "text": "Setiap tahun. Menghadap kursi yang kosong dan bicara pada seseorang yang ia yakin mendengar.",
+          "effects": [
+            {
+              "type": "evidence",
+              "id": "ingatan_kursi_tamu"
+            }
+          ]
+        },
+        {
+          "speaker": "arka",
+          "text": "Ini bukan orang yang mengintai. Ini orang yang menunggu sesuatu yang ia anggap miliknya."
+        },
+        {
+          "speaker": "suara",
+          "text": "Dua belas.",
+          "effects": [
+            {
+              "type": "event",
+              "id": "story:hitung_12"
+            }
+          ]
+        },
+        {
+          "speaker": "arka",
+          "text": "Dua belas tahun, dua belas piring. Rumah ini menghitung hal yang sama dengan caranya sendiri."
+        },
+        {
+          "speaker": "narator",
+          "text": "Di lorong, jauh di belakang, sesuatu mengangkat gagang telepon.",
+          "effects": [
+            {
+              "type": "event",
+              "id": "story:telepon_lorong_angkat"
+            }
+          ]
+        },
+        {
+          "speaker": "arka",
+          "text": "Telepon yang kabelnya dipotong. Tidak ada yang bisa menelepon dari sana, dan seseorang sedang menjawabnya."
+        }
+      ],
+      "onEnd": [
+        {
+          "type": "time",
+          "add": 4
+        }
+      ]
+    },
+    {
+      "id": "kursi_tamu_2",
+      "lines": [
+        {
+          "speaker": "narator",
+          "text": "Kursi kelima ditarik rapi dari meja, hangat, menunggu seseorang yang tidak akan duduk di situ malam ini."
+        },
+        {
+          "speaker": "arka",
+          "text": "Aku sudah duduk di kursi itu sekali. Cukup."
+        }
+      ]
+    },
+    {
+      "id": "telepon_ibu",
+      "lines": [
+        {
+          "speaker": "narator",
+          "text": "Gagang telepon hitam itu terangkat dari tempatnya, setengah jari di atas pesawat, bergetar seperti baru dilepas. Kabelnya tetap terpotong rata. Dari lubang kecil di ujungnya ada suara."
+        },
+        {
+          "speaker": "arka",
+          "text": "Dua belas tahun kabel itu mati. Tidak ada yang tersambung ke mana pun."
+        },
+        {
+          "speaker": "narator",
+          "text": "Suara seorang perempuan, rendah dan terkendali, seperti orang yang menelepon sambil menutup separuh mulut pesawat dengan telapak tangan."
+        },
+        {
+          "speaker": "bu_santosa",
+          "text": "Selamat malam, Pak. Maaf menelepon selarut ini. Ya, kami semua di rumah. Tidak, tidak ada apa-apa.",
+          "effects": [
+            {
+              "type": "event",
+              "id": "story:ingatan_ibu"
+            }
+          ]
+        },
+        {
+          "speaker": "bu_santosa",
+          "text": "Anak itu sudah tenang. Sudah saya urus, Pak. Besok pagi semuanya seperti biasa.",
+          "effects": [
+            {
+              "type": "event",
+              "id": "story:ingatan_ibu"
+            }
+          ]
+        },
+        {
+          "speaker": "bu_santosa",
+          "text": "Jangan sampai Bapak dari yayasan tahu. Jangan sampai tetangga tahu. Kita ini keluarga baik-baik, Pak. Selalu baik-baik.",
+          "effects": [
+            {
+              "type": "event",
+              "id": "story:ingatan_ibu"
+            }
+          ]
+        },
+        {
+          "speaker": "narator",
+          "text": "Jeda panjang. Di seberang yang tidak tersambung, seseorang menjawab, dan Arka tidak mendengar jawabannya. Rumah hanya menyimpan satu sisi percakapan."
+        },
+        {
+          "speaker": "bu_santosa",
+          "text": "Terima kasih, Pak. Saya tahu Bapak mengerti."
+        },
+        {
+          "speaker": "narator",
+          "text": "Klik pelan. Gagang diletakkan dengan hati-hati, seperti orang yang tidak ingin membangunkan siapa pun, atau tidak ingin ada yang mendengar ia menutup telepon."
+        },
+        {
+          "speaker": "arka",
+          "text": "Pukul sepuluh lewat lima puluh. Anaknya baru saja dikunci. Ia tidak memanggil dokter. Ia tidak memanggil polisi. Ia memanggil orang yang bisa menjaga nama.",
+          "effects": [
+            {
+              "type": "evidence",
+              "id": "ingatan_ibu_menelepon"
+            }
+          ]
+        },
+        {
+          "speaker": "arka",
+          "text": "Ia tidak berteriak. Itu bagian terburuknya. Diam adalah pekerjaan di rumah ini, dan ia mengerjakannya dengan sangat baik."
+        },
+        {
+          "speaker": "narator",
+          "text": "Di atas, sebuah anak tangga berderit satu kali, seperti seseorang yang baru selesai mendengarkan percakapan itu juga.",
+          "effects": [
+            {
+              "type": "event",
+              "id": "story:anak_tangga_derit"
+            }
+          ]
+        },
+        {
+          "speaker": "suara",
+          "text": "Dua puluh delapan.",
+          "effects": [
+            {
+              "type": "event",
+              "id": "story:hitung_28"
+            }
+          ]
+        },
+        {
+          "speaker": "narator",
+          "text": "Di sebelah Arka, pintu kamar Nadia bergeser sejengkal. Bau sabun murah, hangat, seperti orang yang baru berdiri dari kursi rias.",
+          "effects": [
+            {
+              "type": "event",
+              "id": "story:pintu_nadia_geser"
+            }
+          ]
+        },
+        {
+          "speaker": "arka",
+          "text": "Nadia juga mendengar percakapan itu. Ia yang pertama berdiri dari tempatnya."
+        }
+      ],
+      "onEnd": [
+        {
+          "type": "time",
+          "add": 4
+        }
+      ]
+    },
+    {
+      "id": "bedak_nadia",
+      "lines": [
+        {
+          "speaker": "narator",
+          "text": "Lampu kecil di sisi cermin meja rias itu menyala, kuning, dan di bawahnya terbuka sebuah bedak pipih dengan puff yang masih lembap."
+        },
+        {
+          "speaker": "narator",
+          "text": "Di cermin hanya ada ruangan di belakang Arka dan pintu yang tadi ia lewati. Tidak ada orang lain. Tetapi dari kursi rias itu terdengar sesuatu yang kecil: puff yang ditepuk pelan, dua kali, tiga kali.",
+          "effects": [
+            {
+              "type": "event",
+              "id": "story:tepuk_bedak"
+            }
+          ]
+        },
+        {
+          "speaker": "nadia",
+          "text": "Angkat dagumu. Jangan bergerak. Sebentar saja.",
+          "effects": [
+            {
+              "type": "event",
+              "id": "story:nadia_ingatan"
+            }
+          ]
+        },
+        {
+          "speaker": "nadia",
+          "text": "Besok waktu olahraga, jangan gulung lengan bajumu. Bilang saja jatuh dari sepeda. Semua orang percaya pada anak yang jatuh dari sepeda.",
+          "effects": [
+            {
+              "type": "event",
+              "id": "story:nadia_ingatan"
+            }
+          ]
+        },
+        {
+          "speaker": "narator",
+          "text": "Satu ketukan jari di meja rias. Pelan, hampir hanya bunyi napas. Aku di sini.",
+          "effects": [
+            {
+              "type": "event",
+              "id": "story:ketuk_meja"
+            }
+          ]
+        },
+        {
+          "speaker": "nadia",
+          "text": "Maaf. Maaf, Dik. Aku belum bisa membuat mereka berhenti. Aku hanya bisa membuat orang tidak melihatnya.",
+          "effects": [
+            {
+              "type": "event",
+              "id": "story:nadia_ingatan"
+            }
+          ]
+        },
+        {
+          "speaker": "arka",
+          "text": "Ia menutup memar adiknya dengan bedak. Ia mengira itu pertolongan.",
+          "effects": [
+            {
+              "type": "evidence",
+              "id": "ingatan_bedak_nadia"
+            }
+          ]
+        },
+        {
+          "speaker": "arka",
+          "text": "Dan itu memang pertolongan. Itu juga bagian dari kebohongan rumah ini. Keduanya benar."
+        },
+        {
+          "speaker": "narator",
+          "text": "Puff diletakkan. Lampu kecil di cermin meredup pelan, tidak padam, seperti seseorang yang merendahkan suaranya."
+        },
+        {
+          "speaker": "suara",
+          "text": "Empat puluh satu.",
+          "effects": [
+            {
+              "type": "event",
+              "id": "story:hitung_41"
+            }
+          ]
+        },
+        {
+          "speaker": "arka",
+          "text": "Di rak buku ada buku hariannya. Halaman-halamannya bergerak sendiri.",
+          "when": {
+            "notEvidence": [
+              "catatan_halaman_robek"
+            ]
+          }
+        },
+        {
+          "speaker": "arka",
+          "text": "Dua-duanya sudah kudengar. Tinggal satu tempat yang belum kudatangi sejak rumah ini mulai menghitung: di bawah tangga.",
+          "when": {
+            "evidence": [
+              "catatan_halaman_robek"
+            ]
+          }
+        }
+      ],
+      "onEnd": [
+        {
+          "type": "time",
+          "add": 3
+        }
+      ]
+    },
+    {
+      "id": "halaman_robek",
+      "lines": [
+        {
+          "speaker": "narator",
+          "text": "Buku harian hijau itu terbuka sendiri di atas rak, halaman demi halaman, seperti dibalik angin. Tidak ada angin. Ia berhenti di antara halaman 2 September dan halaman tergesa tanpa tanggal, pada tepi gundul tempat selembar kertas disobek."
+        },
+        {
+          "speaker": "arka",
+          "text": "Disobek rapi dengan penggaris. Bukan tergesa. Seseorang yang tidak ingin ada yang membacanya, tetapi tidak ingin merusak."
+        },
+        {
+          "speaker": "narator",
+          "text": "Arka menggosokkan sisi pensilnya pelan-pelan di halaman di bawahnya. Tulisan yang dulu ditekan terlalu keras muncul sebagai garis putih di atas abu-abu.",
+          "effects": [
+            {
+              "type": "event",
+              "id": "story:kertas_dekat"
+            }
+          ]
+        },
+        {
+          "speaker": "nadia",
+          "text": "Raka bilang ia sudah menyiapkan satu kaset kosong lagi, kali ini bukan untuk Ayah dan bukan untuk polisi. Untuk siapa pun yang mau mendengar sampai habis.",
+          "effects": [
+            {
+              "type": "event",
+              "id": "story:nadia_ingatan"
+            }
+          ]
+        },
+        {
+          "speaker": "nadia",
+          "text": "Kalau sesuatu terjadi, katanya, ia akan merekam bagian terakhirnya sendiri dan menaruhnya di tempat ia selalu menghitung. Aku bilang jangan di kamar, jangan di dapur, mereka akan menemukannya. Ia bilang, Kak, mereka tidak pernah mencari di bawah.",
+          "effects": [
+            {
+              "type": "event",
+              "id": "story:nadia_ingatan"
+            }
+          ]
+        },
+        {
+          "speaker": "arka",
+          "text": "Di bawah. Tempat ia menghitung, tempat ia bersembunyi, dan satu-satunya tempat di rumah ini yang tidak pernah dicari polisi.",
+          "effects": [
+            {
+              "type": "evidence",
+              "id": "catatan_halaman_robek"
+            }
+          ]
+        },
+        {
+          "speaker": "arka",
+          "text": "Satu kaset lagi, untuk siapa pun yang mau mendengar sampai habis."
+        },
+        {
+          "speaker": "arka",
+          "text": "Dua belas tahun lalu aku menandatangani berkas itu, dan tidak seorang pun dari kami pernah mencari di bawah."
+        },
+        {
+          "speaker": "arka",
+          "text": "Meja rias. Lampu kecilnya menyala sendiri.",
+          "when": {
+            "notEvidence": [
+              "ingatan_bedak_nadia"
+            ]
+          }
+        },
+        {
+          "speaker": "arka",
+          "text": "Dua-duanya sudah kudengar. Tinggal satu tempat yang belum kudatangi sejak rumah ini mulai menghitung: di bawah tangga.",
+          "when": {
+            "evidence": [
+              "ingatan_bedak_nadia"
+            ]
+          }
+        }
+      ],
+      "onEnd": [
+        {
+          "type": "time",
+          "add": 3
+        }
+      ]
+    },
+    {
+      "id": "hitungan_dinding",
+      "lines": [
+        {
+          "speaker": "narator",
+          "text": "Dua puluh satu goresan di dinding, empat kelompok lima dan satu garis yang belum selesai. Arka menyentuh garis terakhir itu dengan ujung jari."
+        },
+        {
+          "speaker": "narator",
+          "text": "Kayunya hangat. Dan di bawah telapak tangannya ada sesuatu yang berdenyut, pelan, tertib, seperti nadi di pergelangan seseorang. Hitungan."
+        },
+        {
+          "speaker": "narator",
+          "text": "Bukan satu suara. Banyak, bertumpuk, dari malam yang berbeda, anak yang sama, dari yang paling kecil sampai yang paling lelah. Dua puluh dua. Dua puluh tiga. Dua puluh empat.",
+          "effects": [
+            {
+              "type": "event",
+              "id": "story:hitung_banyak"
+            }
+          ]
+        },
+        {
+          "speaker": "suara",
+          "text": "Lima puluh tujuh. Lima puluh delapan. Lima puluh sembilan.",
+          "effects": [
+            {
+              "type": "event",
+              "id": "story:hitung_59"
+            },
+            {
+              "type": "evidence",
+              "id": "ingatan_hitungan"
+            }
+          ]
+        },
+        {
+          "speaker": "narator",
+          "text": "Dan berhenti. Bukan di akhir. Satu angka sebelum akhir, seperti anak yang menahan napas pada detik terakhir sebelum membuka pintu."
+        },
+        {
+          "speaker": "narator",
+          "text": "Seluruh rumah ikut berhenti. Tidak ada hujan, dengung, atau jam. Tiga detik yang panjang sekali.",
+          "effects": [
+            {
+              "type": "event",
+              "id": "story:hampir_kebenaran"
+            }
+          ]
+        },
+        {
+          "speaker": "narator",
+          "text": "Lalu, dari bawah papan lantai, tepat di bawah selimut yang terlipat, tiga ketukan.",
+          "effects": [
+            {
+              "type": "event",
+              "id": "story:ketukan_tolong"
+            }
+          ]
+        },
+        {
+          "speaker": "arka",
+          "text": "Tiga."
+        },
+        {
+          "speaker": "arka",
+          "text": "Bukan satu: aku di sini. Bukan dua: aku baik-baik saja. Tiga. Tolong."
+        },
+        {
+          "speaker": "narator",
+          "text": "Tidak ada ketukan berikutnya."
+        }
+      ],
+      "onEnd": [
+        {
+          "type": "time",
+          "add": 3
+        }
+      ]
+    },
+    {
+      "id": "bab5_akhir",
+      "lines": [
+        {
+          "speaker": "arka",
+          "text": "Nadia menyuruhnya menghitung sampai enam puluh, lalu keluar. Rumah ini berhenti di lima puluh sembilan. Dua belas tahun."
+        },
+        {
+          "speaker": "arka",
+          "text": "Tiga ketukan itu bisa jadi ingatan: anak yang bersembunyi di bawah tangga, mendengar langkah berhenti tepat di atas kepalanya, dan mengetuk sekali, tanpa berharap."
+        },
+        {
+          "speaker": "arka",
+          "text": "Atau bukan ingatan."
+        },
+        {
+          "speaker": "arka",
+          "text": "Aku belum tahu. Dan aku tidak akan menyebut sesuatu yang belum kudengar sampai habis."
+        },
+        {
+          "speaker": "narator",
+          "text": "Papan lantai di bawah selimut sedikit lebih terang daripada papan di sekitarnya, seperti sering disentuh. Paku-pakunya terpasang dari bawah."
+        },
+        {
+          "speaker": "arka",
+          "text": "Satu kaset, di tempat yang tidak dicari. Aku tahu di mana. Aku belum tahu bagaimana."
+        },
+        {
+          "speaker": "narator",
+          "text": "Dingin di rumah itu tidak lagi menjauhi Arka. Ia berbalik arah, menunggu apa yang akan dilakukannya sesudah ini.",
+          "when": {
+            "anyFlags": [
+              "accused:raka",
+              "accused:pak_hadi"
+            ]
+          }
+        },
+        {
+          "speaker": "arka",
+          "text": "Aku pernah menyebut orang yang salah, dan rumah ini masih mengingatnya. Aku tidak akan menyebut siapa pun lagi sebelum aku mendengarnya sendiri.",
+          "when": {
+            "anyFlags": [
+              "accused:raka",
+              "accused:pak_hadi"
+            ]
+          }
+        },
+        {
+          "speaker": "narator",
+          "text": "Rumah tidak bersuara lagi. Bukan karena marah. Karena ia sudah mendengar apa yang ia tunggu: seseorang yang menyebut nama yang benar, dan masih mau mendengarkan sampai habis.",
+          "when": {
+            "flags": [
+              "tuduhan_bima_berdasar"
+            ],
+            "notFlags": [
+              "accused:raka",
+              "accused:pak_hadi"
+            ]
+          }
+        },
+        {
+          "speaker": "arka",
+          "text": "Ia memihak ingatan, bukan aku. Hanya saja, malam ini ingatan itu sedikit lebih mempercayaiku.",
+          "when": {
+            "flags": [
+              "tuduhan_bima_berdasar"
+            ],
+            "notFlags": [
+              "accused:raka",
+              "accused:pak_hadi"
+            ]
+          }
+        },
+        {
+          "speaker": "narator",
+          "text": "Rumah ini belum memihak Arka. Ia memihak ingatan, dan sepanjang malam ini ingatan itu mulai, sedikit demi sedikit, mempercayainya.",
+          "when": {
+            "notFlags": [
+              "tuduhan_bima_berdasar",
+              "accused:raka",
+              "accused:pak_hadi"
+            ]
+          }
+        },
+        {
+          "speaker": "arka",
+          "text": "Rumah ini tidak memihak pelaku, dan tidak memihak korban. Ia memihak apa yang benar-benar terjadi."
+        },
+        {
+          "speaker": "arka",
+          "text": "Dan apa yang benar-benar terjadi masih ada di bawah lantai ini."
+        },
+        {
+          "speaker": "narator",
+          "text": "Di atas kepalanya, di ruang tamu, jam besar yang berhenti sejak 03.13 berdetak satu kali.",
+          "effects": [
+            {
+              "type": "event",
+              "id": "story:jam_tik"
+            }
+          ]
+        }
+      ],
+      "onEnd": [
+        {
+          "type": "flag",
+          "flag": "bab5_selesai"
+        },
+        {
+          "type": "time",
+          "add": 3
+        },
+        {
+          "type": "chapter",
+          "chapter": 6
+        }
+      ]
+    }
+  ]
+}

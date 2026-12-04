@@ -152,7 +152,7 @@ anak kecil. Tidak pernah ditampilkan sebagai sosok.
 | 2 | Rumah yang Berbohong | Buku harian, foto keluarga, rekaman lama, ruang tersembunyi di bawah tangga | Dapat dimainkan penuh (0.3.0) |
 | 3 | Malam Pembunuhan | Arka menyusun ulang malam tragedi dari rekaman dan petunjuk, lewat papan kronologi | Dapat dimainkan penuh (0.4.0) |
 | 4 | Raka Bukan Satu-satunya | Arka menemukan Bima lewat dokumen adopsi, surat B, buku jaga Pak Hadi, dan memahami Raka dijadikan kambing hitam. Mulai bisa menyebut nama (panel Tersangka) | Dapat dimainkan penuh (0.5.0) |
-| 5 | Rumah Memilih Sisi | Rumah "menyerang" secara psikologis: suara, ruangan berubah, ingatan keluarga | Direncanakan |
+| 5 | Rumah Memilih Sisi | Rumah "menyerang" secara psikologis: suara, ruangan berubah, ingatan keluarga. Rumah memihak ingatan, bukan Arka, dan menjawab tuduhan yang pernah Arka sebut | Dapat dimainkan penuh (0.6.0) |
 | 6 | Kebenaran Terakhir | Rekaman terakhir Raka, keputusan membuka kasus kembali | Direncanakan |
 
 ### Isi Bab 1: Panggilan Terakhir (dapat dimainkan, 0.2.0)
@@ -416,6 +416,81 @@ Garis yang sengaja tidak dilewati di Bab 4:
 
 Timeline (jam game): Bab 4 menambah sekitar 50 menit, dari 04.59 sampai sekitar 05.50 (fajar).
 
+### Isi Bab 5: Rumah Memilih Sisi (dapat dimainkan, 0.6.0)
+
+Bab 5 dimulai di ruang tamu sekitar 05.50 (titik akhir Bab 4), saat seharusnya sudah pagi. Jendela
+ruang tamu tetap hitam (`ruang_tamu_gelap`), pintu depan ditahan (tidak terkunci, hanya tidak mau
+turun) dan tidak ada ruangan baru. Yang berubah adalah isi ruangan yang sama: lorong yang tidak mau
+memendek, dapur yang tertata untuk lima orang, dan kebohongan yang diputar ulang sebagai ingatan.
+Rumah tidak menyerang tubuh Arka. Ia menyerang kepastiannya: pintu menutup di belakang, langkah
+terlambat setengah detik, dan hitungan anak kecil yang berjalan lagi dari "satu" (akhir Bab 2).
+
+Mekanik baru hanya satu: **sikap rumah** (bukan sistem baru, hanya variasi isi). Rumah memihak
+ingatan, bukan pelaku maupun korban, dan sikapnya dibaca dari tuduhan yang pernah Arka sebut
+(`GameState.accusations`, tanpa field baru):
+- **Dingin** (pernah menyebut Raka atau Pak Hadi dengan salah): langkah terlambat di lorong, kursi
+  tamu mendingin, gagang pintu dingin, dan profil audio `sisi_dingin` (lebih banyak angin, bisikan
+  dan langkah dari belakang, dengung nyaris hilang).
+- **Tenang** (menyebut Bima dengan benar dan tidak pernah salah): langkah teratur, kursi kelima tidak
+  mendingin, profil `sisi_tenang` (jam berdetak dari ruang sebelah, jarang). Tenang tidak berarti
+  aman: Arka sendiri berkata begitu.
+- **Menunggu** (belum menyebut siapa pun): profil `sisi`, rumah menimbang.
+Kebohongan yang pernah diucapkan menang atas kebenaran: Raka salah disebut lalu Bima disebut benar
+tetap dingin. Tidak ada hukuman tambahan di Bab 5: semua sikap bisa menyelesaikan bab yang sama
+dengan kebenaran yang sama (+7). Sikap dibaca saat dialog berjalan, jadi menyebut nama di tengah
+bab menggeser sikap rumah mulai saat itu, termasuk dialog penutup.
+
+Alur penemuan, lima bukti (kebenaran 7, tidak ada jalan buntu, 25 urutan acak teruji):
+
+| Langkah | Tempat | Syarat | Hasil |
+|---|---|---|---|
+| 1. Kursi kelima | Dapur (lewat lorong tiga langkah), meja makan lalu kursi kelima | Lorong sudah ditempuh, meja dilihat | `ingatan_kursi_tamu`, hitungan 12, telepon lorong terangkat jauh |
+| 2. Telepon Bu Santosa | Lorong, telepon | `ingatan_kursi_tamu` | `ingatan_ibu_menelepon` (22.50), hitungan 28, pintu kamar Nadia bergeser |
+| 3. Bedak Nadia | Kamar Nadia, meja rias | `ingatan_ibu_menelepon` | `ingatan_bedak_nadia`, hitungan 41 |
+| 4. Halaman robek | Kamar Nadia, rak buku | `ingatan_ibu_menelepon` | `catatan_halaman_robek` (kaset terakhir Raka "di bawah") |
+| 5. Hitungan di dinding | Ruang di bawah tangga, dinding hitungan | Bedak dan halaman robek | `ingatan_hitungan`, hitungan 59, keheningan 3 detik, tiga ketukan "tolong" dari bawah, bab berakhir |
+
+Langkah 3 dan 4 bebas urutannya. Benda yang syaratnya belum terpenuhi tetap memberi dialog lama
+(telepon lorong "sudah kudengar", meja rias, rak buku, dan dinding hitungan memberi dialog biasa),
+jadi tidak ada yang rusak bila pemain mencoba lebih dulu. Satu-satunya "gerbang paksa" adalah
+lorong: menuju dapur butuh tiga kali menekan pintu (hitungan dua, tujuh, lalu dapur muncul), dan
+lorong hanya memanjang sekali.
+
+Apa yang terungkap, semuanya lewat ingatan rumah, bukan pengakuan:
+- **Bima duduk di kursi kelima setiap tahun.** Meja ditata lima piring, kursi tamu ditarik, dan
+  piring kelima di depan kursi kecil Raka. Ia bicara pada seseorang yang ia yakin mendengar:
+  "Pulanglah, kapan pun kamu siap. Aku menunggu." Motif Bima tidak berubah (keputusan 3 dan 29),
+  hanya diperdalam: ia menunggu sesuatu yang ia anggap miliknya.
+- **Bu Santosa menelepon pukul 22.50, beberapa menit setelah Raka dikunci.** Ia tidak memanggil
+  dokter atau polisi, ia memanggil orang yayasan: "sudah saya urus." Ia tidak berteriak. Diam adalah
+  pekerjaannya.
+- **Nadia menutup memar adiknya dengan bedak** dan mengetuk satu kali ("aku di sini"). Menolong dan
+  ikut menutupi sekaligus: cara kebohongan di rumah ini bertahan.
+- **Raka menyiapkan satu kaset lagi** untuk siapa pun yang mau mendengar sampai habis, dan akan
+  menaruhnya "di tempat ia selalu menghitung" ("mereka tidak pernah mencari di bawah"). Arka tahu
+  di mana (di bawah papan ruang rahasia) tetapi belum tahu bagaimana membukanya. Rekaman itu milik
+  Bab 6.
+- **Hitungan anak berhenti di lima puluh sembilan**, satu angka sebelum akhir (Nadia menyuruh Raka
+  menghitung sampai enam puluh, lalu keluar). Semua suara rumah berhenti tiga detik, lalu tiga
+  ketukan dari bawah lantai: tolong.
+
+Akhir bab (`bab5_akhir`): Arka menimbang tiga ketukan itu. Bisa jadi ingatan (anak yang bersembunyi
+mendengar langkah berhenti tepat di atas papan), "atau bukan ingatan". Ia belum tahu, dan menolak
+menyebut apa yang belum ia dengar sampai habis. Papan di bawah selimut lebih terang daripada papan
+di sekitarnya, seperti sering disentuh. Jam besar berdetak satu kali. Bab 6 dimulai di sini.
+
+Garis yang sengaja tidak dilewati di Bab 5:
+- Tidak ada sosok, tidak ada monster, tidak ada jumpscare, tidak ada yang mengejar atau melukai
+  Arka. Suara muncul lalu selesai, dan sebagian sengaja tidak dijelaskan (telepon yang kabelnya
+  dipotong, pintu kamar Nadia yang bergeser sejengkal).
+- Tidak ada konfrontasi dengan Bima, tidak ada pengakuan dan tidak ada kejadian malam pembunuhan
+  yang baru (hanya hari-hari sebelumnya).
+- Tidak diketahui siapa yang membukakan selot, apa isi balasan Raka, dan apakah Raka masih hidup
+  atau masih di rumah (keputusan 33 dan 43). `raka_terlibat` dan `raka_hidup` tidak dinyalakan.
+- "Kamu sudah dengar?" tetap tidak diucapkan utuh (dijaga tes).
+
+Timeline (jam game): Bab 5 menambah sekitar 30 menit, dari sekitar 05.50 (pembuka sampai 05.52) sampai sekitar 06.17 (tergantung jalur, antara 06.09 dan 06.20). Hari belum pagi di dalam rumah.
+
 ## 7. Ending
 
 Penilai ada di `src/core/ending.ts` dengan angka di `src/core/balance.ts`. Urutan: Rahasia,
@@ -512,8 +587,23 @@ Arka belum bisa membersihkannya sebelum mendengar dari Raka sendiri. Menuduh Bim
 menambah 5 (total 89), menuduh Raka atau Pak Hadi mengurangi 20 per orang. Ambang ending tidak
 diubah di 0.5.0 (lihat `docs/roadmap.md`, Tahap 4).
 
-Direncanakan (judul kerja): bekas darah di kamar Raka versi sebenarnya, rekaman terakhir Raka
-(rekaman), dan ingatan Bab 5.
+Sudah ada (Bab 5), lima bukti dengan total kebenaran 7:
+
+| Id | Jenis | Kebenaran | Menunjuk | Di mana |
+|---|---|---|---|---|
+| `ingatan_kursi_tamu` | ingatan | 2 | Bima 2 | Kursi kelima, dapur (setelah meja dilihat) |
+| `ingatan_ibu_menelepon` | ingatan | 2 | - | Telepon lorong (setelah kursi kelima) |
+| `ingatan_bedak_nadia` | ingatan | 1 | - | Meja rias, kamar Nadia (setelah telepon) |
+| `catatan_halaman_robek` | catatan | 1 | - | Rak buku, kamar Nadia (setelah telepon) |
+| `ingatan_hitungan` | ingatan | 1 | - | Dinding hitungan, ruang di bawah tangga (setelah bedak dan halaman robek) |
+
+Total setelah Bab 5: 35 bukti (13 ingatan), kebenaran 91 (84 + 7), kecurigaan Raka 11, Bima 16
+(14 + 2), Pak Hadi 3. Bab 5 tidak memberi hadiah atau hukuman dari tuduhan: jalur tuduhan tetap
+menghasilkan 91 (tanpa tuduhan), 96 (Bima disebut benar), 71 (Raka disebut salah), atau 76 (Raka
+salah lalu Bima benar). Ambang ending tidak diubah di 0.6.0 (lihat `docs/roadmap.md`, Tahap 4).
+
+Direncanakan (judul kerja): bekas darah di kamar Raka versi sebenarnya dan rekaman terakhir Raka
+(rekaman, Bab 6).
 
 Setiap bukti punya "truth" (menambah skor kebenaran) dan "leads" (menunjuk kecurigaan ke
 tersangka di permukaan). Bukti yang tampak menunjuk Raka tetap harus ada, supaya salah tuduh adalah
@@ -702,3 +792,67 @@ diubah**, dan jangan dianggap pasti sebelum Fikar membacanya:
     napas sebelum Bab 5.
 38. Teras saat fajar (`teras_fajar`): langit pucat, lampu jalan padam, jendela rumah nomor 5
     menyala. Pergantian dipicu bab (`artVariants`), bukan kode di scene.
+
+Usulan baru dari Bab 5 (0.6.0). Semuanya **Diambil tanpa konfirmasi Fikar (4 Des 2026), bisa
+diubah**, dan jangan dianggap pasti sebelum Fikar membacanya:
+
+39. **Diambil tanpa konfirmasi Fikar (4 Des 2026), bisa diubah.** Sikap rumah dibaca dari
+    tuduhan Arka (`accusations`), tanpa field baru. Pernah menyebut Raka atau Pak Hadi dengan salah
+    berarti rumah dingin, menyebut Bima dengan benar tanpa salah berarti tenang, selain itu
+    menunggu. Yang salah menang atas yang benar (Raka lalu Bima tetap dingin). Alasan: rumah
+    mengingat kebohongan, jadi nama yang salah tidak hilang begitu saja. Tidak ada hukuman: ketiga
+    sikap menyelesaikan bab yang sama dengan skor yang sama. Alternatif: rumah selalu netral, atau
+    sikap membatasi bukti. Terpengaruh: `story/dialog/bab5.json`, profil `sisi*`,
+    `audioVariants` delapan ruangan, `Condition.anyFlags`.
+40. Hitungan anak naik sepanjang bab dan berhenti di lima puluh sembilan: dua (pembuka), tujuh
+    (lorong), dua belas (kursi kelima), dua puluh delapan (telepon Bu Santosa), empat puluh satu
+    (bedak Nadia), lalu lima puluh tujuh sampai lima puluh sembilan (dinding). Setiap lompatan
+    memihak satu ingatan, bukan detik biasa ("yang melompat adalah rumah ini"). Enam puluh tidak
+    pernah diucapkan: Nadia menyuruh Raka menghitung sampai enam puluh lalu keluar, jadi hitungan
+    itu berhenti sebelum Raka keluar. Menyambung keputusan 19. Angka enam puluh dicadangkan untuk
+    Bab 6 atau ending.
+41. Meja lima piring dan kursi kelima. Bima datang setiap tahun, duduk di kursi tamu menghadap kursi
+    kecil Raka, dan bicara pada seseorang yang ia yakin mendengar ("Pulanglah, kapan pun kamu
+    siap"). Dipilih agar ingatan dapur tidak mengulang makan malam Bab 3 dan agar sosok pelaku
+    terasa sabar, bukan mengancam (mendukung keputusan 3). Tanpa wajah dan tanpa nama.
+42. Bu Santosa menelepon orang yayasan pukul 22.50 ("Sudah saya urus, Pak... Kita ini keluarga
+    baik-baik"). Sambungan telepon lorong yang kabelnya dipotong. Ia bukan monster: ia menutup
+    suaranya dengan telapak tangan. Orang di seberang tidak terdengar dan tidak disebut.
+    Memperdalam keputusan 13 tanpa mengungkap siapa yang ditelepon.
+43. Tiga ketukan "tolong" dari bawah papan di akhir bab, setelah hitungan berhenti di lima puluh
+    sembilan. Sengaja ambigu: ingatan Raka yang bersembunyi (04.10), atau Raka masih hidup di
+    bawah. Arka sendiri mengatakan "atau bukan ingatan". Tidak dijawab di Bab 5 (`raka_hidup` tidak
+    dinyalakan). Menyambung keputusan 9 dan 11 (tiga ketukan artinya tolong, dua artinya baik-baik
+    saja). Saran Bab 6: jawab lewat rekaman terakhir, bukan lewat sosok.
+44. Halaman yang disobek dari buku harian Nadia (7 November): Raka menyiapkan satu kaset kosong
+    untuk siapa pun yang mau mendengar sampai habis, dan akan menaruhnya "di tempat ia selalu
+    menghitung", yaitu di bawah. Bab 5 hanya menunjuk bahwa rekaman terakhir ada dan di mana
+    letaknya, tidak memutarnya. Pintu ke Bab 6.
+45. Nadia menutup memar Raka dengan bedak dan mengetuk satu kali ("aku di sini"). Menolong dan
+    menutupi sekaligus, menguatkan keputusan bahwa Nadia ikut menutup bukti (brief). Memakai
+    `ketuk` (satu dentuman, rate tinggi), sengaja bukan `ketukan` (tiga dentuman, keputusan 27).
+46. Pintu depan ditahan selama Bab 5 (hanya di ruang tamu, tidak dikunci). Arka tidak pernah
+    terkurung: tangga, lorong, dan semua ruangan tetap terbuka, dan pintu terbuka lagi setelah bab.
+    Alasan: rumah "menahan" tanpa menjadi jebakan, dan pemain tidak boleh merasa dihukum atau
+    buntu.
+47. Lorong yang tidak memendek: menuju dapur butuh tiga langkah (dua dialog pendek lalu dapur
+    muncul), dan hanya memanjang sekali (flag `lorong_ditempuh`). Pintu yang menutup di belakang
+    Arka di tengahnya. Alasan: horor dari ruang dan waktu, bukan dari sosok. Memakai tiga interaksi
+    berurutan di hotspot `ke_dapur`, bukan fitur mesin baru. Alternatif: lorong yang memanjang
+    lewat teks saja.
+48. Dapur untuk tamu (`dapur_tamu`, latar baru): kain pucat, lima piring beruap, sendok terbalik,
+    kursi kelima ditarik. Dan dua latar lain: `ruang_tamu_gelap` (jendela hitam pada jam pagi) dan
+    `lorong_panjang` (empat kotak pintu mengecil dengan cahaya dingin di ujung). Semuanya lewat
+    `artVariants`, bukan kode di scene.
+49. Anggaran kebenaran Bab 5 sebesar 7 (batas 6 sampai 8), sehingga total 91. Tidak ada hadiah atau
+    hukuman tuduhan di bab ini. Usulan ambang ending dan syarat keempat ending ada di
+    `docs/roadmap.md` (Tahap 4, dan "Saran untuk Bab 6").
+50. Kondisi baru `anyFlags` (paling sedikit satu flag menyala, logika ATAU) di `Condition`, supaya
+    dialog bisa memihak "Raka atau Pak Hadi pernah dituduh" tanpa menduplikasi baris. Divalidasi
+    oleh `validateContent` sama seperti `flags`. Tidak menambah field ke `GameState`, jadi
+    `SAVE_VERSION` tetap 3.
+51. Lima suara dan profil baru. Dua suara sintetis: `dentang_piring` (tiga denting keramik) dan
+    `hembus_rumah` (embusan rendah yang naik lalu turun, seperti rumah menghela). Tiga profil
+    `sisi`, `sisi_dingin`, `sisi_tenang` dengan kolam sendiri, dan 24 event baru (total 124). Semua
+    pelan (volume maksimal 0,2 untuk suara keluarga, sisanya 0,09 sampai 0,2), keheningan 2,5 dan 3
+    detik. Level belum disetel dengan telinga.

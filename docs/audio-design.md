@@ -75,7 +75,18 @@ sangat pelan, langkah dari atas, tetes air). Kolam Bab 3: `ingatan_malam` (ketuk
 langkah dari atas, bisikan, suara perempuan terpotong, napas anak dari belakang; volume 0,04 sampai
 0,12). Kolam Bab 4: `hadi_pagi` (derit, kursi geser, jam di ruang sebelah, ketukan jauh, tangis anak
 jauh dan terpotong; volume 0,02 sampai 0,10, jeda 12 sampai 28 detik): paling jarang dan paling
-pelan dari semua kolam, karena rumah Pak Hadi bukan rumah yang mengingat.
+pelan dari semua kolam, karena rumah Pak Hadi bukan rumah yang mengingat. Kolam Bab 5 (tiga
+profil, satu kolam masing-masing, dipasang di delapan ruangan dalam lewat `audioVariants` pada
+`chapterMin: 5` dan syarat tuduhan): `sisi_malam` (profil `sisi`, rumah menunggu: derit, langkah
+dari atas, embusan jauh, bisikan, kursi geser dan dentang piring dari ruang sebelah, napas anak
+dari belakang; angin 0,10 dan dengung 0,14, jeda 8 sampai 18 detik), `sisi_dingin` (profil
+`sisi_dingin`, setelah tuduhan salah: hampir semua dari belakang, pintu tutup jauh, bisikan,
+langkah, embusan, napas anak dekat; angin 0,20, dengung hampir hilang 0,04, jeda 7 sampai 16 detik),
+dan `sisi_tenang` (profil `sisi_tenang`, setelah Bima disebut dengan benar tanpa tuduhan salah: jam
+dan derit dari ruang sebelah, embusan jauh, napas anak sangat jauh; angin 0,05, jam 0,18, jeda 14
+sampai 30 detik, paling jarang). Hujan tidak ada di profil Bab 5 (berhenti sejak akhir Bab 4).
+Urutan `audioVariants` penting: varian Bab 5 diletakkan paling depan supaya didahulukan dari
+`padam` dan `ingatan`, dan ruang di bawah tangga serta rumah Pak Hadi tidak ikut memihak.
 
 ### Suara event (cerita)
 
@@ -95,7 +106,10 @@ Bab 3 menambah lima: `kertas` (gesekan kertas lembut, papan kronologi), `ketuk` 
 saja), `benda_jatuh` (gagang telepon jatuh dan memantul di ujung kabelnya), serta `suara_ingatan_pria`
 dan `suara_ingatan_wanita` (suara keluarga yang diputar rumah, bukan dari pita: `tapeVoice` dengan
 opsi `hp`, `lp`, dan `hiss: false`, sehingga tanpa desis pita dan bernada lebih bersih). Total 28
-suara.
+suara. Bab 5 menambah dua: `dentang_piring` (tiga denting keramik pelan yang meredup, piring di
+meja makan) dan `hembus_rumah` (embusan derau yang naik lalu turun, penyaring lowpass 520 ke 180 Hz
+dengan satu sinus rendah 52 ke 44 Hz di bawahnya, seperti rumah menghela napas panjang, bukan
+angin). Total 30 suara.
 
 Catatan `ketukan` dan `ketuk`: sound lama `ketukan` adalah tiga dentuman berurutan (cocok untuk
 ketukan di pintu). Event Bab 2 yang menyebut "satu ketukan" atau "dua ketukan" memakai suara itu
@@ -121,13 +135,13 @@ tajam), dan menerima `rate` untuk menggeser nada dan kecepatan. Suara anak (tawa
 sengaja dibuat samar dan tidak sepenuhnya manusiawi, karena tujuannya menimbulkan keraguan: itu
 benar-benar suara atau hanya angin.
 
-Pemeriksaan offline (OfflineAudioContext, 28 suara pada nada 0,9; 1,0; 1,12): tidak ada nilai NaN,
+Pemeriksaan offline (OfflineAudioContext, 28 suara di 0.5.0 dan 30 suara di 0.6.0, pada nada 0,9; 1,0; 1,12): tidak ada nilai NaN,
 tidak ada galat. Suara Bab 2 sebelum diberi volume: suara kaset puncak 0,13 sampai 0,21 (RMS 0,01 sampai
 0,015), `kaset_putar` dan `kaset_berhenti` sekitar 0,38, `kunci_putar` 0,26, `jam_tik` 0,33. Karena
 suara pita sengaja tipis, volume event-nya 0,26 sampai 0,34 (bukan 0,2 seperti suara telepon). Suara Bab 3 sebelum diberi volume: `kertas` puncak 0,18 sampai 0,19 (RMS 0,004), `ketuk` puncak
 0,70 sampai 0,78, `benda_jatuh` puncak 0,74 sampai 0,86, suara ingatan pria dan wanita puncak 0,16 sampai
 0,21 (RMS 0,010 sampai 0,017). Ketuk dan benda jatuh tajam di tingkat internal, jadi volume event-nya
-dijaga rendah (0,12 sampai 0,22). Suara paling nyaring sebelum diberi volume: telepon sekali (puncak mendekati 1,0
+dijaga rendah (0,12 sampai 0,22). Suara Bab 5 sebelum diberi volume (render offline 30 suara, tanpa NaN dan tanpa galat): `dentang_piring` puncak 0,38 sampai 0,42 (RMS 0,009), `hembus_rumah` puncak 0,13 sampai 0,16 (RMS 0,010) dan berbunyi 2,4 sampai 3,0 detik. Suara paling nyaring sebelum diberi volume: telepon sekali (puncak mendekati 1,0
 pada tingkat internal). Suara baru Tahap 1: `tetes_air` puncak sekitar 0,5, `suara_telepon_anak`
 dan `suara_telepon_putus` puncak sekitar 0,3. Level akhir selalu melalui volume langkah (maksimal 0,3 pada telepon),
 pembatas 0,5, master volume, dan pembatas keluaran.
@@ -318,6 +332,50 @@ dihapus.
 
 Yang masih disiapkan untuk bab berikutnya (belum dipicu cerita): `ending:*` (hening, lalu bisikan pelan "Kamu sudah dengar?"; Rumah
 Menang memakai pintu menutup, Rahasia memakai ketukan dari bawah).
+
+#### Peta event Bab 5
+
+Rumah memihak lewat suara, tetapi tidak pernah menyerang: setiap bunyi muncul lalu selesai, dan
+sebagian sengaja tidak dijelaskan. Dua pola baru: **hitungan anak yang naik** (bisikan `bisikan`,
+sangat pelan, terpotong 45 sampai 55 persen, `rate` makin rendah dan arah makin dekat seiring angka
+naik) dan **sikap rumah** (suara pembuka per sikap). Total 124 event (24 baru).
+
+| Peristiwa | Efek suara |
+|---|---|
+| `story:rumah_menghembus` | Hening 2,5 detik (jendela hitam), lalu embusan rumah dari depan, sangat pelan |
+| `story:sisi_dingin` | Embusan dari belakang (`rate` 0,85), lalu pintu menutup jauh 2,8 detik kemudian |
+| `story:sisi_tenang` | Satu kunci berputar jauh (`rate` 0,8), sangat pelan |
+| `story:sisi_menunggu` | Satu detak jam dari jauh |
+| `story:hitung_2` | Bisikan "dua" dari ruang sebelah (menyambung "satu" dari akhir Bab 2) |
+| `story:hitung_7` | Bisikan "tujuh" dari belakang, setelah pintu lorong menutup (melompat dari dua) |
+| `story:hitung_12` | Bisikan dari atas, kursi kelima |
+| `story:hitung_28` | Bisikan dari kiri, setelah telepon Bu Santosa |
+| `story:hitung_41` | Bisikan dari dekat, setelah bedak Nadia |
+| `story:hitung_banyak` | Empat bisikan bertumpuk dari dekat, kiri, kanan, belakang (hitungan dari banyak malam) |
+| `story:hitung_59` | Bisikan sangat dekat, `rate` 0,82, lalu berhenti (angka terakhir yang diucapkan, enam puluh tidak pernah) |
+| `story:lorong_memanjang` | Embusan dari depan (`rate` 0,8), lorong terasa memanjang |
+| `story:langkah_terlambat` | Satu langkah jauh dari belakang, terlambat setengah detik (hanya sikap dingin) |
+| `story:pintu_belakang_tutup` | Pintu menutup pelan dari belakang (volume 0,2, paling keras bab ini) |
+| `story:piring_dentang` | Tiga denting keramik dari kiri |
+| `story:kursi_tamu_tarik` | Kursi bergeser dekat, terpotong 20 persen |
+| `story:ingatan_tamu_dekat` | Suara ingatan pria dari depan (suara keluarga tipis tanpa kata terbaca) |
+| `story:telepon_lorong_angkat` | Gagang telepon terangkat dari ruang sebelah |
+| `story:anak_tangga_derit` | Satu derit dari atas, terpotong |
+| `story:pintu_nadia_geser` | Pintu bergeser dari kiri, terpotong |
+| `story:tepuk_bedak` | Gesekan lembut dekat (`kertas` dengan `rate` 1,3) |
+| `story:ketuk_meja` | Satu ketukan (`ketuk`, bukan `ketukan`) di dekat: kode "aku di sini" |
+| `story:kertas_dekat` | Dua gesekan kertas dekat, pensil di atas halaman |
+| `story:ketukan_tolong` | Tiga dentuman (`ketukan`, memang tiga) dari bawah, volume 0,14: kode "tolong" |
+| `story:hampir_kebenaran` | Hening total 3 detik (sudah ada dari Bab 2), sekarang dipakai tepat sebelum tiga ketukan |
+
+Pilihan sadar `ketukan` dan `ketuk` di Bab 5: tiga ketukan "tolong" dari bawah papan memakai
+`ketukan` (tiga dentuman berurutan), sedangkan satu ketukan "aku di sini" di meja rias Nadia memakai
+`ketuk` (satu dentuman). Tes `tests/bab5.test.ts` menjaga keduanya. Event Bab 2 yang memakai `ketukan`
+untuk "satu" dan "dua" ketukan tetap tidak diubah.
+
+Level Bab 5 (belum disetel telinga): volume event 0,08 sampai 0,2, semua di bawah 0,3 (jauh di
+bawah pembatas 0,5), keheningan 2,5 dan 3 detik, dan tidak ada ledakan suara. Suara paling keras
+bab ini hanya pintu lorong yang menutup di belakang (0,2) dan suara ingatan pria (0,2).
 
 ### Kata terakhir
 
