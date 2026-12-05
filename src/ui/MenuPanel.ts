@@ -9,7 +9,7 @@ import { button, h } from './dom';
  * Halaman Ko-fi dan Trakteer pemilik (permintaan pemilik 30 Nov dan 4 Des 2026): keduanya selalu
  * tampil di bahasa apa pun. Tautan biasa, tanpa SDK atau kode pembayaran.
  */
-export const KOFI_URL = 'https://ko-fi.com/freebenchtools';
+export const KOFI_URL = 'https://ko-fi.com/freebenchtools/tip/';
 export const TRAKTEER_URL = 'https://trakteer.id/fikarsuwardi/tip';
 
 export interface MenuOptions {

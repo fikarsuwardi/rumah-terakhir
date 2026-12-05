@@ -512,12 +512,17 @@ https://laporan-game.pages.dev/"), pola sama dengan TANAH SUNYI:
       (saringan Rumah Terakhir) setelah 1.2.0 live.
 - Tes: `tests/kunjungan.test.ts`.
 
+## Selesai (versi 1.2.2: Ko-fi langsung ke form tip)
+
+Permintaan pemilik 5 Des 2026: tombol Ko-fi membuka `https://ko-fi.com/freebenchtools/tip/` (form
+traktiran langsung), bukan halaman Ko-fi penuh.
+
 ## Selesai (versi 1.2.1: tombol Ko-fi)
 
 Permintaan pemilik 4 Des 2026 ("semua game harus bisa donasi pakai kofi dong, soalnya kita juga
 punya bahasa english kan", tampilan "Selalu dua-duanya"):
 - [x] Bagian "Dukung pembuat game" di Pengaturan dan Menu selalu berisi dua tombol di bahasa apa
-      pun: Ko-fi (`https://ko-fi.com/freebenchtools`) dan Trakteer
+      pun: Ko-fi (`https://ko-fi.com/freebenchtools/tip/`) dan Trakteer
       (`https://trakteer.id/fikarsuwardi/tip`), keduanya tab baru (`KOFI_URL`, `TRAKTEER_URL` di
       `src/ui/MenuPanel.ts`).
 
@@ -631,7 +636,7 @@ butuh persetujuan pemilik sebelum dikerjakan.
       halaman dibuka dari situs live, tanpa IP, tanpa GPS (`src/kunjungan.ts`).
 - [x] **Tombol Trakteer** (1.1.0): tautan biasa ke `https://trakteer.id/fikarsuwardi/tip` di Menu, dibuka
       di tab baru, tanpa SDK atau kode pembayaran. Sejak 1.2.1 selalu berdua dengan tombol Ko-fi
-      (`https://ko-fi.com/freebenchtools`).
+      (`https://ko-fi.com/freebenchtools/tip/`).
 - [x] **Review skor 1 sampai 10** (1.1.0): bagian di Menu setelah pemain pernah bermain, tidak muncul di
       layar ending, dikirim ke laporan pribadi pemilik, satu review per perangkat.
 - [x] **Jumlah pemain di layar judul** (1.2.0): angka bulat dari endpoint laporan, baru tampil mulai
