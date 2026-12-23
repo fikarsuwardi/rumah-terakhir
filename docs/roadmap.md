@@ -529,6 +529,10 @@ dan The Last Shift. Aturan lama "tanpa GPS" (1.2.0) diganti oleh izin opsional i
 - [x] Kalimat pemberitahuan di Pengaturan dan Menu menyebut kartu lokasi (dua bahasa).
 - laporan-game sudah menerima `rumah-terakhir` di `/api/lokasi` (daftar `GAMES`), tidak diubah.
 - Tes: `tests/lokasi.test.ts`.
+- [x] Deploy ke Cloudflare disetujui pemilik 23 Des 2026 ("Ya, deploy"). Live: commit 70aa758, semua
+      berkas live sama dengan build bersih, kartu dicek di situs live dengan `?debug=1`. itch.io tetap
+      1.4.1.
+- [ ] Belum dicek: prompt izin lokasi asli di HP sungguhan (uji memakai lokasi tiruan).
 
 ## Selesai (versi 1.4.0: prolog, tujuan, dan hitungan bukti)
 
