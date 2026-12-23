@@ -191,7 +191,9 @@ docs/            game-design, story-bible, audio-design, roadmap
 
 ## Jangan dikerjakan tanpa diminta
 
-- `git init`, commit, push, dan deploy (Cloudflare Pages, itch.io). Tanya pemilik dulu.
+- Deploy (Cloudflare Pages, itch.io) dan mengubah halaman publik: tanya pemilik dulu. Aksi git
+  (commit, push, branch) boleh tanpa bertanya (izin pemilik 23 Des 2026); repo publik, jadi jangan
+  commit nama pemain, data laporan, atau rahasia.
 - Menambah data yang dikirim ke laporan-game (kunjungan, review) atau mengubah kalimat
   pemberitahuannya.
 - Mengubah `.claude/agents/rumah-terakhir-dev.md`.
