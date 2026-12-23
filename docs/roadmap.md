@@ -530,8 +530,8 @@ sama dengan The Last Shift dan TANAH SUNYI:
       pemain.
 - [x] Kalimat pemberitahuan statistik menyebut nama panggilan (dua bahasa).
 - Tes: `tests/nama.test.ts`. Data uji hanya dengan id perangkat `zztest`.
-- [ ] laporan-game: `public/app.js` belum memuat `rumah-terakhir` di `GAME_BERNAMA` (kolom Nama
-      tetap muncul begitu ada pemain bernama). Penerima `/api/nama` sudah menerima game ini.
+- [x] laporan-game 1.12.1 (commit 20f363b, 23 Des 2026, permintaan pemilik): `rumah-terakhir` masuk
+      `GAME_BERNAMA`, jadi kolom Nama pemain selalu tampil untuk game ini. Sudah live.
 - [x] Commit dan deploy disetujui pemilik 23 Des 2026 ("Ya, commit dan deploy").
 - [x] Live 23 Des 2026: Cloudflare (commit 83c67c4) dan itch.io (zip 1.3.0 menggantikan 1.2.2,
       teks Privacy halaman itch menyebut nama panggilan). Bundel itch sama dengan Cloudflare.
