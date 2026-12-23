@@ -185,6 +185,17 @@ Panel Bukti kini punya 23 bukti, jadi daftarnya dirapikan:
   atas daftar saat digulir (`position: sticky` dengan `top: -14px` untuk mengimbangi padding
   `.panel__body`).
 
+### Prolog, Tujuan, dan hitungan bukti (1.4.0)
+
+Isi di `story/case.json` (`CaseDef`): `prologue`, `facts`, `task`, `guide`, dan `objectives`. Logika
+murni di `src/core/progress.ts`, tampilan di `src/ui/CasePanel.ts` dan `Hud.setGoal`.
+- `currentObjective` memakai tujuan pertama di bab sekarang yang `until`-nya belum terpenuhi. Tujuan
+  terakhir tiap bab tidak punya `until` (dijaga validator). Hilang setelah keputusan akhir.
+- `chapterProgress` menghitung bukti menurut `EvidenceDef.chapter`. Ruangan dibaca dari hotspot dan
+  dialog yang memberi bukti, jadi tidak ditulis tangan. Ruangan yang belum pernah dimasuki hanya
+  dihitung jumlahnya, namanya tidak dibocorkan.
+- Keduanya hanya membaca state. Tidak ada field baru di simpanan.
+
 ## Papan kronologi (0.4.0)
 
 Mekanik inti Bab 3. Isinya di `story/board.json` (`BoardDef` di `src/core/types.ts`), logikanya

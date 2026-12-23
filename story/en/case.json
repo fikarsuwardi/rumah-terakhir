@@ -1,0 +1,55 @@
+{
+  "title": "The Santosa case file",
+  "prologue": [
+    "In 2014, three people were murdered in a single night at number 7, Jalan Kenanga: Pak Santosa, his wife, and their daughter, Nadia.",
+    "The police accused Raka, the family's adopted son. He was sixteen, and he vanished that same night. Case closed.",
+    "You are Detective Arka Wijaya. Twelve years ago, you were the one who signed that file.",
+    "Tonight a neighbor filed a report. Every night at 03:13, a small child's voice comes from the house that has long been empty."
+  ],
+  "facts": {
+    "perkara": { "label": "Crime", "text": "The murder of a family, 2014" },
+    "korban": { "label": "Victims", "text": "Pak Santosa, Bu Santosa, and Nadia" },
+    "tersangka": { "label": "Suspect on file", "text": "Raka Santosa, 16, adopted son. Never found." },
+    "status": { "label": "Status", "text": "Closed. Signed by Arka." }
+  },
+  "task": "Find out who murdered the Santosa family: Raka, as the file says, or someone else. Gather the evidence, then name them.",
+  "guide": [
+    "Examine the things in every room. The number on the Evidence button shows how much of this chapter's evidence you have found.",
+    "The Goal line at the top of the screen shows your next step.",
+    "In Chapter 4 the Suspects button unlocks. There you name the killer, with evidence you choose yourself.",
+    "In Chapter 6 you decide what happens to this case. The name you gave helps decide how the story ends."
+  ],
+  "objectives": {
+    "b1_masuk": { "text": "Look around the porch, then go in through the front door." },
+    "b1_jelajah": { "text": "Search every room downstairs until the Chapter 1 evidence is complete." },
+    "b2_naik": { "text": "Go upstairs, where the telephone rang." },
+    "b2_kamar_raka": { "text": "Search Raka's room upstairs." },
+    "b2_ruang_kerja": { "text": "Search Pak Santosa's study upstairs." },
+    "b2_bingkai": { "text": "Nadia's room is locked. Look again at the framed photo in the living room." },
+    "b2_kunci": { "text": "Look for the key to Nadia's room in the place where Raka used to count." },
+    "b2_kamar_nadia": { "text": "Search Nadia's room in the downstairs hallway." },
+    "b2_bawah_tangga": { "text": "Open the wall under the stairs and search the room behind it." },
+    "b2_kaset": { "text": "Listen to both tapes to the end: open Evidence, choose a tape, then play it." },
+    "b3_makan": { "text": "Piece the night of the murders back together. Start at the dining table in the kitchen." },
+    "b3_papan1": { "text": "Open the Board and arrange the Early night part." },
+    "b3_pintu": { "text": "Check the back door in the kitchen again." },
+    "b3_sisi_b": { "text": "Check the other side of the tape on the desk in the study." },
+    "b3_dengar": { "text": "Listen to side B to the end from the Evidence panel." },
+    "b3_papan2": { "text": "Open the Board and arrange the Small hours part." },
+    "b3_karpet": { "text": "Check the carpet in the upstairs hallway." },
+    "b3_papan3": { "text": "Open the Board and arrange the Toward morning part." },
+    "b4_hadi": { "text": "Visit Pak Hadi at number 5, by the path from the porch." },
+    "b4_buku": { "text": "Check the shelf of watch logs at Pak Hadi's house." },
+    "b4_kotak": { "text": "Find the iron box in the study. Pak Hadi gave you the key." },
+    "b4_lemari": { "text": "Check the wardrobe in Raka's room again." },
+    "b4_pintu": { "text": "Check the back door in the kitchen again." },
+    "b5_dapur": { "text": "Take the hallway to the kitchen. A chair has been pulled out for a guest." },
+    "b5_telepon": { "text": "Pick up the telephone in the hallway." },
+    "b5_nadia": { "text": "Go back to Nadia's room. Check her dressing table and bookshelf." },
+    "b5_hitungan": { "text": "Follow the counting to the room under the stairs." },
+    "b6_ketuk": { "text": "Answer the knocking under the floorboards with Nadia's knocking code." },
+    "b6_kaset": { "text": "Climb down below the floorboards and find Raka's last tape." },
+    "b6_dengar": { "text": "Listen to Raka's last tape to the end from the Evidence panel." },
+    "b6_putusan": { "text": "Name the killer in Suspects, then make your Decision." }
+  }
+}

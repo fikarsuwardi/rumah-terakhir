@@ -1,0 +1,60 @@
+{
+  "title": "Berkas kasus Santosa",
+  "prologue": [
+    "Tahun 2014, tiga orang dibunuh dalam satu malam di Jalan Kenanga nomor 7: Pak Santosa, istrinya, dan putri mereka, Nadia.",
+    "Polisi menuduh Raka, anak angkat keluarga itu. Umurnya enam belas tahun, dan ia menghilang malam itu juga. Kasus ditutup.",
+    "Kamu Detektif Arka Wijaya. Dua belas tahun lalu, kamu yang menandatangani berkas itu.",
+    "Malam ini seorang tetangga melapor. Setiap pukul 03.13, dari rumah yang sudah lama kosong itu, terdengar suara anak kecil."
+  ],
+  "facts": [
+    { "id": "perkara", "label": "Perkara", "text": "Pembunuhan satu keluarga, tahun 2014" },
+    { "id": "korban", "label": "Korban", "text": "Pak Santosa, Bu Santosa, dan Nadia" },
+    { "id": "tersangka", "label": "Tersangka di berkas", "text": "Raka Santosa, 16 tahun, anak angkat. Tidak pernah ditemukan." },
+    { "id": "status", "label": "Status", "text": "Ditutup. Ditandatangani Arka." }
+  ],
+  "task": "Cari tahu siapa yang membunuh keluarga Santosa: Raka, seperti di berkas, atau orang lain. Kumpulkan buktinya, lalu sebut namanya.",
+  "guide": [
+    "Periksa benda di setiap ruangan. Angka di tombol Bukti menunjukkan berapa bukti bab ini yang sudah ditemukan.",
+    "Baris Tujuan di atas layar menunjukkan langkah berikutnya.",
+    "Di Bab 4 tombol Tersangka terbuka. Di sana kamu menyebut nama pelakunya, dengan bukti yang kamu pilih sendiri.",
+    "Di Bab 6 kamu memutuskan nasib kasus ini. Nama yang kamu sebut ikut menentukan akhir cerita."
+  ],
+  "objectives": [
+    { "id": "b1_masuk", "chapter": 1, "until": { "flags": ["pintu_depan_dibuka"] }, "text": "Periksa teras, lalu masuk lewat pintu depan." },
+    { "id": "b1_jelajah", "chapter": 1, "text": "Periksa semua ruangan di lantai bawah sampai bukti Bab 1 lengkap." },
+
+    { "id": "b2_naik", "chapter": 2, "until": { "flags": ["atas_dikunjungi"] }, "text": "Naik ke lantai atas, tempat telepon tadi berdering." },
+    { "id": "b2_kamar_raka", "chapter": 2, "until": { "evidence": ["ingatan_selot_kamar", "laci_kamar_raka"] }, "text": "Periksa kamar Raka di lantai atas." },
+    { "id": "b2_ruang_kerja", "chapter": 2, "until": { "evidence": ["rekaman_ayah"] }, "text": "Periksa ruang kerja Pak Santosa di lantai atas." },
+    { "id": "b2_bingkai", "chapter": 2, "until": { "evidence": ["foto_asli_keluarga"] }, "text": "Kamar Nadia terkunci. Periksa lagi foto berbingkai di ruang tamu." },
+    { "id": "b2_kunci", "chapter": 2, "until": { "flags": ["kunci_nadia_ditemukan"] }, "text": "Cari kunci kamar Nadia di tempat Raka biasa menghitung." },
+    { "id": "b2_kamar_nadia", "chapter": 2, "until": { "evidence": ["buku_harian_nadia", "kaset_keluarga"] }, "text": "Periksa kamar Nadia di lorong lantai bawah." },
+    { "id": "b2_bawah_tangga", "chapter": 2, "until": { "evidence": ["salinan_dokumen_yayasan", "ingatan_ruang_rahasia"] }, "text": "Buka dinding di bawah tangga dan periksa ruang di baliknya." },
+    { "id": "b2_kaset", "chapter": 2, "text": "Dengarkan kedua kaset sampai habis: buka Bukti, pilih kasetnya, lalu putar." },
+
+    { "id": "b3_makan", "chapter": 3, "until": { "evidence": ["ingatan_makan_malam"] }, "text": "Susun ulang malam pembunuhan. Mulai dari meja makan di dapur." },
+    { "id": "b3_papan1", "chapter": 3, "until": { "flags": ["papan_fase1_selesai"] }, "text": "Buka Papan dan susun bagian Awal malam." },
+    { "id": "b3_pintu", "chapter": 3, "until": { "evidence": ["catatan_ronda_hadi"] }, "text": "Periksa lagi pintu belakang di dapur." },
+    { "id": "b3_sisi_b", "chapter": 3, "until": { "evidence": ["rekaman_sisi_b"] }, "text": "Periksa sisi lain kaset di meja ruang kerja." },
+    { "id": "b3_dengar", "chapter": 3, "until": { "flags": ["rekaman_sisi_b_didengar"] }, "text": "Dengarkan kaset sisi B sampai habis lewat panel Bukti." },
+    { "id": "b3_papan2", "chapter": 3, "until": { "flags": ["papan_fase2_selesai"] }, "text": "Buka Papan dan susun bagian Dini hari." },
+    { "id": "b3_karpet", "chapter": 3, "until": { "evidence": ["noda_karpet_atas"] }, "text": "Periksa karpet di lorong lantai atas." },
+    { "id": "b3_papan3", "chapter": 3, "text": "Buka Papan dan susun bagian Menjelang pagi." },
+
+    { "id": "b4_hadi", "chapter": 4, "until": { "flags": ["hadi_bicara"] }, "text": "Temui Pak Hadi di rumah nomor 5, lewat jalan di teras." },
+    { "id": "b4_buku", "chapter": 4, "until": { "evidence": ["buku_jaga_tahunan"] }, "text": "Periksa rak buku jaga di rumah Pak Hadi." },
+    { "id": "b4_kotak", "chapter": 4, "until": { "evidence": ["dokumen_adopsi"] }, "text": "Cari kotak besi di ruang kerja. Kuncinya dari Pak Hadi." },
+    { "id": "b4_lemari", "chapter": 4, "until": { "evidence": ["surat_b_lama"] }, "text": "Periksa lagi lemari pakaian di kamar Raka." },
+    { "id": "b4_pintu", "chapter": 4, "text": "Periksa lagi pintu belakang di dapur." },
+
+    { "id": "b5_dapur", "chapter": 5, "until": { "evidence": ["ingatan_kursi_tamu"] }, "text": "Lewati lorong ke dapur. Ada kursi yang ditarik untuk tamu." },
+    { "id": "b5_telepon", "chapter": 5, "until": { "evidence": ["ingatan_ibu_menelepon"] }, "text": "Angkat telepon di lorong." },
+    { "id": "b5_nadia", "chapter": 5, "until": { "evidence": ["ingatan_bedak_nadia", "catatan_halaman_robek"] }, "text": "Kembali ke kamar Nadia. Periksa meja rias dan rak bukunya." },
+    { "id": "b5_hitungan", "chapter": 5, "text": "Ikuti hitungan itu ke ruang di bawah tangga." },
+
+    { "id": "b6_ketuk", "chapter": 6, "until": { "flags": ["papan_terbuka"] }, "text": "Jawab ketukan di bawah papan dengan kode ketukan Nadia." },
+    { "id": "b6_kaset", "chapter": 6, "until": { "evidence": ["kaset_terakhir_raka"] }, "text": "Turun ke bawah papan dan cari kaset terakhir Raka." },
+    { "id": "b6_dengar", "chapter": 6, "until": { "flags": ["kaset_raka_a_didengar"] }, "text": "Dengarkan kaset terakhir Raka sampai habis lewat panel Bukti." },
+    { "id": "b6_putusan", "chapter": 6, "text": "Sebut nama pelakunya di Tersangka, lalu ambil Keputusan." }
+  ]
+}

@@ -39,7 +39,7 @@ describe('lapisan terjemahan', () => {
 
 describe('terjemahan Inggris', () => {
   it('ada untuk setiap berkas sumber yang punya teks', () => {
-    expect(PATHS.length).toBe(15);
+    expect(PATHS.length).toBe(16);
     for (const path of PATHS) expect(EN_FILES[path], path).toBeDefined();
   });
 

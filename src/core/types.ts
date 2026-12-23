@@ -272,6 +272,28 @@ export interface SuspectsDef {
 }
 
 /**
+ * Tujuan yang tampil di atas layar. Per bab, yang pertama dan belum tercapai yang dipakai. Tujuan
+ * terakhir di tiap bab tidak punya `until`, supaya pemain selalu melihat langkah berikutnya.
+ */
+export interface ObjectiveDef {
+  id: string;
+  chapter: number;
+  /** Tujuan tercapai begitu syarat ini terpenuhi. */
+  until?: Condition;
+  text: string;
+}
+
+/** Berkas kasus (story/case.json): prolog, ringkasan perkara, tugas, cara main, dan daftar tujuan. */
+export interface CaseDef {
+  title: string;
+  prologue: string[];
+  facts: { id: string; label: string; text: string }[];
+  task: string;
+  guide: string[];
+  objectives: ObjectiveDef[];
+}
+
+/**
  * Pemicu cerita: begitu syarat terpenuhi (dan tidak ada dialog yang sedang berjalan), efeknya
  * dijalankan satu kali. Dipakai untuk kemajuan cerita yang tidak terikat satu hotspot.
  */

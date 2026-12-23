@@ -9,6 +9,7 @@ import chapters from '../../story/en/chapters.json';
 import endings from '../../story/en/endings.json';
 import board from '../../story/en/board.json';
 import suspects from '../../story/en/suspects.json';
+import caseFile from '../../story/en/case.json';
 import bab1 from '../../story/en/dialog/bab1.json';
 import bab1Rumah from '../../story/en/dialog/bab1_rumah.json';
 import bab2 from '../../story/en/dialog/bab2.json';
@@ -26,6 +27,7 @@ export const EN_FILES: TranslationFiles = {
   'story/endings.json': endings,
   'story/board.json': board,
   'story/suspects.json': suspects,
+  'story/case.json': caseFile,
   'story/dialog/bab1.json': bab1,
   'story/dialog/bab1_rumah.json': bab1Rumah,
   'story/dialog/bab2.json': bab2,

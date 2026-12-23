@@ -9,6 +9,7 @@ Teks cerita sebagai JSON. Teks tidak pernah ditulis di komponen UI.
 | `endings.json` | Empat ending: judul, epilog, dan kalimat bisikan terakhir "Kamu sudah dengar?" |
 | `triggers.json` | Pemicu cerita sekali jalan (syarat dan efek), mis. satu menit terakhir Bab 1 |
 | `board.json` | Papan kronologi Bab 3: tiga fase, sembilan jam, kepingan, dan reaksi rumah |
+| `case.json` | Berkas kasus: prolog, ringkasan perkara, tugas, cara menyelidiki, dan tujuan per bab |
 | `suspects.json` | Panel Tersangka (mulai Bab 4): tersangka, catatan bersyarat bukti, nama samaran, dialog tanggapan, dan pesan |
 | `dialog/babN.json` | Dialog per bab: `bab1.json` dan `bab1_rumah.json` (Bab 1), `bab2.json`, `bab3.json`, `bab4.json` |
 

@@ -4,6 +4,7 @@
  */
 import type {
   BoardDef,
+  CaseDef,
   CharacterDef,
   ChapterDef,
   DecisionDef,
@@ -22,6 +23,7 @@ import endingsJson from '../../story/endings.json';
 import triggersJson from '../../story/triggers.json';
 import boardJson from '../../story/board.json';
 import suspectsJson from '../../story/suspects.json';
+import caseJson from '../../story/case.json';
 import dialogBab1Json from '../../story/dialog/bab1.json';
 import dialogBab1RumahJson from '../../story/dialog/bab1_rumah.json';
 import dialogBab2Json from '../../story/dialog/bab2.json';
@@ -46,6 +48,7 @@ export interface RawContent {
   triggers: TriggerDef[];
   board: BoardDef;
   suspects: SuspectsDef;
+  caseFile: CaseDef;
 }
 
 export interface Content {
@@ -59,6 +62,7 @@ export interface Content {
   triggers: TriggerDef[];
   board: BoardDef;
   suspects: SuspectsDef;
+  caseFile: CaseDef;
 }
 
 function index<T extends { id: string }>(label: string, items: readonly T[]): Record<string, T> {
@@ -85,6 +89,7 @@ export function buildContent(raw: RawContent): Content {
     triggers: raw.triggers,
     board: raw.board,
     suspects: raw.suspects,
+    caseFile: raw.caseFile,
   };
 }
 
@@ -99,6 +104,7 @@ export const SOURCE_FILES = {
   'story/triggers.json': triggersJson,
   'story/board.json': boardJson,
   'story/suspects.json': suspectsJson,
+  'story/case.json': caseJson,
   'story/dialog/bab1.json': dialogBab1Json,
   'story/dialog/bab1_rumah.json': dialogBab1RumahJson,
   'story/dialog/bab2.json': dialogBab2Json,
@@ -137,6 +143,7 @@ function rawFrom(f: SourceFiles): RawContent {
     triggers: f['story/triggers.json'].triggers as unknown as TriggerDef[],
     board: f['story/board.json'] as unknown as BoardDef,
     suspects: f['story/suspects.json'] as unknown as SuspectsDef,
+    caseFile: f['story/case.json'] as unknown as CaseDef,
   };
 }
 

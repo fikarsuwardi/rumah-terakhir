@@ -190,14 +190,32 @@ button { font: inherit; color: inherit; }
   left: 0;
   right: 0;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
   padding: calc(10px + var(--safe-top)) calc(12px + var(--safe-right)) 24px calc(12px + var(--safe-left));
   background: linear-gradient(rgba(0, 0, 0, 0.82), transparent);
   pointer-events: none;
 }
-.hud > * { pointer-events: auto; }
+.hud__row { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; }
+.hud__row > *, .hud__goal { pointer-events: auto; }
+.hud__goal {
+  max-width: min(100%, 560px);
+  padding: 6px 12px;
+  border: 0;
+  border-left: 2px solid var(--lamp);
+  border-radius: 0 6px 6px 0;
+  background: rgba(0, 0, 0, 0.5);
+  font-size: 0.88rem;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+}
+.hud__goal:hover { background: rgba(0, 0, 0, 0.7); }
+.hud__goal[hidden] { display: none; }
+.hud__goal-label { margin-right: 8px; color: var(--lamp); }
+.hud__goal--new { animation: goal 2.4s ease-out; }
+@keyframes goal { 0% { background: rgba(230, 184, 102, 0.42); } 100% { background: rgba(0, 0, 0, 0.5); } }
 .hud__left { display: flex; flex-direction: column; min-width: 0; }
 .hud__room {
   font-family: var(--font-story);
@@ -249,7 +267,8 @@ button { font: inherit; color: inherit; }
 .caption {
   position: absolute;
   left: 50%;
-  top: calc(64px + var(--safe-top));
+  /* --hud-h diisi Hud (sudah termasuk safe area dan 24px gradasi di bawah bilah). */
+  top: calc(var(--hud-h, 88px) - 16px);
   transform: translateX(-50%);
   max-width: 80vw;
   padding: 6px 14px;
@@ -348,7 +367,8 @@ button { font: inherit; color: inherit; }
 .toast {
   position: absolute;
   left: 50%;
-  top: calc(64px + var(--safe-top));
+  /* --hud-h diisi Hud (sudah termasuk safe area dan 24px gradasi di bawah bilah). */
+  top: calc(var(--hud-h, 88px) - 16px);
   transform: translate(-50%, -8px);
   display: flex;
   flex-direction: column;
@@ -466,6 +486,20 @@ button { font: inherit; color: inherit; }
   text-transform: uppercase;
 }
 .panel__new { margin: -4px 0 10px; font-size: 0.85rem; color: var(--lamp); }
+.progress { margin: 0 0 12px; padding: 10px 12px; border-left: 2px solid var(--lamp); background: rgba(230, 184, 102, 0.07); font-size: 0.92rem; }
+.progress p { margin: 0; }
+.progress p + p { margin-top: 4px; color: var(--ink-dim); }
+.case__story { margin: 0 0 14px; font-family: var(--font-story); font-size: 1.08rem; line-height: 1.6; }
+.case__part { margin: 0 0 18px; }
+.case__part p { margin: 0 0 4px; }
+.case__label { margin: 0 0 6px; font-size: 0.88rem; font-weight: 400; color: var(--lamp); }
+.case__goal { font-family: var(--font-story); font-size: 1.1rem; }
+.case__facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0; }
+.case__facts dt { color: var(--muted); }
+.case__facts dd { margin: 0; }
+.case__guide { margin: 0; padding-left: 1.3em; }
+.case__guide li + li { margin-top: 6px; }
+.case__start { width: 100%; }
 .evidence-item__title { font-family: var(--font-story); font-size: 1.05rem; }
 .evidence-item__summary { font-size: 0.86rem; color: var(--ink-dim); }
 .kind {
@@ -704,11 +738,14 @@ button { font: inherit; color: inherit; }
   /* Empat tombol (Papan, Bukti, Tersangka, Menu) tidak muat satu baris di 375 px: dua baris. */
   .hud__right--many { flex-wrap: wrap; justify-content: flex-end; max-width: 188px; }
   /* Lima tombol (Papan, Bukti, Tersangka, Keputusan, Menu): tiga di baris pertama, dua di baris kedua. */
-  .hud__right--five { max-width: 256px; }
+  .hud__right--five { max-width: 262px; }
+  .hud__right--five .hud__btn { padding: 0 8px; }
   .hud__room { font-size: 0.98rem; }
   .slot { grid-template-columns: 3.4rem 1fr; gap: 10px; }
   .slot__time { font-size: 1.15rem; letter-spacing: 0.08em; }
   .title__tagline { font-size: 1.02rem; }
+  .case__facts { grid-template-columns: 1fr; gap: 0; }
+  .case__facts dd { margin-bottom: 8px; }
 }
 @media (max-height: 460px) and (orientation: landscape) {
   .dialog { padding-top: 28px; }

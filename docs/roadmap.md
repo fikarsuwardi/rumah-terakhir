@@ -512,6 +512,20 @@ https://laporan-game.pages.dev/"), pola sama dengan TANAH SUNYI:
       (saringan Rumah Terakhir) setelah 1.2.0 live.
 - Tes: `tests/kunjungan.test.ts`.
 
+## Selesai (versi 1.4.0: prolog, tujuan, dan hitungan bukti)
+
+Dari masukan pemain yang diteruskan pemilik 23 Des 2026: tidak tahu bukti sudah lengkap atau belum,
+langkah berikutnya tidak jelas, dan tidak jelas ini kasus apa.
+- [x] Prolog sebelum permainan baru (perkara, korban, tersangka di berkas, tugas), ditutup dengan
+      "Mulai penyelidikan". Baris pembuka Bab 1 juga menyebut tiga orang dibunuh.
+- [x] Baris Tujuan di bawah nama ruangan, berganti menurut progres. Mengetuknya membuka Berkas kasus:
+      tujuan, hitungan bukti, ringkasan perkara, tugas, dan cara menyebut pelaku.
+- [x] Hitungan bukti per bab di tombol Bukti (mis. 3/8), di pemberitahuan bukti baru, dan di panel
+      Bukti, beserta ruangan yang masih menyimpan bukti.
+- [x] `GameState` dan `SAVE_VERSION` tidak berubah. Simpanan lama langsung mendapat tujuan.
+- Tes: `tests/tujuan.test.ts` menamatkan game hanya dengan menuruti baris Tujuan.
+- [ ] Deploy ke Cloudflare dan itch.io: menunggu persetujuan pemilik.
+
 ## Selesai (versi 1.3.0: nama panggilan wajib)
 
 Permintaan pemilik 23 Des 2026 lewat sesi koordinator ("pastikan semua game wajib isi nama"), pola

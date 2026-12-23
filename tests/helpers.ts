@@ -109,6 +109,17 @@ export function miniContent(): Content {
         { id: 'pak_hadi', name: 'Pak Hadi', summary: 's', notes: [] },
       ],
     },
+    caseFile: {
+      title: 't',
+      prologue: ['p'],
+      facts: [{ id: 'f', label: 'l', text: 't' }],
+      task: 'tugas',
+      guide: ['g'],
+      objectives: [
+        { id: 'o1', chapter: 1, until: { evidence: ['foto'] }, text: 'Cari foto.' },
+        { id: 'o2', chapter: 1, text: 'Lanjut.' },
+      ],
+    },
   });
 }
 

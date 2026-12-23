@@ -132,6 +132,12 @@ docs/            game-design, story-bible, audio-design, roadmap
 - Panel Keputusan memakai kelas `board accuse` (gaya yang sama dengan Tersangka). Di skrip uji
   browser, batasi selektor ke overlay (`.overlay[aria-label="Keputusan"]` atau `"Tersangka"`).
 
+- Prolog, baris Tujuan, dan hitungan bukti per bab (masukan pemain 23 Des 2026) memakai
+  `story/case.json`, `src/core/progress.ts` (murni), dan `src/ui/CasePanel.ts`. Menambah langkah wajib
+  atau bab berarti menambah `objectives` (tujuan terakhir tiap bab tanpa `until`) dan langkahnya di
+  `FOLLOW` (`tests/tujuan.test.ts`), yang menamatkan game hanya dengan menuruti Tujuan. Teksnya tidak
+  boleh menyebut Bima atau membocorkan pelaku.
+
 - Layar judul sengaja polos (permintaan pemilik 4 Des 2026): tanpa catatan headphone, peringatan
   isi, atau baris versi. Jangan ditambah lagi tanpa diminta. Versi ada di bawah panel Pengaturan.
 - Pengaturan (layar judul) dan Menu (game) adalah satu `MenuPanel` dengan mode `judul` atau `game`.

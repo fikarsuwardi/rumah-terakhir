@@ -16,6 +16,7 @@ import { audioProfileFor } from '../core/audioProfile';
 import type { Content } from '../core/content';
 import type { DecisionView } from '../core/decision';
 import { listEvidence } from '../core/evidence';
+import { chapterProgress, currentObjective } from '../core/progress';
 import {
   clearSave,
   hasSave,
@@ -147,6 +148,7 @@ export class GameController {
         onDecision: () => this.openDecision(),
         onEvidence: () => this.openEvidence(),
         onMenu: () => this.openMenu(),
+        onGoal: () => this.openCase(),
         onPan: (direction) => this.bridge.panBy(direction),
       },
       onDialogAdvance: () => this.session?.advance(),
@@ -190,6 +192,7 @@ export class GameController {
         },
         onTitle: () => this.returnToTitle(),
       },
+      caseFile: { spec: content.caseFile, onClose: () => this.syncLocks() },
     });
 
     this.bridge.on('hotspot', (id) => this.session?.interact(id));
@@ -283,8 +286,12 @@ export class GameController {
     this.app.showGame();
     // Bukti dari simpanan bukan bukti baru di panel Bukti.
     this.app.evidence.markSeen(session.state.evidence);
+    // Permainan baru dibuka dengan prolog, supaya pemain tahu ini kasus apa sebelum adegan pertama.
+    const prologue = mode === 'new' ? new Promise<void>((done) => this.app.caseFile.openPrologue(done)) : null;
+    this.syncLocks();
     const game = await this.loadGame();
     game.loop.wake();
+    await prologue;
     if (this.session !== session) return;
     if (mode === 'new') session.begin();
     else session.resume();
@@ -335,7 +342,8 @@ export class GameController {
     const chapterStart = /^chapter:(\d+):start$/.exec(id);
     if (id.startsWith('evidence:')) {
       const item = this.content.evidence[id.slice('evidence:'.length)];
-      if (item) this.app.toast.show(L('Bukti baru', 'New evidence'), `${EVIDENCE_KIND_LABEL[item.kind]}: ${item.title}`);
+      const p = this.session ? chapterProgress(this.session.state, this.content) : null;
+      if (item) this.app.toast.show(`${L('Bukti baru', 'New evidence')}${p ? ` ${p.found}/${p.total}` : ''}`, `${EVIDENCE_KIND_LABEL[item.kind]}: ${item.title}`);
     } else if (chapterStart && Number(chapterStart[1]) > 1) {
       // Pindah ke bab berikutnya (selain bab pertama): kartu bab setelah suara penutup selesai.
       this.scheduleChapterCard(Number(chapterStart[1]), CHAPTER_CARD_DELAY_MS);
@@ -394,11 +402,13 @@ export class GameController {
 
   private refreshHud(s: GameSession): void {
     this.app.hud.setRoom(s.room.name, formatClock(s.state.minute));
-    this.app.hud.setEvidenceCount(s.state.evidence.length);
+    const progress = chapterProgress(s.state, this.content);
+    this.app.hud.setEvidenceCount(progress.found, progress.total);
+    this.app.hud.setGoal(currentObjective(s.state, this.content.caseFile.objectives)?.text ?? null);
     this.app.hud.setBoard(s.boardAvailable, s.boardAvailable && s.boardView().attention);
     this.app.hud.setAccuse(s.accuseAvailable, s.accuseAvailable && s.accuseView().attention);
     this.app.hud.setDecision(s.decisionAvailable);
-    this.app.evidence.update(listEvidence(s.state, this.content.evidence), s.state.truth);
+    this.app.evidence.update(listEvidence(s.state, this.content.evidence), s.state.truth, progress);
   }
 
   /** Suasana suara mengikuti ruangan dan progres (mis. dengung listrik hilang saat lampu padam). */
@@ -442,6 +452,7 @@ export class GameController {
       this.app.decision.visible ||
       this.app.menu.visible ||
       this.app.chapterCard.visible ||
+      this.app.caseFile.visible ||
       this.app.ending.visible;
     this.app.dialog.setEnabled(!panelOpen);
     this.bridge.setLocked(panelOpen || Boolean(this.session?.locked));
@@ -452,7 +463,16 @@ export class GameController {
   private openEvidence(): void {
     const s = this.session;
     if (!s) return;
-    this.app.evidence.open(listEvidence(s.state, this.content.evidence), s.state.truth, this.app.hud.evidenceBtn);
+    this.app.evidence.open(listEvidence(s.state, this.content.evidence), s.state.truth, chapterProgress(s.state, this.content), this.app.hud.evidenceBtn);
+    this.syncLocks();
+  }
+
+  /** Berkas kasus: tujuan sekarang, hitungan bukti, ringkasan perkara, dan cara menyelidiki. */
+  private openCase(): void {
+    const s = this.session;
+    if (!s) return;
+    const goal = currentObjective(s.state, this.content.caseFile.objectives);
+    this.app.caseFile.open(goal?.text ?? null, chapterProgress(s.state, this.content), this.app.hud.goalBtn);
     this.syncLocks();
   }
 

@@ -1,4 +1,4 @@
-/** Bilah atas (nama ruangan, jam, tombol Papan, Bukti, Tersangka, Keputusan, dan Menu), keterangan hotspot, dan tombol geser tepi layar. */
+/** Bilah atas (nama ruangan, jam, tombol Papan, Bukti, Tersangka, Keputusan, dan Menu, lalu baris Tujuan), keterangan hotspot, dan tombol geser tepi layar. */
 import { L } from '../i18n/lang';
 import { button, h } from './dom';
 
@@ -8,6 +8,7 @@ export interface HudOptions {
   onDecision: () => void;
   onEvidence: () => void;
   onMenu: () => void;
+  onGoal: () => void;
   onPan: (direction: -1 | 1) => void;
 }
 
@@ -24,6 +25,8 @@ export class Hud {
   readonly decisionBtn: HTMLButtonElement;
   private readonly right = h('div', 'hud__right');
   readonly menuBtn: HTMLButtonElement;
+  readonly goalBtn: HTMLButtonElement;
+  private readonly goalText = h('span', 'hud__goal-text');
   private readonly caption = h('div', 'caption');
   private readonly panLeft: HTMLButtonElement;
   private readonly panRight: HTMLButtonElement;
@@ -47,7 +50,14 @@ export class Hud {
     this.decisionBtn.hidden = true;
     this.menuBtn = button('Menu', 'hud__btn', () => opts.onMenu());
     right.append(this.boardBtn, this.evidenceBtn, this.accuseBtn, this.decisionBtn, this.menuBtn);
-    bar.append(left, right);
+    const row = h('div', 'hud__row');
+    row.append(left, right);
+    this.goalBtn = button('', 'hud__goal', () => opts.onGoal());
+    this.goalBtn.append(h('span', 'hud__goal-label', L('Tujuan', 'Goal')), this.goalText);
+    this.goalBtn.hidden = true;
+    bar.append(row, this.goalBtn);
+    // Tinggi bilah berubah menurut jumlah tombol dan panjang tujuan. Keterangan dan pemberitahuan ikut turun.
+    new ResizeObserver(() => document.documentElement.style.setProperty('--hud-h', `${bar.offsetHeight}px`)).observe(bar);
 
     this.caption.setAttribute('aria-live', 'polite');
     this.panLeft = button('', 'pan pan--left', () => opts.onPan(-1));
@@ -64,9 +74,22 @@ export class Hud {
     this.clock.textContent = clock;
   }
 
-  setEvidenceCount(count: number): void {
-    this.badge.textContent = String(count);
-    this.evidenceBtn.setAttribute('aria-label', L(`Bukti, ${count} terkumpul`, `Evidence, ${count} collected`));
+  /** Bukti bab ini yang sudah ditemukan, mis. "3/8". */
+  setEvidenceCount(found: number, total: number): void {
+    this.badge.textContent = `${found}/${total}`;
+    this.evidenceBtn.setAttribute('aria-label', L(`Bukti, ${found} dari ${total} di bab ini`, `Evidence, ${found} of ${total} in this chapter`));
+  }
+
+  /** Tujuan sekarang. Mengetuknya membuka berkas kasus. Null menyembunyikannya. */
+  setGoal(text: string | null): void {
+    this.goalBtn.hidden = !text;
+    if (!text || this.goalText.textContent === text) return;
+    this.goalText.textContent = text;
+    this.goalBtn.setAttribute('aria-label', `${L('Tujuan', 'Goal')}: ${text} ${L('Buka berkas kasus', 'Open the case file')}`);
+    // Tujuan baru menyala sebentar supaya terlihat berganti.
+    this.goalBtn.classList.remove('hud__goal--new');
+    void this.goalBtn.offsetWidth;
+    this.goalBtn.classList.add('hud__goal--new');
   }
 
   /** Tombol Papan hanya ada setelah papan kronologi dibuka di cerita. `attention` menyalakan titik bahwa ada bagian yang siap disusun. */

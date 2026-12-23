@@ -236,6 +236,24 @@ export function validateContent(raw: RawContent, options: ValidateOptions): stri
   }
   validateSuspects();
 
+  /** Berkas kasus: teks terisi, dan tiap bab yang tersedia punya tujuan yang tidak pernah habis. */
+  function validateCase(): void {
+    const spec = raw.caseFile;
+    const texts = [spec.title, spec.task, ...spec.prologue, ...spec.guide, ...spec.facts.flatMap((f) => [f.label, f.text])];
+    if (texts.some((t) => !t.trim())) say('Berkas kasus: ada teks kosong');
+    for (const id of duplicates(spec.objectives.map((o) => o.id))) say(`Id ganda di tujuan: ${id}`);
+    for (const o of spec.objectives) {
+      if (!o.text.trim()) say(`Tujuan ${o.id}: teks kosong`);
+      if (!chapterIds.has(o.chapter)) say(`Tujuan ${o.id}: bab tidak ada: ${o.chapter}`);
+      checkCondition(o.until, `Tujuan ${o.id}`);
+    }
+    for (const c of raw.chapters.filter((x) => x.status === 'tersedia')) {
+      const own = spec.objectives.filter((o) => o.chapter === c.id);
+      if (own.length === 0 || own.findIndex((o) => !o.until) !== own.length - 1) say(`Bab ${c.id}: tujuan terakhir (dan hanya itu) harus tanpa until`);
+    }
+  }
+  validateCase();
+
   for (const t of raw.triggers) {
     checkCondition(t.when, `Pemicu ${t.id}`);
     checkEffects(t.effects, `Pemicu ${t.id}`);

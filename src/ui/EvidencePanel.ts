@@ -1,9 +1,11 @@
 /** Panel bukti: daftar per jenis, penyaring, dan tampilan detail. Hanya membaca, tidak mengubah state. */
 import { L } from '../i18n/lang';
 import { truthLabel } from '../core/balance';
+import type { ChapterProgress } from '../core/progress';
 import type { RecordingStatus } from '../core/session';
 import { EVIDENCE_KINDS, EVIDENCE_KIND_LABEL, type EvidenceDef, type EvidenceKind } from '../core/types';
 import { button, h } from './dom';
+import { progressLines } from './progressText';
 
 export interface EvidencePanelOptions {
   onClose: () => void;
@@ -19,6 +21,7 @@ export class EvidencePanel {
   private readonly closeBtn: HTMLButtonElement;
   private items: EvidenceDef[] = [];
   private truth = 0;
+  private progress: ChapterProgress | null = null;
   private filter: EvidenceKind | 'semua' = 'semua';
   private detail: EvidenceDef | null = null;
   private returnFocus: HTMLElement | null = null;
@@ -62,9 +65,10 @@ export class EvidencePanel {
     for (const id of ids) this.seen.add(id);
   }
 
-  open(items: EvidenceDef[], truth: number, returnFocus?: HTMLElement): void {
+  open(items: EvidenceDef[], truth: number, progress: ChapterProgress, returnFocus?: HTMLElement): void {
     this.items = items;
     this.truth = truth;
+    this.progress = progress;
     this.filter = 'semua';
     this.detail = null;
     this.returnFocus = returnFocus ?? null;
@@ -77,9 +81,10 @@ export class EvidencePanel {
   }
 
   /** Menyegarkan isi bila bukti bertambah saat panel terbuka. */
-  update(items: EvidenceDef[], truth: number): void {
+  update(items: EvidenceDef[], truth: number, progress: ChapterProgress): void {
     this.items = items;
     this.truth = truth;
+    this.progress = progress;
     if (!this.el.hidden) this.render();
   }
 
@@ -119,6 +124,11 @@ export class EvidencePanel {
 
   private renderList(): void {
     this.title.textContent = `${L('Bukti', 'Evidence')} (${this.items.length})`;
+    if (this.progress) {
+      const box = h('div', 'progress');
+      box.append(...progressLines(this.progress).map((t) => h('p', undefined, t)));
+      this.body.append(box);
+    }
     this.body.append(h('p', 'panel__belief', `${L('Keyakinan Arka', 'What Arka believes')}: ${truthLabel(this.truth)}`));
     if (this.fresh.size > 0) {
       this.body.append(h('p', 'panel__new', L(`${this.fresh.size} bukti baru sejak terakhir kamu membuka panel ini. Ditandai Baru.`, `${this.fresh.size} new since you last opened this panel. Marked New.`)));

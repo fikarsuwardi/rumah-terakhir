@@ -4,6 +4,7 @@
  */
 import { AccusePanel, type AccusePanelOptions } from './AccusePanel';
 import { BoardPanel, type BoardPanelOptions } from './BoardPanel';
+import { CasePanel, type CasePanelOptions } from './CasePanel';
 import { DecisionPanel, type DecisionPanelOptions } from './DecisionPanel';
 import { DialogBox } from './DialogBox';
 import { EndingScreen, type EndingScreenOptions } from './EndingScreen';
@@ -23,7 +24,7 @@ export interface AppOptions {
   menu: MenuOptions;
   review: ReviewPanelOptions;
   name: NamePanelOptions;
-  hud: { onBoard: () => void; onAccuse: () => void; onDecision: () => void; onEvidence: () => void; onMenu: () => void; onPan: (direction: -1 | 1) => void };
+  hud: { onBoard: () => void; onAccuse: () => void; onDecision: () => void; onEvidence: () => void; onMenu: () => void; onGoal: () => void; onPan: (direction: -1 | 1) => void };
   onDialogAdvance: () => void;
   evidence: {
     onClose: () => void;
@@ -35,6 +36,7 @@ export interface AppOptions {
   decision: DecisionPanelOptions;
   ending: EndingScreenOptions;
   chapterCard: { onExplore: (chapter: number) => void; onTitle: () => void };
+  caseFile: CasePanelOptions;
 }
 
 export class App {
@@ -53,6 +55,7 @@ export class App {
   readonly name: NamePanel;
   readonly toast = new Toast();
   readonly chapterCard: ChapterCard;
+  readonly caseFile: CasePanel;
   private readonly game: HTMLElement;
 
   constructor(readonly root: HTMLElement, opts: AppOptions) {
@@ -68,6 +71,7 @@ export class App {
     this.review = new ReviewPanel(opts.review);
     this.name = new NamePanel(opts.name);
     this.chapterCard = new ChapterCard(opts.chapterCard);
+    this.caseFile = new CasePanel(opts.caseFile);
 
     const vignette = h('div', 'vignette');
     vignette.setAttribute('aria-hidden', 'true');
@@ -76,7 +80,7 @@ export class App {
     game.append(this.stage, vignette, this.hud.el, this.toast.el, this.dialog.el);
     this.game = game;
 
-    root.replaceChildren(game, this.title.el, this.evidence.el, this.board.el, this.accuse.el, this.decision.el, this.menu.el, this.review.el, this.chapterCard.el, this.ending.el, this.name.el);
+    root.replaceChildren(game, this.title.el, this.evidence.el, this.board.el, this.accuse.el, this.decision.el, this.menu.el, this.review.el, this.caseFile.el, this.chapterCard.el, this.ending.el, this.name.el);
   }
 
   showGame(): void {
@@ -95,6 +99,7 @@ export class App {
     this.review.close();
     this.menu.close();
     this.chapterCard.hide();
+    this.caseFile.close();
     this.ending.hide();
     this.game.hidden = true;
     this.title.show();

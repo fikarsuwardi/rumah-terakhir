@@ -28,6 +28,9 @@ const TEXT_KEYS = new Set([
   'hints',
   'filed',
   'messages',
+  'prologue',
+  'task',
+  'guide',
 ]);
 
 export type Json = string | number | boolean | null | Json[] | { [k: string]: Json };
