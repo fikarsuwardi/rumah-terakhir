@@ -134,10 +134,11 @@ export class MenuPanel {
     );
 
     const stats = h('p', 'menu__note', L('Setiap kunjungan dihitung untuk statistik kami: jenis perangkat, perkiraan kota, dan nama panggilanmu. Alamat IP tidak disimpan.', 'Each visit is counted for our statistics: device type, approximate city, and your nickname. IP addresses are not stored.'));
+    const locationNote = h('p', 'menu__note', L('Kalau kamu menjawab Boleh di kartu lokasi, lokasi kasarmu (sekitar 1 km) juga dihitung.', 'If you answer Sure on the location card, your rough location (about 1 km) is counted too.'));
     const version = h('p', 'menu__version', `Rumah Terakhir ${opts.version}`);
 
     this.gameOnly = [save, toTitle, help];
-    card.append(head, volume, langPart, namePart, this.status, save, toTitle, this.reviewPart, support, help, stats, version);
+    card.append(head, volume, langPart, namePart, this.status, save, toTitle, this.reviewPart, support, help, stats, locationNote, version);
     this.el.append(card);
     this.el.addEventListener('click', (e) => {
       if (e.target === this.el) this.close();

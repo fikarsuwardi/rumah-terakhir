@@ -164,6 +164,11 @@ Pengaturan), review yang ditulis pemain sendiri dari Pengaturan atau Menu, dan p
 jumlah pemain untuk baris "Sudah dimainkan 100+ orang" di layar judul. Tidak ada yang dikirim dari
 localhost atau dengan `?debug`.
 
+Situs live (bukan itch.io) juga bertanya sekali lewat kartu kecil apakah game boleh tahu kira-kira
+lokasi pemain (`src/lokasi.ts`). Opsional: izin lokasi browser baru diminta setelah pemain menekan
+Boleh, posisinya dibulatkan ke 2 desimal (sekitar 1 km) di perangkat lalu dikirim sekali, dan
+menolak tidak berpengaruh apa pun ke permainan.
+
 ## Lisensi aset
 
 Semua aset di proyek ini **dibuat sendiri** di dalam kode dan tidak ada yang diunduh atau disalin:

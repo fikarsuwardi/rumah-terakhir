@@ -388,6 +388,26 @@ button { font: inherit; color: inherit; }
 .toast__title { font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--lamp); }
 .toast__detail { font-family: var(--font-story); font-size: 1.05rem; }
 
+/* Kartu izin lokasi (src/lokasi.ts): hanya tampil saat tidak ada dialog atau panel. */
+.loccard {
+  position: absolute;
+  left: 50%;
+  bottom: calc(12px + var(--safe-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px 14px;
+  width: min(560px, calc(100% - 24px - var(--safe-left) - var(--safe-right)));
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(8, 10, 13, 0.92);
+}
+.loccard__text { flex: 1 1 280px; margin: 0; font-size: 0.9rem; line-height: 1.45; color: var(--ink-dim); }
+.loccard__actions { display: flex; gap: 8px; }
+
 /* ------------------------------------------------------------ panel dan overlay */
 .overlay {
   position: absolute;

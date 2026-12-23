@@ -11,12 +11,14 @@ import { EndingScreen, type EndingScreenOptions } from './EndingScreen';
 import { ChapterCard } from './ChapterCard';
 import { EvidencePanel } from './EvidencePanel';
 import { Hud } from './Hud';
+import { LocationCard } from './LocationCard';
 import { MenuPanel, type MenuOptions } from './MenuPanel';
 import { NamePanel, type NamePanelOptions } from './NamePanel';
 import { ReviewPanel, type ReviewPanelOptions } from './ReviewPanel';
 import { TitleScreen, type TitleOptions } from './TitleScreen';
 import { Toast } from './Toast';
 import type { RecordingStatus } from '../core/session';
+import type { JawabanLokasi } from '../lokasi';
 import { h } from './dom';
 
 export interface AppOptions {
@@ -37,6 +39,7 @@ export interface AppOptions {
   ending: EndingScreenOptions;
   chapterCard: { onExplore: (chapter: number) => void; onTitle: () => void };
   caseFile: CasePanelOptions;
+  onLocation: (answer: JawabanLokasi) => void;
 }
 
 export class App {
@@ -56,6 +59,7 @@ export class App {
   readonly toast = new Toast();
   readonly chapterCard: ChapterCard;
   readonly caseFile: CasePanel;
+  readonly location: LocationCard;
   private readonly game: HTMLElement;
 
   constructor(readonly root: HTMLElement, opts: AppOptions) {
@@ -72,12 +76,13 @@ export class App {
     this.name = new NamePanel(opts.name);
     this.chapterCard = new ChapterCard(opts.chapterCard);
     this.caseFile = new CasePanel(opts.caseFile);
+    this.location = new LocationCard(opts.onLocation);
 
     const vignette = h('div', 'vignette');
     vignette.setAttribute('aria-hidden', 'true');
     const game = h('div', 'game');
     game.hidden = true;
-    game.append(this.stage, vignette, this.hud.el, this.toast.el, this.dialog.el);
+    game.append(this.stage, vignette, this.hud.el, this.toast.el, this.dialog.el, this.location.el);
     this.game = game;
 
     root.replaceChildren(game, this.title.el, this.evidence.el, this.board.el, this.accuse.el, this.decision.el, this.menu.el, this.review.el, this.caseFile.el, this.chapterCard.el, this.ending.el, this.name.el);

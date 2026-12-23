@@ -512,6 +512,24 @@ https://laporan-game.pages.dev/"), pola sama dengan TANAH SUNYI:
       (saringan Rumah Terakhir) setelah 1.2.0 live.
 - Tes: `tests/kunjungan.test.ts`.
 
+## Selesai (versi 1.5.0: kartu izin lokasi opsional)
+
+Permintaan pemilik 23 Des 2026 lewat sesi koordinator ("Ya, pasang"), pola sama dengan TANAH SUNYI
+dan The Last Shift. Aturan lama "tanpa GPS" (1.2.0) diganti oleh izin opsional ini:
+- [x] `src/lokasi.ts` (tanpa DOM): isi kiriman, jawaban di `rt:lokasi`, dan jadwal kartu
+      (`JadwalKartu`). `GameState`, `SAVE_VERSION`, dan `rt:save` tidak disentuh; pemain lama juga
+      ditanya sekali.
+- [x] Kartu kecil (`src/ui/LocationCard.ts`) di bawah layar, 15 detik setelah permainan dimulai atau
+      dilanjutkan. Hanya tampil saat pemain bebas menjelajah: tersembunyi selama dialog, panel, atau
+      kartu nama terbuka, dan baru muncul 1 detik setelahnya, karena kotak dialog ada di tempat yang
+      sama dan ketukan cepat tidak boleh mengenai tombolnya. Tidak mengambil fokus.
+- [x] Izin lokasi browser baru diminta setelah Boleh. Posisi dibulatkan ke 2 desimal lalu dikirim
+      sekali ke `https://laporan-game.pages.dev/api/lokasi` dengan id perangkat `rt:perangkat`, hanya
+      dari situs live. Tidak tampil di itch.io, jadi zip itch tidak perlu diganti.
+- [x] Kalimat pemberitahuan di Pengaturan dan Menu menyebut kartu lokasi (dua bahasa).
+- laporan-game sudah menerima `rumah-terakhir` di `/api/lokasi` (daftar `GAMES`), tidak diubah.
+- Tes: `tests/lokasi.test.ts`.
+
 ## Selesai (versi 1.4.0: prolog, tujuan, dan hitungan bukti)
 
 Dari masukan pemain yang diteruskan pemilik 23 Des 2026: tidak tahu bukti sudah lengkap atau belum,

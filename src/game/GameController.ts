@@ -34,6 +34,7 @@ import { formatClock } from '../core/state';
 import { ENDING_IDS, EVIDENCE_KIND_LABEL, type DialogueLine } from '../core/types';
 import { L, saveLang, type Lang } from '../i18n/lang';
 import { bolehKirim } from '../kunjungan';
+import { JadwalKartu, OPSI_GEO, bacaJawaban, bolehKirimLokasi, bolehTanya, isiLokasi, kirimLokasi, simpanJawaban, type JawabanLokasi } from '../lokasi';
 import { bacaNama, buatSinkronNama, simpanNama } from '../nama';
 import { bacaReview, bolehReview, draftDari, idPerangkat, isiReview, kirimReview, simpanReview, type DraftReview, type HasilKirim } from '../review';
 import { App } from '../ui/App';
@@ -109,6 +110,11 @@ export class GameController {
     },
     perangkat: () => idPerangkat(this.storage),
   });
+  /** Kartu izin lokasi opsional, sekali per perangkat (src/lokasi.ts). */
+  private readonly locationCard = new JadwalKartu(
+    () => bolehTanya(location.hostname, 'geolocation' in navigator, bacaJawaban(this.storage)),
+    (visible) => this.app.location.setVisible(visible),
+  );
 
   constructor(
     root: HTMLElement,
@@ -193,6 +199,7 @@ export class GameController {
         onTitle: () => this.returnToTitle(),
       },
       caseFile: { spec: content.caseFile, onClose: () => this.syncLocks() },
+      onLocation: (answer) => this.answerLocation(answer),
     });
 
     this.bridge.on('hotspot', (id) => this.session?.interact(id));
@@ -241,6 +248,31 @@ export class GameController {
     }
     this.app.menu.setName(name);
     this.app.menu.focusName();
+  }
+
+  // ------------------------------------------------------------ lokasi (opsional)
+
+  private answerLocation(answer: JawabanLokasi): void {
+    simpanJawaban(answer, this.storage);
+    this.locationCard.selesai();
+    if (answer === 'boleh') this.locate();
+  }
+
+  /** Setelah Boleh: browser meminta izinnya sendiri; posisi kasar dikirim sekali (hanya situs live). */
+  private locate(): void {
+    try {
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const isi = isiLokasi(idPerangkat(this.storage), pos.coords);
+          const debug = new URLSearchParams(location.search).has('debug');
+          if (isi && bolehKirimLokasi(location.hostname, debug, import.meta.env.DEV)) void kirimLokasi(isi);
+        },
+        () => undefined,
+        OPSI_GEO,
+      );
+    } catch {
+      // Lokasi ini opsional.
+    }
   }
 
   // ------------------------------------------------------------ pengaturan
@@ -295,6 +327,7 @@ export class GameController {
     if (this.session !== session) return;
     if (mode === 'new') session.begin();
     else session.resume();
+    this.locationCard.mulai();
     this.afterChange();
     // Simpanan di bab yang belum selesai dibuat: jelaskan di mana pemain berada.
     if (mode === 'resume' && session.chapter.status !== 'tersedia') this.scheduleChapterCard(session.chapter.id, RESUME_CARD_DELAY_MS);
@@ -319,6 +352,7 @@ export class GameController {
   private returnToTitle(): void {
     this.detach();
     this.session = null;
+    this.locationCard.berhenti();
     this.game?.loop.sleep();
     this.app.showTitle();
     this.refreshTitle();
@@ -455,7 +489,9 @@ export class GameController {
       this.app.caseFile.visible ||
       this.app.ending.visible;
     this.app.dialog.setEnabled(!panelOpen);
-    this.bridge.setLocked(panelOpen || Boolean(this.session?.locked));
+    const locked = panelOpen || Boolean(this.session?.locked);
+    this.bridge.setLocked(locked);
+    this.locationCard.setTenang(this.session !== null && !locked);
   }
 
   // ------------------------------------------------------------ panel
