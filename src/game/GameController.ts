@@ -32,6 +32,8 @@ import { GameSession } from '../core/session';
 import { formatClock } from '../core/state';
 import { ENDING_IDS, EVIDENCE_KIND_LABEL, type DialogueLine } from '../core/types';
 import { L, saveLang, type Lang } from '../i18n/lang';
+import { bolehKirim } from '../kunjungan';
+import { bacaNama, buatSinkronNama, simpanNama } from '../nama';
 import { bacaReview, bolehReview, draftDari, idPerangkat, isiReview, kirimReview, simpanReview, type DraftReview, type HasilKirim } from '../review';
 import { App } from '../ui/App';
 import type { ReviewState } from '../ui/MenuPanel';
@@ -92,6 +94,20 @@ export class GameController {
   private profile = '';
   /** Layar ending sudah ditampilkan untuk sesi ini (supaya tidak dipasang dua kali). */
   private endingShown = false;
+  /** Jalan masuk permainan yang menunggu kartu nama wajib diisi. */
+  private afterName: (() => void) | null = null;
+  /** Mengirim nama panggilan yang belum diterima laporan (hanya situs live dan itch.io). */
+  private readonly syncName = buatSinkronNama({
+    store: this.storage,
+    boleh: () => {
+      try {
+        return bolehKirim(location.hostname, navigator.onLine !== false, new URLSearchParams(location.search).has('debug'), import.meta.env.DEV);
+      } catch {
+        return false;
+      }
+    },
+    perangkat: () => idPerangkat(this.storage),
+  });
 
   constructor(
     root: HTMLElement,
@@ -100,8 +116,9 @@ export class GameController {
     this.app = new App(root, {
       title: {
         hasSave: hasSave(this.storage, content),
-        onStart: () => void this.startNew(),
-        onContinue: () => void this.continueGame(),
+        // Setiap jalan masuk permainan meminta nama panggilan dulu, sekali per perangkat (src/nama.ts).
+        onStart: () => this.withName(() => void this.startNew()),
+        onContinue: () => this.withName(() => void this.continueGame()),
         onToggleSound: () => this.setMuted(!this.settings.muted),
         onSettings: () => this.openSettings(),
       },
@@ -113,7 +130,12 @@ export class GameController {
         onTitle: () => this.returnToTitle(),
         onLang: (l) => this.changeLang(l),
         onReview: () => this.openReview(),
+        onName: () => this.app.name.open(bacaNama(this.storage)?.name ?? '', false),
         onClose: () => this.syncLocks(),
+      },
+      name: {
+        onSave: (name) => this.saveName(name),
+        onCancel: () => this.app.menu.focusName(),
       },
       review: {
         onSend: (draft, website) => this.sendReview(draft, website),
@@ -158,7 +180,7 @@ export class GameController {
       },
       ending: {
         onWhisper: () => this.session?.revealFinalWhisper(),
-        onAgain: () => void this.startNew(),
+        onAgain: () => this.withName(() => void this.startNew()),
         onTitle: () => this.returnToTitle(),
       },
       chapterCard: {
@@ -184,6 +206,38 @@ export class GameController {
 
     // Memuat kode Phaser di latar selagi pemain membaca layar judul.
     void import('./phaserGame');
+
+    // Nama yang belum terkirim dicoba lagi setiap halaman dibuka dan saat kembali online.
+    void this.syncName();
+    window.addEventListener('online', () => void this.syncName());
+  }
+
+  // ------------------------------------------------------------ nama panggilan
+
+  /**
+   * Menjalankan `next` bila perangkat ini sudah punya nama panggilan; kalau belum, kartu nama wajib
+   * muncul dulu. Simpanan dan `GameState` tidak disentuh, jadi pemain lama tetap bisa Lanjutkan.
+   */
+  private withName(next: () => void): void {
+    if (bacaNama(this.storage)) {
+      next();
+      return;
+    }
+    this.afterName = next;
+    this.app.name.open('', true);
+  }
+
+  private saveName(name: string): void {
+    simpanNama(name, this.storage);
+    void this.syncName();
+    const next = this.afterName;
+    this.afterName = null;
+    if (next) {
+      next();
+      return;
+    }
+    this.app.menu.setName(name);
+    this.app.menu.focusName();
   }
 
   // ------------------------------------------------------------ pengaturan
@@ -433,12 +487,14 @@ export class GameController {
   }
 
   private openMenu(): void {
+    this.app.menu.setName(bacaNama(this.storage)?.name ?? null);
     this.app.menu.open('game', this.settings.volume, this.settings.muted, this.reviewState(), this.app.hud.menuBtn);
     this.syncLocks();
   }
 
   /** Pengaturan dari layar judul: panel yang sama dengan Menu, tanpa simpan dan kembali ke judul. */
   private openSettings(): void {
+    this.app.menu.setName(bacaNama(this.storage)?.name ?? null);
     this.app.menu.open('judul', this.settings.volume, this.settings.muted, this.reviewState(), this.app.title.settingsBtn);
   }
 

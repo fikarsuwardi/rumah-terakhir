@@ -1,7 +1,7 @@
 {
   "name": "rumah-terakhir",
   "private": true,
-  "version": "1.2.2",
+  "version": "1.3.0",
   "description": "Rumah Terakhir: game horor investigasi naratif di browser. Tanpa jumpscare, horor dari atmosfer dan suara.",
   "type": "module",
   "engines": {

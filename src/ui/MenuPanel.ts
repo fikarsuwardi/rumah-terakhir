@@ -1,5 +1,6 @@
 /**
- * Menu jeda dan Pengaturan. Dari layar judul (Pengaturan): volume, bahasa, review, dukungan.
+ * Menu jeda dan Pengaturan. Dari layar judul (Pengaturan): volume, bahasa, nama panggilan, review,
+ * dukungan.
  * Di dalam game (Menu): ditambah simpan, kembali ke layar judul, dan cara bermain.
  */
 import { L, LANG_NAMES, LANGS, lang, type Lang } from '../i18n/lang';
@@ -22,6 +23,8 @@ export interface MenuOptions {
   /** Ganti bahasa. Mengembalikan pesan bila belum bisa (mis. dialog sedang berjalan), atau null bila halaman dimuat ulang. */
   onLang: (l: Lang) => string | null;
   onReview: () => void;
+  /** Membuka kartu ganti nama panggilan. */
+  onName: () => void;
   onClose: () => void;
 }
 
@@ -39,6 +42,8 @@ export class MenuPanel {
   private readonly gameOnly: HTMLElement[];
   private readonly reviewPart = h('div', 'menu__part');
   private readonly reviewBtn: HTMLButtonElement;
+  private readonly nameText = h('p', 'menu__name');
+  private readonly nameBtn: HTMLButtonElement;
   private muted = false;
   private returnFocus: HTMLElement | null = null;
 
@@ -85,6 +90,10 @@ export class MenuPanel {
     }
     langPart.append(h('h3', 'menu__title', L('Bahasa', 'Language')), langRow);
 
+    const namePart = h('div', 'menu__part');
+    this.nameBtn = button('', 'btn', () => opts.onName());
+    namePart.append(h('h3', 'menu__title', L('Nama panggilan', 'Nickname')), this.nameText, this.nameBtn);
+
     const save = button(L('Simpan sekarang', 'Save now'), 'btn', () => {
       this.status.textContent = opts.onSave();
     });
@@ -124,11 +133,11 @@ export class MenuPanel {
       h('p', undefined, L('Pakai headphone kalau bisa. Banyak petunjuk ada di suara.', 'Use headphones if you can. Many clues are in the sound.')),
     );
 
-    const stats = h('p', 'menu__note', L('Setiap kunjungan dihitung untuk statistik kami: jenis perangkat dan perkiraan kota. Alamat IP tidak disimpan.', 'Each visit is counted for our statistics: device type and approximate city. IP addresses are not stored.'));
+    const stats = h('p', 'menu__note', L('Setiap kunjungan dihitung untuk statistik kami: jenis perangkat, perkiraan kota, dan nama panggilanmu. Alamat IP tidak disimpan.', 'Each visit is counted for our statistics: device type, approximate city, and your nickname. IP addresses are not stored.'));
     const version = h('p', 'menu__version', `Rumah Terakhir ${opts.version}`);
 
     this.gameOnly = [save, toTitle, help];
-    card.append(head, volume, langPart, this.status, save, toTitle, this.reviewPart, support, help, stats, version);
+    card.append(head, volume, langPart, namePart, this.status, save, toTitle, this.reviewPart, support, help, stats, version);
     this.el.append(card);
     this.el.addEventListener('click', (e) => {
       if (e.target === this.el) this.close();
@@ -161,6 +170,18 @@ export class MenuPanel {
   setReview(review: ReviewState): void {
     this.reviewPart.hidden = review === null;
     this.reviewBtn.textContent = review === 'ubah' ? L('Ubah review', 'Edit review') : L('Tulis review', 'Write a review');
+  }
+
+  /** Nama panggilan saat ini, atau null bila belum diisi. */
+  setName(name: string | null): void {
+    this.nameText.textContent = name ?? L('Belum diisi', 'Not set yet');
+    this.nameText.classList.toggle('menu__name--empty', name === null);
+    this.nameBtn.textContent = name === null ? L('Isi nama', 'Set nickname') : L('Ubah nama', 'Change nickname');
+  }
+
+  /** Fokus kembali ke tombol nama setelah kartu nama ditutup. */
+  focusName(): void {
+    if (!this.el.hidden) this.nameBtn.focus({ preventScroll: true });
   }
 
   /** Fokus kembali ke tombol Review setelah formulir review ditutup. */

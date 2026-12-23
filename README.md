@@ -156,12 +156,13 @@ komponen UI. `src/core` tidak menyentuh DOM, Phaser, atau Web Audio, jadi bisa d
 
 ## Data pemain
 
-Situs live mengirim tiga hal ke laporan pribadi pembuat game (https://laporan-game.pages.dev,
-hanya pemilik yang membaca): satu catatan kunjungan setiap halaman dibuka (id acak perangkat,
-versi, browser, layar, bahasa; kota dan negara diperkirakan Cloudflare, alamat IP tidak disimpan),
-review yang ditulis pemain sendiri dari Pengaturan atau Menu, dan permintaan baca jumlah pemain
-untuk baris "Sudah dimainkan 100+ orang" di layar judul. Tidak ada yang dikirim dari localhost atau
-dengan `?debug`.
+Situs live dan itch.io mengirim empat hal ke laporan pribadi pembuat game
+(https://laporan-game.pages.dev, hanya pemilik yang membaca): satu catatan kunjungan setiap halaman
+dibuka (id acak perangkat, versi, browser, layar, bahasa; kota dan negara diperkirakan Cloudflare,
+alamat IP tidak disimpan), nama panggilan yang wajib diisi sekali sebelum main (bisa diubah di
+Pengaturan), review yang ditulis pemain sendiri dari Pengaturan atau Menu, dan permintaan baca
+jumlah pemain untuk baris "Sudah dimainkan 100+ orang" di layar judul. Tidak ada yang dikirim dari
+localhost atau dengan `?debug`.
 
 ## Lisensi aset
 

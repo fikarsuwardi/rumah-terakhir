@@ -11,6 +11,7 @@ import { ChapterCard } from './ChapterCard';
 import { EvidencePanel } from './EvidencePanel';
 import { Hud } from './Hud';
 import { MenuPanel, type MenuOptions } from './MenuPanel';
+import { NamePanel, type NamePanelOptions } from './NamePanel';
 import { ReviewPanel, type ReviewPanelOptions } from './ReviewPanel';
 import { TitleScreen, type TitleOptions } from './TitleScreen';
 import { Toast } from './Toast';
@@ -21,6 +22,7 @@ export interface AppOptions {
   title: TitleOptions;
   menu: MenuOptions;
   review: ReviewPanelOptions;
+  name: NamePanelOptions;
   hud: { onBoard: () => void; onAccuse: () => void; onDecision: () => void; onEvidence: () => void; onMenu: () => void; onPan: (direction: -1 | 1) => void };
   onDialogAdvance: () => void;
   evidence: {
@@ -48,6 +50,7 @@ export class App {
   readonly ending: EndingScreen;
   readonly menu: MenuPanel;
   readonly review: ReviewPanel;
+  readonly name: NamePanel;
   readonly toast = new Toast();
   readonly chapterCard: ChapterCard;
   private readonly game: HTMLElement;
@@ -63,6 +66,7 @@ export class App {
     this.ending = new EndingScreen(opts.ending);
     this.menu = new MenuPanel(opts.menu);
     this.review = new ReviewPanel(opts.review);
+    this.name = new NamePanel(opts.name);
     this.chapterCard = new ChapterCard(opts.chapterCard);
 
     const vignette = h('div', 'vignette');
@@ -72,7 +76,7 @@ export class App {
     game.append(this.stage, vignette, this.hud.el, this.toast.el, this.dialog.el);
     this.game = game;
 
-    root.replaceChildren(game, this.title.el, this.evidence.el, this.board.el, this.accuse.el, this.decision.el, this.menu.el, this.review.el, this.chapterCard.el, this.ending.el);
+    root.replaceChildren(game, this.title.el, this.evidence.el, this.board.el, this.accuse.el, this.decision.el, this.menu.el, this.review.el, this.chapterCard.el, this.ending.el, this.name.el);
   }
 
   showGame(): void {

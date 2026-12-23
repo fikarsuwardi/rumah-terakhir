@@ -499,11 +499,17 @@ button { font: inherit; color: inherit; }
 .menu__note { margin: 0; font-size: 0.88rem; color: var(--ink-dim); }
 .menu__row { display: flex; flex-wrap: wrap; gap: 8px; }
 .menu__row .btn { flex: 1 1 140px; }
+.menu__name { margin: 0; font-size: 1rem; color: var(--ink); overflow-wrap: anywhere; }
+.menu__name--empty { color: var(--muted); font-style: italic; }
 .menu__version { margin: 0; font-size: 0.75rem; color: var(--muted); text-align: center; }
 .btn--link { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
 
 /* ------------------------------------------------------------ review */
 .overlay--review { z-index: 60; }
+/* Kartu nama panggilan: di atas Pengaturan, review, dan layar ending. */
+.overlay--name { z-index: 70; }
+.namecard__form { display: flex; flex-direction: column; gap: 10px; }
+.namecard__form .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 .review { display: flex; flex-direction: column; gap: 10px; }
 .review__scores { margin: 0; padding: 0; border: 0; }
 .review__label { font-size: 0.9rem; color: var(--ink-dim); }

@@ -512,6 +512,28 @@ https://laporan-game.pages.dev/"), pola sama dengan TANAH SUNYI:
       (saringan Rumah Terakhir) setelah 1.2.0 live.
 - Tes: `tests/kunjungan.test.ts`.
 
+## Selesai (versi 1.3.0: nama panggilan wajib)
+
+Permintaan pemilik 23 Des 2026 lewat sesi koordinator ("pastikan semua game wajib isi nama"), pola
+sama dengan The Last Shift dan TANAH SUNYI:
+- [x] `src/nama.ts` (tanpa DOM): nama 2 sampai 20 karakter (emoji dihitung satu, dirapikan seperti
+      `lib/nama.ts` laporan-game), disimpan di `rt:nama` sebagai `{ v, name, sent }`. `GameState`,
+      `SAVE_VERSION`, dan `rt:save` tidak disentuh: simpanan lama tetap bisa Lanjutkan setelah nama
+      diisi.
+- [x] Kartu nama wajib (`src/ui/NamePanel.ts`) sebelum Mulai, Lanjutkan, dan Main lagi dari layar
+      ending (`GameController.withName`), sekali per perangkat. Tanpa Tutup atau Batal, Escape dan
+      latar tidak menutupnya, fokus tetap di kartu. Dari Pengaturan dan Menu (bagian "Nama
+      panggilan") kartunya mengganti nama dan boleh dibatalkan.
+- [x] Kiriman ke `https://laporan-game.pages.dev/api/nama` dengan id perangkat `rt:perangkat`,
+      hanya dari situs live dan itch.io (`bolehKirim`). Dicoba lagi setiap halaman dibuka, saat
+      kembali online, dan tiga kali dengan jeda 60 detik bila gagal. Gagal kirim tidak menahan
+      pemain.
+- [x] Kalimat pemberitahuan statistik menyebut nama panggilan (dua bahasa).
+- Tes: `tests/nama.test.ts`. Data uji hanya dengan id perangkat `zztest`.
+- [ ] laporan-game: `public/app.js` belum memuat `rumah-terakhir` di `GAME_BERNAMA` (kolom Nama
+      tetap muncul begitu ada pemain bernama). Penerima `/api/nama` sudah menerima game ini.
+- [x] Commit dan deploy disetujui pemilik 23 Des 2026 ("Ya, commit dan deploy").
+
 ## Selesai (versi 1.2.2: Ko-fi langsung ke form tip)
 
 Permintaan pemilik 5 Des 2026: tombol Ko-fi membuka `https://ko-fi.com/freebenchtools/tip/` (form
