@@ -524,7 +524,9 @@ langkah berikutnya tidak jelas, dan tidak jelas ini kasus apa.
       Bukti, beserta ruangan yang masih menyimpan bukti.
 - [x] `GameState` dan `SAVE_VERSION` tidak berubah. Simpanan lama langsung mendapat tujuan.
 - Tes: `tests/tujuan.test.ts` menamatkan game hanya dengan menuruti baris Tujuan.
-- [ ] Deploy ke Cloudflare dan itch.io: menunggu persetujuan pemilik.
+- [x] Deploy ke Cloudflare disetujui pemilik 23 Des 2026 ("Ya, deploy keduanya").
+- [x] 1.4.1: aturan cache setahun di `public/_headers` dihapus. Pemain yang membuka situs beberapa
+      detik setelah deploy bisa terus melihat layar kosong. Berkas build pindah dari `assets/` ke `app/`.
 
 ## Selesai (versi 1.3.0: nama panggilan wajib)
 

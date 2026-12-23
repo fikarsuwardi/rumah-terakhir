@@ -169,6 +169,12 @@ docs/            game-design, story-bible, audio-design, roadmap
   review dari sana dan menandai versinya " itch". Setiap rilis baru: unggah ulang zip `dist/` tanpa
   `_headers`, dibangun dari `git archive HEAD`, di halaman sunting itch (catatan di `itch/page.md`).
 
+- Jangan memasang `Cache-Control: immutable` atau `max-age` panjang (`public/_headers` sengaja tidak
+  ada). Beberapa detik setelah deploy, Cloudflare Pages menjawab berkas JS baru dengan `index.html`
+  berstatus 200. Dengan aturan itu browser menyimpannya setahun dan pemain melihat layar kosong
+  (terjadi di 1.4.0, 23 Des 2026). Bawaan Pages (`max-age=0, must-revalidate`) sembuh sendiri. Setelah
+  deploy, tunggu `/app/index-*.js` berjenis `application/javascript` sebelum membuka situs live.
+
 ## Verifikasi sebelum menyatakan selesai
 
 1. `npm run typecheck`, `npm test`, `npm run build` harus sukses.

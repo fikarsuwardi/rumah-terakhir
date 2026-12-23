@@ -8,7 +8,8 @@ export default defineConfig({
   build: {
     target: 'es2022',
     outDir: 'dist',
-    assetsDir: 'assets',
+    // Bukan 'assets': cache browser yang rusak saat deploy 1.4.0 ada di alamat /assets/ (lihat CLAUDE.md).
+    assetsDir: 'app',
     sourcemap: false,
     chunkSizeWarningLimit: 1600,
     rollupOptions: {
