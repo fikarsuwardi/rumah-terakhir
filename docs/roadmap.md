@@ -533,6 +533,8 @@ sama dengan The Last Shift dan TANAH SUNYI:
 - [ ] laporan-game: `public/app.js` belum memuat `rumah-terakhir` di `GAME_BERNAMA` (kolom Nama
       tetap muncul begitu ada pemain bernama). Penerima `/api/nama` sudah menerima game ini.
 - [x] Commit dan deploy disetujui pemilik 23 Des 2026 ("Ya, commit dan deploy").
+- [x] Live 23 Des 2026: Cloudflare (commit 83c67c4) dan itch.io (zip 1.3.0 menggantikan 1.2.2,
+      teks Privacy halaman itch menyebut nama panggilan). Bundel itch sama dengan Cloudflare.
 
 ## Selesai (versi 1.2.2: Ko-fi langsung ke form tip)
 
