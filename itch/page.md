@@ -3,8 +3,8 @@
 Halaman: https://fikarsuwardi.itch.io/rumah-terakhir (permintaan pemilik 4 Des 2026), publik sejak
 4 Des 2026. Sunting di https://itch.io/game/edit/5515086 (akun fikarsuwardi). Isi halaman dalam
 bahasa Inggris, gratis (No payments), sama dengan tiga game lain.
-Unggahan: zip `dist/` tanpa `_headers`, jenis HTML, "This file will be played in the browser".
-Yang terpasang: 1.3.0 (commit 83c67c4, nama panggilan wajib, 23 Des 2026). Ganti zip ini setiap
+Unggahan: zip `dist/`, jenis HTML, "This file will be played in the browser".
+Yang terpasang: 1.4.1 (commit d272e63, prolog, Tujuan, dan hitungan bukti, 23 Des 2026). Ganti zip ini setiap
 rilis baru, dibangun dari `git archive HEAD`.
 Embed: 960 x 540, mobile friendly (orientasi bawaan), tombol fullscreen.
 Gambar di folder ini: `cover.jpg` (1260 x 1000, rasio sama dengan 630 x 500 itch) dan

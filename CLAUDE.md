@@ -166,8 +166,8 @@ docs/            game-design, story-bible, audio-design, roadmap
 - itch.io (permintaan pemilik 4 Des 2026): build yang sama juga terbit di
   https://fikarsuwardi.itch.io/rumah-terakhir. itch menjalankannya dalam iframe di
   `html-classic.itch.zone` (`HOST_ITCH` di `src/kunjungan.ts`); laporan-game menerima kunjungan dan
-  review dari sana dan menandai versinya " itch". Setiap rilis baru: unggah ulang zip `dist/` tanpa
-  `_headers`, dibangun dari `git archive HEAD`, di halaman sunting itch (catatan di `itch/page.md`).
+  review dari sana dan menandai versinya " itch". Setiap rilis baru: unggah ulang zip `dist/`,
+  dibangun dari `git archive HEAD`, di halaman sunting itch (catatan di `itch/page.md`).
 
 - Jangan memasang `Cache-Control: immutable` atau `max-age` panjang (`public/_headers` sengaja tidak
   ada). Beberapa detik setelah deploy, Cloudflare Pages menjawab berkas JS baru dengan `index.html`

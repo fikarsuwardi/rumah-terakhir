@@ -527,6 +527,8 @@ langkah berikutnya tidak jelas, dan tidak jelas ini kasus apa.
 - [x] Deploy ke Cloudflare disetujui pemilik 23 Des 2026 ("Ya, deploy keduanya").
 - [x] 1.4.1: aturan cache setahun di `public/_headers` dihapus. Pemain yang membuka situs beberapa
       detik setelah deploy bisa terus melihat layar kosong. Berkas build pindah dari `assets/` ke `app/`.
+- [x] Live 23 Des 2026: 1.4.1 (commit d272e63) di Cloudflare dan itch.io. Semua berkas live
+      dibandingkan dengan build bersih dan sama. Zip 1.3.0 di itch disembunyikan, tidak dihapus.
 
 ## Selesai (versi 1.3.0: nama panggilan wajib)
 
